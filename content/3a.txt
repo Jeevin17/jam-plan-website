@@ -1,0 +1,545 @@
+@@ simple-harmonic-motion
+# Why the whole world oscillates
+Push a body a little away from a stable resting place and something pulls it back. For small distances the pull is always proportional to the distance, because any smooth valley looks like a parabola at its bottom. So the same equation $F=-kx$ describes a spring, a pendulum, an atom in a crystal and a charge in a circuit. This motion is <b>simple harmonic motion</b> (SHM).
+At the <b>mean position</b> the force is zero and the speed largest; at the <b>extreme positions</b> the force is largest and the speed zero. The body overshoots the middle because of its inertia: that is why it oscillates at all.
+fig shm | SHM is the shadow of a point running evenly round a circle.
+## Equation and solution [0]
+say The force always points back to the middle and grows with the distance. The only motion that fits is a sine. So as soon as you can write $\ddot x=-(\text{number})\,x$, you are finished: $\omega$ is the root of this number.
+- Newton with a restoring force
+= m\ddot x=-kx\ \Rightarrow\ \ddot x+\omega^2x=0,\qquad\omega^2=\frac km
+- We need a function that returns to minus itself after two derivatives: sine and cosine. The general solution has two constants
+= x=C_1\cos\omega t+C_2\sin\omega t=A\cos(\omega t+\phi)
+- $A$ (amplitude) and $\phi$ (phase) are fixed by the start; $\omega$ is fixed by the system. The period $T=\frac{2\pi}\omega$ does not depend on $A$.
+## Constants from the start [1]
+say The equation fixes only the rhythm. How large the swing is and where it starts depends on you: how far you pull and how hard you push. Two starting values fix two constants.
+- Put $t=0$ into $x$ and $v=-A\omega\sin(\omega t+\phi)$
+= x_0=A\cos\phi,\qquad v_0=-A\omega\sin\phi
+- Square and add; divide
+= A=\sqrt{x_0^2+\left(\frac{v_0}\omega\right)^2},\qquad\tan\phi=-\frac{v_0}{\omega x_0}
+<<9
+## Velocity and acceleration as functions of place [2]
+say Fast in the middle, at rest at the ends; the acceleration is just the other way round. With $v=\omega\sqrt{A^2-x^2}$ you can answer all questions that give speeds at two places without ever using time.
+- With $\sin^2=1-\cos^2$
+= v=\mp\omega A\sqrt{1-\frac{x^2}{A^2}}=\pm\omega\sqrt{A^2-x^2}
+- Acceleration straight from the equation
+= a=-\omega^2x
+- In the $x$–$v$ plane the motion is an ellipse. $v$ runs a quarter period ahead of $x$, and $a$ is opposite to $x$.
+## Energy [3]
+say Energy goes to and fro between motion and spring; the sum stays. On average each has half. The energy grows with the square of the amplitude: twice the swing, four times the energy.
+- Kinetic plus potential, with $k=m\omega^2$
+= E=\tfrac12m\omega^2A^2\sin^2(\omega t+\phi)+\tfrac12m\omega^2A^2\cos^2(\omega t+\phi)=\tfrac12m\omega^2A^2
+- $\sin^2$ and $\cos^2$ both average to $\frac12$ over time
+= \langle K\rangle=\langle U\rangle=\frac E2
+- Averaged over <b>position</b> instead: $\langle U\rangle=\frac E3$, $\langle K\rangle=\frac{2E}3$. Both energies oscillate with $2\omega$. They are equal at $x=\frac A{\sqrt2}$.
+# Finding the frequency of any system
+key Three routes. 1. Force: displace by $x$, find the restoring force $-Kx$, then $\omega^2=K/m$. 2. Energy: write $E=\frac12M\dot q^2+\frac12Kq^2$, then $\omega^2=K/M$. 3. Potential: $\omega^2=U''(x_0)/m$.
+## Spring and pendulum [4]
+say The mass drops out of the pendulum, since a heavier bob is pulled more strongly but is also harder to move. For the spring it does not drop out. So a spring clock works on the Moon, a pendulum clock runs slow there.
+- Spring: $\omega=\sqrt{k/m}$. Hanging it vertically only shifts the mean position by $\frac{mg}k$; $\omega$ stays.
+- Pendulum: the part of gravity along the arc is $-mg\sin\theta\approx-mg\theta$, and the arc is $l\theta$
+= ml\ddot\theta=-mg\theta\ \Rightarrow\ \omega=\sqrt{\frac gl}
+- Extended body: $\omega=\sqrt{\frac{Mgd}I}$. Torsion wire with torque $-C\theta$: $\omega=\sqrt{\frac CI}$.
+## Two masses on a spring [5]
+say Both masses move and the centre of mass rests. What counts is the distance between them, and for it the inertia is the reduced mass. If one is very heavy, you get back the usual formula.
+- The stretch $x=x_2-x_1-l_0$ pulls both
+= m_1\ddot x_1=kx,\qquad m_2\ddot x_2=-kx
+- Divide by the masses and subtract
+= \ddot x=-k\left(\frac1{m_1}+\frac1{m_2}\right)x\ \Rightarrow\ \omega=\sqrt{\frac k\mu}
+- The centre of mass stays at rest. Diatomic molecules vibrate this way.
+## Springs together [6]
+say In series each spring feels the same force and the stretches add: the result is softer. In parallel both share the load: harder. If you cut a spring in half, each half is twice as stiff.
+- Parallel (or mass between two springs): same stretch, forces add
+= F=(k_1+k_2)x\ \Rightarrow\ k=k_1+k_2
+- Series: same force, stretches add
+= x=\frac F{k_1}+\frac F{k_2}\ \Rightarrow\ \frac1k=\frac1{k_1}+\frac1{k_2}
+- A spring cut into $n$ equal parts: each part has $nk$.
+## A spring with mass [7]
+say The spring's own coils move too, but those near the wall hardly at all. Adding up their kinetic energy gives a third of the spring's mass.
+- Suppose the coils move in proportion to their distance $s$ from the fixed end: $v(s)=\frac slv$
+= K_{spring}=\int_0^l\tfrac12\frac{m_s}lds\,\frac{s^2v^2}{l^2}=\tfrac12\cdot\frac{m_s}3v^2
+- So the spring counts with one third of its mass
+= \omega=\sqrt{\frac k{m+m_s/3}}
+## Large swings of a pendulum [8]
+say For large swings the pull back is weaker than for a true spring, since $\sin\theta<\theta$. So the period gets a little longer: at 20° less than 1 %.
+- Keep the next term, $\sin\theta\approx\theta-\frac{\theta^3}6$, and try $\theta=\theta_0\cos\omega t$. With $\cos^3=\frac34\cos+\frac14\cos3\omega t$ the terms in $\cos\omega t$ give
+= \omega^2=\frac gl\left(1-\frac{\theta_0^2}8\right)
+- Therefore
+= T\approx2\pi\sqrt{\frac lg}\left(1+\frac{\theta_0^2}{16}\right)
+- At 20° the period is only 0.8 % longer.
+!! (20*pi/180)**2/16 ~ 0.0076
+## Floating body and U-tube [9]
+say Push a floating body down and the extra displaced liquid pushes it up, in proportion to the depth: a spring made of water. In the U-tube the weight of the difference in level does this work, and density drops out.
+- Push a floating cylinder down by $x$: extra lift $\rho gAx$
+= m\ddot x=-\rho gAx\ \Rightarrow\ \omega=\sqrt{\frac{\rho gA}m}
+- U-tube with a liquid column of length $L$: moved by $x$, the levels differ by $2x$
+= \rho AL\ddot x=-\rho gA\cdot2x\ \Rightarrow\ \omega=\sqrt{\frac{2g}L}
+## LC circuit [10]
+say The charge plays the part of the position, the current that of the velocity, $L$ that of the mass and $\frac1C$ that of the spring. If you know the one oscillator, you know the other.
+- Voltages round the loop
+= L\frac{dI}{dt}+\frac QC=0\ \Rightarrow\ \ddot Q+\frac1{LC}Q=0
+- So
+= \omega=\frac1{\sqrt{LC}}
+- Dictionary: $Q\leftrightarrow x$, $I\leftrightarrow v$, $L\leftrightarrow m$, $\frac1C\leftrightarrow k$, $R\leftrightarrow b$.
+ex Time between two places
+A body in SHM of period $T$ goes from the middle to half the amplitude. How long does it take?
+- $x=A\sin\omega t=\frac A2$
+= \omega t=\frac\pi6\ \Rightarrow\ t=\frac T{12}
+- From there to the extreme it takes $\frac T6$, twice as long: it is slower outside.
+ex Mass dropped on a pan
+A mass $m$ sits on a spring with constant $k$ and oscillates with amplitude $A$. At the moment it passes the mean position, a mass $m$ falls on it from rest and sticks (horizontal motion). New amplitude?
+- Momentum: speed halves, mass doubles
+= A'=\frac{v'}{\omega'}=\frac{v/2}{\omega/\sqrt2}=\frac A{\sqrt2}
+ex Frequency from a potential
+$U(x)=\frac a{x^2}+bx^2$ with $a,b>0$, mass $m$. Small oscillations?
+- Minimum: $-\frac{2a}{x^3}+2bx=0$ gives $x_0^4=\frac ab$
+= U''=\frac{6a}{x_0^4}+2b=8b\ \Rightarrow\ \omega=\sqrt{\frac{8b}m}
+ex A mass stuck to the rim of a disc
+A mass $m$ is fixed on the rim of a disc ($m$, $R$) that rolls on a floor. Small oscillations about the lowest position?
+- Potential energy $mgR(1-\cos\phi)\approx\frac12mgR\phi^2$. At the bottom the point mass is at rest (contact point), so inertia is only the disc: $\frac32mR^2$
+= \omega=\sqrt{\frac{mgR}{\frac32mR^2}}=\sqrt{\frac{2g}{3R}}
+
+@@ superposition-and-lissajous-figures
+# Adding oscillations
+The equation of SHM is linear, so two oscillations of the same body simply add. The clever way to add them is with rotating arrows (<b>phasors</b>): each oscillation is the shadow of an arrow of length $A$ turning with $\omega$. Equal frequencies: the arrows keep their angle, and one vector sum does the job.
+fig lissajous | Choose frequency ratio, amplitudes and phase.
+## Same line, same frequency [0]
+say Draw each oscillation as an arrow with its length and phase, and add the arrows tip to tail. The length of the sum is the amplitude. In phase they add, in opposite phase they subtract, at 90° use Pythagoras.
+- Two arrows of lengths $A_1,A_2$ with the angles $\phi_1,\phi_2$, $\delta=\phi_2-\phi_1$. Law of cosines
+= A^2=A_1^2+A_2^2+2A_1A_2\cos\delta
+- Add components for the direction
+= \tan\phi=\frac{A_1\sin\phi_1+A_2\sin\phi_2}{A_1\cos\phi_1+A_2\cos\phi_2}
+- In step: $A_1+A_2$. Opposite: $|A_1-A_2|$. At 90°: $\sqrt{A_1^2+A_2^2}$.
+## Many equal arrows [1]
+say Many equal arrows, each turned a little against the last, form part of a circle. When the chain closes, the sum is zero. This one formula explains the grating and the single slit.
+- $N$ arrows of length $a$, each turned by $\delta$ against the last: a geometric series
+= \sum_{j=0}^{N-1}ae^{ij\delta}=a\frac{e^{iN\delta}-1}{e^{i\delta}-1}
+- With $|e^{i\alpha}-1|=2\left|\sin\frac\alpha2\right|$
+= A=a\,\frac{\sin(N\delta/2)}{\sin(\delta/2)}
+- For $\delta\to0$ it is $Na$. It vanishes for $N\delta=2\pi$: the arrows close to a polygon. This formula is the diffraction grating.
+## Beats [2]
+say Two nearly equal notes go in and out of step. When in step it is loud, when out of step silent. The ear hears loudness, which does not care about sign, so the frequency is the full difference and not half of it.
+- Equal amplitudes, slightly different frequencies
+= a\cos\omega_1t+a\cos\omega_2t=2a\cos\left(\frac{\omega_1-\omega_2}2t\right)\cos\left(\frac{\omega_1+\omega_2}2t\right)
+- A fast oscillation with a slowly changing size. The loudness follows the <b>square</b> of the envelope, which peaks twice per envelope period
+= f_{beat}=2\cdot\frac{|f_1-f_2|}2=|f_1-f_2|
+# At right angles: Lissajous figures
+## Same frequency: line, circle, ellipse [3,4]
+say One oscillation to the right, one upwards. In step they give a line, a quarter period apart an ellipse with upright axes, and with equal amplitudes a circle. Slide the phase in the figure and watch one turn into the other.
+- $x=A\cos\omega t$, $y=B\cos(\omega t+\delta)$. Expand the second
+= \frac yB=\cos\omega t\cos\delta-\sin\omega t\sin\delta=\frac xA\cos\delta-\sqrt{1-\frac{x^2}{A^2}}\sin\delta
+- Isolate the root and square
+= \frac{x^2}{A^2}+\frac{y^2}{B^2}-\frac{2xy}{AB}\cos\delta=\sin^2\delta
+- $\delta=0$ or $\pi$: a perfect square equal to 0, the line $y=\pm\frac BAx$. $\delta=\frac\pi2$: an upright ellipse, a circle if $A=B$. In between: a tilted ellipse.
+- Read the phase from the screen: the ellipse cuts the $y$ axis at $y_0$ and has the greatest height $B$, so $\sin\delta=\frac{y_0}B$.
+## Different frequencies [5]
+say If the frequencies form a simple ratio, the path closes. To read the ratio, count how often the curve touches the top edge and how often the side edge. A swing that is twice as fast sideways gives the figure of eight standing upright.
+- In a common period $T$ the $y$ motion reaches its top $f_yT$ times: that is the number of touches on the top (horizontal) side. The $x$ motion reaches the right side $f_xT$ times
+= \frac{f_y}{f_x}=\frac{\text{touches on a horizontal side}}{\text{touches on a vertical side}}
+- $x=a\cos2\omega t$, $y=b\cos\omega t$: use $\cos2\alpha=2\cos^2\alpha-1$ to get the parabola $x=a\left(\frac{2y^2}{b^2}-1\right)$. With another phase: a figure of eight.
+ex Three oscillations
+$x=3\sin\omega t+4\cos\omega t+5\sin(\omega t+\pi)$. Amplitude?
+- $\sin(\omega t+\pi)=-\sin\omega t$
+= x=-2\sin\omega t+4\cos\omega t\ \Rightarrow\ A=\sqrt{20}=4.47
+ex Drifting ellipse
+Two oscillators of 100 Hz and nearly 100 Hz draw a figure that returns to its shape every 5 s. Frequency difference?
+- The phase grows by $2\pi$ in 5 s
+= \Delta f=0.2\text{ Hz}
+ex Unknown fork
+A fork gives 4 beats/s with a 256 Hz fork. Loaded with wax, it gives 2 beats/s. Its frequency?
+- Wax lowers the frequency and the beats decrease, so it was above
+= f=260\text{ Hz}
+
+@@ damped-oscillations
+# Why every free swing dies out
+Real systems lose energy to air, friction or resistance. The simplest model is a drag proportional to speed, $-b\dot x$; for a circuit it is exact (Ohm's law). Depending on its strength the body swings with shrinking size, creeps back, or does the borderline thing in between.
+fig damped | Slide the damping through light, critical and heavy.
+## The equation [0]
+say Friction proportional to the speed adds a middle term. The try $e^{pt}$ turns the equation into a quadratic, and the sign under the root decides between swinging and creeping. Only $\beta$ compared with $\omega_0$ matters.
+- Newton
+= m\ddot x=-kx-b\dot x
+- Divide by $m$ and name the two rates
+= \ddot x+2\beta\dot x+\omega_0^2x=0,\qquad\omega_0^2=\frac km,\quad2\beta=\frac bm
+- Trial $x=e^{pt}$
+= p^2+2\beta p+\omega_0^2=0\ \Rightarrow\ p=-\beta\pm\sqrt{\beta^2-\omega_0^2}
+## Light damping, β < ω₀ [1]
+say It still swings, but within an envelope that shrinks, and a little more slowly than without friction. The time between two passages through zero stays the same all the way down.
+- The root is imaginary: $p=-\beta\pm i\omega_d$. Combine to real form
+= x=Ae^{-\beta t}\cos(\omega_dt+\phi),\qquad\omega_d=\sqrt{\omega_0^2-\beta^2}
+- An oscillation inside a shrinking envelope. It is slightly slower than without damping.
+## Critical damping, β = ω₀ [2]
+say Here friction is just large enough to prevent swinging. This is the fastest way back without overshooting. Good door closers and measuring instruments are built like this.
+- Double root, so the second solution carries a factor $t$
+= x=(A+Bt)e^{-\beta t}
+- The quickest return without swinging. Door closers and shock absorbers aim at this.
+## Heavy damping, β > ω₀ [3]
+say With too much friction the body creeps back like a spoon in honey. More friction makes it slower, not faster! For long times the smaller of the two rates decides.
+- Two real negative rates
+= x=e^{-\beta t}\left(Ae^{\sqrt{\beta^2-\omega_0^2}\,t}+Be^{-\sqrt{\beta^2-\omega_0^2}\,t}\right)
+- The slower one, $\beta-\sqrt{\beta^2-\omega_0^2}$, decides how long you wait: about $\frac{\omega_0^2}{2\beta}$ for very heavy damping.
+- Critical and heavy cases can cross the middle at most once.
+# How to measure the damping
+## Energy [4]
+say Energy goes with the square of the amplitude, so it dies twice as fast. If the amplitude has fallen to $\frac1e$, the energy is already at $\frac1{e^2}$. Read carefully which of the two the question asks about.
+- For weak damping the energy goes with the square of the envelope
+= E=\tfrac12k\left(A_0e^{-\beta t}\right)^2=E_0e^{-2\beta t}
+- Time for the energy to fall to $\frac1e$: $\tau=\frac1{2\beta}$. For the amplitude: $\frac1\beta$, twice as long.
+## Logarithmic decrement [5]
+say Each swing is smaller than the one before by the same factor. Its logarithm is easy to measure: count $n$ swings and take $\frac1n\ln\frac{x_0}{x_n}$. That gives $\beta$ without knowing the friction.
+- Two peaks one period apart
+= \frac{x_n}{x_{n+1}}=\frac{e^{-\beta t}}{e^{-\beta(t+T_d)}}=e^{\beta T_d}\ \Rightarrow\ \delta=\ln\frac{x_n}{x_{n+1}}=\beta T_d
+- Over $N$ periods: $\delta=\frac1N\ln\frac{x_0}{x_N}$, more accurate.
+## Quality factor [6]
+say $Q$ tells how many swings a body lasts: after about $\frac Q\pi$ swings the amplitude is down to $\frac1e$. A tuning fork has thousands, a shock absorber less than one.
+- Energy lost in one period, for weak damping
+= \Delta E=E(1-e^{-2\beta T})\approx2\beta TE
+- Hence
+= Q=2\pi\frac E{\Delta E}=\frac{2\pi}{2\beta T}=\frac{\omega_0}{2\beta}
+- After $\frac Q{2\pi}$ oscillations the energy has fallen to $\frac1e$, after $\frac Q\pi$ the amplitude.
+## The electrical twin [7]
+say The resistance is the friction of the electrical oscillator. Exchange $m\to L$, $b\to R$, $k\to\frac1C$ and every mechanical result can be used again.
+- Series circuit
+= L\ddot Q+R\dot Q+\frac QC=0
+- Compare
+= \beta=\frac R{2L},\quad\omega_0^2=\frac1{LC}\ \Rightarrow\ Q=\frac{\omega_0L}R=\frac1R\sqrt{\frac LC}
+- Critical resistance: $R=2\sqrt{L/C}$.
+ex Amplitude after some swings
+The amplitude falls to half after 50 oscillations. What part of the energy is lost per oscillation, and what is $Q$?
+- Decrement
+= \delta=\frac{\ln2}{50}=0.0139
+- Energy loss per cycle $2\delta=2.8\,\%$; $Q=\frac\pi\delta$
+= Q=226
+!! pi*50/log(2) ~ 226.6
+ex Damped frequency
+The logarithmic decrement is 0.2. By how much is $\omega_d$ lower than $\omega_0$?
+- $\frac\beta{\omega_d}=\frac\delta{2\pi}=0.032$
+= \frac{\omega_0-\omega_d}{\omega_0}\approx\tfrac12(0.032)^2=5\times10^{-4}
+- Tiny: damping kills the amplitude long before it changes the pitch.
+
+@@ forced-oscillations-and-resonance
+# Driving an oscillator
+Push a swing once per period, always at the right moment, and it goes high. Push at any other rhythm and it follows your rhythm, but weakly. At first the body's own motion is mixed in (<b>transient</b>); damping kills it. What remains is the <b>steady state</b> with the frequency of the driver.
+fig resonance | Less damping: a higher and narrower peak. The phase swings through 90° at $\omega_0$.
+## The steady state [0,1]
+say At first the body mixes its own swing with the forced one, but its own dies out. What remains has the frequency of the push, not its own. The size depends on how close the two are.
+- Add a periodic force
+= \ddot x+2\beta\dot x+\omega_0^2x=f_0\cos\omega t,\qquad f_0=\frac{F_0}m
+- Use complex numbers: replace the driver by $f_0e^{i\omega t}$ and try $x=Ce^{i\omega t}$
+= (-\omega^2+2i\beta\omega+\omega_0^2)C=f_0
+- The size of $C$ is the amplitude, its angle the lag: $x=A\cos(\omega t-\delta)$
+= A=\frac{f_0}{\sqrt{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}},\qquad\tan\delta=\frac{2\beta\omega}{\omega_0^2-\omega^2}
+- Slow driver: $A\to\frac{F_0}k$, in step (stiffness rules). At $\omega_0$: lag exactly 90° (damping rules). Fast driver: $A\to\frac{F_0}{m\omega^2}$, opposite (mass rules).
+## Where the amplitude peaks [2]
+say Pushing in the right rhythm adds energy with every push, until friction eats as much as you give. The peak lies slightly below $\omega_0$. With strong damping, $\beta>\frac{\omega_0}{\sqrt2}$, there is no peak at all.
+- $A$ is largest where the expression under the root is smallest. Differentiate with respect to $\omega^2$
+= -2(\omega_0^2-\omega^2)+4\beta^2=0\ \Rightarrow\ \omega_r=\sqrt{\omega_0^2-2\beta^2}
+- Insert: $(2\beta^2)^2+4\beta^2(\omega_0^2-2\beta^2)=4\beta^2(\omega_0^2-\beta^2)$
+= A_{max}=\frac{f_0}{2\beta\sqrt{\omega_0^2-\beta^2}}
+- For $\beta>\frac{\omega_0}{\sqrt2}$ there is no peak at all. Order: $\omega_r<\omega_d<\omega_0$.
+## Velocity resonance [3]
+say The velocity is greatest exactly at $\omega_0$, for every damping. There force and velocity are in step, so each push does positive work all the time.
+- The velocity amplitude is
+= \omega A=\frac{f_0}{\sqrt{\left(\frac{\omega_0^2}\omega-\omega\right)^2+4\beta^2}}
+- The bracket vanishes exactly at $\omega=\omega_0$, whatever the damping. In a circuit this is the current resonance.
+# Power
+## Average absorbed power [4]
+say Only the part of the force in step with the velocity delivers energy. That power is what friction turns into heat. Its peak is exactly at $\omega_0$, higher for smaller friction.
+- In the steady state the driver replaces what the drag eats, $b\dot x^2$ with $b=2\beta m$ and $\langle\dot x^2\rangle=\frac12\omega^2A^2$
+= \langle P\rangle=\beta m\omega^2A^2=\frac{F_0^2}m\,\frac{\beta\omega^2}{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}
+- At $\omega=\omega_0$
+= P_{max}=\frac{F_0^2}{4m\beta}
+## Width of the peak and Q [5]
+say Little friction makes a high and narrow peak, much friction a low and broad one. The width at half power is $2\beta$, so you can read the friction from the curve.
+- Half power is where the two terms below the fraction are equal
+= \omega_0^2-\omega^2=\pm2\beta\omega\ \Rightarrow\ \omega_{1,2}=\sqrt{\omega_0^2+\beta^2}\mp\beta
+- Their distance
+= \Delta\omega=2\beta,\qquad Q=\frac{\omega_0}{2\beta}=\frac{\omega_0}{\Delta\omega}
+- Exact, not only for weak damping. Also $\omega_1\omega_2=\omega_0^2$.
+## Gain at resonance [6]
+say At resonance the swing is $Q$ times larger than a steady force of the same size would cause. That is why soldiers break step on a bridge.
+- Compare the amplitude at $\omega_0$ with the static one
+= \frac{A(\omega_0)}{A(0)}=\frac{f_0/2\beta\omega_0}{f_0/\omega_0^2}=\frac{\omega_0}{2\beta}=Q
+- A sharp peak is a high peak; it also takes long to build up, about $Q$ periods. Sharpness and slowness always go together.
+ex Reading a resonance curve
+An oscillator has $\omega_0=100$ rad/s and half-power points at 98 and 102 rad/s. Static amplitude 1 mm. Find $\beta$, $Q$ and the amplitude at resonance.
+- $\Delta\omega=4$
+= \beta=2\text{ s}^{-1},\quad Q=25,\quad A=25\text{ mm}
+ex No damping
+An undamped oscillator starts from rest and is driven exactly at $\omega_0$ by $f_0\cos\omega_0t$. Find $x(t)$.
+- The resonant case of the differential equation
+= x=\frac{f_0}{2\omega_0}t\sin\omega_0t
+- The amplitude grows evenly for ever.
+
+@@ wave-equation-and-travelling-waves
+# A shape that travels
+In a wave the <b>pattern</b> moves, not the material. A cork on the sea goes up and down while the wave passes. Take any shape $f(x)$. Moved to the right by $vt$ it is $f(x-vt)$: the point that now has $x-vt=0$ is the old origin. A wave to the left is $f(x+vt)$.
+fig travelling | Freeze $x$ and watch time; freeze $t$ and watch space.
+## The wave equation on a string [0,4]
+say A bent piece of string is pulled back by the tension at its two ends; the stronger the bend, the stronger the pull. Tension drives, mass resists, and so $v=\sqrt{T/\mu}$. The speed belongs to the string, not to your hand.
+- Take a piece $dx$ of a string with tension $T$ and mass $\mu$ per length. The vertical pull at each end is $T$ times the slope
+= T\left[\frac{\partial y}{\partial x}\Big|_{x+dx}-\frac{\partial y}{\partial x}\Big|_x\right]=T\frac{\partial^2y}{\partial x^2}dx
+- This accelerates the mass $\mu\,dx$
+= T\frac{\partial^2y}{\partial x^2}=\mu\frac{\partial^2y}{\partial t^2}\ \Rightarrow\ \frac{\partial^2y}{\partial x^2}=\frac1{v^2}\frac{\partial^2y}{\partial t^2}
+- with
+= v=\sqrt{\frac T\mu}
+- In words: a bent string is pulled straight, and curvature makes acceleration. All waves have speed = $\sqrt{\text{stiffness}/\text{inertia}}$.
+## Every solution [1]
+say Any shape at all can run along, as long as $x$ and $t$ appear only as $x-vt$ or $x+vt$. To check a function in a question, see whether you can write it like this. The minus sign runs to the right.
+- Use the variables $p=x-vt$ and $q=x+vt$. By the chain rule
+= \frac{\partial^2y}{\partial x^2}-\frac1{v^2}\frac{\partial^2y}{\partial t^2}=4\frac{\partial^2y}{\partial p\,\partial q}=0
+- Integrate twice: any function of $p$ plus any function of $q$
+= y=f(x-vt)+g(x+vt)
+- Test for the exam: is $x$ tied to $t$ only in the combination $x\pm vt$? $e^{-(x-3t)^2}$ and $\sin(kx)\cos(\omega t)$ are waves; $\sin(x^2-v^2t^2)$ is not. A travelling pulse must also stay finite.
+## Harmonic waves [2,5]
+say A photo of the wave shows $\lambda$, a film of one point shows $T$. A step of one wavelength is a phase of $2\pi$. The speed is one wavelength per period.
+- The shape repeats after $\lambda$, and at a fixed place after $T$. The phase must grow by $2\pi$ in both cases
+= y=A\sin(kx-\omega t+\phi),\qquad k=\frac{2\pi}\lambda,\quad\omega=\frac{2\pi}T=2\pi f
+- Follow a crest, $kx-\omega t=$ const
+= v=\frac{dx}{dt}=\frac\omega k=f\lambda
+- Two points $\Delta x$ apart, or two moments $\Delta t$ apart, differ in phase by
+= \Delta\phi=\frac{2\pi}\lambda\Delta x=\frac{2\pi}T\Delta t
+- Opposite signs of $kx$ and $\omega t$: running to $+x$. Equal signs: to $-x$. In three dimensions $\vec k\cdot\vec r-\omega t$, running along $\vec k$.
+## Speed of the material [3]
+say Do not mix up two speeds: the pattern runs along with $v$, while the string only goes up and down with at most $A\omega$. Nothing material travels along.
+- Differentiate $f(x-vt)$ both ways
+= \frac{\partial y}{\partial t}=-vf',\quad\frac{\partial y}{\partial x}=f'\ \Rightarrow\ \frac{\partial y}{\partial t}=-v\frac{\partial y}{\partial x}
+- For the harmonic wave the largest value is
+= v_{p,max}=A\omega
+- Ratio to the wave speed: $\frac{A\omega}{\omega/k}=Ak$, the largest slope.
+## Hanging rope [6]
+say At the top the rope carries more weight, so the tension is larger and the wave faster. The mass of the rope drops out. The pulse going up moves with the constant acceleration $\frac g2$.
+- At height $x$ above the free end the tension carries the rope below: $T=\mu gx$
+= v=\sqrt{\frac{\mu gx}\mu}=\sqrt{gx}
+- Time for a pulse from bottom to top
+= t=\int_0^L\frac{dx}{\sqrt{gx}}=2\sqrt{\frac Lg}
+- The pulse has constant acceleration $\frac g2$.
+ex Read a wave
+$y=0.02\sin(10x-200t)$ in SI units on a string with $\mu=0.05$ kg/m. Find $v$, $\lambda$, the tension and the largest particle speed.
+- Read off
+= v=\frac{200}{10}=20\text{ m/s},\quad\lambda=\frac{2\pi}{10}=0.63\text{ m}
+- Then
+= T=\mu v^2=20\text{ N},\qquad A\omega=4\text{ m/s}
+ex A pulse
+$y=\frac{0.8}{(2x+6t)^2+4}$. Direction, speed and height?
+- Write $2x+6t=2(x+3t)$: speed 3 to the left; height
+= \frac{0.8}4=0.2
+
+@@ standing-waves
+# Two waves that go nowhere
+Send a wave against its own reflection. At some places the two always cancel: <b>nodes</b>. Half-way between them they always add: <b>antinodes</b>. The pattern stands still; each point swings with its own fixed amplitude, and all points between two nodes swing in step.
+fig standing | Only shapes with nodes at both ends fit: whole numbers of half waves.
+## Standing wave [0,1]
+say Two equal waves run towards each other. At some places they always cancel (nodes), in between they always help (antinodes). Energy no longer runs, it only goes to and fro. From node to node it is half a wavelength.
+- Add equal waves running both ways
+= y=A\sin(kx-\omega t)+A\sin(kx+\omega t)=2A\sin kx\cos\omega t
+- Space and time are now separate factors. Nodes where $\sin kx=0$
+= kx=n\pi\ \Rightarrow\ x=\frac{n\lambda}2
+- So node to node is $\frac\lambda2$, node to the next antinode $\frac\lambda4$.
+- Neighbouring sections swing in opposite phase. On average no energy is carried along.
+# Boundaries choose the notes
+## String fixed at both ends [2]
+say Fixed ends must be nodes, so only a whole number of half waves fits. That is why a string has a scale of tones and not just any tone. All multiples of the lowest one occur.
+- A node at each end: $n$ half waves must fit
+= L=\frac{n\lambda_n}2\ \Rightarrow\ f_n=\frac v{\lambda_n}=\frac n{2L}\sqrt{\frac T\mu}
+- All harmonics $f_1,2f_1,3f_1,\dots$
+## Open and closed pipes [3,4]
+say At an open end air moves freely: antinode. At a closed end it cannot move: node. With one end closed only odd quarter waves fit, so the even harmonics are missing and the lowest note is an octave deeper.
+- At an open end the air is free to move and the pressure is that of the outside: antinode of displacement. At a closed end: node.
+- Open at both ends: two antinodes, again whole half waves
+= f_n=\frac{nv}{2L}
+- Closed at one end: node to antinode, an odd number of quarter waves
+= L=(2n-1)\frac\lambda4\ \Rightarrow\ f_n=\frac{(2n-1)v}{4L}
+- So the closed pipe sounds an octave lower than an open one of the same length and lacks the even harmonics. (The "third harmonic" of a closed pipe is its first overtone.)
+## End correction [5]
+say The air swings a little beyond the open end, so the pipe acts longer than it is. With two resonances the correction drops out: the difference of the lengths is half a wavelength.
+- The air just outside an open end still swings along. Measurements and theory for a pipe of radius $r$ put the antinode about $0.6r$ outside
+= L_{eff}=L+0.6r\ \text{per open end}
+- In a resonance tube take two resonances: $L_2-L_1=\frac\lambda2$, and the correction $e=\frac{L_2-3L_1}2$ drops out of the speed.
+## Energy of a mode [6]
+say Each piece of the string is a small oscillator; those at nodes do nothing. The sum shows that energy grows with the square of both amplitude and frequency. Different modes do not disturb each other.
+- When $\cos\omega t=0$ the string is straight and all energy is kinetic. With amplitude $A_n$ at the antinodes
+= E_n=\int_0^L\tfrac12\mu\omega_n^2A_n^2\sin^2k_nx\,dx=\tfrac14\mu L\omega_n^2A_n^2
+## A joint between two strings [7]
+say At the joint the string must not tear and must not have a kink. This fixes how much goes on and how much comes back. From light to heavy the reflected part is upside down; from heavy to light it is not.
+- Left: incoming wave plus reflected wave $r$. Right: transmitted wave $t$. The knot keeps the string together
+= 1+r=t
+- The slopes must match too, because the tension is the same and the knot has no mass
+= k_1(1-r)=k_2t
+- Solve
+= r=\frac{k_1-k_2}{k_1+k_2}=\frac{v_2-v_1}{v_1+v_2},\qquad t=\frac{2k_1}{k_1+k_2}
+- Heavier second string ($k_2>k_1$): $r<0$, the pulse comes back upside down. A wall is the limit $r=-1$, a free end $r=+1$.
+warn Frequency never changes at a joint. Speed and wavelength do.
+ex Which harmonics?
+A string of 1 m has neighbouring resonances at 420 Hz and 480 Hz. Fundamental and speed?
+- Neighbours differ by $f_1$
+= f_1=60\text{ Hz},\qquad v=2Lf_1=120\text{ m/s}
+ex Open or closed?
+A pipe resonates at 170, 510 and 850 Hz, with nothing in between ($v=340$ m/s). What kind of pipe and how long?
+- Ratio $1:3:5$: closed at one end
+= L=\frac v{4f_1}=0.5\text{ m}
+
+@@ energy-in-waves
+# What a wave really delivers
+Material stays where it is, but energy moves on. How much? It depends on the <b>square</b> of the amplitude and of the frequency, times the speed at which the energy travels.
+fig waveenergy | The energy sits where the string crosses the middle line: there it is fastest and steepest.
+## Energy density on a string [0]
+say Every bit of string has energy of motion and energy of stretching. In a running wave both are greatest at the same place, where the string crosses the middle. So energy travels in packets, two per wavelength.
+- Kinetic energy per length for $y=A\sin(kx-\omega t)$
+= u_K=\tfrac12\mu\dot y^2=\tfrac12\mu A^2\omega^2\cos^2(kx-\omega t)
+- Stretching: a piece $dx$ becomes $\sqrt{1+y'^2}\,dx$, longer by $\frac12y'^2dx$
+= u_U=\tfrac12Ty'^2=\tfrac12TA^2k^2\cos^2(kx-\omega t)
+- $Tk^2=\mu\omega^2$, so both are equal at every point and moment. The sum averages to
+= \langle u\rangle=\mu A^2\omega^2\cdot\tfrac12=\tfrac12\mu\omega^2A^2
+warn In a travelling wave kinetic and potential energy peak <b>together</b>, unlike in an oscillator, where one is large when the other is small.
+## Power and impedance [1]
+say The energy in each metre moves along with speed $v$, so power is density times speed. The impedance $Z$ tells how hard the medium is to shake. Twice the amplitude costs four times the power.
+- The energy in a length $v\,dt$ passes a point in $dt$
+= \langle P\rangle=\langle u\rangle v=\tfrac12\mu\omega^2A^2v
+- The combination $Z=\mu v=\sqrt{\mu T}$ is the <b>impedance</b>: force divided by particle velocity
+= \langle P\rangle=\tfrac12Z\omega^2A^2
+## Intensity of sound [2]
+say Intensity is power per area. It can be written with the pressure amplitude, because this is what microphones and ears feel. Compare $P=\frac{V^2}{2R}$: pressure plays the voltage, $\rho v$ the resistance.
+- Replace mass per length by mass per volume: power per area
+= I=\tfrac12\rho v\omega^2A^2
+- With the pressure amplitude $p_0=\rho v\omega A$
+= I=\frac{p_0^2}{2\rho v}
+## Spreading out [3]
+say The same power crosses ever larger surfaces. A point source fills spheres, so $I\propto\frac1{r^2}$; a line source fills cylinders, so $\frac1r$. The amplitude follows as the square root.
+- Without losses the same power goes through every surface round the source. Sphere
+= I=\frac P{4\pi r^2}\propto\frac1{r^2},\qquad A\propto\sqrt I\propto\frac1r
+- Line source, cylinder of area $2\pi rL$
+= I\propto\frac1r,\qquad A\propto\frac1{\sqrt r}
+## At a boundary [4]
+say At a border between two media part of the energy goes back, and none is lost. What counts is only the difference of the impedances. If they are equal, the wave does not notice the border. Ultrasound gel serves just this purpose.
+- Take the amplitudes $r=\frac{Z_1-Z_2}{Z_1+Z_2}$ and $t=\frac{2Z_1}{Z_1+Z_2}$ and compare powers $\frac12Z\omega^2A^2$
+= R=r^2=\left(\frac{Z_1-Z_2}{Z_1+Z_2}\right)^2,\qquad T=\frac{Z_2}{Z_1}t^2=\frac{4Z_1Z_2}{(Z_1+Z_2)^2}
+- Check
+= R+T=\frac{(Z_1-Z_2)^2+4Z_1Z_2}{(Z_1+Z_2)^2}=1
+- Everything passes when $Z_1=Z_2$: impedance matching. A quarter-wave layer with $Z=\sqrt{Z_1Z_2}$ does the same trick.
+## Decibels [5]
+say Our ear feels ratios, not differences, so we use a logarithm. Ten times the intensity is +10 dB, twice is +3 dB. Never add decibels of two sources: add the intensities, then take the logarithm.
+- The ear judges ratios, so take the logarithm
+= \beta=10\log_{10}\frac I{I_0}\text{ dB},\qquad I_0=10^{-12}\text{ W/m}^2
+- $I_0$ is about the faintest audible sound at 1 kHz. Ten times the intensity: +10 dB. Twice: +3 dB. In terms of amplitude: $20\log_{10}\frac{p}{p_{ref}}$.
+ex Two violins
+One violin gives 60 dB. How many give 80 dB?
+- 20 dB is a factor 100
+= N=100
+ex Joining strings
+Two strings under the same tension have $\mu_2=9\mu_1$. What part of the power is reflected?
+- $Z\propto\sqrt\mu$: $Z_2=3Z_1$
+= R=\left(\frac{1-3}{1+3}\right)^2=\frac14
+
+@@ phase-and-group-velocity
+# Ripples and the lump
+A perfect sine wave has no beginning and no end, so it carries no message. A signal is a <b>lump</b> made of many sine waves. The ripples inside move with the <b>phase velocity</b>, the lump as a whole with the <b>group velocity</b>. If waves of different length run at different speeds, the two are not equal and the lump slowly spreads: <b>dispersion</b>.
+fig group | Watch one ripple being born at the back of the lump and dying at the front.
+## The two velocities [0]
+say Single crests move with $\frac\omega k$. The whole packet, which carries energy and message, moves with $\frac{d\omega}{dk}$. If you throw a stone into a pond, you can see crests run through the group and vanish at its front.
+- Add two waves with neighbouring $k$ and $\omega$
+= y=2A\cos\left(\frac{\Delta k}2x-\frac{\Delta\omega}2t\right)\sin(kx-\omega t)
+- The sine moves with
+= v_p=\frac\omega k
+- the slow envelope with $\frac{\Delta\omega}{\Delta k}$, in the limit
+= v_g=\frac{d\omega}{dk}
+- Energy and information travel with $v_g$ (in normal media). $v_p$ may exceed $c$ without harm.
+## Relation between them [1]
+say If all wavelengths are equally fast, packet and crests stay together. If long waves are faster, as in glass, the packet lags behind its crests. The formula measures this with the slope of $v_p$.
+- Insert $\omega=kv_p$ and differentiate
+= v_g=v_p+k\frac{dv_p}{dk}
+- With $k=\frac{2\pi}\lambda$: $\frac{dk}k=-\frac{d\lambda}\lambda$
+= v_g=v_p-\lambda\frac{dv_p}{d\lambda}
+- Long waves faster ($\frac{dv_p}{d\lambda}>0$, normal dispersion): $v_g<v_p$.
+## In a medium with index n [2]
+say The refractive index gives the speed of the crests. A short pulse goes slower in glass, because $n$ changes with colour. Watch the sign: $\frac{dn}{d\lambda}$ is negative in normal glass.
+- $k=\frac{n\omega}c$
+= \frac1{v_g}=\frac{dk}{d\omega}=\frac1c\left(n+\omega\frac{dn}{d\omega}\right)
+- So
+= v_g=\frac c{n+\omega\frac{dn}{d\omega}}=\frac c{n-\lambda\frac{dn}{d\lambda}}
+- Here $\lambda$ is the vacuum wavelength.
+# Dispersion relations to know
+## Power laws [3,4,6]
+say For $\omega\propto k^p$ simply $v_g=pv_p$. Deep water: half. Free electron: twice, and thus the packet moves exactly with the velocity of the particle. In the exam this saves all calculation.
+- For $\omega=Ck^m$: $v_p=Ck^{m-1}$ and $v_g=mCk^{m-1}$
+= v_g=m\,v_p
+- Deep-water waves (gravity pulls the crests down) $\omega=\sqrt{gk}$, $m=\frac12$: $v_g=\frac{v_p}2$.
+- Ripples ruled by surface tension $\omega=\sqrt{\frac{\sigma k^3}\rho}$, $m=\frac32$: $v_g=\frac32v_p$.
+- Free quantum particle: $E=\frac{p^2}{2m}$ with $E=\hbar\omega$, $p=\hbar k$
+= \omega=\frac{\hbar k^2}{2m}\ \Rightarrow\ v_g=\frac{\hbar k}m=\frac pm=2v_p
+- The group velocity is the velocity of the particle.
+## Plasma and waveguide [5]
+say The crests can be faster than light, and that is allowed: a crest carries no message. The packet stays below $c$, and the product of both is $c^2$. Relativistic matter waves obey the same relation.
+- Differentiate $\omega^2=\omega_p^2+c^2k^2$
+= 2\omega\,d\omega=2c^2k\,dk\ \Rightarrow\ \frac\omega k\cdot\frac{d\omega}{dk}=c^2
+- So
+= v_pv_g=c^2
+- $v_p>c$ but $v_g<c$. Below $\omega_p$, $k$ is imaginary: no wave, total reflection. Relativistic matter waves obey the same formula.
+ex From v(λ)
+Waves have $v_p=C\lambda^2$. Find $v_g$.
+- Use the second form
+= v_g=C\lambda^2-\lambda\cdot2C\lambda=-C\lambda^2=-v_p
+- Possible on paper: lump and ripples run in opposite directions.
+ex Glass
+$n=1.50$ and $\frac{dn}{d\lambda}=-0.05\ \mu\text{m}^{-1}$ at $\lambda=0.6\ \mu$m. Group velocity?
+- $n-\lambda\frac{dn}{d\lambda}=1.53$
+= v_g=\frac c{1.53}=1.96\times10^8\text{ m/s}
+!! 2.998/1.53 ~ 1.96
+ex Water with both forces
+$\omega^2=gk+\frac\sigma\rho k^3$. At which $k$ are $v_p$ and $v_g$ equal?
+- Equal where $v_p$ has its minimum: $v_p^2=\frac gk+\frac\sigma\rho k$
+= k=\sqrt{\frac{\rho g}\sigma}
+
+@@ sound-waves-in-media
+# A push handed from layer to layer
+Sound is a <b>longitudinal</b> wave: each layer of air swings to and fro along the direction of travel and squeezes its neighbour. Where layers crowd, the pressure is high. The stiffer the medium the faster the push is passed on; the heavier, the slower.
+fig soundwave | Where the layers crowd, the displacement is zero and the pressure is highest.
+## Speed in any medium [0]
+say Sound is a push handed on from layer to layer. The stiffer the medium, the faster it is handed on; the denser, the slower. That is always the structure: root of stiffness over density.
+- $\xi(x,t)$ is the displacement of a layer. The layer $dx$ becomes longer by $\frac{\partial\xi}{\partial x}dx$, so the pressure changes by
+= p=-B\frac{\partial\xi}{\partial x}
+- Newton for a layer of mass $\rho\,dx$ per area
+= \rho\frac{\partial^2\xi}{\partial t^2}=-\frac{\partial p}{\partial x}=B\frac{\partial^2\xi}{\partial x^2}
+- A wave equation with
+= v=\sqrt{\frac B\rho}
+## Solid rod [1]
+say In a thin rod Young's modulus is the stiffness that counts, as the rod may bulge sideways. Metals are dense but extremely stiff, so sound runs at about 5 km/s, 15 times faster than in air.
+- A thin rod can bulge sideways, so the stiffness is Young's modulus: stress $=Y\frac{\partial\xi}{\partial x}$. Same steps
+= v=\sqrt{\frac Y\rho}
+- Steel: $\sqrt{2\times10^{11}/7800}\approx5000$ m/s.
+!! sqrt(2e11/7800) ~ 5060
+## Gas: Newton's error and Laplace's correction [2]
+say Compressions are so fast that heat has no time to flow away. So the compressed air is also hot and pushes back more strongly: factor $\gamma$. Newton left it out and got a value 16 % too small.
+- Newton assumed constant temperature: $pV=$ const gives $B=p$ and 280 m/s for air. Too slow by 16 %.
+- Laplace: the squeezing is so quick, and the layers so thick, that no heat flows. From $pV^\gamma=$ const
+= B=-V\frac{dp}{dV}=\gamma p
+- With $p=\frac{\rho RT}M$
+= v=\sqrt{\frac{\gamma p}\rho}=\sqrt{\frac{\gamma RT}M}
+- At fixed temperature the pressure does not matter, because $\rho$ changes along with it. Humid air is lighter: sound is a little faster.
+!! sqrt(1.4*8.314*273/0.029) ~ 331
+## Temperature [3]
+say Only the temperature matters, not the pressure: more pressure also means more density, and both cancel. Warm air carries sound faster, by 0.6 m/s per degree.
+- Only $T$ varies
+= \frac{v_1}{v_2}=\sqrt{\frac{T_1}{T_2}}
+- Near 0 °C expand the root
+= v=331\sqrt{1+\frac t{273}}\approx331+\frac{331}{546}t\approx331+0.6\,t\ \text{m/s}
+## Pressure amplitude [4]
+say Where the layers are pushed together most, the pressure is highest. This is where the displacement is zero! So pressure and displacement are a quarter wave apart, and a pressure node is a displacement antinode.
+- Insert $\xi=A\sin(kx-\omega t)$
+= p=-BkA\cos(kx-\omega t)\ \Rightarrow\ p_0=BkA
+- With $B=\rho v^2$ and $k=\frac\omega v$
+= p_0=\rho v\omega A
+- Pressure and displacement are 90° out of step: a displacement node is a pressure antinode.
+## Sound against molecules [5]
+say Sound is passed on by molecules, so it cannot be faster than they are. It has about 70 % of their speed. Hydrogen has fast molecules and so fast sound.
+- $v_{rms}=\sqrt{\frac{3RT}M}$
+= \frac v{v_{rms}}=\sqrt{\frac\gamma3}
+- For air 0.68. Sound cannot be faster than the molecules that carry it.
+ex Which gas?
+Sound travels in a gas at 1300 m/s at 0 °C, $M=2$ g/mol. Monatomic or diatomic?
+- Solve for $\gamma$
+= \gamma=\frac{Mv^2}{RT}=\frac{0.002\cdot1.69\times10^6}{8.314\cdot273}=1.49
+- Between 1.40 and 1.67; cold hydrogen has its rotation partly frozen, so $\gamma$ lies above 1.40.
+!! 0.002*1300**2/(8.314*273) ~ 1.49
+ex Doubling the speed
+At which temperature is the speed of sound in air twice that at 27 °C?
+- $v\propto\sqrt T$
+= T=4\cdot300=1200\text{ K}=927\ ^\circ\text{C}

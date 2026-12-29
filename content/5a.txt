@@ -1,0 +1,436 @@
+@@ kinetic-theory-of-gases
+# A storm of tiny balls
+One cubic centimetre of air holds $2.5\times10^{19}$ molecules flying about at rifle-bullet speed. We cannot follow them, and need not: pressure and temperature are <b>averages</b> over the crowd, and averages of huge numbers are extremely steady.
+The model: molecules are points, they do not attract or repel, they feel forces only during collisions, and no direction is special.
+fig gasbox | One molecule crossing the box. Each hit on the right wall transfers $2mv_x$.
+## Pressure [0]
+say Pressure is the drumming of countless molecules on the wall. Faster molecules hit harder and also more often, so the speed counts squared. The $\frac13$ is there because only one of three directions goes towards the wall.
+- One molecule hits the right wall and bounces back. Momentum given to the wall
+= \Delta p=2mv_x
+- It comes back after crossing the box (length $L$) twice, $\Delta t=\frac{2L}{v_x}$. Average force
+= F_1=\frac{2mv_x}{2L/v_x}=\frac{mv_x^2}L
+- Add $N$ molecules and divide by the wall area; $n=\frac NV$
+= p=nm\langle v_x^2\rangle
+- All directions are equal: $\langle v_x^2\rangle=\frac13\langle v^2\rangle$. With $\rho=nm$
+= p=\tfrac13\rho\overline{v^2}=\tfrac23n\left\langle\tfrac12mv^2\right\rangle
+- Pressure is two thirds of the kinetic energy per volume. (For light, where $E=pc$, it is one third.)
+## What temperature means [1,2]
+say Compare the drumming with the ideal gas law and you see what temperature is: the mean kinetic energy of a molecule. It is the same for every gas at the same $T$. Light molecules are therefore faster.
+- Experiments on thin gases give
+= pV=\nu RT=Nk_BT\ \Leftrightarrow\ p=nk_BT
+- Compare with the result above
+= \tfrac23n\left\langle\tfrac12mv^2\right\rangle=nk_BT\ \Rightarrow\ \left\langle\tfrac12mv^2\right\rangle=\tfrac32k_BT
+- Temperature <b>is</b> average kinetic energy. At the same $T$ all gases have the same energy per molecule; light ones are therefore faster, $v_{rms}=\sqrt{\frac{3k_BT}m}$.
+# Molecules meeting walls and holes
+## Hits per area and second [3]
+say How many molecules hit a square centimetre per second? Those that come fast enough and from the right side: $\frac14n\bar v$. It decides how quickly gas leaks through a small hole.
+- Only molecules moving towards the wall count. In $dt$ those with velocity $v_x$ arrive from a layer $v_xdt$
+= \Phi=n\int_0^\infty v_xf(v_x)\,dv_x
+- With the bell curve $f(v_x)=\sqrt{\frac m{2\pi k_BT}}e^{-mv_x^2/2k_BT}$
+= \Phi=n\sqrt{\frac{k_BT}{2\pi m}}=\tfrac14n\bar v
+- since $\bar v=\sqrt{\frac{8k_BT}{\pi m}}$. With $n=\frac p{k_BT}$
+= \Phi=\frac p{\sqrt{2\pi mk_BT}}
+- A box with a small hole of area $A$ empties as $n=n_0e^{-A\bar vt/4V}$.
+## Graham's law [5]
+say At the same temperature light molecules are faster and so find the hole more often. The ratio goes with the root of the masses. In this way uranium was enriched.
+- At the same $p$ and $T$ the leak rate goes as $\frac1{\sqrt m}$
+= \frac{r_1}{r_2}=\sqrt{\frac{M_2}{M_1}}
+- Hydrogen leaks four times as fast as oxygen. Uranium isotopes are separated this way.
+- Two chambers at $T_1$ and $T_2$ joined by a tiny hole balance the <b>flows</b>, not the pressures: $\frac{p_1}{\sqrt{T_1}}=\frac{p_2}{\sqrt{T_2}}$.
+# Mixtures and height
+## Mixtures [4]
+say Each gas acts as if it were alone, and the pressures add. For the final temperature the total energy is conserved, not the temperature: weight each gas with its number of moles and its $C_V$.
+- Each gas hits the wall as if alone
+= p=\sum n_ik_BT=\sum p_i
+- Mix two gases in an insulated box without work: the internal energy stays
+= \nu_1C_{V1}T_1+\nu_2C_{V2}T_2=(\nu_1C_{V1}+\nu_2C_{V2})T
+- So
+= T=\frac{\nu_1C_{V1}T_1+\nu_2C_{V2}T_2}{\nu_1C_{V1}+\nu_2C_{V2}}
+- Averages in a mixture: $\langle v^2\rangle=\frac{N_1\langle v^2\rangle_1+N_2\langle v^2\rangle_2}{N_1+N_2}$. Average the squares first, take the root last.
+## Air gets thinner with height [6]
+say Every layer of air carries the weight of all layers above. So the pressure falls exponentially, by half every 5.5 km. It is also the first example of the Boltzmann factor: energy divided by $k_BT$.
+- A layer $dh$ is carried by the pressure difference
+= dp=-nmg\,dh=-\frac{mg}{k_BT}p\,dh
+- At constant temperature
+= p=p_0e^{-mgh/k_BT}
+- The scale height $\frac{k_BT}{mg}$ is about 8.5 km for air. This is the Boltzmann factor at work: energy $mgh$ against $k_BT$.
+!! kB*290/(29*1.66e-27*9.81) ~ 8480
+warn Use kelvin, and $m$ = mass of <b>one molecule</b> with $k_B$, or molar mass $M$ in kg/mol with $R$. Never mix the two.
+ex Speeds
+$v_{rms}$ of nitrogen ($M=28$ g/mol) at 27 °C?
+- Insert
+= v_{rms}=\sqrt{\frac{3\cdot8.314\cdot300}{0.028}}=517\text{ m/s}
+!! sqrt(3*8.314*300/0.028) ~ 517
+ex Leaking vessel
+A vessel holds equal numbers of H₂ and O₂ molecules. What is the ratio in the first gas that leaks through a pinhole?
+- Rates as $\frac1{\sqrt M}$
+= \frac{H_2}{O_2}=\sqrt{\frac{32}2}=4
+ex Two bulbs
+Bulbs of volume $V$ and $2V$ are joined by a tube and hold gas at 300 K and pressure $p$. The large one is heated to 600 K. New pressure?
+- Amount of gas is fixed
+= \frac{3pV}{300}=\frac{p'V}{300}+\frac{2p'V}{600}\ \Rightarrow\ p'=\frac32p
+
+@@ maxwell-velocity-distribution
+# Not all molecules are equally fast
+Collisions keep passing energy around, so speeds spread out. The function $f(v)$ says what fraction lies between $v$ and $v+dv$, namely $f(v)\,dv$. It is a density: like charge on a rod, you must multiply by a small length to get an amount.
+Two effects shape the curve. High speeds are rare because of the Boltzmann factor $e^{-E/k_BT}$. Low speeds are also rare, because there are few velocity vectors with a small length: their number grows like the shell $4\pi v^2dv$.
+fig maxwell | Heat the gas: the peak moves right and sinks. The area stays 1.
+## One component [0]
+say No direction is special, and the three directions know nothing of each other. Only a Gaussian has both properties. For one component the most frequent value is zero, since left and right are equally likely.
+- Maxwell's argument: the three components are independent, and no direction is special
+= f(v_x)f(v_y)f(v_z)=F(v_x^2+v_y^2+v_z^2)
+- Only an exponential turns a sum into a product, so $f(v_x)=Ae^{-\alpha v_x^2}$. Total probability 1 gives $A=\sqrt{\frac\alpha\pi}$.
+- The mean square must be $\langle v_x^2\rangle=\frac{k_BT}m$, and the Gaussian integral gives $\frac1{2\alpha}$, so $\alpha=\frac m{2k_BT}$
+= f(v_x)=\sqrt{\frac m{2\pi k_BT}}\,e^{-mv_x^2/2k_BT}
+## Averages of one component [8]
+say The average of $v_x$ is zero, but that of $v_x^2$ is $\frac{k_BT}m$. Different components are independent, so mixed terms such as $\langle v_xv_y\rangle$ vanish. With this you solve many JAM questions in one line.
+- Even curve: $\langle v_x\rangle=0$. From above $\langle v_x^2\rangle=\frac{k_BT}m$. Mean size
+= \langle|v_x|\rangle=2\int_0^\infty v_xf\,dv_x=\sqrt{\frac{2k_BT}{\pi m}}
+## The speed distribution [1]
+say For the speed count all directions with the same $v$: they fill a shell of size $4\pi v^2$. That factor pushes the curve to zero at the start, the exponential at the end; between them lies the peak.
+- Multiply the three components. Then collect all velocity vectors of length $v$: they fill a shell $4\pi v^2dv$
+= f(v)=4\pi\left(\frac m{2\pi k_BT}\right)^{3/2}v^2e^{-mv^2/2k_BT}
+- In two dimensions the shell is a ring $2\pi v\,dv$; then $f\propto v\,e^{-mv^2/2k_BT}$.
+# The three typical speeds
+## Most probable [2]
+say The peak of the curve: most molecules have about this speed. Set the derivative to zero. For twice the speed you need four times the temperature.
+- Top of the curve
+= \frac d{dv}\left(v^2e^{-mv^2/2k_BT}\right)=0\ \Rightarrow\ 2v-\frac{mv^3}{k_BT}=0\ \Rightarrow\ v_p=\sqrt{\frac{2k_BT}m}
+## Mean, rms and their ratio [3,4,5]
+say Three different "typical" speeds in fixed proportion. The long tail to high speeds pulls the mean above the peak, and the squares even more. Read which one is asked for.
+- With $a=\frac m{2k_BT}$ and $\int_0^\infty v^3e^{-av^2}dv=\frac1{2a^2}$
+= \bar v=4\pi\left(\frac a\pi\right)^{3/2}\frac1{2a^2}=\frac2{\sqrt{\pi a}}=\sqrt{\frac{8k_BT}{\pi m}}
+- With $\int_0^\infty v^4e^{-av^2}dv=\frac{3\sqrt\pi}{8a^{5/2}}$
+= \overline{v^2}=\frac3{2a}=\frac{3k_BT}m\ \Rightarrow\ v_{rms}=\sqrt{\frac{3k_BT}m}
+- Ratio
+= v_p:\bar v:v_{rms}=\sqrt2:\sqrt{\tfrac8\pi}:\sqrt3=1:1.128:1.225
+- The order is always most probable, then mean, then rms: the long tail on the right pulls the averages up.
+## Mean of 1/v [7]
+say The average of $\frac1v$ is not one over the average, because slow molecules count more. In general never exchange "average" with a function.
+- One power less
+= \left\langle\frac1v\right\rangle=4\pi\left(\frac a\pi\right)^{3/2}\int_0^\infty ve^{-av^2}dv=4\pi\left(\frac a\pi\right)^{3/2}\frac1{2a}=2\sqrt{\frac a\pi}=\sqrt{\frac{2m}{\pi k_BT}}
+- Compare
+= \left\langle\frac1v\right\rangle=\frac4{\pi\bar v}\ne\frac1{\bar v}
+<<6
+# Energy
+## Energy distribution [6]
+say In energy the peak lies elsewhere, at $\frac12k_BT$ and not at $\frac12mv_p^2=k_BT$. The reason: equal steps in energy are not equal steps in speed. So a peak depends on the variable you plot.
+- Change variables: $f(E)\,dE=f(v)\,dv$ with $v=\sqrt{\frac{2E}m}$, $dv=\frac{dE}{\sqrt{2mE}}$
+= f(E)=\frac2{\sqrt\pi}\frac{\sqrt E}{(k_BT)^{3/2}}e^{-E/k_BT}
+- The mass has dropped out. Its top
+= \frac1{2E}-\frac1{k_BT}=0\ \Rightarrow\ E_p=\tfrac12k_BT
+- The most probable energy is <b>not</b> $\frac12mv_p^2=k_BT$, because equal steps in $v$ are not equal steps in $E$.
+## Beam through a hole [9]
+say Fast molecules reach the hole more often, so the beam is hotter than the gas: $2k_BT$ instead of $\frac32k_BT$. The gas that stays behind cools down.
+- Fast molecules reach the hole more often, so the beam is weighted by another factor $v$: $f_{beam}\propto v^3e^{-av^2}$
+= \langle E\rangle=\frac{\int\frac12mv^5e^{-av^2}dv}{\int v^3e^{-av^2}dv}=\frac m2\cdot\frac{1/a^3}{1/2a^2}=\frac ma=2k_BT
+- More than $\frac32k_BT$: the gas left behind cools.
+tip For any power use $\int_0^\infty v^ke^{-av^2}dv=\frac{\Gamma\left(\frac{k+1}2\right)}{2a^{(k+1)/2}}$. For example $\langle v^4\rangle=15\left(\frac{k_BT}m\right)^2$.
+ex Two temperatures
+At what temperature does the most probable speed of O₂ equal the rms speed of H₂ at 300 K?
+- $\frac{2T}{32}=\frac{3\cdot300}2$
+= T=7200\text{ K}
+ex Fraction near the peak
+What fraction of molecules has speeds within 1 % (in total width) of $v_p$?
+- $f(v_p)v_p=\frac4{\sqrt\pi}e^{-1}=0.83$
+= 0.83\cdot0.01=0.83\,\%
+!! 4/sqrt(pi)*exp(-1) ~ 0.83
+ex An invented distribution
+$f(v)=Cv^2$ for $0<v<v_0$ and 0 above. Find $C$, $\bar v$ and $v_{rms}$.
+- Normalise
+= C=\frac3{v_0^3}
+- Averages
+= \bar v=\tfrac34v_0,\qquad v_{rms}=\sqrt{\tfrac35}\,v_0
+
+@@ equipartition-and-specific-heats
+# Sharing energy fairly
+A molecule can store energy in several ways: fly in three directions, turn about axes, vibrate. In thermal equilibrium collisions share the energy out evenly, the same average amount to each way. Counting the ways then gives the specific heat of a gas with no further physics.
+fig dof | Count the ways: translation, rotation, vibration.
+## The equipartition theorem [0]
+say Every way to store energy that enters as a square gets the same share, $\frac12k_BT$. So you only have to count. It is only valid if $k_BT$ is large compared with the quantum steps.
+- Suppose the energy has a term $ax^2$. Average with the Boltzmann factor, $\beta=\frac1{k_BT}$
+= \langle ax^2\rangle=-\frac\partial{\partial\beta}\ln\int_{-\infty}^\infty e^{-\beta ax^2}dx=-\frac\partial{\partial\beta}\ln\sqrt{\frac\pi{\beta a}}=\frac1{2\beta}
+- So every <b>squared term</b> holds $\frac12k_BT$, whatever $a$ is. With $f$ such terms per molecule, for one mole
+= U=\frac f2RT
+- In general a term $ax^n$ holds $\frac{k_BT}n$: a particle in $U=mgz$ holds $k_BT$.
+## Specific heats [1]
+say At constant volume all heat goes into the molecules. At constant pressure the gas also has to push the piston, which costs $R$ more per mole. The more ways to store energy, the closer $\gamma$ is to 1.
+- At constant volume all heat becomes internal energy
+= C_V=\frac{dU}{dT}=\frac f2R
+- At constant pressure the gas also does the work $p\,dV=R\,dT$
+= C_p=C_V+R\ \Rightarrow\ \gamma=\frac{C_p}{C_V}=1+\frac2f
+# Counting for real molecules
+$N$ atoms in space have $3N$ coordinates. A rigid bond removes one. A bond that acts as a spring removes none; it adds a vibration, which has <b>two</b> squared terms (kinetic and elastic).
+<<6
+## Monatomic and diatomic [2,3,4]
+say One atom can only fly: 3. Two atoms can also turn about two axes: 5. If they vibrate too, it is 7, as a vibration counts twice, moving and stretching. At room temperature most vibrations are frozen.
+- One atom: three directions of flight
+= f=3:\quad C_V=\tfrac32R,\ \gamma=\tfrac53
+- Two atoms, rigid: flight 3, rotation 2. Rotation about the bond itself does not count, since its moment of inertia is nearly 0 and the quantum steps are huge
+= f=5:\quad C_V=\tfrac52R,\ \gamma=\tfrac75
+- With vibration: 2 more
+= f=7:\quad C_V=\tfrac72R,\ \gamma=\tfrac97
+## Triatomic [5,6]
+say A bent molecule turns about three axes, a straight one about two. So water vapour has 6 and CO₂ has 5, without vibrations. Look at the shape first.
+- Bent (H₂O), rigid: flight 3, rotation 3
+= f=6:\quad C_V=3R,\ \gamma=\tfrac43
+- Linear (CO₂), rigid: rotation only 2
+= f=5:\quad C_V=\tfrac52R,\ \gamma=\tfrac75
+- Vibrations: $3N-6$ for bent, $3N-5$ for linear molecules.
+## Mixtures [7]
+say Do not average $\gamma$; average the heat capacities with the numbers of moles, then form $\gamma$. The formula with $\frac1{\gamma-1}$ does exactly this.
+- For the mixture add the heat capacities, not the $\gamma$
+= C_V\nu=\sum\nu_iC_{Vi}\ \Rightarrow\ \gamma_{mix}=\frac{\sum\nu_iC_{pi}}{\sum\nu_iC_{Vi}}
+- Short form
+= \frac{\nu_1+\nu_2}{\gamma-1}=\frac{\nu_1}{\gamma_1-1}+\frac{\nu_2}{\gamma_2-1}
+## Solids [8]
+say Each atom in a solid swings in three directions, each with two shares: $6\times\frac12k_BT$. That is why all metals have about 25 J/(mol K). Diamond has less, because its atoms swing so fast that quantum steps count.
+- Each atom swings in three directions, each with two squared terms: $f=6$
+= U=3RT\ \Rightarrow\ C=3R\approx25\text{ J/(mol K)}
+- Law of Dulong and Petit. At low temperature it fails: quantum steps freeze the vibrations and $C\propto T^3$.
+# When ways freeze out
+Quantum mechanics allows only steps of energy. If a step is much larger than $k_BT$, that way of moving is switched off. Hydrogen has $C_V=\frac32R$ below 50 K, $\frac52R$ at room temperature and climbs towards $\frac72R$ above some 3000 K.
+warn "Low temperature" or "rigid" in a question means no vibration; "high temperature" means vibration included. If nothing is said about a diatomic gas, use $\frac75$.
+ex Mixture
+One mole of helium is mixed with one mole of oxygen (rigid). $\gamma$ of the mixture?
+- $C_V=\frac12\left(\frac32+\frac52\right)R=2R$
+= \gamma=\frac{3R}{2R}=1.5
+ex Unknown gas
+A gas has $\gamma=\frac43$. How many degrees of freedom, and which kind of molecule fits?
+- Solve $\gamma=1+\frac2f$
+= f=\frac2{\gamma-1}=6
+- Three for flight and three for rotation: a rigid, bent molecule such as water vapour.
+ex Odd energy
+Particles in one dimension have the energy $E=\frac{p^2}{2m}+bx^4$. Heat capacity per particle?
+- $\frac12k_B+\frac14k_B$
+= C=\tfrac34k_B
+
+@@ mean-free-path-and-transport
+# Why perfume takes minutes to cross a room
+Molecules fly at 500 m/s, yet a smell spreads slowly. They collide a billion times per second and change direction each time. The average straight run between two hits is the <b>mean free path</b> $\lambda$: about 70 nm in air, 200 times the size of a molecule. Everything that a gas transports (momentum, heat, particles) is handed on in steps of $\lambda$.
+fig meanfree | The molecule sweeps a tube of radius $d$ and hits every centre inside.
+## Mean free path [0]
+say A molecule sweeps out a tube with twice its own radius; how far it gets until another one lies in the tube is $\lambda$. The $\sqrt2$ appears since the others move as well. At fixed volume it does not depend on temperature.
+- Two molecules touch when their centres come within one diameter $d$. In the time $t$ our molecule sweeps a tube
+= V=\pi d^2\bar vt
+- Number of centres inside = number of hits $n\pi d^2\bar vt$. If the others stood still, path divided by hits is $\frac1{n\pi d^2}$.
+- They move. For two independent velocities $\langle(\vec v_1-\vec v_2)^2\rangle=2\langle v^2\rangle$, so the relative speed is $\sqrt2\bar v$ and there are $\sqrt2$ times more hits
+= \lambda=\frac1{\sqrt2\,\pi d^2n}
+- With $n=\frac p{k_BT}$
+= \lambda=\frac{k_BT}{\sqrt2\,\pi d^2p}
+- In a closed box ($n$ fixed) $\lambda$ does <b>not</b> depend on the temperature.
+## Collision rate [1]
+say Speed divided by the way between two hits. In air it is billions per second, and yet a molecule flies hundreds of its own diameters freely.
+- One hit per path $\lambda$
+= \nu=\frac{\bar v}\lambda=\sqrt2\,\pi d^2n\bar v
+- Collisions in the whole gas per volume: $\frac12n\nu$, because each involves two molecules.
+## Chance of a long run [2]
+say The chance to be hit is the same for each step, no matter how far it has already flown. Such a thing always gives an exponential. Only 37 % reach the mean free path without a hit.
+- In a short step $dx$ the chance of a hit is $\frac{dx}\lambda$
+= dN=-N\frac{dx}\lambda\ \Rightarrow\ P(x)=\frac N{N_0}=e^{-x/\lambda}
+- 37 % get farther than $\lambda$, 1 % farther than $4.6\lambda$. The mean of this distribution is again $\lambda$.
+# Three kinds of transport, one derivation
+Suppose a quantity $q$ per molecule changes with height $z$. A molecule arriving at a plane brings the value of the place of its last collision, about $\lambda$ away. About $\frac16n\bar v$ molecules per area and second cross in each direction.
+## Viscosity [3]
+say Molecules change over between fast and slow layers and carry their momentum along: that is friction. The surprise: it does not depend on pressure. More carriers, but each comes from less far away.
+- $q=mu$, momentum of a gas flowing at $u(z)$. Net transfer
+= \frac FA=\tfrac16n\bar v\cdot2\lambda\frac{d(mu)}{dz}=\tfrac13nm\bar v\lambda\frac{du}{dz}
+- Compare with $\frac FA=\eta\frac{du}{dz}$
+= \eta=\tfrac13nm\bar v\lambda
+- Insert $\lambda\propto\frac1n$: the density drops out
+= \eta=\frac{m\bar v}{3\sqrt2\pi d^2}\propto\sqrt T
+- Surprising but true: the viscosity does not depend on pressure, and gases get <b>more</b> viscous when hot (liquids less).
+## Heat conduction [4]
+say The same picture, but now energy is carried instead of momentum. Light gases such as hydrogen and helium conduct best, because their molecules are the fastest. That is why helium feels cold on the skin.
+- $q=c_VT$, energy per molecule
+= K=\tfrac13n\bar v\lambda\,c_V
+- Also independent of pressure, until $\lambda$ reaches the size of the vessel: then a vacuum flask starts to work. Ratio: $\frac K\eta=\frac{c_V}m$.
+## Diffusion [5]
+say Now the molecules themselves are carried. At low pressure they get far between hits, so diffusion is faster. All three transports are the same formula with a different load.
+- $q$ is the number itself: $n$ changes with $z$
+= D=\tfrac13\bar v\lambda
+- With $\bar v\propto\sqrt T$ and $\lambda\propto\frac Tp$
+= D\propto\frac{T^{3/2}}p
+- Distance reached in time $t$ grows like $\sqrt{Dt}$, as in every random walk.
+ex Air
+$d=0.36$ nm, $p=10^5$ Pa, $T=300$ K, $\bar v=470$ m/s. Mean free path and collision rate?
+- Insert
+= \lambda=\frac{1.38\times10^{-23}\cdot300}{\sqrt2\pi(0.36\times10^{-9})^2\cdot10^5}=72\text{ nm},\qquad\nu=6.5\times10^9\text{ s}^{-1}
+!! kB*300/(sqrt(2)*pi*(0.36e-9)**2*1e5) ~ 72e-9
+!! 470/72e-9 ~ 6.5e9
+ex Scaling
+Pressure and absolute temperature of a gas are both doubled. What happens to $\lambda$, $\eta$ and $D$?
+- $n=\frac p{k_BT}$ is unchanged
+= \lambda\to\lambda,\qquad\eta\to\sqrt2\,\eta,\qquad D\to\sqrt2\,D
+ex Survivors
+After which distance have half of the molecules collided?
+- $e^{-x/\lambda}=\frac12$
+= x=0.69\lambda
+
+@@ real-gases-van-der-waals
+# Two faults of the ideal gas
+Ideal molecules are points without forces. Real ones take up space and attract each other at short range; without attraction no gas would ever become a liquid. Van der Waals repaired $pV=RT$ with two constants, $b$ for size and $a$ for attraction.
+fig vdw | Go through $T_c$. The hump disappears exactly there.
+## The equation [0]
+say Two corrections: molecules need room, so the free volume is $V-b$. And they attract each other, so the pressure on the wall is a little less. With $a=b=0$ you are back at the ideal gas.
+- <b>Size.</b> The room free for moving is $V-b$, so the molecules hit the walls more often: $p=\frac{RT}{V-b}$.
+- <b>Attraction.</b> A molecule about to hit the wall is pulled back by those behind it. The pull grows with their density $\frac1V$, and the number of molecules hitting also with $\frac1V$. So the pressure drops by $\frac a{V^2}$
+= p=\frac{RT}{V-b}-\frac a{V^2}\ \Leftrightarrow\ \left(p+\frac a{V^2}\right)(V-b)=RT
+- For $\nu$ moles: $\left(p+\frac{a\nu^2}{V^2}\right)(V-\nu b)=\nu RT$.
+## What b means [11]
+say Two balls cannot come closer than one diameter. The forbidden space belongs to a pair, so per molecule it is four times its own volume, not once.
+- Two molecules of radius $r$ cannot bring their centres closer than $2r$. Each <b>pair</b> loses the volume
+= \tfrac43\pi(2r)^3=8\cdot\tfrac43\pi r^3
+- Per molecule half of that, 4 times its own volume
+= b=4N_A\cdot\tfrac43\pi r^3
+# The critical point
+Below $T_c$ an isotherm has a hump and a dip: that is where gas and liquid coexist, and the true curve is a flat line cutting off equal areas (Maxwell). At $T_c$ hump and dip merge.
+## Critical constants [1,2]
+say At the critical point the curve has a flat place that is also a turning point. First and second derivative vanish. Above $T_c$ no pressure turns the gas into a liquid.
+- Merge means that slope and curvature vanish together
+= \frac{\partial p}{\partial V}=-\frac{RT}{(V-b)^2}+\frac{2a}{V^3}=0,\qquad\frac{\partial^2p}{\partial V^2}=\frac{2RT}{(V-b)^3}-\frac{6a}{V^4}=0
+- Divide the first by the second
+= \frac{V-b}2=\frac V3\ \Rightarrow\ V_c=3b
+- Back into the first, then into the equation of state
+= T_c=\frac{8a}{27Rb},\qquad p_c=\frac{a}{27b^2}
+- Together
+= \frac{p_cV_c}{RT_c}=\frac{a}{27b^2}\cdot3b\cdot\frac{27b}{8a}=\frac38
+- Real gases have about 0.29, ideal gas would have 1.
+## One equation for all gases [3]
+say If you measure everything in units of the critical values, $a$ and $b$ disappear. All gases then follow the same curve. This is called the law of corresponding states.
+- Measure in units of the critical values, $p=p_rp_c$, $V=V_rV_c$, $T=T_rT_c$, and insert
+= \left(p_r+\frac3{V_r^2}\right)(3V_r-1)=8T_r
+- $a$ and $b$ are gone: gases at equal reduced values behave alike (corresponding states).
+# How far from ideal?
+## Virial form and Boyle temperature [10,4]
+say At low pressure attraction makes $pV$ smaller, the own volume makes it larger. At the Boyle temperature both cancel, and the gas behaves almost ideally over a wide range.
+- Expand $\frac1{V-b}=\frac1V\left(1+\frac bV+\frac{b^2}{V^2}+\dots\right)$
+= \frac{pV}{RT}=1+\frac1V\left(b-\frac a{RT}\right)+\frac{b^2}{V^2}+\dots
+- Size raises $pV$, attraction lowers it. They cancel in first order at
+= T_B=\frac a{Rb}=\frac{27}8T_c
+- At $T_B$ the gas is nearly ideal over a wide range of pressures.
+## Internal energy [6]
+say If the gas expands, the molecules move apart against their attraction. This costs energy, so $U$ depends on the volume also. For an ideal gas this term is missing.
+- Use the energy equation (see Maxwell relations)
+= \left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_V-p=\frac{RT}{V-b}-p=\frac a{V^2}
+- Integrate
+= U=C_VT-\frac aV
+- Pulling molecules apart costs energy. $C_V$ depends only on $T$, as for an ideal gas.
+## Work at constant temperature [7]
+say The first term is the ideal work with the free volume, the second the work of attraction. Integrate the equation once and you have it; there is nothing to learn by heart.
+- Integrate the pressure
+= W=\int_{V_1}^{V_2}\left(\frac{RT}{V-b}-\frac a{V^2}\right)dV=RT\ln\frac{V_2-b}{V_1-b}+a\left(\frac1{V_2}-\frac1{V_1}\right)
+## Adiabat [8]
+say As for the ideal gas, only with $V-b$ instead of $V$. The attraction does not appear, because it depends only on the volume and not on temperature.
+- $dU+p\,dV=0$. The $a$ terms cancel
+= C_VdT+\frac a{V^2}dV+\left(\frac{RT}{V-b}-\frac a{V^2}\right)dV=C_VdT+\frac{RT}{V-b}dV=0
+- Integrate
+= T(V-b)^{R/C_V}=\text{const}
+- Entropy: $S=C_V\ln T+R\ln(V-b)$.
+## Free expansion cools [9]
+say No work, no heat, so $U$ stays the same. But the molecules are now further apart and have more potential energy. It is taken from their motion: the gas gets colder.
+- No heat and no work: $U$ stays
+= C_VT_1-\frac a{V_1}=C_VT_2-\frac a{V_2}
+- So
+= \Delta T=-\frac a{C_V}\left(\frac1{V_1}-\frac1{V_2}\right)
+- Negative for expansion. An ideal gas would not change.
+## Inversion temperature [5]
+say Attraction cools during throttling, repulsion heats. Below the inversion temperature attraction wins. Hydrogen and helium must be cooled first, otherwise they get warmer.
+- Pressed through a porous plug a gas keeps its enthalpy (Joule–Thomson). At low pressure
+= \mu_{JT}=\left(\frac{\partial T}{\partial p}\right)_H\approx\frac1{C_p}\left(\frac{2a}{RT}-b\right)
+- It cools only if the bracket is positive
+= T<T_i=\frac{2a}{Rb}=\frac{27}4T_c
+- Hydrogen (202 K in practice) must be cooled first before it can be liquefied this way.
+ex Critical data
+A van der Waals gas has $T_c=304$ K and $p_c=73$ atm (CO₂). Find $b$.
+- From $\frac{T_c}{p_c}=\frac{8b}R$
+= b=\frac{RT_c}{8p_c}=\frac{0.0821\cdot304}{8\cdot73}=0.043\text{ L/mol}
+!! 0.0821*304/584 ~ 0.0427
+ex C_p − C_V
+Show that for large $V$: $C_p-C_V\approx R\left(1+\frac{2a}{RTV}\right)$.
+- Use $C_p-C_V=-T\frac{(\partial p/\partial T)_V^2}{(\partial p/\partial V)_T}$
+= C_p-C_V=\frac R{1-\frac{2a(V-b)^2}{RTV^3}}\approx R\left(1+\frac{2a}{RTV}\right)
+
+@@ zeroth-and-first-laws-processes
+# Bookkeeping of energy
+The <b>zeroth law</b>: if A is in thermal equilibrium with B, and B with C, then A is with C. That is what makes a thermometer possible, and temperature a property of the state.
+The <b>first law</b>: energy is conserved, and heat is energy. Heat is energy passed on by the random jostling of molecules, work is energy passed on by an ordered push. A gas has no "heat content"; it has internal energy.
+## First law [0]
+say An energy account: heat in goes into the molecules or does work outside. $U$ belongs to the state, $Q$ and $W$ belong to the way. Fix the sign at the start: here $W$ is the work done <b>by</b> the gas.
+- What goes in as heat either stays as internal energy or leaves as work
+= \delta Q=dU+\delta W
+- Gas pushing a piston: force $pA$ times $dx$
+= \delta W=p\,dV\ \Rightarrow\ \delta Q=dU+p\,dV
+- Signs here: heat <b>into</b> the gas +, work done <b>by</b> the gas +. $U$ depends only on the state; $Q$ and $W$ depend on the path.
+warn For an ideal gas $dU=\nu C_VdT$ holds in <b>every</b> process, not only at constant volume, because $U$ depends on $T$ alone.
+fig pvprocesses | Four expansions from one point. The area below each curve is the work.
+## Constant volume and pressure, Mayer's relation [5,1]
+say The same heating by one degree costs more at constant pressure, as the gas also pushes the piston. The difference is exactly $R$ per mole. $dU=C_VdT$ holds for every process of an ideal gas, not only at constant volume.
+- $V$ constant: no work
+= W=0,\qquad Q=\nu C_V\Delta T
+- $p$ constant
+= W=p\,\Delta V=\nu R\Delta T,\qquad Q=\nu C_p\Delta T
+- First law for one mole at constant pressure
+= C_pdT=C_VdT+R\,dT\ \Rightarrow\ C_p-C_V=R
+## Constant temperature [2]
+say The temperature stays, so $U$ stays, so all the heat becomes work. It is the area below the hyperbola. For compression both change sign.
+- Ideal gas: $\Delta U=0$, so all heat becomes work
+= W=Q=\int_{V_1}^{V_2}\frac{\nu RT}VdV=\nu RT\ln\frac{V_2}{V_1}
+## No heat: the adiabatic law [3]
+say No heat comes in, so the gas pays for its work from its own energy and cools down. So the curve falls more steeply than the isotherm. It holds only for slow changes: a free expansion is something else.
+- $\nu C_VdT=-p\,dV$, and from the gas law $\nu R\,dT=p\,dV+V\,dp$. Eliminate $dT$
+= C_V(p\,dV+V\,dp)=-R\,p\,dV\ \Rightarrow\ C_VV\,dp+C_pp\,dV=0
+- Divide by $C_VpV$
+= \frac{dp}p+\gamma\frac{dV}V=0\ \Rightarrow\ pV^\gamma=\text{const}
+- With $p\propto\frac TV$ and $V\propto\frac Tp$
+= TV^{\gamma-1}=\text{const},\qquad p^{1-\gamma}T^\gamma=\text{const}
+- Holds for a slow (reversible) adiabatic change of an ideal gas only.
+## Adiabatic work [4]
+say The work is just the loss of internal energy, $C_V(T_1-T_2)$. The other form is the same with $pV=RT$. Use whichever fits what is given.
+- The work comes out of the internal energy
+= W=-\Delta U=\nu C_V(T_1-T_2)
+- With $C_V=\frac R{\gamma-1}$ and $\nu RT=pV$
+= W=\frac{p_1V_1-p_2V_2}{\gamma-1}
+## Slopes and stiffness [7,8]
+say An adiabatic gas is stiffer, because compression heats it. Its slope is $\gamma$ times that of the isotherm at the same point. This tells you at once which curve is which.
+- Isotherm $pV=$ const and adiabat $pV^\gamma=$ const, differentiated
+= \left(\frac{dp}{dV}\right)_{iso}=-\frac pV,\qquad\left(\frac{dp}{dV}\right)_{ad}=-\gamma\frac pV
+- The adiabat is steeper by $\gamma$: when compressed the gas also gets hot. With $B=-V\frac{dp}{dV}$
+= B_T=p,\qquad B_S=\gamma p
+## Polytropic process [6]
+say All simple processes in one formula: $n=0,1,\gamma,\infty$. Between isothermal and adiabatic the heat capacity is even negative: you put in heat and the gas still cools, for it does more work than that.
+- $pV^n=$ const: the same steps as for the adiabat give the work for one mole $\delta W=\frac{R\,dT}{1-n}$, in total
+= W=\frac{\nu R(T_1-T_2)}{n-1}
+- First law
+= C=\frac{\delta Q}{dT}=C_V+\frac R{1-n}
+- Check: $n=0$ gives $C_p$, $n=1$ gives $\infty$, $n=\gamma$ gives 0, $n\to\infty$ gives $C_V$. For $1<n<\gamma$ it is <b>negative</b>: the gas takes in heat and still cools, because it does more work than that.
+## Enthalpy [9]
+say In the laboratory pressure is constant. Then enthalpy counts: its change is the heat you measure. Water boiling in an open pot is an example.
+- At constant pressure
+= \delta Q=dU+p\,dV=d(U+pV)
+- So it is useful to name
+= H=U+pV,\qquad(\delta Q)_p=dH
+- Heats of reaction and of vaporisation at 1 atm are changes of $H$.
+## Free expansion [10]
+say The gas rushes into empty space: nothing to push, no time for heat. So for an ideal gas the temperature stays the same. You must not use $TV^{\gamma-1}$, since it is not in equilibrium on the way.
+- A wall to a vacuum is removed. Nothing is pushed, $W=0$; the box is insulated, $Q=0$
+= \Delta U=0
+- Ideal gas: $T$ stays. It is <b>not</b> reversible, so $TV^{\gamma-1}=$ const must not be used.
+ex Adiabatic compression
+Air ($\gamma=1.4$) at 300 K is compressed to $\frac1{32}$ of its volume. Temperature?
+- $32^{0.4}=2^2=4$
+= T=1200\text{ K}
+ex A straight line
+One mole goes from $(p_0,V_0)$ to $\left(\frac{p_0}2,2V_0\right)$ on a straight line in the $pV$ plane. Work and highest temperature?
+- Trapezium
+= W=\tfrac12\left(p_0+\tfrac{p_0}2\right)V_0=\tfrac34p_0V_0
+- $p=\frac{3p_0}2-\frac{p_0V}{2V_0}$; $pV$ is largest at $V=\frac32V_0$, $p=\frac34p_0$
+= T_{max}=\frac{9p_0V_0}{8R}
+ex Which part becomes work?
+A diatomic gas expands at constant pressure. What fraction of the heat becomes work?
+- One mole
+= \frac WQ=\frac R{C_p}=\frac27
+ex Heat capacity of a given process
+A monatomic gas is heated with $p\propto V$. Molar heat capacity?
+- $n=-1$
+= C=\tfrac32R+\tfrac R2=2R

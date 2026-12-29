@@ -1,0 +1,550 @@
+@@ second-law-and-the-carnot-cycle
+# Heat cannot be turned completely into work
+A ship could sail for ever by cooling the ocean, and energy would be conserved. Yet it does not work. The second law forbids it.
+* <b>Kelvin–Planck:</b> no cycle can take heat from one reservoir and turn all of it into work.
+* <b>Clausius:</b> heat never flows by itself from cold to hot.
+Both say the same: break one and you can build a machine that breaks the other. An engine must therefore always throw away heat to something colder.
+fig carnot | The Carnot cycle in the $pV$ and in the $TS$ plane. Both areas are the work.
+## Efficiency and work of a cycle [0,5]
+say An engine takes heat, turns part of it into work and must throw away the rest. The area of the loop is the work. Clockwise means engine, the other way means refrigerator.
+- In a full cycle $\Delta U=0$, so the work is the difference of the heats
+= W=Q_1-Q_2\ \Rightarrow\ \eta=\frac W{Q_1}=1-\frac{Q_2}{Q_1}
+- $Q_1$ is all heat taken in, $Q_2$ all heat given away.
+- For a reversible cycle $\delta Q=T\,dS$
+= W=\oint p\,dV=\oint T\,dS
+- Clockwise: engine. Anticlockwise: refrigerator.
+## Carnot efficiency [1]
+say The best possible engine depends only on the two temperatures, not on the material. A cold cooler helps more than a hot boiler of the same difference. Always use kelvin!
+- Step 1, isothermal at $T_1$, and step 3, isothermal at $T_2$
+= Q_1=RT_1\ln\frac{V_2}{V_1},\qquad Q_2=RT_2\ln\frac{V_3}{V_4}
+- Steps 2 and 4 are adiabats
+= T_1V_2^{\gamma-1}=T_2V_3^{\gamma-1},\qquad T_1V_1^{\gamma-1}=T_2V_4^{\gamma-1}
+- Divide them: $\frac{V_2}{V_1}=\frac{V_3}{V_4}$. The logarithms cancel
+= \frac{Q_1}{T_1}=\frac{Q_2}{T_2}\ \Rightarrow\ \eta_C=1-\frac{T_2}{T_1}
+- <b>Carnot's theorem:</b> no engine between the same two temperatures is better, and all reversible ones are equal. Proof: let a better engine drive a Carnot engine backwards; together they would move heat from cold to hot for nothing.
+warn Reversible does not mean cyclic, and cyclic does not mean reversible. A cycle with friction brings the gas back, but not the surroundings.
+## Running backwards [2]
+say A refrigerator pumps heat uphill, and this costs work. The coefficient can well be greater than 1: no contradiction, as heat is moved and not produced. A heat pump gives this heat plus the work.
+- A refrigerator pumps $Q_2$ out of the cold using work $W=Q_1-Q_2$
+= COP_R=\frac{Q_2}W=\frac{T_2}{T_1-T_2}
+- A heat pump is judged by the heat delivered to the warm side
+= COP_{HP}=\frac{Q_1}W=\frac{T_1}{T_1-T_2}=1+COP_R
+- The $T$ form holds for the ideal machine. Both numbers can be much larger than 1.
+# Real engines
+## Otto cycle (petrol) [3]
+say In a petrol engine only the compression ratio counts. More would be better, but then the mixture ignites too early. It always stays below Carnot's value for the same extreme temperatures.
+- Two adiabats and two constant-volume steps. Heat enters $2\to3$, leaves $4\to1$
+= Q_1=C_V(T_3-T_2),\qquad Q_2=C_V(T_4-T_1)
+- Adiabats with $r=\frac{V_1}{V_2}$: $T_2=T_1r^{\gamma-1}$, $T_3=T_4r^{\gamma-1}$. Subtract: $T_3-T_2=(T_4-T_1)r^{\gamma-1}$
+= \eta=1-\frac1{r^{\gamma-1}}
+- Only the compression ratio counts.
+## Diesel cycle [4]
+say Here the fuel burns while the piston already moves. For the same compression that is a little worse than Otto, but one may compress far more. So the real diesel wins.
+- Heat enters at constant <b>pressure</b> while the volume grows by $\rho=\frac{V_3}{V_2}$
+= Q_1=C_p(T_3-T_2),\qquad Q_2=C_V(T_4-T_1)
+- Temperatures: $T_2=T_1r^{\gamma-1}$, $T_3=\rho T_2$, and by the last adiabat $T_4=T_1\rho^\gamma$
+= \eta=1-\frac{T_4-T_1}{\gamma(T_3-T_2)}=1-\frac1{r^{\gamma-1}}\frac{\rho^\gamma-1}{\gamma(\rho-1)}
+- For equal $r$ less than Otto, but diesel engines can use larger $r$.
+# Engines and finite bodies
+## Largest work from two equal bodies [6]
+say The engine runs until both bodies are equally warm. For the most work the total entropy must not grow, so the final temperature is the <b>geometric</b> mean. Direct contact would give the arithmetic mean and no work.
+- Bodies with heat capacity $C$ at $T_1$ and $T_2$, no reservoirs. Most work if the engine is reversible: total entropy unchanged
+= C\ln\frac{T_f}{T_1}+C\ln\frac{T_f}{T_2}=0\ \Rightarrow\ T_f=\sqrt{T_1T_2}
+- Work = energy lost by the bodies
+= W=C(T_1+T_2-2T_f)=C\left(\sqrt{T_1}-\sqrt{T_2}\right)^2
+## Engines in series [7]
+say What the first throws away, the second uses. For equal work take the arithmetic mean of the temperatures, for equal efficiency the geometric one. Read which one is asked.
+- First between $T_1$ and $T$, second between $T$ and $T_2$, using the waste heat of the first. Equal efficiency
+= 1-\frac T{T_1}=1-\frac{T_2}T\ \Rightarrow\ T=\sqrt{T_1T_2}
+- Equal work: $\frac{Q_1}{T_1}=\frac QT=\frac{Q_2}{T_2}=\Delta S$, so $W=\Delta S\cdot\Delta T$ for each
+= T_1-T=T-T_2\ \Rightarrow\ T=\frac{T_1+T_2}2
+ex Improving an engine
+A Carnot engine has $\eta=40\,\%$ with the sink at 300 K. By how much must the source be heated for 50 %?
+- $T_1=\frac{300}{0.6}=500$ K, new 600 K
+= \Delta T=100\text{ K}
+ex Efficiency from the TS diagram
+A cycle is a triangle in the $TS$ plane with corners $(T_0,S_0)$, $(2T_0,S_0)$, $(T_0,2S_0)$, run clockwise. Efficiency?
+- Work = area $\frac12T_0S_0$. Heat enters along the slanted side: area below it $\frac32T_0S_0$
+= \eta=\frac{1/2}{3/2}=\frac13
+ex Refrigerator
+Heat leaks into a freezer at −13 °C at the rate 100 W; the room is at 27 °C. Least motor power?
+- $COP=\frac{260}{40}=6.5$
+= P=15.4\text{ W}
+!! 100/6.5 ~ 15.4
+
+@@ entropy
+# Counting ways
+Shuffle a sorted pack of cards and it never comes back sorted. No law forbids it; there are simply far more disordered arrangements than ordered ones. <b>Entropy</b> measures this number $\Omega$ of microscopic arrangements that look the same from outside. Nature moves towards the outside picture with the most arrangements behind it, for no other reason than chance.
+## Two definitions, one quantity [0]
+say Entropy counts in how many ways the molecules can do what we see. More ways, more entropy. The logarithm makes the entropies of two bodies add, though the numbers of ways multiply.
+- Two independent systems: arrangements multiply, $\Omega=\Omega_1\Omega_2$. A quantity that <b>adds</b> must be a logarithm
+= S=k_B\ln\Omega
+- In heat language: for reversible heating
+= dS=\frac{\delta Q_{rev}}T
+- The two agree. Example: an ideal gas expanding at constant $T$ has $\left(\frac{V_2}{V_1}\right)^N$ times more positions, so $\Delta S=Nk_B\ln\frac{V_2}{V_1}$; and $\frac QT=\nu R\ln\frac{V_2}{V_1}$ is the same.
+- The same heat means more to a cold body than to a hot one, hence the $\frac1T$.
+## Entropy is a state function; the universe's grows [1]
+say It does not matter how you got there, entropy belongs to the state. For the whole world it can only grow or stay. A single body may lose entropy if another gains more.
+- For a Carnot cycle $\frac{Q_1}{T_1}-\frac{Q_2}{T_2}=0$. Any reversible cycle can be cut into thin Carnot cycles
+= \oint\frac{\delta Q_{rev}}T=0
+- An irreversible engine is worse, it throws away more $Q_2$
+= \oint\frac{\delta Q}T\le0
+- Take a cycle: real path $1\to2$, reversible path back. Then $\int_1^2\frac{\delta Q}T\le S_2-S_1$. For an isolated system $\delta Q=0$
+= \Delta S_{univ}\ge0
+fig entropyflow | The cold body gains more entropy than the hot one loses.
+key To find $\Delta S$ of an irreversible change, invent <b>any reversible path</b> between the same end states and integrate $\frac{\delta Q}T$ along that.
+## Ideal gas [2]
+say Hotter means more ways to spread speeds, larger means more ways to spread places. The two terms say just that. They hold for any process between the two states.
+- First law divided by $T$
+= dS=\nu C_V\frac{dT}T+\nu R\frac{dV}V
+- Integrate
+= \Delta S=\nu C_V\ln\frac{T_2}{T_1}+\nu R\ln\frac{V_2}{V_1}
+- Replace $\frac{V_2}{V_1}=\frac{T_2p_1}{T_1p_2}$
+= \Delta S=\nu C_p\ln\frac{T_2}{T_1}-\nu R\ln\frac{p_2}{p_1}
+# Standard cases
+## Heating, melting [3,4]
+say Add up small portions of heat, each divided by the temperature at that moment. For melting $T$ is constant, so just $\frac{mL}T$. Do the steps one after the other: ice, melting, water.
+- Heating a body
+= \Delta S=\int_{T_1}^{T_2}\frac{mc\,dT}T=mc\ln\frac{T_2}{T_1}
+- Melting or boiling happens at constant $T$
+= \Delta S=\frac{mL}T
+- If $c$ depends on $T$, keep it inside the integral: $c=aT^3$ gives $\Delta S=\frac{ma}3(T_2^3-T_1^3)$.
+## Two equal bodies in contact [7]
+say The cold body gains more than the hot one loses, because the same heat counts more at a low temperature. So the sum is always positive. This is why heat flows only one way.
+- They meet at $T_f=\frac{T_1+T_2}2$
+= \Delta S=C\ln\frac{T_f}{T_1}+C\ln\frac{T_f}{T_2}=C\ln\frac{(T_1+T_2)^2}{4T_1T_2}
+- Always $\ge0$, since the arithmetic mean is not smaller than the geometric one.
+- Body and reservoir at $T_r$: $\Delta S=mc\ln\frac{T_r}{T_1}-\frac{mc(T_r-T_1)}{T_r}$. Two reservoirs: $Q\left(\frac1{T_2}-\frac1{T_1}\right)$.
+## Free expansion and mixing [5,6]
+say Molecules that have more room have more ways to be placed. No heat is needed for this. For equal gases, removing the wall changes nothing, as identical molecules cannot be told apart.
+- Free expansion: $Q=0$ but the change is irreversible. The reversible path between the same states is isothermal
+= \Delta S=\nu R\ln\frac{V_2}{V_1}>0
+- Mixing two different gases at equal $p$ and $T$: each expands into the whole volume, $\frac V{V_i}=\frac1{x_i}$
+= \Delta S=\sum\nu_iR\ln\frac1{x_i}=-R\sum\nu_i\ln x_i
+- Equal gases: nothing happens, $\Delta S=0$ (Gibbs paradox; identical molecules cannot be told apart).
+## Reversible adiabatic [8]
+say The gas gets more room, but it cools: both effects cancel exactly. That is why the reversible adiabatic curve is a vertical line in the $T$–$S$ diagram.
+- $\delta Q_{rev}=0$ at every step
+= \Delta S=0
+- Such a process is a vertical line in the $TS$ plane. An <b>irreversible</b> adiabatic change has $\Delta S>0$.
+## Third law [9]
+say At absolute zero there is only one way left, the ground state, so $S=0$. It follows that heat capacities vanish there, and that zero kelvin cannot be reached in a finite number of steps.
+- At $T\to0$ a system sits in its ground state. If that is unique, $\Omega=1$
+= S=k_B\ln1=0
+- Consequence: all heat capacities go to 0 as $T\to0$ (otherwise $\int\frac{C\,dT}T$ would diverge), and absolute zero cannot be reached in a finite number of steps.
+- If the ground state has $g$ arrangements: $S_0=k_B\ln g$. For $N$ spins ½ without order $Nk_B\ln2$.
+ex Ice in a lake
+1 kg of ice at 0 °C melts in a lake at 27 °C and warms to it. $L=334$ kJ/kg, $c=4.18$ kJ/(kg K). Entropy change of the universe?
+- Ice: $\frac{334}{273}+4.18\ln\frac{300}{273}=1.223+0.394=1.617$ kJ/K
+- Lake: $-\frac{334+4.18\cdot27}{300}=-1.490$ kJ/K
+= \Delta S=+0.13\text{ kJ/K}
+!! 334/273+4.18*log(300/273)-(334+4.18*27)/300 ~ 0.128
+ex In two steps
+Water is heated from $T_1$ to $T_2$ by one reservoir at $T_2$, or by two (first at $\sqrt{T_1T_2}$). Which way makes less entropy?
+- Two steps: each smaller difference makes less. With infinitely many reservoirs $\Delta S_{univ}\to0$: that is what "reversible" means.
+ex Resistor
+A current of 2 A flows for 60 s through 10 Ω kept at 300 K by a water bath. $\Delta S$ of the resistor, and of the universe?
+- The resistor's state does not change
+= \Delta S_R=0,\qquad\Delta S_{univ}=\frac{I^2Rt}T=\frac{2400}{300}=8\text{ J/K}
+
+@@ thermodynamic-potentials
+# The right energy for each situation
+An isolated system runs to maximum entropy. But in the laboratory you usually fix the temperature (a heat bath) or the pressure (an open beaker), not the energy. Then you would have to count the entropy of the bath as well. The potentials $H$, $F$, $G$ do this for you: they turn "maximum entropy of everything" into "<b>minimum of one quantity of my system</b>".
+fig maxwellsquare | Each side is a potential between its two natural variables.
+## Internal energy [0]
+say First and second law in one line. $U$ is natural when entropy and volume are controlled. All the other potentials are only changes of the variables you hold in your hand.
+- First law with reversible heat and work, plus particles added at the chemical potential $\mu$
+= dU=T\,dS-p\,dV+\mu\,dN
+- It contains only state variables, so it holds between any two neighbouring equilibrium states. Natural variables: $S$ and $V$.
+## Enthalpy, Helmholtz, Gibbs [1,2,3]
+say It is not easy to hold $S$ fixed, but it is easy with $T$. So subtract $TS$, and add $pV$ if the pressure is given. For a laboratory with fixed $T$ and $p$ it is $G$.
+- We want $p$ instead of $V$ as the variable: add $pV$, so that $-p\,dV$ becomes $+V\,dp$
+= H=U+pV,\qquad dH=T\,dS+V\,dp
+- We want $T$ instead of $S$: subtract $TS$
+= F=U-TS,\qquad dF=-S\,dT-p\,dV
+- Both
+= G=U-TS+pV=H-TS=F+pV,\qquad dG=-S\,dT+V\,dp
+- This step is a Legendre transformation. Memory line round the square: <b>V</b>ery <b>F</b>ine <b>T</b>eachers <b>G</b>ood <b>P</b>hysicist <b>H</b>ave <b>S</b>tudied <b>U</b>nder.
+## Reading off slopes [4]
+say One function contains everything: its slopes give pressure, volume and entropy. If an exam gives $F$ or $U$, just differentiate, and the equation of state is there.
+- Compare $dF=-S\,dT-p\,dV$ with $dF=\frac{\partial F}{\partial T}dT+\frac{\partial F}{\partial V}dV$
+= S=-\left(\frac{\partial F}{\partial T}\right)_V,\qquad p=-\left(\frac{\partial F}{\partial V}\right)_T
+- From $dG$
+= V=\left(\frac{\partial G}{\partial p}\right)_T,\qquad S=-\left(\frac{\partial G}{\partial T}\right)_p
+- So one function in its natural variables contains <b>everything</b>: equation of state, entropy, heat capacity $C_V=-T\frac{\partial^2F}{\partial T^2}$.
+- $\mu=\left(\frac{\partial G}{\partial N}\right)_{T,p}$, and for one kind of particle $G=\mu N$.
+## Gibbs–Helmholtz [5]
+say If you know the free energy at all temperatures, you also know the energy. The form with $\frac FT$ saves you from calculating $S$ first. It is the same step as from $Z$ to $\langle E\rangle$.
+- $U=F+TS$ with $S$ from above
+= U=F-T\left(\frac{\partial F}{\partial T}\right)_V
+- The same as one derivative: $\frac{\partial}{\partial T}\frac FT=\frac1T\frac{\partial F}{\partial T}-\frac F{T^2}$
+= U=-T^2\left(\frac{\partial(F/T)}{\partial T}\right)_V
+- Likewise $H=-T^2\left(\frac{\partial(G/T)}{\partial T}\right)_p$.
+## Direction of change [7]
+say A ball rolls down to the lowest place; a system at fixed $T$ and $p$ rolls to the smallest $G$. There energy and disorder make a compromise, and $T$ decides who counts more.
+- Heat bath at $T$: the second law says $\delta Q\le T\,dS$. With $T$ and $V$ fixed no work is done, so $dU=\delta Q$
+= dU-T\,dS\le0\ \Rightarrow\ dF\le0
+- $T$ and $p$ fixed: $dU=\delta Q-p\,dV$
+= dU+p\,dV-T\,dS\le0\ \Rightarrow\ dG\le0
+- Equilibrium is the minimum. $-\Delta F$ is also the largest work obtainable at constant $T$, hence "free" energy.
+## Ideal gas at constant temperature [6]
+say At constant temperature the energy of the ideal gas does not change. So the whole change of $F$ comes from entropy: a compressed gas can do work, although its energy is the same.
+- Integrate $dF=-p\,dV$ and $dG=V\,dp$
+= \Delta F=-\nu RT\ln\frac{V_2}{V_1},\qquad\Delta G=\nu RT\ln\frac{p_2}{p_1}
+- $\frac{p_2}{p_1}=\frac{V_1}{V_2}$, so both are equal
+= \Delta F=\Delta G=-\nu RT\ln\frac{V_2}{V_1}
+- $\Delta U=\Delta H=0$: the whole change comes from $-T\Delta S$.
+tab Which potential?
+| held constant ;; use ;; heat or work
+| $S,V$ ;; $U$ minimum ;; $\Delta U=Q$ at constant $V$
+| $S,p$ ;; $H$ minimum ;; $\Delta H=Q$ at constant $p$
+| $T,V$ ;; $F$ minimum ;; $-\Delta F$ = maximum work
+| $T,p$ ;; $G$ minimum ;; $-\Delta G$ = maximum non-$pV$ work
+ex Everything from F
+$F=-aVT^4/3$ (radiation). Find $S$, $p$ and $U$.
+- Slopes
+= S=\tfrac43aVT^3,\qquad p=\tfrac13aT^4
+- $U=F+TS$
+= U=-\tfrac13aVT^4+\tfrac43aVT^4=aVT^4
+ex Rubber band
+For a band $dU=T\,dS+f\,dL$. Which relation connects the force and the entropy?
+- With $F=U-TS$: $dF=-S\,dT+f\,dL$
+= \left(\frac{\partial S}{\partial L}\right)_T=-\left(\frac{\partial f}{\partial T}\right)_L
+- Rubber: the force grows with $T$, so stretching <b>lowers</b> the entropy (chains get ordered).
+ex Boiling
+Water boils at 100 °C, 1 atm. Changes of $G$ and $H$ for 1 g ($L=2257$ J/g), and work done by the vapour (volume grows by 1.67 L)?
+- Equilibrium at fixed $T,p$
+= \Delta G=0,\quad\Delta H=2257\text{ J},\quad W=p\Delta V=169\text{ J},\quad\Delta U=2088\text{ J}
+!! 101325*1.67e-3 ~ 169
+
+@@ maxwell-relations-and-their-uses
+# Measuring what no meter shows
+There is no entropy meter. But slopes of entropy are equal to slopes of $p$, $V$, $T$, which any laboratory can measure. The whole subject rests on one mathematical fact: <b>the order of differentiation does not matter</b>.
+fig maxwellsquare | Choose a potential; its Maxwell relation follows from the corners.
+## All four relations [0,1,2,3]
+say Entropy cannot be measured directly, but pressure, volume and temperature can. As mixed derivatives are equal, one can be exchanged for the other. Whenever you see a derivative of $S$, think of these.
+- If $df=M\,dx+N\,dy$ then $\left(\frac{\partial M}{\partial y}\right)_x=\left(\frac{\partial N}{\partial x}\right)_y$. Apply this to each potential.
+- $dU=T\,dS-p\,dV$
+= \left(\frac{\partial T}{\partial V}\right)_S=-\left(\frac{\partial p}{\partial S}\right)_V
+- $dH=T\,dS+V\,dp$
+= \left(\frac{\partial T}{\partial p}\right)_S=\left(\frac{\partial V}{\partial S}\right)_p
+- $dF=-S\,dT-p\,dV$
+= \left(\frac{\partial S}{\partial V}\right)_T=\left(\frac{\partial p}{\partial T}\right)_V
+- $dG=-S\,dT+V\,dp$
+= \left(\frac{\partial S}{\partial p}\right)_T=-\left(\frac{\partial V}{\partial T}\right)_p
+- The last two are the useful ones: right sides come from the equation of state.
+## Expansion and compressibility [7]
+say With the cyclic rule, heating at fixed volume becomes expansion divided by compressibility. It explains why a full closed bottle bursts when it gets warm: liquids expand little but are very hard to compress.
+- Relative change of volume per kelvin, and per pascal (minus, so that it is positive)
+= \alpha=\frac1V\left(\frac{\partial V}{\partial T}\right)_p,\qquad\kappa_T=-\frac1V\left(\frac{\partial V}{\partial p}\right)_T
+- The cyclic rule links them to the third slope
+= \left(\frac{\partial p}{\partial T}\right)_V=-\frac{(\partial V/\partial T)_p}{(\partial V/\partial p)_T}=\frac\alpha{\kappa_T}
+# Applications
+## The two TdS equations [4,5]
+say Entropy written with the variables you control. Multiply by $T$ and you have the heat. For a reversible adiabatic change set it to zero.
+- $S(T,V)$, using $T\left(\frac{\partial S}{\partial T}\right)_V=C_V$ and Maxwell
+= T\,dS=C_VdT+T\left(\frac{\partial p}{\partial T}\right)_VdV
+- $S(T,p)$
+= T\,dS=C_pdT-T\left(\frac{\partial V}{\partial T}\right)_pdp
+- Reversible adiabatic: set $T\,dS=0$ and read off the temperature change.
+## Energy equation [6]
+say How does the energy change when a body gets more room at the same temperature? For the ideal gas not at all, for van der Waals by $\frac a{V^2}$. All you need is the equation of state.
+- Divide $dU=T\,dS-p\,dV$ by $dV$ at constant $T$ and use Maxwell
+= \left(\frac{\partial U}{\partial V}\right)_T=T\left(\frac{\partial p}{\partial T}\right)_V-p
+- Ideal gas: $T\cdot\frac RV-p=0$, so $U$ depends on $T$ only. This is now <b>proved</b>, not assumed. Van der Waals: $\frac a{V^2}$.
+## Difference of the heat capacities [8]
+say $C_p$ is never smaller than $C_V$, as everything on the right is positive. For solids the difference is small, as they hardly expand. At absolute zero they become equal.
+- Equate the two TdS equations, or divide the first by $dT$ at constant $p$
+= C_p-C_V=T\left(\frac{\partial p}{\partial T}\right)_V\left(\frac{\partial V}{\partial T}\right)_p
+- Insert $\alpha$ and $\kappa_T$
+= C_p-C_V=T\cdot\frac\alpha{\kappa_T}\cdot V\alpha=\frac{TV\alpha^2}{\kappa_T}
+- Never negative. Zero at $T=0$ and where $\alpha=0$ (water at 4 °C). Ideal gas: $R$.
+## Ratio of the heat capacities [9]
+say The ratio of the heat capacities is the same as the ratio of the two stiffnesses. So one can find $\gamma$ from the speed of sound, without any heat measurement.
+- $\kappa_S=-\frac1V\left(\frac{\partial V}{\partial p}\right)_S$. On an adiabat both TdS equations vanish
+= C_VdT=-T\left(\frac{\partial p}{\partial T}\right)_VdV,\qquad C_pdT=T\left(\frac{\partial V}{\partial T}\right)_pdp
+- Divide
+= \frac{C_p}{C_V}=-\frac{(\partial V/\partial T)_p}{(\partial p/\partial T)_V}\left(\frac{\partial p}{\partial V}\right)_S=\left(\frac{\partial V}{\partial p}\right)_T\left(\frac{\partial p}{\partial V}\right)_S=\frac{\kappa_T}{\kappa_S}
+- An adiabat is steeper than an isotherm for <b>every</b> substance.
+## Joule–Thomson effect [10]
+say Gas is pressed through a plug. Its enthalpy stays the same, but the temperature changes if the molecules attract each other. This is how air is made liquid.
+- Gas pushed through a plug from $p_1$ to $p_2$, insulated. Work done on it $p_1V_1-p_2V_2=U_2-U_1$, so
+= U_1+p_1V_1=U_2+p_2V_2\ \Rightarrow\ H=\text{const}
+- $dH=T\,dS+V\,dp$ with the second TdS equation
+= 0=C_pdT+\left[V-T\left(\frac{\partial V}{\partial T}\right)_p\right]dp
+- So
+= \mu_{JT}=\left(\frac{\partial T}{\partial p}\right)_H=\frac1{C_p}\left[T\left(\frac{\partial V}{\partial T}\right)_p-V\right]
+- Ideal gas: 0. Van der Waals at low pressure: $V\approx\frac{RT}p+b-\frac a{RT}$, so $T\frac{\partial V}{\partial T}-V=\frac{2a}{RT}-b$
+= \mu_{JT}\approx\frac1{C_p}\left(\frac{2a}{RT}-b\right)
+- Positive below $T_i=\frac{2a}{Rb}$: the gas cools.
+## Radiation as a gas [11]
+say Light in a box has pressure $\frac u3$. From this alone follows $u\propto T^4$. If the box expands, the light cools like $\frac1{V^{1/3}}$; the light of the Big Bang has cooled in just this way.
+- Light in a cavity has $U=u(T)V$ and the pressure $p=\frac u3$ (momentum of light, averaged over directions). Energy equation
+= u=\frac T3\frac{du}{dT}-\frac u3\ \Rightarrow\ \frac{du}u=4\frac{dT}T
+- So
+= u=aT^4
+- Entropy: $T\,dS=d(uV)+p\,dV=4aT^3V\,dT+\frac43aT^4dV$
+= S=\tfrac43aT^3V
+- Adiabatic change: $S$ constant
+= VT^3=\text{const}\quad\Leftrightarrow\quad pV^{4/3}=\text{const}
+- The cosmic background cools like this as the universe expands.
+ex Compressing copper
+A solid is compressed slowly and adiabatically by $\Delta p$. Temperature change?
+- Second TdS equation with $dS=0$
+= \Delta T=\frac{TV\alpha}{C_p}\Delta p
+- Water between 0 and 4 °C has $\alpha<0$ and cools when squeezed.
+ex Heat of an isothermal compression
+A liquid with constant $\alpha$ and $V$ is compressed at constant $T$ by $\Delta p$. Heat?
+- $dT=0$
+= Q=-TV\alpha\,\Delta p
+- Heat flows out.
+ex Test an equation of state
+A gas obeys $p(V-b)=RT$. Show that $C_p-C_V=R$ and that it warms in the Joule–Thomson effect.
+- $\left(\frac{\partial p}{\partial T}\right)_V=\frac R{V-b}$, $\left(\frac{\partial V}{\partial T}\right)_p=\frac Rp$
+= C_p-C_V=\frac{TR^2}{p(V-b)}=R
+- $T\frac Rp-V=-b$
+= \mu_{JT}=-\frac b{C_p}<0
+
+@@ phase-transitions-and-clausius-clapeyron
+# When matter changes its mind
+Ice, water and steam are the same molecules in different order. At given $T$ and $p$ nature picks the phase with the lowest Gibbs energy. Where two phases have the <b>same</b> Gibbs energy they coexist: that is a line in the $p$–$T$ map. Three lines meet in the <b>triple point</b>. The liquid–vapour line ends at the <b>critical point</b>; beyond it there is no difference between liquid and vapour.
+fig phasediagram | Water's melting line leans to the left, because ice takes more room than water.
+## Condition for coexistence [0]
+say Ice and water can exist side by side when neither has an advantage. The Gibbs energy per mole is then equal. This one condition gives a line in the $p$–$T$ diagram.
+- $T$ and $p$ are fixed. Move $dN$ particles from phase 1 to phase 2
+= dG=(g_2-g_1)\,dN
+- $G$ is at its minimum only if this vanishes
+= g_1(T,p)=g_2(T,p)
+- $g$ is the Gibbs energy per particle (or mole), that is $\mu$.
+## Clausius–Clapeyron [1]
+say How steep is this line? Latent heat over temperature and change in volume. Water is special: ice needs more room, so its melting line slopes to the left and pressure melts ice.
+- Follow the line by a small step. Both $g$ stay equal, so $dg_1=dg_2$
+= -s_1dT+v_1dp=-s_2dT+v_2dp
+- Solve
+= \frac{dp}{dT}=\frac{s_2-s_1}{v_2-v_1}=\frac{\Delta s}{\Delta v}
+- At constant $T$ the latent heat is $L=T\Delta s$
+= \frac{dp}{dT}=\frac L{T(v_2-v_1)}
+- The sign is decided by $\Delta v$. Ice shrinks on melting: more pressure lowers its melting point.
+warn Use $L$ and $v$ for the same amount: both per kg or both per mole.
+## Vapour pressure curve [2]
+say Vapour is an ideal gas and has far more volume than the liquid. Then the pressure grows exponentially with temperature. On a mountain water boils earlier, about 3 °C per 1000 m.
+- Vapour is nearly ideal and takes far more room than the liquid: $\Delta v\approx\frac{RT}p$ per mole
+= \frac{dp}{dT}=\frac{Lp}{RT^2}
+- Separate, with constant $L$
+= \ln\frac{p_2}{p_1}=\frac LR\left(\frac1{T_1}-\frac1{T_2}\right)
+- $\ln p$ against $\frac1T$ is a straight line of slope $-\frac LR$. Boiling starts when the vapour pressure equals the outer pressure.
+## At the triple point [3]
+say At the triple point all three phases are together. Going from ice directly to vapour costs the same as by way of the liquid. So the sublimation curve is the steepest.
+- Enthalpy is a state function: going solid → vapour directly or through the liquid must cost the same
+= L_{sub}=L_{fus}+L_{vap}
+- So the sublimation line is steeper than the vaporisation line there.
+## Phase rule [4]
+say Every phase that takes part costs a freedom. One phase: choose $p$ and $T$ freely. Two: only a line. Three: only one point. For pure substances four phases never coexist.
+- $C$ components in $P$ phases. Variables: $T$, $p$, and $C-1$ fractions in each phase: $2+P(C-1)$. Conditions: each component has equal $\mu$ in all phases: $C(P-1)$
+= F=2+P(C-1)-C(P-1)=C-P+2
+- One substance: one phase $F=2$ (an area), two phases $F=1$ (a line), three phases $F=0$ (a point).
+# Orders of transitions
+fig phaseorder | $G$, $S$ and $C_p$ for first and second order.
+## First order [5]
+say At melting and boiling entropy and volume jump: heat is taken in without a rise in temperature. The Gibbs energy itself does not jump, only its slope. So $C_p$ is infinite there.
+- $G$ is continuous, but its slopes jump
+= S=-\left(\frac{\partial G}{\partial T}\right)_p,\quad V=\left(\frac{\partial G}{\partial p}\right)_T\ \Rightarrow\ \Delta S\ne0,\ \Delta V\ne0
+- There is latent heat $T\Delta S$; at the transition $C_p$ is infinite. Melting, boiling.
+## Second order: Ehrenfest [6]
+say In a second-order transition there is no latent heat; only $C_p$, expansion and compressibility jump. A superconductor without a field is an example. As $\Delta S=0$, compare the entropies of both phases to find $T_c$.
+- $S$ and $V$ are continuous; their slopes $C_p$, $\alpha$, $\kappa_T$ jump. Clausius–Clapeyron gives $\frac00$. Instead use $ds_1=ds_2$ along the line, with $ds=\frac{C_p}TdT-V\alpha\,dp$
+= \frac{dp}{dT}=\frac{\Delta C_p}{TV\Delta\alpha}
+- And $dv_1=dv_2$, with $dv=V\alpha\,dT-V\kappa_Tdp$
+= \frac{dp}{dT}=\frac{\Delta\alpha}{\Delta\kappa_T}
+- Examples: superconductors without field, ferromagnets at the Curie point (no latent heat).
+ex Pressure cooker
+At which temperature does water boil at 2 atm? $L=40.7$ kJ/mol.
+- Integrated form with $T_1=373$ K
+= \frac1{T_2}=\frac1{373}-\frac{8.314\ln2}{40700}\ \Rightarrow\ T_2=394\text{ K}=121\ ^\circ\text{C}
+!! 1/(1/373-8.314*log(2)/40700) ~ 393.8
+ex Skating
+How much pressure lowers the melting point of ice by 1 K? $L=334$ kJ/kg, $\Delta v=-9.1\times10^{-5}$ m³/kg.
+- Slope
+= \frac{dp}{dT}=\frac{334000}{273\cdot(-9.1\times10^{-5})}=-1.34\times10^7\text{ Pa/K}
+- About 130 atm: a skater's weight alone is not enough.
+!! 334000/(273*9.1e-5) ~ 1.344e7
+ex Triple point from two curves
+$\ln p_{solid}=23.0-\frac{3750}T$ and $\ln p_{liquid}=19.5-\frac{3060}T$. Triple temperature and latent heat of fusion?
+- Equal pressures: $3.5=\frac{690}T$
+= T=197\text{ K}
+- Slopes give $L_{sub}=3750R$, $L_{vap}=3060R$
+= L_{fus}=690R=5.7\text{ kJ/mol}
+!! 690/3.5 ~ 197
+!! 690*8.314 ~ 5737
+
+@@ ensembles-and-the-partition-function
+# From counting to heat
+A <b>microstate</b> is one complete description of all particles. A <b>macrostate</b> is what you see from outside: energy, volume, magnetisation. Many microstates belong to one macrostate; their number is $\Omega$. The one assumption of statistical physics: <b>an isolated system is equally likely to be in each of its allowed microstates</b>. All the rest is counting.
+* <b>Microcanonical:</b> isolated, $N,V,E$ fixed.
+* <b>Canonical:</b> in a heat bath, $N,V,T$ fixed.
+* <b>Grand canonical:</b> in a bath with exchange of particles, $\mu,V,T$ fixed.
+## Isolated system and temperature [0]
+say All states with the same energy are equally likely. Two bodies share the energy so that the number of ways is largest. The slope of entropy is then equal for both, and this slope is what we call $\frac1T$.
+- All microstates equally likely
+= P=\frac1\Omega,\qquad S=k_B\ln\Omega
+- Let two systems exchange energy. The most likely split makes $\Omega_1(E_1)\Omega_2(E-E_1)$ largest
+= \frac{\partial\ln\Omega_1}{\partial E_1}=\frac{\partial\ln\Omega_2}{\partial E_2}
+- What becomes equal on contact is temperature, so define
+= \frac1T=\frac{\partial S}{\partial E}
+## Counting spins [9,10]
+say How many ways are there to have $n$ of $N$ spins up? It is the binomial coefficient. For large numbers use Stirling. Half up, half down has by far the most ways.
+- $N$ coins, $n$ of them heads: choose which
+= \Omega=\frac{N!}{n!\,(N-n)!}
+- For large numbers replace the sum of logarithms by an integral
+= \ln N!=\sum_{k=1}^N\ln k\approx\int_1^N\ln x\,dx\approx N\ln N-N
+- The largest $\Omega$ is at $n=\frac N2$, where $\ln\Omega\approx N\ln2$. Deviations are of the relative size $\frac1{\sqrt N}$: invisible for $10^{23}$.
+# The canonical ensemble
+## Boltzmann factor and partition function [1]
+say A state that costs much energy leaves the surroundings with fewer ways, so it is rarer, by $e^{-E/k_BT}$. $Z$ adds up all these weights. It tells roughly how many states are reachable.
+- System in state $i$ with energy $E_i$, bath with the rest. The bath's number of microstates decides
+= P_i\propto\Omega_{bath}(E-E_i)=e^{S_{bath}(E-E_i)/k_B}\approx\text{const}\cdot e^{-E_i/k_BT}
+- Divide by the sum so that the total is 1. A level with $g_i$ states counts $g_i$ times
+= P_i=\frac{g_ie^{-\beta E_i}}Z,\qquad Z=\sum_ig_ie^{-\beta E_i},\qquad\beta=\frac1{k_BT}
+- Ratio of two levels: $\frac{N_2}{N_1}=\frac{g_2}{g_1}e^{-(E_2-E_1)/k_BT}$. $Z$ is roughly the number of states within reach at $T$.
+fig levels | Cold: everyone in the lowest level. Hot: all levels equally filled.
+## Mean energy [2]
+say $Z$ contains everything; you only have to differentiate. The mean energy is the slope of its logarithm. Do not forget how many states ($g$) belong to each energy.
+- Differentiating $Z$ by $\beta$ brings down $-E_i$
+= -\frac{\partial\ln Z}{\partial\beta}=\frac{\sum g_iE_ie^{-\beta E_i}}Z=\langle E\rangle
+## Free energy and entropy [3]
+say From $Z$ we get $F$, and from $F$ all of thermodynamics. The last form shows entropy as missing knowledge: zero if one state is certain, greatest if all are equally likely.
+- Compare with Gibbs–Helmholtz, $U=\frac{\partial(\beta F)}{\partial\beta}$: so $\beta F=-\ln Z$
+= F=-k_BT\ln Z
+- Then $S=\frac{U-F}T$. With $\ln P_i=-\beta E_i-\ln Z$ (each state counted singly)
+= S=\frac UT+k_B\ln Z=-k_B\sum_iP_i\ln P_i
+- $p=-\frac{\partial F}{\partial V}$, $C_V=\frac{\partial U}{\partial T}$: everything from one sum.
+## Fluctuations [4]
+say The energy swings a little around its mean. The heat capacity measures how much. In large systems the relative swing is only $\frac1{\sqrt N}$, and so we do not notice it.
+- Second derivative
+= \frac{\partial^2\ln Z}{\partial\beta^2}=\langle E^2\rangle-\langle E\rangle^2=-\frac{\partial\langle E\rangle}{\partial\beta}=k_BT^2C_V
+- A heat capacity measures how much the energy jitters; it is therefore never negative.
+# Partition functions to know
+## Two levels [5]
+say When cold all are below, when hot half are above, never more. The heat capacity has a peak where $k_BT$ is about half the gap: only there does heating change much. In the exam look at the limits $T\to0$ and $T\to\infty$.
+- Energies 0 and $\varepsilon$
+= Z=1+e^{-\beta\varepsilon}\ \Rightarrow\ \langle E\rangle=\frac{\varepsilon e^{-\beta\varepsilon}}{1+e^{-\beta\varepsilon}}=\frac\varepsilon{e^{\beta\varepsilon}+1}
+- Cold: 0. Hot: $\frac\varepsilon2$, never more. In between $C$ has a hump (Schottky). For energies $\pm\varepsilon$: $Z=2\cosh\beta\varepsilon$, $\langle E\rangle=-\varepsilon\tanh\beta\varepsilon$.
+## Harmonic oscillator [6]
+say A ladder with equal steps gives a geometric series. When hot, $k_BT$ comes out as in equipartition; when cold, everything freezes. This is Einstein's solid and also Planck's radiation.
+- Energies $\hbar\omega\left(n+\frac12\right)$: a geometric series
+= Z=e^{-\beta\hbar\omega/2}\sum_ne^{-n\beta\hbar\omega}=\frac{e^{-\beta\hbar\omega/2}}{1-e^{-\beta\hbar\omega}}
+- Differentiate the logarithm
+= \langle E\rangle=\hbar\omega\left(\frac12+\frac1{e^{\beta\hbar\omega}-1}\right)
+- Hot: $k_BT$, the classical result. Cold: only $\frac12\hbar\omega$.
+## Free particle [7]
+say How many states does a particle have in a box? Volume divided by the cube of its thermal wavelength. As long as there are many more places than particles, classical physics is good enough.
+- One state per volume $h^3$ of phase space. Momentum integrals are Gaussian
+= Z_1=\frac V{h^3}\left(\int_{-\infty}^\infty e^{-p^2/2mk_BT}dp\right)^3=\frac V{h^3}(2\pi mk_BT)^{3/2}
+- Write it with the thermal wavelength
+= Z_1=\frac V{\lambda_{th}^3},\qquad\lambda_{th}=\frac h{\sqrt{2\pi mk_BT}}
+- Then $\langle E\rangle=\frac32k_BT$, and $p=k_BT\frac{\partial\ln Z_N}{\partial V}=\frac{Nk_BT}V$: the ideal gas law derived from counting.
+## Many particles [8]
+say Independent particles: multiply the $Z$. If they cannot be told apart, divide by $N!$, because exchanging them gives nothing new. Atoms in a crystal have fixed places: no $N!$.
+- Independent particles with labels (atoms at fixed places in a crystal): sums factorise
+= Z=Z_1^N
+- Identical particles in a gas: exchanging them is no new state, divide by $N!$
+= Z=\frac{Z_1^N}{N!}
+- Without the $N!$ the entropy would not be proportional to $N$ (Gibbs paradox).
+warn $Z_1^N/N!$ is right only for a thin gas, where two particles rarely want the same state. If a problem lists a few levels and two identical particles, <b>write out the states</b> one by one.
+ex Three levels
+Energies 0, $\varepsilon$, $\varepsilon$ (two states at $\varepsilon$). At which temperature are the level 0 and the level $\varepsilon$ equally populated?
+- $1=2e^{-\beta\varepsilon}$
+= T=\frac\varepsilon{k_B\ln2}
+ex Two particles, two states
+Two particles, single-particle energies 0 and $\varepsilon$. $Z$ for distinguishable particles, bosons, fermions (no spin)?
+- List the states
+= Z_{cl}=(1+e^{-\beta\varepsilon})^2,\quad Z_{BE}=1+e^{-\beta\varepsilon}+e^{-2\beta\varepsilon},\quad Z_{FD}=e^{-\beta\varepsilon}
+ex Entropy of a mixed state
+A system is in state 1 with probability $\frac12$ and in states 2 and 3 with $\frac14$ each. Entropy?
+- $-\sum P\ln P=\frac12\ln2+\frac12\ln4$
+= S=\tfrac32k_B\ln2
+
+@@ mb-fd-and-be-statistics
+# Three kinds of crowd
+<b>Classical</b> particles carry name tags: swapping two gives a new state. <b>Fermions</b> (spin ½, 3/2 …) are identical and refuse to share a state. <b>Bosons</b> (spin 0, 1 …) are identical and like to share. This small difference in counting makes metals, lasers, white dwarfs and superfluids.
+Which is which? Count protons + neutrons + electrons of an atom: odd → fermion, even → boson. ³He is a fermion, ⁴He a boson.
+fig counting | Two particles in three states: 9, 6 or 3 ways.
+## Counting [1]
+say How many ways are there to place $n$ balls in $g$ boxes? It depends on whether the balls are different, and whether two may share a box. Three answers give three kinds of statistics. For small numbers just draw all cases.
+- $n$ particles, $g$ states. Classical: each particle chooses freely
+= MB:\ g^n
+- Fermions: choose which $n$ of the $g$ seats are taken
+= FD:\ \frac{g!}{n!(g-n)!}
+- Bosons: put $n$ dots and $g-1$ dividers in a row and choose the places of the dots
+= BE:\ \frac{(n+g-1)!}{n!(g-1)!}
+## The three distributions [0]
+say All three formulas differ only in the last number: $+1$ for fermions, $-1$ for bosons, 0 classical. Fermions avoid each other, never more than one per state. Bosons like company.
+- Open system: one single state exchanges energy and particles with a bath. $n$ particles in it have the weight $e^{-n(E-\mu)\beta}$. Let $x=e^{-(E-\mu)/k_BT}$.
+- Fermions, $n=0,1$
+= \bar n=\frac{x}{1+x}=\frac1{e^{(E-\mu)/k_BT}+1}
+- Bosons, $n=0,1,2,\dots$: with $\sum x^n=\frac1{1-x}$ and $\bar n=x\frac{d}{dx}\ln\sum x^n$
+= \bar n=\frac x{1-x}=\frac1{e^{(E-\mu)/k_BT}-1}
+- If $x\ll1$ both become $\bar n_{MB}=e^{-(E-\mu)/k_BT}$.
+fig stats | FD never exceeds 1, BE shoots up near $\mu$, all three agree at high energy.
+## Classical limit [7]
+say If the gas is thin and hot, hardly two particles want the same state, and the difference disappears. Compare the thermal wavelength with the distance between particles. Electrons in metals are never classical.
+- $\pm1$ does not matter when all occupations are small. For an ideal gas $e^{\mu/k_BT}=n\lambda_{th}^3$ (particles per thermal volume)
+= n\lambda_{th}^3\ll1
+- Hot, thin, heavy: classical. Air is ($10^{-7}$); electrons in a metal are not ($10^3$ to $10^4$).
+- For bosons $\mu$ must lie below the lowest level. For photons $\mu=0$, since their number is not conserved.
+# Fermions: a sea of electrons
+## The Fermi function [2,3]
+say At $T=0$ all is filled up to $E_F$, and empty above. Heat only softens the edge, over a few $k_BT$. At $E=E_F$ it is always one half, and what is missing below appears above.
+- At $E=E_F$ ($=\mu$)
+= f(E_F)=\frac1{e^0+1}=\frac12
+- Symmetric about this point: with $y=\frac\Delta{k_BT}$
+= 1-f(E_F-\Delta)=1-\frac1{e^{-y}+1}=\frac{1}{e^y+1}=f(E_F+\Delta)
+- At $T=0$ it is a step: all full below $E_F$, all empty above. Warming softens it over a few $k_BT$.
+## Density of states [6]
+say How many states are there per energy step? Count points in a ball of $k$ space. In three dimensions the number grows with $\sqrt E$, in two it is constant. Then change from $k$ to $E$.
+- States in $k$ space are evenly spaced. The number up to $k$ grows like the volume $k^d$, and $E\propto k^2$ gives $N\propto E^{d/2}$
+= g(E)=\frac{dN}{dE}\propto E^{d/2-1}:\quad E^{1/2}\ (3D),\ E^0\ (2D),\ E^{-1/2}\ (1D)
+- For light $E\propto k$: $g\propto E^{d-1}$.
+## Fermi energy [4]
+say Electrons fill the levels from below, two for each. The last one has $E_F$. It depends only on the density. In metals it is a few eV, as much as 50 000 K, so room temperature is "cold".
+- Box of volume $V$: one state per $\frac{(2\pi)^3}V$, two spins. Fill a ball of radius $k_F$
+= N=2\cdot\frac V{8\pi^3}\cdot\frac43\pi k_F^3\ \Rightarrow\ k_F=(3\pi^2n)^{1/3}
+- So
+= E_F=\frac{\hbar^2k_F^2}{2m}=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3}
+- Copper: 7 eV, as if at 80 000 K. In 2D $E_F\propto n$, in 1D $\propto n^2$.
+!! hbar**2/(2*me)*(3*pi**2*8.5e28)**(2/3)/q ~ 7.05
+## Energy and pressure at T = 0 [5]
+say Even at absolute zero electrons move, because the low places are taken. The mean energy is $\frac35E_F$. The resulting pressure holds up white dwarf stars.
+- Average with $g\propto\sqrt E$
+= \langle E\rangle=\frac{\int_0^{E_F}E^{3/2}dE}{\int_0^{E_F}E^{1/2}dE}=\frac{2/5}{2/3}E_F=\tfrac35E_F
+- $p=\frac23\frac UV$ for free particles
+= p=\tfrac23n\cdot\tfrac35E_F=\tfrac25nE_F
+- A pressure at zero temperature, from the exclusion rule alone. It holds up white dwarfs.
+# Bosons: condensation
+## Bose–Einstein condensation [8]
+say Below a certain temperature the excited states have no room for all bosons. The rest gather in the ground state and act like one. This happens when the waves of the atoms overlap.
+- The states above the ground state can hold only a limited number of bosons, reached for $\mu\to0$
+= N_{exc}\propto V\int_0^\infty\frac{\sqrt E\,dE}{e^{E/k_BT}-1}\propto VT^{3/2}
+- At $T_c$ this just equals $N$. Below, $N_{exc}=N\left(\frac T{T_c}\right)^{3/2}$, and the rest must sit in the ground state
+= \frac{N_0}N=1-\left(\frac T{T_c}\right)^{3/2}
+- $T_c$ is where $n\lambda_{th}^3=2.612$. In 2D and 1D there is none.
+## Heat capacities when cold [9]
+say Only electrons near the edge can take heat, a share of about $\frac T{T_F}$: so $C\propto T$. Vibrations of the lattice go with $T^3$. Plot $\frac CT$ against $T^2$ and you get a line that shows both.
+- Electrons: only those within $k_BT$ of $E_F$ can take up energy, a fraction $\frac T{T_F}$, each about $k_BT$
+= U\propto T^2\ \Rightarrow\ C_{el}\propto T
+- Lattice waves: like light, $U\propto T^4$
+= C_{lattice}\propto T^3
+- So $\frac CT=\gamma+AT^2$: plot against $T^2$ and read off both.
+ex Occupation
+How far above $E_F$ is the occupation 1 %, at 300 K ($k_BT=25.9$ meV)?
+- $e^{\Delta/k_BT}=99$
+= \Delta=4.6\,k_BT=0.12\text{ eV}
+!! log(99)*0.0259 ~ 0.119
+ex Filling levels
+Five electrons in a one-dimensional box with ground energy $E_1$. Total energy and Fermi level at $T=0$?
+- Two each in $n=1,2$, one in $n=3$
+= E=2E_1+2\cdot4E_1+9E_1=19E_1,\qquad E_F=9E_1
+ex Condensate
+At $T=\frac{T_c}4$, what share of bosons is in the ground state?
+- $\left(\frac14\right)^{3/2}=\frac18$
+= \frac{N_0}N=\frac78

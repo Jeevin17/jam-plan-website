@@ -1,0 +1,688 @@
+@@ magnetic-fields-biot-savart-and-amp-re
+# Moving charge makes a second kind of field
+A charge at rest has an electric field. A moving charge has in addition a <b>magnetic field</b>, which curls round its path. There are no magnetic charges, so magnetic field lines never begin or end: they are closed loops.
+Right hand: thumb along the current, the fingers curl along $\vec B$. For a loop curl the fingers along the current, and the thumb shows $\vec B$ inside. ⊙ means out of the page, ⊗ into it.
+fig bfield | Switch between wire, loop, coil and solenoid.
+## Currents and charge conservation
+say Current is charge on the move. If more flows out of a region than in, the charge inside must drop. For steady currents nothing piles up, so the divergence is zero.
+- Line, surface and volume currents
+= I=\lambda v,\qquad\vec K=\sigma\vec v,\qquad\vec J=\rho\vec v,\qquad I=\int\vec J\cdot d\vec S
+- What flows out of a volume is missing inside
+= \nabla\cdot\vec J=-\frac{\partial\rho}{\partial t}
+- Steady currents: $\nabla\cdot\vec J=0$.
+## Biot–Savart law [0]
+say Each short piece of wire makes a field that goes round it, falling like $\frac1{r^2}$. Pieces that point straight at you do nothing. Thumb along the current, fingers show the field.
+- Measured: each piece of wire contributes proportional to $I\,dl$, falling as $\frac1{r^2}$, at right angles to both the piece and the line to the point
+= \vec B=\frac{\mu_0}{4\pi}\int\frac{I\,d\vec l\times\hat r}{r^2},\qquad\frac{\mu_0}{4\pi}=10^{-7}\text{ T m/A}
+- $\hat r$ goes from the piece to the point. A wire that points straight at the point gives nothing.
+# Fields by addition
+## Straight wire [2]
+say For a finite wire only the angles to its two ends matter. Infinite: both 90°. If you stand opposite one end of a half-infinite wire, you get exactly half. Polygons are made of such pieces.
+- Distance $s$; a piece at $x=s\tan\theta$
+= dB=\frac{\mu_0I}{4\pi}\frac{dx\cos\theta}{s^2+x^2}=\frac{\mu_0I}{4\pi s}\cos\theta\,d\theta
+- Between the angles of the two ends, measured from the perpendicular
+= B=\frac{\mu_0I}{4\pi s}(\sin\theta_1+\sin\theta_2)
+- Infinite $\frac{\mu_0I}{2\pi s}$; half-infinite, opposite its end, $\frac{\mu_0I}{4\pi s}$. Regular polygon with $N$ sides and circumradius $R$: $\frac{\mu_0NI}{2\pi R}\tan\frac\pi N$.
+## Arc and loop [5,4]
+say On the axis the sideways parts cancel. In the centre $\frac{\mu_0I}{2R}$, and an arc gives its share of the circle. Straight pieces that point towards the centre give nothing: look for them first.
+- On an arc every piece is at right angles to $\hat r$ and at the distance $R$
+= B=\frac{\mu_0I}{4\pi}\frac{R\varphi}{R^2}=\frac{\mu_0I\varphi}{4\pi R}
+- Full circle $\varphi=2\pi$
+= B_{centre}=\frac{\mu_0I}{2R}
+- On the axis: distance $\sqrt{R^2+z^2}$, only the part along the axis survives, factor $\frac R{\sqrt{R^2+z^2}}$
+= B=\frac{\mu_0I}{4\pi}\frac{2\pi R}{R^2+z^2}\frac R{\sqrt{R^2+z^2}}=\frac{\mu_0IR^2}{2(R^2+z^2)^{3/2}}
+- Far away $\frac{\mu_0m}{2\pi z^3}$ with $m=I\pi R^2$.
+# Ampère's law
+## Circulation counts current [1]
+say Go once round a wire and add $B$ along the way: you get $\mu_0I$, whatever the path. Currents outside do not count. And magnetic lines never end, since there are no single poles.
+- Round a long wire on a circle: $\frac{\mu_0I}{2\pi s}\cdot2\pi s=\mu_0I$, whatever $s$. For any other path only the angle covered matters, $\int\vec B\cdot d\vec l=\frac{\mu_0I}{2\pi}\Delta\varphi$. So
+= \oint\vec B\cdot d\vec l=\mu_0I_{enc}
+- Stokes gives the local form
+= \nabla\times\vec B=\mu_0\vec J
+- Each Biot–Savart piece makes only closed circles, so
+= \nabla\cdot\vec B=0
+warn Like Gauss, Ampère is always true (for steady currents) but useful only with symmetry: long wires, long solenoids, sheets, toroids. For a finite wire or a loop use Biot–Savart.
+## Thick wire [3]
+say Inside a thick wire only the current within your circle counts, so $B$ grows from zero. Outside it falls like that of a thin wire. The maximum is at the surface, as with $E$ of a charged cylinder.
+- Outside, circle of radius $s$
+= B\cdot2\pi s=\mu_0I\ \Rightarrow\ B=\frac{\mu_0I}{2\pi s}
+- Inside with uniform current only the part $\frac{s^2}{R^2}$ is enclosed
+= B\cdot2\pi s=\mu_0I\frac{s^2}{R^2}\ \Rightarrow\ B_{in}=\frac{\mu_0Is}{2\pi R^2}
+- Inside a hollow pipe $B=0$. In an off-centre round hole in a wire the field is uniform: $\frac{\mu_0Jd}2$.
+## Solenoid and toroid [6]
+say In a long coil the fields of the turns add inside and cancel outside. $B=\mu_0nI$ does not depend on the radius. At the end of the coil it is half.
+- Long solenoid, $n$ turns per length. Rectangle with one side $l$ inside, one outside where $B=0$
+= Bl=\mu_0nlI\ \Rightarrow\ B=\mu_0nI
+- Uniform inside, and at the end exactly half of it.
+- Toroid, circle through the windings
+= B\cdot2\pi s=\mu_0NI\ \Rightarrow\ B=\frac{\mu_0NI}{2\pi s}
+## Current sheet and boundaries [7,8]
+say A surface current makes the part of $B$ along the surface jump, while the normal part stays. It is just the other way round from charge and $E$.
+- Sheet with $K$ (current per width). Rectangle through the sheet; equal and opposite fields on both sides
+= 2Bl=\mu_0Kl\ \Rightarrow\ B=\frac{\mu_0K}2
+- Crossing any surface: a flat box and $\nabla\cdot\vec B=0$ give
+= B_{1n}=B_{2n}
+- a flat loop gives a jump of the tangential part at right angles to $\vec K$
+= \vec B_2-\vec B_1=\mu_0(\vec K\times\hat n)
+- with $\hat n$ from side 1 to side 2.
+<<8
+# Vector potential and magnetic dipoles
+## Vector potential [9]
+say As $\vec B$ has no sources, it can be written as a curl. $\vec A$ points along the current and is found like a potential. It is not unique, but its circulation gives the magnetic flux.
+- A field without divergence is a curl
+= \vec B=\nabla\times\vec A
+- $\vec A$ is free up to a gradient. Choose $\nabla\cdot\vec A=0$; then
+= \nabla\times(\nabla\times\vec A)=-\nabla^2\vec A=\mu_0\vec J
+- Three Poisson equations, solved as in electrostatics
+= \vec A=\frac{\mu_0}{4\pi}\int\frac{\vec J\,d\tau'}{|\vec r-\vec r'|}
+- $\vec A$ points along the current. Handy: $\oint\vec A\cdot d\vec l=\Phi_B$; for a uniform field $\vec A=\frac12\vec B\times\vec r$.
+## Magnetic moment [10]
+say Every small loop is a little bar magnet of strength current × area. A field turns it but does not move it, if the field is uniform. For $N$ turns multiply by $N$.
+- Rectangular loop $a\times b$ in a field $\vec B$ with angle $\theta$ between normal and field. The forces $IaB$ on two sides form a couple with the arm $b\sin\theta$
+= \tau=IabB\sin\theta\ \Rightarrow\ \vec\tau=\vec m\times\vec B,\qquad\vec m=I\vec a
+- Energy from turning
+= U=\int\tau\,d\theta=-mB\cos\theta=-\vec m\cdot\vec B
+## Dipole field [11]
+say Seen from afar the loop has exactly the field of the electric dipole, with $\mu_0m$ in place of $\frac p{\varepsilon_0}$. On the axis it is twice as strong as at the side.
+- Far from the loop $\vec A=\frac{\mu_0}{4\pi}\frac{\vec m\times\hat r}{r^2}$, that is $A_\varphi=\frac{\mu_0}{4\pi}\frac{m\sin\theta}{r^2}$. Its curl
+= B_r=\frac1{r\sin\theta}\frac{\partial(\sin\theta A_\varphi)}{\partial\theta},\qquad B_\theta=-\frac1r\frac{\partial(rA_\varphi)}{\partial r}
+- gives
+= \vec B=\frac{\mu_0m}{4\pi r^3}(2\cos\theta\,\hat r+\sin\theta\,\hat\theta)
+- The same shape as the electric dipole.
+## Spinning charge [12,13]
+say A turning charged body carries current and angular momentum, and both come from the same motion. If mass and charge are spread alike, their ratio is always $\frac q{2M}$, for ring, disc and ball. So you save the integral.
+- Disc with $\sigma$ turning at $\omega$: the ring $r$ carries $dI=\sigma\omega r\,dr$
+= B=\int_0^R\frac{\mu_0\,dI}{2r}=\frac{\mu_0\sigma\omega R}2
+- Moment
+= m=\int_0^R\pi r^2\sigma\omega r\,dr=\frac{\pi\sigma\omega R^4}4
+- For any body with charge and mass spread alike: a ring element has $dm=\frac{dq\,\omega}{2\pi}\pi r^2$ and $dL=dM\,\omega r^2$
+= \frac mL=\frac{q}{2M}
+ex Bent wire
+A long wire is bent to a U: two half-infinite straight parts joined by a half circle of radius $R$. Field at the centre?
+- Half circle $\frac{\mu_0I}{4R}$, each straight part $\frac{\mu_0I}{4\pi R}$, all in the same direction
+= B=\frac{\mu_0I}{4R}\left(1+\frac2\pi\right)
+ex Non-uniform current
+$J=ks$ in a wire of radius $R$. Field inside?
+- Enclosed current $\int_0^sks'2\pi s'ds'=\frac{2\pi ks^3}3$
+= B=\frac{\mu_0ks^2}3
+ex Square loop
+A square loop of side $a$ carries $I$. Field at the centre?
+- Four sides at the distance $\frac a2$, ends at 45°
+= B=4\cdot\frac{\mu_0I}{4\pi(a/2)}\cdot\sqrt2=\frac{2\sqrt2\mu_0I}{\pi a}
+
+@@ lorentz-force-and-motion-of-charges
+# A force that only steers
+An electric field pushes every charge, a magnetic field only a <b>moving</b> one, and always sideways to its velocity. A sideways force turns the path but cannot change the speed. <b>Magnetic forces do no work.</b> If something in a magnetic field gains energy, an electric field (perhaps an induced one) did it.
+## The Lorentz force [0]
+say The magnetic force always stands at right angles to the velocity. So it can bend the path but never make a particle faster. If the energy changes, an electric field was at work.
+- Both parts together, found by experiment
+= \vec F=q(\vec E+\vec v\times\vec B)
+- Power
+= P=\vec F\cdot\vec v=q\vec E\cdot\vec v,\quad\text{since }(\vec v\times\vec B)\cdot\vec v=0
+- Right hand: fingers along $\vec v$, curl towards $\vec B$, thumb = force on a positive charge.
+fig cyclotron | Set speed, field and angle: line, circle or helix.
+## Circle [1]
+say The force acts as centripetal force. The time for a turn does not depend on the speed: fast particles run larger circles in the same time. This is what makes the cyclotron possible.
+- $\vec v\perp\vec B$: the force is centripetal
+= qvB=\frac{mv^2}r\ \Rightarrow\ r=\frac{mv_\perp}{qB}=\frac{\sqrt{2mK}}{qB}
+- Turning rate
+= \omega_c=\frac vr=\frac{qB}m,\qquad T=\frac{2\pi m}{qB}
+- The time per turn does not depend on the speed: faster particles make bigger circles in the same time.
+## Helix [2]
+say The part of the velocity along $\vec B$ is not touched, the other runs in a circle. Together they give a screw line. At 0° it is a line, at 90° a circle.
+- The part of the velocity along $\vec B$ feels no force. Per turn the particle advances
+= p=v_\parallel T=\frac{2\pi mv\cos\theta}{qB}
+- the circle has $r=\frac{mv\sin\theta}{qB}$.
+## Cyclotron energy [5]
+say The final energy depends on the radius and the field, not on the voltage. The voltage only decides how many turns are needed. For very fast particles the mass grows and the rhythm fails.
+- An alternating voltage of the frequency $\frac{\omega_c}{2\pi}$ speeds the particle up twice per turn. It leaves when $r=R$
+= K_{max}=\tfrac12m\left(\frac{qBR}m\right)^2=\frac{q^2B^2R^2}{2m}
+- The voltage decides only how many turns are needed. The scheme fails when $\gamma$ grows.
+# Crossed fields
+## Velocity selector and drift [3]
+say At one speed, electric and magnetic force cancel and the particle flies straight on. Charge and mass do not matter. Otherwise it drifts sideways, plus and minus in the same direction.
+- $\vec E\perp\vec B$. No force if both parts cancel
+= q\vec E+q\vec v\times\vec B=0\ \Rightarrow\ v=\frac EB
+- Solve for the vector: multiply by $\times\vec B$
+= \vec v_d=\frac{\vec E\times\vec B}{B^2}
+- Any other start velocity gives a circle on top of this drift. The drift is the same for all charges and masses.
+## From rest: the cycloid [4]
+say The electric field starts it, the magnetic field bends it, it comes back to rest, and all begins again. The path is that of a point on a rolling wheel. Energy gives the height at once, as only $E$ does work.
+- $\vec E$ along $y$. The sideways force is $qB\dot y$; integrate
+= mv_x=qBy
+- At the highest point the velocity is purely sideways, and only $\vec E$ has done work
+= \tfrac12mv_x^2=qEy\ \Rightarrow\ y_{max}=\frac{2mE}{qB^2}
+- There $v=\frac{2E}B$, twice the drift speed.
+## Deflection by plates [8]
+say Like a thrown ball: uniform sideways, accelerated upwards. After the plates it goes on in a straight line that seems to come from the middle of the plates.
+- Along the plates uniform motion, time $\frac Lv$. Across it constant acceleration $\frac{qE}m$
+= y=\frac12\frac{qE}m\left(\frac Lv\right)^2=\frac{qEL^2}{2mv^2}
+- The angle on leaving: $\tan\theta=\frac{qEL}{mv^2}$, as if coming from the middle of the plates.
+# Forces on currents
+## Wire in a field [6]
+say Many charges in the wire feel the force together. For a bent wire in a uniform field only the straight line from start to end counts. A closed loop feels no net force there.
+- $n$ carriers per volume, area $A$: in a piece $dl$ the force is $nA\,dl\,q\vec v\times\vec B$, and $nqAv=I$
+= \vec F=I\int d\vec l\times\vec B
+- In a uniform field only the straight line from start to end counts, $\vec F=I\vec L_{eff}\times\vec B$. On a closed loop the net force is 0, but there is a torque $\vec m\times\vec B$.
+## Two long wires [7]
+say Currents in the same direction attract, opposite ones repel: just the contrary of charges. For a third wire add forces with signs.
+- Wire 1 makes $B=\frac{\mu_0I_1}{2\pi d}$ at wire 2
+= \frac FL=I_2B=\frac{\mu_0I_1I_2}{2\pi d}
+- Currents in the same direction attract, opposite ones repel.
+## Hall effect [9]
+say The charges are pushed to one side until the voltage they build up holds the balance. Its sign shows who carries the current, electrons or holes; its size shows how many there are.
+- A strip of width $w$ and thickness $t$ with $\vec B$ normal to it. Carriers are pushed to one edge until the electric field of the piled-up charge balances
+= qE_H=qvB\ \Rightarrow\ V_H=vBw
+- The drift speed from $I=nqv\,wt$
+= V_H=\frac{IB}{nqt},\qquad R_H=\frac{E_H}{JB}=\frac1{nq}
+- The sign of $V_H$ shows whether electrons or holes carry the current; its size gives $n$.
+ex Radii
+A proton, a deuteron and an alpha particle have the same kinetic energy in the same field. Ratio of radii?
+- $r\propto\frac{\sqrt m}q$
+= 1:\sqrt2:\frac{2}{2}=1:\sqrt2:1
+ex Through a field region
+A charge enters a region $0<x<d$ with field $B$ at right angles, with momentum $p$. When does it get through, and at what angle?
+- Circle of radius $r=\frac p{qB}$; it passes if $r>d$
+= \sin\theta=\frac dr=\frac{qBd}p
+ex Work by which field?
+A particle with $m=1$, $q=1$ starts at rest at the origin; $\vec E=E\hat y$, $\vec B=B\hat z$. Speed at the height $y$?
+- Only $\vec E$ works, whatever $B$ does
+= v=\sqrt{2Ey}
+
+@@ electromagnetic-induction-and-inductance
+# Changing flux drives current
+Hold a magnet still in a coil: nothing. Move it: a current flows. What counts is not the field but the <b>change of magnetic flux</b> through the loop. It can come from a changing field, a changing area, a changing angle, or a moving loop.
+<b>Lenz's rule:</b> the induced current always works <b>against</b> the change that caused it. If it helped the change, you would get energy for nothing.
+fig induction | Pull the loop through the field. Voltage appears only while the flux changes.
+<<8
+## Faraday's law [0,1]
+say A changing magnetic field creates an electric field with closed lines. The voltage acts against the change: that is the minus sign. What counts is how fast the flux changes, not how large it is.
+- Flux and voltage (per turn)
+= \Phi=\int\vec B\cdot d\vec S,\qquad\varepsilon=-\frac{d\Phi}{dt}
+- The voltage is the work per charge round the loop, so there must be an electric field
+= \oint\vec E\cdot d\vec l=-\int\frac{\partial\vec B}{\partial t}\cdot d\vec S
+- Stokes, for any loop
+= \nabla\times\vec E=-\frac{\partial\vec B}{\partial t}
+- This field has closed lines and no potential. It exists even without a wire.
+## Motional voltage [2]
+say Move a rod through a field and its charges are pushed along it: the rod becomes a battery. Only the part of the motion across the field lines counts. For a loop entering a field look at the one edge that cuts the lines.
+- A rod of length $l$ moves with $v$ across $\vec B$. Charges inside feel $q\vec v\times\vec B$ along the rod
+= \varepsilon=\oint(\vec v\times\vec B)\cdot d\vec l\ \to\ Blv
+- Same result from flux: the area grows by $lv\,dt$. For a bent wire use the straight line between its ends.
+## Rotating rod and generator [3]
+say The outer parts of the rod are faster, on average half of the end speed: $\frac12B\omega l^2$. In the generator the flux swings like a cosine, so the voltage like a sine; it is greatest when the flux is zero.
+- Rod turning about one end: the piece at $r$ moves at $\omega r$
+= \varepsilon=\int_0^LB\omega r\,dr=\tfrac12B\omega L^2
+- Coil with $N$ turns: $\Phi=NBA\cos\omega t$
+= \varepsilon=NBA\omega\sin\omega t
+- Largest when the plane of the coil is <b>parallel</b> to $\vec B$, where the flux is zero but changes fastest.
+## Charge that flows [5]
+say Quick or slow, the same amount of charge flows. Only the total change of flux counts. That is how one measures magnetic fields.
+- $I=\frac1R\left|\frac{d\Phi}{dt}\right|$. Integrate over time
+= q=\frac{\Delta\Phi}R
+- However fast or slow the change is.
+## Electric field of a changing solenoid [4]
+say Around the changing flux there are electric whirls, even where there is no $B$ at all. Inside they grow with $r$, outside they fall like $\frac1r$. It is Ampère's law with other letters.
+- Circles round the axis. Inside, $r<R$
+= E\cdot2\pi r=\pi r^2\dot B\ \Rightarrow\ E_{in}=\frac r2\frac{dB}{dt}
+- Outside the flux is only $\pi R^2B$
+= E_{out}=\frac{R^2}{2r}\frac{dB}{dt}
+- So there is an electric field where $\vec B=0$.
+## Rod on rails [12]
+say The moving rod makes a current, and this current brakes the rod. The kinetic energy becomes heat in the resistor. The speed falls exponentially, but the total way is finite.
+- Current $I=\frac{Blv}R$, and the force on it is against the motion
+= F=BIl=\frac{B^2l^2v}R
+- Let go: $m\dot v=-\frac{B^2l^2}Rv$
+= v=v_0e^{-B^2l^2t/mR}
+- Total distance $\frac{mRv_0}{B^2l^2}$; all kinetic energy becomes heat. On a slope or falling it reaches the end speed $\frac{mgR}{B^2l^2}$.
+# Inductance: inertia of current
+## Self and mutual inductance [6]
+say $L$ is the inertia of the current: it takes a voltage to change it. $M$ says how much one coil notices of the other, and is the same in both directions. If all lines are shared, $M=\sqrt{L_1L_2}$.
+- The flux is proportional to the current that makes it
+= \Phi=LI\ \Rightarrow\ \varepsilon=-L\frac{dI}{dt},\qquad\Phi_2=M_{21}I_1
+- With the vector potential $M_{21}=\frac{\mu_0}{4\pi}\oint\oint\frac{d\vec l_1\cdot d\vec l_2}r$, symmetric in 1 and 2, so $M_{12}=M_{21}=M$.
+- The energy $\frac12L_1I_1^2+\frac12L_2I_2^2+MI_1I_2$ can never be negative, which needs $M^2\le L_1L_2$
+= M=k\sqrt{L_1L_2},\qquad0\le k\le1
+## Solenoid [7]
+say Twice as many turns make twice the field and are also passed twice as often by it: so $N^2$. Iron inside increases $L$ by $\mu_r$.
+- $N=nl$ turns, each with flux $\mu_0nIA$
+= L=\frac{N\Phi_1}I=\mu_0n^2Al
+- Two coils on the same core: $M=\mu_0n_1n_2Al$.
+## Coaxial cable [8]
+say Between the two conductors the field goes in circles. Add up the flux through a strip from $a$ to $b$. Again only the ratio of radii matters, and $L\cdot C$ per length gives $\mu\varepsilon$.
+- Between the conductors $B=\frac{\mu_0I}{2\pi r}$. Flux through a strip of length $l$
+= \Phi=\int_a^b\frac{\mu_0I}{2\pi r}l\,dr\ \Rightarrow\ \frac Ll=\frac{\mu_0}{2\pi}\ln\frac ba
+## Small loop in a big one [9]
+say $M$ is the same whichever coil carries the current. So let the current flow where the field is easy, here in the big one. The other way round the integral would be terrible.
+- Put the current in the <b>big</b> loop: its field at the centre is known and nearly uniform over the small one
+= \Phi=\frac{\mu_0I}{2R}\pi r^2\ \Rightarrow\ M=\frac{\mu_0\pi r^2}{2R}
+- The other way round would be a hard integral with the same answer. Always choose the easy direction.
+## Magnetic energy [10]
+say To build up a current you must work against the induced voltage. This work sits in the field with $\frac{B^2}{2\mu_0}$ per volume and comes back when you switch off, as a spark.
+- The source works against the coil's voltage: $P=LI\frac{dI}{dt}$
+= U=\int_0^ILI'dI'=\tfrac12LI^2
+- For the solenoid insert $L=\mu_0n^2Al$ and $I=\frac B{\mu_0n}$, then divide by the volume $Al$
+= u=\frac{B^2}{2\mu_0}
+- True for every magnetic field.
+## Coils in series [11]
+say If the coils support each other, each feels also the change of the other: $+2M$. If they work against each other: $-2M$. Measure both ways and you get $M$ as a quarter of the difference.
+- Same current. Each coil has its own flux plus that of the other, with a sign from the sense of winding
+= \varepsilon=-(L_1\pm M)\dot I-(L_2\pm M)\dot I\ \Rightarrow\ L=L_1+L_2\pm2M
+- Far apart: $M=0$ and the rules are those of resistors.
+warn A steady current in a coil has no voltage across it (if $R=0$). What the coil fights is change.
+ex Flux through a rectangle near a wire
+A rectangle (length $l$ along the wire, from $a$ to $b$ away) lies beside a long wire with $I=I_0\cos\omega t$. Voltage?
+- Flux
+= \Phi=\frac{\mu_0Il}{2\pi}\ln\frac ba
+- Voltage
+= \varepsilon=\frac{\mu_0I_0l\omega}{2\pi}\ln\frac ba\,\sin\omega t
+ex Ring on a changing solenoid
+A ring of resistance $R$ surrounds a long solenoid of cross-section $S$ whose field drops from $B$ to 0. Charge that flows?
+- Only the solenoid's area carries flux
+= q=\frac{BS}R
+ex Falling loop
+A square loop (side $l$, mass $m$, resistance $R$) falls out of a field region. Final speed while its upper side is still inside?
+- Weight = brake force
+= v=\frac{mgR}{B^2l^2}
+
+@@ dc-circuits-and-transients
+# Current, push and hindrance
+Voltage is the push, current the flow, resistance the hindrance. In a metal the electrons rush about at $10^6$ m/s in all directions; the field adds a drift of less than a millimetre per second. The light comes on at once because the <b>field</b> spreads along the wire almost at the speed of light.
+## Drift and Ohm's law [1,0]
+say Electrons drift slowly, millimetres per second, but all start at once. Ohm's law says that the drift is proportional to the field. Power: use $I^2R$ in series, $\frac{V^2}R$ in parallel.
+- In $dt$ all carriers in the length $v_ddt$ pass
+= I=nqAv_d
+- Between two collisions (mean time $\tau$) the field accelerates: $v_d=\frac{qE\tau}m$
+= J=nqv_d=\frac{nq^2\tau}mE\ \Rightarrow\ \vec J=\sigma\vec E
+- For a wire $I=JA$, $V=EL$
+= R=\frac VI=\frac{\rho L}A,\qquad\rho=\frac1\sigma
+- Power: the charge $I\,dt$ falls through $V$
+= P=VI=I^2R=\frac{V^2}R
+- If a wire is stretched to $n$ times its length, the volume stays: $R\to n^2R$.
+## Kirchhoff's rules [2]
+say What flows into a node must flow out: charge is conserved. Going once round a loop brings you back to the same potential. Choose directions freely; a negative result only means "the other way round".
+- No charge piles up at a junction
+= \sum I=0
+- The electrostatic field has no whirls
+= \sum V=0\ \text{round a loop}
+- Going through a resistor along the current: $-IR$. Through a battery from − to +: $+\varepsilon$.
+# Tools for networks
+## Thevenin and Norton [9]
+say However complicated a network of batteries and resistors is, from outside it looks like one battery with one resistor. For $R_{th}$ replace batteries by wires and look in from the two terminals.
+- A network of sources and resistors is linear, so between any two terminals
+= V=V_{open}-I\cdot R_{th}
+- It behaves like one battery $V_{th}=V_{open}$ with one resistor. Short the terminals ($V=0$)
+= R_{th}=\frac{V_{open}}{I_{short}}
+- Quick way: replace batteries by wires and current sources by gaps, then compute the resistance. Norton: a current source $I_{short}$ parallel to the same $R_{th}$.
+## Maximum power [8]
+say A small load takes much current but little voltage, a large one the reverse. In the middle, at $R=r$, the product is largest. But then half of the energy is lost inside: good for signals, bad for power stations.
+- Load $R$ on a source with inner resistance $r$
+= P=\frac{\varepsilon^2R}{(R+r)^2}
+- $\frac{dP}{dR}=0$ gives $(R+r)=2R$
+= R=r,\qquad P_{max}=\frac{\varepsilon^2}{4r}
+- Efficiency is then only 50 %.
+## Wheatstone bridge [10]
+say If both sides divide the voltage in the same ratio, no current flows through the bridge. Then you may simply leave out the middle resistor. Look for this in every drawing of resistors.
+- No current in the middle: both middle points have the same potential. So the same $I_1$ flows in $P,Q$ and $I_2$ in $R,S$
+= I_1P=I_2R,\quad I_1Q=I_2S\ \Rightarrow\ \frac PQ=\frac RS
+- A balanced bridge lets you simply drop the middle resistor. Other tricks: points of equal potential by symmetry may be joined. Cube of equal $r$: space diagonal $\frac56r$, face diagonal $\frac34r$, edge $\frac7{12}r$.
+# Switching on and off
+fig transient | Change $R$, $C$, $L$ and watch the time constant.
+<<4
+## RC charging and discharging [3,4]
+say At first the empty capacitor is like a wire, at the end like a cut. In between, an exponential with $\tau=RC$. For start and end values you need no differential equation at all.
+- Loop rule
+= V=\frac qC+R\frac{dq}{dt}
+- Separate and integrate from 0
+= \int_0^q\frac{dq}{CV-q}=\frac t{RC}\ \Rightarrow\ q=CV\left(1-e^{-t/RC}\right)
+- Current
+= I=\frac{dq}{dt}=\frac VRe^{-t/RC}
+- Without battery
+= \frac{dq}{dt}=-\frac q{RC}\ \Rightarrow\ q=q_0e^{-t/RC}
+- Of the energy $CV^2$ from the battery half always becomes heat, whatever $R$.
+## LR growth and decay [5]
+say The coil is the reverse: first like a cut, since the current cannot jump, at the end like a wire. $\tau=\frac LR$. If you cut the current suddenly, a high voltage appears.
+- Loop rule
+= V=IR+L\frac{dI}{dt}
+- Same equation
+= I=\frac VR\left(1-e^{-Rt/L}\right),\qquad\text{battery removed: }I=I_0e^{-Rt/L}
+- Time constant $\frac LR$. For several resistors use the $R_{th}$ seen by the coil or capacitor.
+## LC oscillation [6]
+say Energy goes to and fro between capacitor and coil as between spring and mass. When the charge is zero, the current is greatest. Set the two energies equal to find the largest current.
+- No resistance
+= L\ddot q+\frac qC=0\ \Rightarrow\ \omega=\frac1{\sqrt{LC}}
+- Multiply by $\dot q$ and integrate
+= \frac{q^2}{2C}+\tfrac12LI^2=\text{const}
+- Energy swings between the electric and the magnetic field.
+## LCR discharge [7]
+say Resistance is friction. With little of it the charge swings, with much it creeps. The border is $R=2\sqrt{L/C}$. A favourite question gives $R$, $L$, $C$ and asks which of the two happens.
+- With resistance it is the damped oscillator, $\beta=\frac R{2L}$, $\omega_0^2=\frac1{LC}$
+= \omega=\sqrt{\frac1{LC}-\frac{R^2}{4L^2}}
+- Oscillation stops at
+= \frac{R^2}{4L^2}=\frac1{LC}\ \Rightarrow\ R=2\sqrt{\frac LC}
+ex Times
+A 10 μF capacitor charges through 100 kΩ. When is it at 90 %, and when is the <b>energy</b> at 50 %?
+- $\tau=1$ s
+= t_{90}=\ln10=2.3\text{ s}
+- Energy half: $q=\frac{CV}{\sqrt2}$
+= t=-\ln\left(1-\tfrac1{\sqrt2}\right)=1.23\text{ s}
+!! -log(1-1/sqrt(2)) ~ 1.228
+ex Thevenin
+12 V feeds 4 Ω and 12 Ω in series. A load hangs across the 12 Ω. Load for greatest power, and that power?
+- $V_{th}=9$ V, $R_{th}=4\parallel12=3$ Ω
+= R=3\ \Omega,\qquad P=\frac{81}{12}=6.75\text{ W}
+ex Infinite ladder
+Every step has $R$ in series and $R$ across. Input resistance?
+- One more step changes nothing: $x=R+\frac{Rx}{R+x}$
+= x=\frac{1+\sqrt5}2R=1.62R
+
+@@ alternating-current-circuits
+# Voltages that swing
+With an alternating voltage a resistor just follows. A coil resists change, so its current comes a quarter period <b>late</b>. A capacitor must be filled before its voltage rises, so its current comes a quarter period <b>early</b>. Remember "CIVIL": in <b>C</b>, <b>I</b> before <b>V</b>; <b>V</b> before <b>I</b> in <b>L</b>.
+Instead of adding sines with different phases, use complex numbers: write $V=\mathrm{Re}(V_0e^{i\omega t})$. Then every differential equation becomes Ohm's law.
+## RMS values [0]
+say The heating effect goes with the square of the current, so we average the square and take the root. 230 V means the effective value; the peak is higher by $\sqrt2$. For other shapes calculate anew: a triangle has $\frac1{\sqrt3}$.
+- The heating depends on the mean of $I^2$, and $\sin^2$ averages to $\frac12$
+= I_{rms}=\sqrt{\langle I_0^2\sin^2\omega t\rangle}=\frac{I_0}{\sqrt2},\qquad V_{rms}=\frac{V_0}{\sqrt2}
+- Mains 230 V means a peak of 325 V. Other shapes: square wave $V_0$, triangle $\frac{V_0}{\sqrt3}$, half-wave rectified $\frac{V_0}2$.
+## Impedances [1]
+say With complex numbers coil and capacitor are treated like resistors. $i$ means a quarter period ahead, $\frac1i$ a quarter behind. So all the rules for direct current remain valid.
+- Put $I=I_0e^{i\omega t}$ in each law
+= V=RI,\qquad V=L\frac{dI}{dt}=i\omega L\,I,\qquad I=C\frac{dV}{dt}\Rightarrow V=\frac I{i\omega C}
+- So
+= Z_R=R,\qquad Z_L=i\omega L,\qquad Z_C=\frac1{i\omega C}
+- They combine like resistors. The factor $i$ is the 90° shift.
+fig lcr | Go through resonance. The coil's and capacitor's arrows cancel.
+## Series LCR [2]
+say The voltages of coil and capacitor are opposite and partly cancel; the resistor stands at right angles to both. Draw arrows and use Pythagoras. Never add the three voltmeter readings directly.
+- Add
+= Z=R+i\left(\omega L-\frac1{\omega C}\right)
+- Size and angle of the complex number
+= |Z|=\sqrt{R^2+\left(\omega L-\frac1{\omega C}\right)^2},\qquad\tan\phi=\frac{\omega L-1/\omega C}R
+- $I_0=\frac{V_0}{|Z|}$. Positive $\phi$: the current lags (coil wins).
+<<4
+warn The voltages of $R$, $L$ and $C$ are not in step. $V=\sqrt{V_R^2+(V_L-V_C)^2}$, never $V_R+V_L+V_C$.
+## Power [3]
+say Only the part of the current in step with the voltage delivers energy. Ideal coils and capacitors take energy and return it a quarter period later, so on average they use nothing.
+- Average of $V_0\cos\omega t\cdot I_0\cos(\omega t-\phi)$
+= P=\tfrac12V_0I_0\cos\phi=V_{rms}I_{rms}\cos\phi
+- From the triangle of $Z$: $\cos\phi=\frac R{|Z|}$, so also $P=I_{rms}^2R$. Coils and capacitors use no power on average.
+# Resonance
+## Series resonance [4]
+say At one frequency coil and capacitor cancel completely, and only $R$ limits the current. Below it the capacitor rules (current ahead), above it the coil (current behind).
+- Coil and capacitor cancel
+= \omega_0L=\frac1{\omega_0C}\ \Rightarrow\ \omega_0=\frac1{\sqrt{LC}}
+- Then $|Z|=R$ is smallest
+= I_{max}=\frac VR
+## Sharpness [5]
+say Small resistance makes a sharp peak. $Q$ says how selective the circuit is; a radio needs a large $Q$. The width $\frac RL$ does not depend on $C$.
+- Half power where $|Z|=\sqrt2R$
+= \omega L-\frac1{\omega C}=\pm R\ \Rightarrow\ \omega_2-\omega_1=\frac RL
+- So
+= Q=\frac{\omega_0}{\Delta\omega}=\frac{\omega_0L}R=\frac1R\sqrt{\frac LC}
+## Voltage magnification [6]
+say At resonance the voltage at the coil can be many times the voltage of the source. No contradiction: that of the capacitor is just as large and opposite. Caution with real circuits!
+- At resonance
+= V_L=I\omega_0L=\frac VR\omega_0L=QV=V_C
+- With $Q=100$ a source of 1 V puts 100 V across the capacitor. In opposite phase, so they cancel outside.
+## Parallel (tank) circuit [7]
+say In parallel the currents of coil and capacitor cancel, and from outside hardly any flows. So the impedance is largest at resonance: just the reverse of the series circuit.
+- Coil with resistance $R$ parallel to $C$. Admittance
+= Y=\frac1{R+i\omega L}+i\omega C=\frac{R-i\omega L}{R^2+\omega^2L^2}+i\omega C
+- Resonance where the imaginary part vanishes
+= R^2+\omega^2L^2=\frac LC\ \Rightarrow\ \omega=\sqrt{\frac1{LC}-\frac{R^2}{L^2}}
+- There
+= Z=\frac{R^2+\omega^2L^2}R=\frac L{CR}
+- Now the impedance is <b>largest</b> and the current from the source smallest.
+# Filters and transformers
+## RC filter [8]
+say A capacitor lets fast changes pass and blocks slow ones. If you take the output at the capacitor, low frequencies remain (low pass), at the resistor the high ones. At $\omega=\frac1{RC}$ it is 71 % and 45°.
+- Output across $C$: voltage divider
+= \frac{V_{out}}{V_{in}}=\frac{1/i\omega C}{R+1/i\omega C}=\frac1{1+i\omega RC}
+- Size
+= \left|\frac{V_{out}}{V_{in}}\right|=\frac1{\sqrt{1+(\omega RC)^2}}
+- At $\omega_c=\frac1{RC}$ it is $\frac1{\sqrt2}$, that is −3 dB, with 45° phase shift. Output across $R$: high pass, $\frac{\omega RC}{\sqrt{1+(\omega RC)^2}}$.
+## Transformer [9]
+say The same flux passes both coils, so each turn has the same voltage. If the voltage goes up, the current goes down, since power is conserved. A resistor on the other side appears changed by $\left(\frac{N_p}{N_s}\right)^2$.
+- Both coils share the same flux per turn
+= V_p=-N_p\frac{d\Phi}{dt},\quad V_s=-N_s\frac{d\Phi}{dt}\ \Rightarrow\ \frac{V_s}{V_p}=\frac{N_s}{N_p}
+- No losses: $V_pI_p=V_sI_s$
+= \frac{I_p}{I_s}=\frac{N_s}{N_p}
+- A load $R$ on the output looks like $R\left(\frac{N_p}{N_s}\right)^2$ from the input.
+ex Coil measured with DC and AC
+A coil draws 4 A from 12 V DC and 2.4 A from 12 V AC at 50 Hz. Find $L$.
+- $R=3$ Ω, $|Z|=5$ Ω, so $X_L=4$ Ω
+= L=\frac4{2\pi\cdot50}=12.7\text{ mH}
+!! 4/(100*pi) ~ 0.0127
+ex Power factor
+How large a capacitor in series makes the power factor of that coil 1?
+- $X_C=4$ Ω
+= C=\frac1{100\pi\cdot4}=796\ \mu\text{F}
+!! 1/(400*pi) ~ 796e-6
+ex Sum of voltages
+In a series circuit $V_R=80$ V, $V_L=100$ V, $V_C=40$ V. Source voltage and power factor?
+- At right angles
+= V=\sqrt{80^2+60^2}=100\text{ V},\qquad\cos\phi=0.8
+
+@@ displacement-current-and-maxwell-s-equations
+# The missing term
+Charge a capacitor. In the wires a current flows and makes a magnetic field round them. Between the plates no charge flows. Should the magnetic field stop there? Ampère's law gives two different answers for the same loop, depending on whether its surface cuts the wire or passes between the plates. Something is missing. Maxwell found it: a <b>changing electric field</b> makes a magnetic field, just as a current does.
+fig displacement | Between the plates the changing field takes over from the current.
+## Charge conservation [5]
+say Charge can never vanish at one place and appear at another; it must flow there. The equation says exactly this, for every small box. Any theory of currents must obey it.
+- The current out of a volume is the loss of charge inside
+= \oint\vec J\cdot d\vec S=-\frac d{dt}\int\rho\,d\tau\ \Rightarrow\ \nabla\cdot\vec J+\frac{\partial\rho}{\partial t}=0
+## Repairing Ampère's law [3,4]
+say At a charging capacitor the old law gives two answers, depending on whether the surface cuts the wire or passes the gap. Maxwell repaired it: a changing $\vec E$ also creates $\vec B$. Without this term there would be no light.
+- The divergence of a curl is zero, so $\nabla\times\vec B=\mu_0\vec J$ demands $\nabla\cdot\vec J=0$. That is wrong whenever charge piles up.
+- Use Gauss in the continuity equation
+= \nabla\cdot\vec J=-\frac{\partial\rho}{\partial t}=-\nabla\cdot\left(\varepsilon_0\frac{\partial\vec E}{\partial t}\right)
+- So the sum $\vec J+\varepsilon_0\frac{\partial\vec E}{\partial t}$ always has zero divergence. Put it in place of $\vec J$
+= \nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}
+- The new part is the displacement current
+= \vec J_d=\varepsilon_0\frac{\partial\vec E}{\partial t},\qquad I_d=\varepsilon_0\frac{d\Phi_E}{dt}
+- Between the plates $\Phi_E=\frac Q{\varepsilon_0}$, so $I_d=\frac{dQ}{dt}$: exactly the current in the wire.
+## Field inside a charging capacitor [8]
+say Between the plates no charge flows, but the growing field does the same job as the current. So $B$ is the same as that of a thick wire: growing inside, falling outside.
+- Round plates of radius $R$, circle of radius $r<R$ encloses the part $\frac{r^2}{R^2}$ of $I_d$
+= B\cdot2\pi r=\mu_0I\frac{r^2}{R^2}\ \Rightarrow\ B=\frac{\mu_0Ir}{2\pi R^2}
+- Outside, $r>R$: $\frac{\mu_0I}{2\pi r}$, as if the wire went on.
+# All of electromagnetism in four lines
+<<4
+## The four equations and where they come from [0,1,2]
+say Four laws, each in one picture: charges are sources of $\vec E$; $\vec B$ has no sources; changing $\vec B$ makes whirls of $\vec E$; currents and changing $\vec E$ make whirls of $\vec B$. Everything else in this unit follows from them.
+- Coulomb's law and superposition: charges are the sources of $\vec E$
+= \nabla\cdot\vec E=\frac\rho{\varepsilon_0}
+- No magnetic charge has ever been found: lines of $\vec B$ are closed
+= \nabla\cdot\vec B=0
+- Faraday: changing $\vec B$ makes a whirl of $\vec E$
+= \nabla\times\vec E=-\frac{\partial\vec B}{\partial t}
+- Ampère with Maxwell's term: currents and changing $\vec E$ make whirls of $\vec B$.
+- Together with $\vec F=q(\vec E+\vec v\times\vec B)$ this is the whole theory.
+- If magnetic charge existed: $\nabla\cdot\vec B=\mu_0\rho_m$ and a magnetic current in Faraday's law.
+## Potentials [7]
+say $\vec B$ is always a curl; $\vec E$ is a gradient only if nothing changes with time. The extra term is the induced field. You may change the potentials in a certain way without changing the fields.
+- $\nabla\cdot\vec B=0$ allows
+= \vec B=\nabla\times\vec A
+- Faraday becomes $\nabla\times\left(\vec E+\frac{\partial\vec A}{\partial t}\right)=0$, so the bracket is a gradient
+= \vec E=-\nabla V-\frac{\partial\vec A}{\partial t}
+- The fields do not change under $\vec A\to\vec A+\nabla\chi$, $V\to V-\frac{\partial\chi}{\partial t}$ (gauge freedom).
+# In matter
+## Free sources only [6]
+say In matter we separate what we control (free charges and currents) from the answer of the material. $\vec D$ and $\vec H$ belong to the first. Look which one the symmetry gives you, then find the other with $\varepsilon$ or $\mu$.
+- Matter adds bound currents: $\nabla\times\vec M$ from its magnetic moments and $\frac{\partial\vec P}{\partial t}$ from moving bound charge. Insert
+= \nabla\times\vec B=\mu_0\left(\vec J_f+\nabla\times\vec M+\frac{\partial\vec P}{\partial t}+\varepsilon_0\frac{\partial\vec E}{\partial t}\right)
+- Collect with $\vec H=\frac{\vec B}{\mu_0}-\vec M$ and $\vec D=\varepsilon_0\vec E+\vec P$
+= \nabla\times\vec H=\vec J_f+\frac{\partial\vec D}{\partial t},\qquad\nabla\cdot\vec D=\rho_f
+- Linear: $\vec B=\mu\vec H$ with $\mu=\mu_0(1+\chi_m)$.
+- Boundaries: $E_t$ and $B_n$ are continuous; $D_n$ jumps by $\sigma_f$, $H_t$ by $K_f$.
+## Field lines bend at a boundary
+say Of the two parts of a field one passes the boundary unchanged, the other changes by the ratio of the constants. In iron the lines of $\vec B$ run almost along the surface, and so iron guides and shields fields.
+- Between two insulators without free charge, a flat loop and a flat box across the surface give
+= E_{1t}=E_{2t},\qquad \varepsilon_1E_{1n}=\varepsilon_2E_{2n}
+- With the angle $\theta$ from the normal, $\tan\theta=\frac{E_t}{E_n}$. Divide the two conditions
+= \frac{\tan\theta_1}{\tan\theta_2}=\frac{\varepsilon_1}{\varepsilon_2}
+- For magnetic fields without surface current $B_n$ and $H_t=\frac{B_t}\mu$ are continuous
+= \frac{\tan\theta_1}{\tan\theta_2}=\frac{\mu_1}{\mu_2}
+- The lines lean <b>away</b> from the normal in the medium with the larger $\varepsilon$ or $\mu$. There $E$ is smaller and $D$ is larger.
+## Conductor or insulator? [9]
+say Whether something is a conductor depends on the frequency. Compare the real current with the displacement current. Sea water conducts for radio, but is an insulator for light.
+- For $E=E_0e^{-i\omega t}$ the two current densities have the sizes
+= J_c=\sigma E,\qquad J_d=\omega\varepsilon E\ \Rightarrow\ \frac{J_c}{J_d}=\frac\sigma{\omega\varepsilon}
+- Much larger than 1: good conductor. The same material can be a conductor at low and an insulator at high frequency (sea water).
+## Charge inside a conductor disappears [10]
+say Put charge into a metal and it flees to the surface in about $10^{-19}$ s. In a good insulator it takes days. The time depends only on the material, not on the shape.
+- $\vec J=\sigma\vec E$ in the continuity equation
+= \frac{\partial\rho}{\partial t}=-\sigma\nabla\cdot\vec E=-\frac\sigma\varepsilon\rho
+- So
+= \rho=\rho_0e^{-t/\tau},\qquad\tau=\frac\varepsilon\sigma
+- Copper $10^{-19}$ s in this simple model, glass hours or days. The charge moves to the surface.
+ex Displacement current
+Plates of 100 cm² , 5 mm apart in air, have the voltage $V=100\sin(10^6t)$ V. Largest displacement current?
+- $I_d=C\frac{dV}{dt}$, $C=17.7$ pF
+= I_d=17.7\times10^{-12}\cdot10^8=1.8\text{ mA}
+!! eps0*0.01/0.005*1e8 ~ 1.77e-3
+ex Is it a possible field?
+Can $\vec B=B_0(x\hat i+y\hat j)$ exist? What of $B_0(x\hat i-y\hat j)$?
+- Divergence $2B_0\ne0$: impossible. Second: divergence 0, curl 0: possible in empty space.
+
+@@ electromagnetic-waves-and-poynting-s-theorem
+# Fields that carry themselves
+A changing $\vec E$ makes $\vec B$, a changing $\vec B$ makes $\vec E$. Far from all charges the two can keep each other alive and run through empty space. Maxwell calculated their speed from two numbers measured with coils and capacitors and found the speed of light. So light <b>is</b> an electromagnetic wave.
+fig emwave | $\vec E$ and $\vec B$ in step, at right angles. Turn on damping for a conductor.
+## The wave equation [0]
+say Changing $\vec E$ makes $\vec B$, changing $\vec B$ makes $\vec E$: together they run on through empty space. The speed comes from two constants measured with coils and capacitors, and it is that of light.
+- Empty space. Take the curl of Faraday's law
+= \nabla\times(\nabla\times\vec E)=-\frac\partial{\partial t}(\nabla\times\vec B)
+- Left: $\nabla(\nabla\cdot\vec E)-\nabla^2\vec E=-\nabla^2\vec E$. Right: insert $\nabla\times\vec B=\mu_0\varepsilon_0\dot{\vec E}$
+= \nabla^2\vec E=\mu_0\varepsilon_0\frac{\partial^2\vec E}{\partial t^2}
+- Compare with the wave equation
+= c=\frac1{\sqrt{\mu_0\varepsilon_0}}=3\times10^8\text{ m/s}
+!! 1/sqrt(mu0*eps0) ~ 2.998e8
+## Plane waves [1]
+say $\vec E$, $\vec B$ and the direction of travel are at right angles to each other, like thumb, index and middle finger. Both fields are in step. $B_0=\frac{E_0}c$: the number is small, but not the energy.
+- $\vec E=\vec E_0\cos(\vec k\cdot\vec r-\omega t)$, or $e^{i(\vec k\cdot\vec r-\omega t)}$. Then $\nabla\to i\vec k$ and $\frac\partial{\partial t}\to-i\omega$
+= \nabla\cdot\vec E=0\Rightarrow\vec k\cdot\vec E=0,\qquad\nabla\cdot\vec B=0\Rightarrow\vec k\cdot\vec B=0
+- Both fields are transverse. Faraday: $\vec k\times\vec E=\omega\vec B$
+= \vec B=\frac{\vec k\times\vec E}\omega=\frac1c\hat k\times\vec E,\qquad B_0=\frac{E_0}c
+- $\vec E$, $\vec B$ and $\hat k$ are at right angles like $x,y,z$, and $\vec E$, $\vec B$ are in step.
+## In a medium [2]
+say In matter the wave is slower since the charges join in. For transparent matter $\mu_r\approx1$, so $n=\sqrt{\varepsilon_r}$. Use $\varepsilon_r$ at the frequency of the light, not the static value.
+- Replace $\varepsilon_0\to\varepsilon$, $\mu_0\to\mu$
+= v=\frac1{\sqrt{\mu\varepsilon}}=\frac c{\sqrt{\mu_r\varepsilon_r}}\ \Rightarrow\ n=\sqrt{\mu_r\varepsilon_r}
+- The frequency stays, the wavelength becomes $\frac\lambda n$.
+# Energy and momentum
+## Energy density [3]
+say Electric and magnetic field carry equal shares at each moment. So it is enough to calculate one and double it. On average over time another factor $\frac12$ appears.
+- Electric plus magnetic. With $B=\frac Ec$ and $\frac1{\mu_0c^2}=\varepsilon_0$ the two are equal
+= u=\tfrac12\varepsilon_0E^2+\frac{B^2}{2\mu_0}=\varepsilon_0E^2
+## Poynting's theorem [5,4]
+say An account of energy: what is lost inside has flowed out or done work on charges. $\vec S$ says how much flows through each square metre. In a wire the energy comes in from the side, through the field, and not along the wire.
+- Work of the fields on charges, per volume and time, is $\vec J\cdot\vec E$. Replace $\vec J$ by Ampère–Maxwell
+= \vec J\cdot\vec E=\frac1{\mu_0}\vec E\cdot(\nabla\times\vec B)-\varepsilon_0\vec E\cdot\frac{\partial\vec E}{\partial t}
+- Product rule with Faraday's law
+= \vec E\cdot(\nabla\times\vec B)=-\vec B\cdot\frac{\partial\vec B}{\partial t}-\nabla\cdot(\vec E\times\vec B)
+- Collect
+= \vec J\cdot\vec E=-\frac{\partial u}{\partial t}-\nabla\cdot\vec S,\qquad\vec S=\frac1{\mu_0}\vec E\times\vec B
+- Integrate over a volume
+= -\frac d{dt}\int u\,dV=\oint\vec S\cdot d\vec A+\int\vec J\cdot\vec E\,dV
+- The energy lost by the field either flows out or does work on charges. $\vec S$ is the energy current. In a wire $\vec S$ points inward from the side and delivers exactly $I^2R$.
+## Intensity [6]
+say Intensity is the average of the flow. It goes with the square of the amplitude. With numbers: sunlight, 1000 W/m², means about 870 V/m.
+- For a plane wave $S=\frac{E^2}{\mu_0c}=c\varepsilon_0E^2$. Average of $\cos^2$
+= I=\langle S\rangle=\tfrac12c\varepsilon_0E_0^2=\frac{E_0^2}{2\mu_0c}
+- With complex fields: $\langle\vec S\rangle=\frac1{2\mu_0}\mathrm{Re}(\vec E\times\vec B^*)$.
+## Momentum and pressure [7]
+say Light pushes. If it is absorbed, it delivers its momentum once, if reflected, twice. The force is tiny, but it shapes the tails of comets.
+- Light of energy $U$ has momentum $\frac Uc$. Energy per volume $u=\frac Sc$, so
+= \vec g=\frac{\vec S}{c^2}
+- A surface that absorbs takes the momentum $gc$ per area and second
+= P_{abs}=\frac Ic
+- A mirror returns it: twice as much, $\frac{2I}c$. In general $(1+R)\frac Ic$, and at the angle $\theta$ times $\cos^2\theta$.
+## Impedance of free space [8]
+say The ratio of $E$ and $H$ is fixed, 377 Ω. It works like the resistance of space. At a border, different impedances cause reflection, as with ropes and sound.
+- $H=\frac B{\mu_0}=\frac E{\mu_0c}$
+= Z_0=\frac EH=\mu_0c=\sqrt{\frac{\mu_0}{\varepsilon_0}}\approx377\ \Omega
+!! sqrt(mu0/eps0) ~ 376.7
+# Waves in a conductor
+## Skin depth [9]
+say In a metal the wave drives currents, and these use up its energy. It gets only about a skin depth deep. High frequency means a thin skin: for copper 9 mm at 50 Hz, but 2 µm at 1 GHz.
+- $\vec J=\sigma\vec E$ adds a term
+= \nabla^2\vec E=\mu\sigma\frac{\partial\vec E}{\partial t}+\mu\varepsilon\frac{\partial^2\vec E}{\partial t^2}\ \Rightarrow\ k^2=\mu\varepsilon\omega^2+i\mu\sigma\omega
+- Good conductor, $\sigma\gg\omega\varepsilon$: keep the second term, and $\sqrt i=\frac{1+i}{\sqrt2}$
+= k=(1+i)\sqrt{\frac{\mu\sigma\omega}2}
+- The imaginary part damps the wave as $e^{-z/\delta}$
+= \delta=\sqrt{\frac2{\mu\sigma\omega}}
+- The intensity falls as $e^{-2z/\delta}$, the wavelength inside is $2\pi\delta$, and $\vec B$ lags $\vec E$ by 45°.
+- Poor conductor: $\delta\approx\frac2\sigma\sqrt{\frac\varepsilon\mu}$, independent of the frequency.
+ex Find B
+$\vec E=E_0\hat x\cos(kz+\omega t)$. Magnetic field?
+- Runs to $-z$, so $\hat k=-\hat z$ and $-\hat z\times\hat x=-\hat y$
+= \vec B=-\frac{E_0}c\hat y\cos(kz+\omega t)
+ex Sunlight
+Sunlight has 1.36 kW/m². Peak electric field, and force on a 1 m² mirror?
+- Field
+= E_0=\sqrt{2\mu_0cI}=1010\text{ V/m}
+- Force
+= F=\frac{2I}c=9\ \mu\text{N}
+!! sqrt(2*mu0*c*1360) ~ 1012
+!! 2*1360/c ~ 9.07e-6
+ex Copper
+$\sigma=6\times10^7$ S/m. Skin depth at 50 Hz and at 1 GHz?
+- Insert
+= \delta=9.2\text{ mm},\qquad\text{and smaller by }\sqrt{2\times10^7}:\ 2\ \mu\text{m}
+!! sqrt(2/(mu0*6e7*100*pi)) ~ 9.19e-3
+!! 9.19e-3/sqrt(2e7) ~ 2.05e-6
+
+@@ reflection-and-transmission-at-normal-incidence
+# Light at a border
+Where the refractive index changes, part of the light turns back. How much follows from only one demand: the tangential fields on both sides must fit together at every moment. Nothing about atoms is needed.
+fig fresnel | Change $n_1$ and $n_2$. The reflected field flips when the second medium is denser.
+## Boundary conditions [0]
+say At the border between two insulators the fields along the surface cannot jump. These two conditions are all we need. They hold at every moment, so the frequency stays the same on both sides.
+- Narrow loops across the surface have no area, so no flux and no displacement current can pass
+= \oint\vec E\cdot d\vec l=0\Rightarrow E_{1t}=E_{2t},\qquad\oint\vec H\cdot d\vec l=0\Rightarrow H_{1t}=H_{2t}
+- Flat boxes without free charge
+= D_{1n}=D_{2n},\qquad B_{1n}=B_{2n}
+- At normal incidence both fields are tangential, so the first two are enough.
+## Amplitudes [1]
+say Two equations, two unknowns. Going into the denser medium, the reflected wave is turned over, which is the lost half wave of thin films. The transmitted wave is never turned over.
+- Left: incoming $E_I$ and reflected $E_R$. Right: transmitted $E_T$. The reflected wave runs back, so its magnetic field has the other sign
+= E_I+E_R=E_T,\qquad H_I-H_R=H_T
+- For non-magnetic media $H=\frac{nE}{\mu_0c}$
+= n_1(E_I-E_R)=n_2E_T
+- Solve both equations
+= \frac{E_R}{E_I}=\frac{n_1-n_2}{n_1+n_2},\qquad\frac{E_T}{E_I}=\frac{2n_1}{n_1+n_2}
+- For $n_2>n_1$ the reflected field is negative: the phase jump $\pi$ used for thin films. The transmitted wave never flips.
+- With magnetic media use impedances $Z=\sqrt{\mu/\varepsilon}$: $\frac{E_R}{E_I}=\frac{Z_2-Z_1}{Z_2+Z_1}$.
+## Reflected intensity [2]
+say Only the difference of the indices matters, squared. Glass in air reflects 4 % at each surface. The direction, in or out, makes no difference.
+- Same medium on the way back, so just the square
+= R=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2
+- Symmetric: the same from both sides. Glass in air 4 %, water 2 %.
+## Transmitted intensity [3,4]
+say The transmitted intensity is not just the square of the amplitude: the wave has a different speed and carries its energy differently. With the factor $\frac{n_2}{n_1}$ the balance is right. A good test for your result: $R+T=1$.
+- Intensity is $\frac12v\varepsilon E^2\propto nE^2$, so the index of the second medium enters
+= T=\frac{n_2}{n_1}\left(\frac{E_T}{E_I}\right)^2=\frac{4n_1n_2}{(n_1+n_2)^2}
+- Sum
+= R+T=\frac{(n_1-n_2)^2+4n_1n_2}{(n_1+n_2)^2}=1
+warn $T$ is not simply $\left(\frac{E_T}{E_I}\right)^2$. From glass to air $\frac{E_T}{E_I}=1.2>1$, but $T=0.96$.
+## Perfect conductor [5]
+say Metal lets no field in. So the wave is reflected completely and forms a standing wave with the incoming one. At the wall $E$ has a node, but $B$ an antinode.
+- Inside the metal $\vec E=0$, so at the surface
+= E_I+E_R=0\ \Rightarrow\ E_R=-E_I
+- Incoming and reflected wave add up to a standing wave
+= E=E_0\cos(kz-\omega t)-E_0\cos(kz+\omega t)=2E_0\sin kz\sin\omega t
+- $\vec E$ has a node at the wall, $\vec B$ is doubled there. The jump of $\vec B$ is carried by a surface current, and $R=1$.
+ex Window
+Light falls on a glass plate ($n=1.5$). What part gets through both faces if interference is ignored?
+- One face passes 0.96. Adding all inner reflections
+= T=\frac{1-R}{1+R}=\frac{0.96}{1.04}=0.92
+!! 0.96/1.04 ~ 0.923
+ex Which index?
+A surface in air reflects 25 % of light at normal incidence. Index?
+- $\frac{n-1}{n+1}=0.5$
+= n=3
+ex Coat
+Show that a layer $n_c=\sqrt{n_1n_2}$ of thickness $\frac\lambda{4n_c}$ does not reflect.
+- Both faces have the same amplitude, because $\frac{n_c}{n_1}=\frac{n_2}{n_c}$, and the extra path $\frac\lambda2$ makes them opposite: they cancel.

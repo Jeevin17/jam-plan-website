@@ -1,0 +1,435 @@
+@@ crystal-structure-and-bravais-lattices
+# Order that repeats
+In a <b>crystal</b> the same small arrangement repeats in all directions, over millions of atoms. In glass it does not (amorphous). To describe a crystal you need two things only.
+key <b>Lattice</b> (an empty pattern of points, all with the same surroundings) + <b>basis</b> (the atoms you hang on each point) = <b>crystal structure</b>.
+Diamond shows the difference: its lattice is FCC, its basis two atoms. The two atoms of the basis do not have the same surroundings, so "diamond lattice" is not a Bravais lattice.
+## Lattice points and cells [0]
+say A crystal is a pattern that repeats, like wallpaper. The lattice says where it repeats, the basis what is repeated. The primitive cell is the smallest piece with which you can fill everything.
+- Every lattice point is reached by whole steps
+= \vec R=n_1\vec a+n_2\vec b+n_3\vec c
+- The box spanned by the three vectors fills space when repeated. Its volume
+= V=\vec a\cdot(\vec b\times\vec c)
+- A <b>primitive</b> cell holds exactly one lattice point. There are many shapes, all with the same volume. The Wigner–Seitz cell (all space nearer to this point than to any other) is one of them.
+- 5 Bravais lattices exist in 2D, 14 in 3D, in 7 systems. Rotation symmetries of order 1, 2, 3, 4, 6 are possible; 5 is not, since pentagons leave gaps.
+<<7
+# Counting
+fig cells | Corner atoms count ⅛, face atoms ½, the body atom 1.
+## Shared atoms [6]
+say An atom at a corner belongs to eight cells, so only an eighth counts. On an edge a quarter, on a face a half. It is only fair sharing; add up and you have the atoms per cell.
+- A corner belongs to 8 cells, an edge to 4, a face to 2
+= \text{corner }\tfrac18,\quad\text{edge }\tfrac14,\quad\text{face }\tfrac12,\quad\text{body }1
+## Atoms per cell and primitive volume [1,8]
+say SC has 1, BCC 2, FCC 4 atoms per cube. So the cube is not the smallest cell for the last two. Its volume divided by the number of lattice points is.
+- SC $8\cdot\frac18$. BCC one more in the middle. FCC $1+6\cdot\frac12$. Diamond: FCC with a basis of two. HCP block: $12\cdot\frac16+2\cdot\frac12+3$
+= \text{SC }1,\quad\text{BCC }2,\quad\text{FCC }4,\quad\text{diamond }8,\quad\text{HCP }6
+- The cube of a BCC lattice holds 2 lattice points, of FCC 4
+= V_{prim}=\frac{a^3}2\ (\text{BCC}),\qquad\frac{a^3}4\ (\text{FCC})
+## Nearest neighbours [2]
+say Count the atoms at the smallest distance. FCC and HCP have 12, more is not possible for equal balls. In exams the second-nearest ones are also asked: draw the cube.
+- SC: along $\pm x,\pm y,\pm z$: 6. BCC: centre to the 8 corners. FCC: face diagonals, 4 in each of three planes: 12. HCP: 6 in the plane, 3 above, 3 below. Diamond: 4 corners of a tetrahedron
+= \text{SC }6,\quad\text{BCC }8,\quad\text{FCC }12,\quad\text{HCP }12,\quad\text{diamond }4
+<<11
+# How full is it?
+## Radius of touching balls [3]
+say Where do the balls touch? In SC along the edge, in BCC along the space diagonal, in FCC along the face diagonal. This line gives the relation between $r$ and $a$; everything else follows.
+- Find the line on which the balls touch.
+- SC: edge, $a=2r$. BCC: body diagonal, $\sqrt3a=4r$. FCC: face diagonal, $\sqrt2a=4r$. Diamond: a quarter of the body diagonal is one bond, $\frac{\sqrt3}4a=2r$
+= r=\frac a2,\quad\frac{\sqrt3a}4,\quad\frac a{2\sqrt2},\quad\frac{\sqrt3a}8
+## Packing fraction [4]
+say What share of space is filled? Number of balls times their volume, divided by the cube. FCC is the densest with 74 %, diamond very loose with 34 %.
+- Volume of the balls over volume of the cell
+= f=\frac{n\cdot\frac43\pi r^3}{a^3}
+- Insert $n$ and $r$
+= \text{SC }\frac\pi6=0.52,\quad\text{BCC }\frac{\sqrt3\pi}8=0.68,\quad\text{FCC }\frac{\sqrt2\pi}6=0.74,\quad\text{diamond }\frac{\sqrt3\pi}{16}=0.34
+- 0.74 is the best possible for equal balls.
+!! sqrt(2)*pi/6 ~ 0.7405
+!! sqrt(3)*pi/16 ~ 0.340
+## Hexagonal close packing [7]
+say Put layers of balls into the hollows of the layer below. The third layer above the first gives HCP, shifted once more gives FCC. The ideal height follows from a tetrahedron of four balls.
+- A ball of the middle layer lies over the centre of a triangle of side $a$, at the distance $\frac a{\sqrt3}$ from its corners, and touches these balls: distance $a$
+= a^2=\left(\frac c2\right)^2+\frac{a^2}3\ \Rightarrow\ \frac ca=\sqrt{\frac83}=1.633
+- Layers: HCP is ABAB…, FCC is ABCABC… along the body diagonal. Same packing 0.74.
+## Density [5]
+say Mass of the atoms in a cell divided by its volume. From density you get $a$, and from X-rays too: comparing the two gave Avogadro's number. For NaCl count four pairs per cell.
+- $n$ atoms of mass $\frac M{N_A}$ in $a^3$
+= \rho=\frac{nM}{N_Aa^3}
+ex Lattice constant
+Copper is FCC, $M=63.5$ g/mol, $\rho=8.96$ g/cm³. Lattice constant and atomic radius?
+- $a^3=\frac{4\cdot63.5}{8.96\cdot6.02\times10^{23}}$ cm³
+= a=3.61\text{ Å},\qquad r=\frac a{2\sqrt2}=1.28\text{ Å}
+!! (4*63.5/(8.96*6.022e23))**(1/3)*1e8 ~ 3.61
+ex Iron changes
+Iron goes from BCC to FCC at 910 °C with the same atomic radius. Change of volume?
+- Volume per atom is $\propto\frac1f$
+= \frac{V_{FCC}}{V_{BCC}}=\frac{0.680}{0.7405}=0.919
+- It shrinks by 8 % (in reality about 1 %, since the radius changes too).
+!! 0.6802/0.7405 ~ 0.9186
+ex Which lattice?
+Atoms sit at the corners of a cube and at the middle of <b>one pair</b> of opposite faces. Which Bravais lattice?
+- 2 points per cell. A square lattice turned by 45° with side $\frac a{\sqrt2}$ describes it
+- So it is simple tetragonal, not cubic.
+
+@@ miller-indices
+# Naming planes
+Through any crystal you can lay countless families of parallel planes. X-rays are reflected by them, crystals split along them. Three small whole numbers $(hkl)$ name a family.
+fig miller | Set $h,k,l$ and watch the plane.
+## The recipe [0]
+say Take where the plane cuts the axes, turn the numbers over, make them whole. Parallel to an axis means cutting at infinity, so index 0. The turning over avoids infinities and makes the next formulas simple.
+- Read the intercepts on the axes: $pa,qb,rc$. Take reciprocals. Clear the fractions
+= \frac1p:\frac1q:\frac1r\ \to\ (hkl)
+- Why reciprocals? A plane parallel to an axis cuts it at infinity; $\frac1\infty=0$ is harmless. And the equation of the plane becomes simply $h\frac xa+k\frac yb+l\frac zc=1$.
+- Example: intercepts $2a,3b,c$: $\frac12:\frac13:1=3:2:6$, plane $(326)$.
+- If the plane passes through the origin, move the origin first. A negative number gets a bar, $(1\bar10)$.
+## Brackets [4]
+say Different brackets for one plane, all planes of the same kind, one direction, all directions of a kind. In a cube $[hkl]$ is at right angles to $(hkl)$. Not so in other lattices!
+- Meaning
+= (hkl)\text{ plane},\quad\{hkl\}\text{ family},\quad[uvw]\text{ direction},\quad\langle uvw\rangle\text{ family}
+- In a cube $\{100\}$ has 6 faces, $\{110\}$ 12, $\{111\}$ 8. A direction is read as a vector and needs no reciprocals. In <b>cubic</b> crystals only, $[hkl]$ is perpendicular to $(hkl)$.
+# Spacing and angles
+## Spacing [2,1]
+say High indices mean planes close together with few atoms. For the cube simply $a$ divided by the root of the sum of squares. For a rectangular lattice treat each axis separately.
+- The plane nearest to the origin cuts the axes at $\frac ah,\frac bk,\frac cl$. A perpendicular of length $d$ makes with the axes
+= \cos\alpha=\frac{dh}a,\quad\cos\beta=\frac{dk}b,\quad\cos\gamma=\frac{dl}c
+- For axes at right angles the squares add to 1
+= \frac1{d^2}=\frac{h^2}{a^2}+\frac{k^2}{b^2}+\frac{l^2}{c^2}
+- Cubic
+= d_{hkl}=\frac a{\sqrt{h^2+k^2+l^2}}
+- Planes with small indices are far apart and densely filled. Hexagonal: $\frac1{d^2}=\frac43\frac{h^2+hk+k^2}{a^2}+\frac{l^2}{c^2}$.
+## Angle between planes [3]
+say The angle between two planes is that of their normals, and in the cube the normals are the indices. So it is an ordinary dot product. If it is zero, the planes are at right angles.
+- The angle between planes is the angle between their normals. In a cube these are $[h_1k_1l_1]$ and $[h_2k_2l_2]$: dot product
+= \cos\theta=\frac{h_1h_2+k_1k_2+l_1l_2}{\sqrt{h_1^2+k_1^2+l_1^2}\sqrt{h_2^2+k_2^2+l_2^2}}
+# How densely is a plane filled?
+Count the atoms (with their centres in the plane) in one repeating piece and divide by its area. The (100) piece is a square $a^2$, (110) a rectangle $a\cdot\sqrt2a$, (111) a triangle of side $\sqrt2a$ and area $\frac{\sqrt3}2a^2$. FCC (111): $3\cdot\frac16+3\cdot\frac12=2$ atoms.
+<<7
+Splitting a crystal breaks bonds. In diamond and zinc blende every atom has four bonds. Seen along [001], two point up and two down, so a cut along (001) breaks <b>two</b> bonds per surface atom. Along (111) it can be done with only one per atom, which is why silicon likes to split there.
+warn BCC (110) contains the body atom, BCC (100) does not. For planes always draw the piece.
+ex Intercepts
+A plane cuts the axes of a cubic crystal at $a$, $\frac a2$ and $2a$. Indices and spacing?
+- $1:2:\frac12=2:4:1$
+= (241),\qquad d=\frac a{\sqrt{21}}
+ex Angle
+Angle between (110) and (111) in a cubic crystal?
+- $\frac2{\sqrt6}$
+= \theta=35.3°
+!! degrees(acos(2/sqrt(6))) ~ 35.26
+ex Densest plane
+Atoms per cm² on the (111) face of copper, $a=3.61$ Å?
+- $\frac4{\sqrt3a^2}$
+= 1.77\times10^{15}
+!! 4/(sqrt(3)*(3.61e-8)**2) ~ 1.772e15
+
+@@ x-ray-diffraction-and-bragg-s-law
+# Looking at atoms with X-rays
+Atoms in a crystal are about 2 Å apart, and X-rays have the same wavelength. So a crystal acts on X-rays as a grating acts on light. From the directions of the bright spots you get the distances, from their brightness the arrangement of the atoms.
+fig bragg | Strong reflection only where $2d\sin\theta$ is a whole number of wavelengths.
+## Bragg's law [0,2]
+say Planes of atoms act like weak mirrors. Rays from neighbouring planes only help each other if the extra way is a whole wave. $\theta$ is measured from the plane, not from the normal; the detector stands at $2\theta$.
+- Each plane reflects a little, like a weak mirror. The ray reflected by the next plane travels $d\sin\theta$ more going in and the same going out. All add up if
+= 2d\sin\theta=n\lambda
+- $\sin\theta\le1$ limits the wavelength
+= \lambda\le\lambda_{max}=2d
+- and the orders, $n_{max}=\left\lfloor\frac{2d}\lambda\right\rfloor$.
+warn $\theta$ is measured from the <b>plane</b>, not from the normal. The beam is deflected by $2\theta$, and that is what the detector shows.
+## Cubic crystals [1]
+say Each peak belongs to one set of planes. The squares of the sines are in the ratio of whole numbers. From these numbers you recognise the lattice, and then get $a$.
+- Insert $d=\frac a{\sqrt{h^2+k^2+l^2}}$. The $n$th order of $(hkl)$ is written as first order of $(nh\,nk\,nl)$
+= \sin^2\theta=\frac{\lambda^2}{4a^2}(h^2+k^2+l^2)
+- So the measured $\sin^2\theta$ stand in the ratio of whole numbers. These numbers tell the lattice.
+# Which reflections are missing
+## Structure factor [3]
+say Several atoms per cell send waves that can help or cancel each other. So some peaks are missing, though Bragg's law would allow them. Put in the positions of the atoms and add the arrows.
+- Add the waves from all atoms of a cell. An atom at $(x_j,y_j,z_j)$ (in units of the edges) has the phase $2\pi(hx_j+ky_j+lz_j)$ and scatters with strength $f_j$
+= F_{hkl}=\sum_jf_je^{2\pi i(hx_j+ky_j+lz_j)},\qquad I\propto|F|^2
+## The four cubic structures [4,5,6,7]
+say SC shows all, BCC only even sums, FCC only all odd or all even, diamond even fewer. Memorise the beginnings: 1, 2, 3 / 2, 4, 6 / 3, 4, 8. First compare $\sin^2\theta$ of the first two peaks: 3 : 4 means FCC, 3 : 8 diamond. SC and BCC both begin with 1 : 2; only the seventh line decides, since SC has no 7.
+- SC: one atom, $F=f$, nothing missing. (7 is not a sum of three squares)
+= h^2+k^2+l^2=1,2,3,4,5,6,8,\dots
+- BCC, second atom at $\frac12\frac12\frac12$: $F=f\left[1+(-1)^{h+k+l}\right]$, so $h+k+l$ even
+= 2,4,6,8,10,\dots
+- FCC, atoms at the corner and three faces
+= F=f\left[1+(-1)^{h+k}+(-1)^{k+l}+(-1)^{h+l}\right]
+- This is $4f$ if $h,k,l$ are all even or all odd, else 0
+= 3,4,8,11,12,\dots
+- Diamond, FCC with a second atom at $\frac14\frac14\frac14$: extra factor $1+i^{h+k+l}$, zero for $h+k+l=2,6,10\dots$
+= 3,8,11,16,\dots
+tip First two lines: ratio of $\sin^2\theta$ is $\frac12$ for SC and BCC, $\frac34$ for FCC, $\frac38$ for diamond. SC and BCC differ at the seventh line (8 against 14).
+NaCl: $4(f_{Na}\pm f_{Cl})$, strong for all even, weak for all odd. In KCl both ions have 18 electrons, the odd lines vanish and it looks simple cubic.
+# The reciprocal lattice
+## Definition and use [8]
+say A second lattice in the space of wave vectors, each point stands for a set of planes. Diffraction occurs when the change of $\vec k$ is one of these points. It is Bragg's law in another language.
+- Define for each direction a vector at right angles to the other two
+= \vec a^*=2\pi\frac{\vec b\times\vec c}{\vec a\cdot(\vec b\times\vec c)},\ \dots\ \Rightarrow\ \vec a\cdot\vec a^*=2\pi,\ \vec b\cdot\vec a^*=0
+- $\vec G=h\vec a^*+k\vec b^*+l\vec c^*$ stands at right angles to $(hkl)$, since $\vec G\cdot\left(\frac{\vec a}h-\frac{\vec b}k\right)=0$. Spacing: $d=\frac{\vec a}h\cdot\frac{\vec G}{|\vec G|}$
+= d=\frac{2\pi}{|\vec G|}
+- Waves from all lattice points agree if $(\vec k'-\vec k)\cdot\vec R=2\pi\cdot$ whole number for each $\vec R$, that is
+= \vec k'-\vec k=\vec G
+- With $|\vec k|=|\vec k'|=\frac{2\pi}\lambda$: $2k\sin\theta=\frac{2\pi}d$, Bragg again. Volume of its cell: $\frac{(2\pi)^3}V$.
+## Pairs [9]
+say What is wide in real space is narrow in the reciprocal one. BCC and FCC exchange their roles. The reciprocal of the reciprocal lattice is the original.
+- Work out the three vectors for FCC, $\vec a=\frac a2(0,1,1)$ and so on: the result $\vec a^*=\frac{2\pi}a(-1,1,1)$ is a BCC lattice
+= \text{SC}\leftrightarrow\text{SC},\qquad\text{BCC}\leftrightarrow\text{FCC}
+- The Wigner–Seitz cell of the reciprocal lattice is the first Brillouin zone; in one dimension from $-\frac\pi a$ to $\frac\pi a$.
+ex Identify
+Peaks at $2\theta=38.2°,44.4°,64.6°,77.6°$ with $\lambda=1.54$ Å. Lattice and $a$?
+- $\sin^2\theta=0.107,0.143,0.286,0.393$: ratio $3:4:8:11$, FCC
+= a=\frac{\lambda\sqrt3}{2\sin19.1°}=4.08\text{ Å}
+!! 1.54*sqrt(3)/(2*sin(radians(19.1))) ~ 4.076
+ex How many orders?
+Planes 2.8 Å apart, $\lambda=1.5$ Å. Orders?
+- $\frac{5.6}{1.5}=3.7$
+= n=1,2,3
+ex Which first?
+First reflection of a BCC crystal with $a=2.87$ Å for $\lambda=1.54$ Å?
+- (110), $d=2.03$ Å
+= \sin\theta=0.379,\qquad\theta=22.3°
+!! degrees(asin(1.54*sqrt(2)/(2*2.87))) ~ 22.3
+
+@@ semiconductors-intrinsic-and-extrinsic
+# Bands
+When atoms join, each of their levels spreads into a <b>band</b> of very many levels. A full band carries no current: for each electron going right one goes left. An empty one has nobody to carry it. So everything depends on the gap between the highest full band (valence) and the next one (conduction).
+* <b>Metal:</b> a half-filled band, or two that overlap.
+* <b>Insulator:</b> gap above about 3 eV.
+* <b>Semiconductor:</b> small gap; heat or light can lift electrons over it.
+fig bands | Donor levels just below the conduction band, acceptor levels just above the valence band.
+A lifted electron leaves a <b>hole</b>, which moves like a positive charge. In pure (<b>intrinsic</b>) material $n=p=n_i$. Atoms of group V (P, As) bring one electron too many: <b>n-type</b>. Group III (B, Al) one too few: <b>p-type</b>. The crystal stays electrically neutral.
+## Gaps and light [12,10]
+say Between the full and the empty band there is a gap. Light can lift an electron only if its energy is larger than the gap. So silicon is dark for visible light but clear for long infrared waves.
+- Measured at 300 K
+= \text{Si }1.12\text{ eV},\qquad\text{Ge }0.67\text{ eV},\qquad\text{GaAs }1.42\text{ eV}
+- A photon is absorbed if $\frac{hc}\lambda\ge E_g$
+= \lambda_{max}=\frac{1240}{E_g(\text{eV})}\text{ nm}
+- Si 1107 nm: opaque for visible light. GaAs has a <b>direct</b> gap (the band edges at the same $k$) and emits light; Si and Ge are <b>indirect</b>: a photon has too little momentum, a lattice vibration must help.
+## Effective mass [9]
+say In the crystal an electron reacts as though it had a different mass. A strongly curved band means light and mobile. At the top of a band it is negative, and so we speak of holes with positive mass.
+- In a crystal an electron moves with the group velocity $v=\frac1\hbar\frac{dE}{dk}$, and a force changes $k$: $\hbar\dot k=F$
+= a=\frac{dv}{dt}=\frac1\hbar\frac{d^2E}{dk^2}\dot k=\frac1{\hbar^2}\frac{d^2E}{dk^2}F
+- So it behaves like a particle of the mass
+= m^*=\frac{\hbar^2}{d^2E/dk^2}
+- Strong curvature: light. At the top of a band it is negative; there we speak of holes.
+# How many carriers
+## Densities [0,1]
+say Number of places times the chance that they are occupied. The further the Fermi level is from the band, the fewer carriers. It lies closer to the band that has more carriers.
+- Density of states above the band edge, $\frac1{2\pi^2}\left(\frac{2m^*}{\hbar^2}\right)^{3/2}\sqrt{E-E_c}$, times the tail of the Fermi function $e^{-(E-E_F)/k_BT}$. With $\int_0^\infty\sqrt x\,e^{-x}dx=\frac{\sqrt\pi}2$
+= n=N_ce^{-(E_c-E_F)/k_BT},\qquad N_c=2\left(\frac{2\pi m_e^*k_BT}{h^2}\right)^{3/2}
+- Holes are missing electrons, $1-f$
+= p=N_ve^{-(E_F-E_v)/k_BT}
+- $N_c\approx2.5\times10^{25}$ m⁻³ for $m^*=m_e$ at 300 K.
+!! 2*(2*pi*me*kB*300/h**2)**1.5 ~ 2.5e25
+## Mass action law [2,3]
+say The product of electrons and holes depends only on temperature, not on doping. More of one means fewer of the other. In the exponent there is half the gap, because each lifted electron makes a pair.
+- Multiply: $E_F$ cancels
+= np=N_cN_ve^{-E_g/k_BT}=n_i^2
+- True with any doping. More electrons means fewer holes. Root
+= n_i=\sqrt{N_cN_v}\,e^{-E_g/2k_BT}\propto T^{3/2}e^{-E_g/2k_BT}
+- Si at 300 K: about $1.5\times10^{16}$ m⁻³. The factor 2 below $E_g$: one excitation makes two carriers.
+## Doped material [4,5]
+say One foreign atom in a million is enough: it gives one electron, far more than the pure material has. The number of holes falls accordingly. The crystal as a whole stays neutral.
+- Neutral: negative = positive charges
+= n+N_A=p+N_D
+- n-type with $N_D\gg n_i$
+= n\approx N_D,\qquad p\approx\frac{n_i^2}{N_D}
+- In general $n=\frac{N_D-N_A}2+\sqrt{\left(\frac{N_D-N_A}2\right)^2+n_i^2}$. With both kinds, the difference counts.
+# Current
+## Conductivity and mobility [6]
+say Both sorts carry current, though in opposite directions, and so they add. Mobility tells how easily they move; electrons are faster. In doped material one term is usually enough.
+- Time $\tau$ between collisions
+= v_d=\frac{e\tau}{m^*}E=\mu E
+- Electrons and holes drift in opposite directions, but their currents add
+= \sigma=e(n\mu_e+p\mu_h)
+## Least conductivity [7]
+say A little p-doping can even lower the conductivity, because fast electrons are replaced by slow holes. The minimum lies where $n\mu_e=p\mu_h$. So it is not exactly in the pure material.
+- With $p=\frac{n_i^2}n$ set $\frac{d\sigma}{dn}=0$
+= \mu_e-\frac{n_i^2}{n^2}\mu_h=0\ \Rightarrow\ n=n_i\sqrt{\frac{\mu_h}{\mu_e}}
+- Then
+= \sigma_{min}=2en_i\sqrt{\mu_e\mu_h}
+- Electrons are faster, so the worst conductor is slightly p-type, not the pure crystal.
+## Hall effect [8]
+say The Hall voltage tells sign and number of carriers. Together with the conductivity you also know the mobility. For semiconductors with both sorts the two effects work against each other.
+- Balance of forces on the carriers gives $R_H=\frac1{nq}$ (Unit 4)
+= R_H=-\frac1{ne}\ (n),\qquad R_H=\frac1{pe}\ (p)
+- Together with $\sigma=ne\mu$
+= \mu=|R_H|\sigma
+- Two kinds of carriers: $R_H=\frac{p\mu_h^2-n\mu_e^2}{e(p\mu_h+n\mu_e)^2}$; intrinsic material is negative.
+## Diffusion [11]
+say Carriers spread from where there are many to where there are few. The same collisions that brake them also limit spreading. So $D$ and $\mu$ have the fixed ratio of 26 mV at room temperature.
+- In equilibrium drift and diffusion cancel: $en\mu E=eD\frac{dn}{dx}$ (sizes). Boltzmann: $n\propto e^{eV/k_BT}$ gives $\frac{dn}{dx}=\frac{e}{k_BT}nE$ (sizes)
+= \frac D\mu=\frac{k_BT}e
+ex Doping silicon
+Si with $10^{22}$ m⁻³ phosphorus, $n_i=1.5\times10^{16}$ m⁻³, $\mu_e=0.135$ m²/Vs. Holes and conductivity?
+- Mass action
+= p=2.25\times10^{10}\text{ m}^{-3},\qquad\sigma=ne\mu_e=216\ \Omega^{-1}\text{m}^{-1}
+!! 1e22*q*0.135 ~ 216
+!! (1.5e16)**2/1e22 ~ 2.25e10
+ex Temperature
+By what factor does $e^{-E_g/2k_BT}$ grow for Si from 300 K to 310 K?
+- $\frac{1.12}{2\cdot8.62\times10^{-5}}\left(\frac1{300}-\frac1{310}\right)=0.70$
+= e^{0.70}=2.0
+!! exp(1.12*q/(2*kB)*(1/300-1/310)) ~ 2.01
+ex Band shape
+$E(k)=-2A\cos ka$. Effective mass at the bottom and at the top?
+- $\frac{d^2E}{dk^2}=2Aa^2\cos ka$
+= m^*=\frac{\hbar^2}{2Aa^2}\ (k=0),\qquad-\frac{\hbar^2}{2Aa^2}\ \left(k=\tfrac\pi a\right)
+
+@@ resistivity-against-temperature-and-the-fermi-level
+# Heating: worse metals, better semiconductors
+In a <b>metal</b> the number of electrons is fixed. Heat makes the ions shake, electrons collide more often, resistance <b>rises</b>. In a <b>semiconductor</b> heat makes new carriers, and exponentially so. That beats all collisions: resistance <b>falls</b>.
+## Metals [0,6]
+say In a metal the number of electrons is fixed, but vibrating atoms get in the way. Hotter means more resistance. At very low temperature only impurities remain.
+- From $\sigma=\frac{ne^2\tau}m$
+= \rho=\frac m{ne^2\tau}
+- Above some 100 K the squared vibration of the ions is $\propto T$, so $\frac1\tau\propto T$ and $\rho$ is a straight line
+= \rho=\rho_0[1+\alpha(T-T_0)],\qquad\alpha\approx\frac1{273}\text{ K}^{-1}
+- Hits on impurities and on vibrations are independent, their rates add, $\frac1\tau=\frac1{\tau_i}+\frac1{\tau_{ph}}$
+= \rho=\rho_{impurity}+\rho_{phonon}(T)
+- As $T\to0$ only the impurity part is left (residual resistance).
+## Heat and current in a metal [8]
+say The same electrons carry both charge and heat. So good conductors of current are good conductors of heat. The ratio is the same for all metals and grows with $T$.
+- Heat conduction, kinetic theory: $K=\frac13C_vv_F^2\tau$ with the electronic heat capacity $C_v=\frac{\pi^2}2nk_B\frac{T}{T_F}$ and $\frac12mv_F^2=k_BT_F$
+= K=\frac{\pi^2nk_B^2T\tau}{3m}
+- Divide by $\sigma T$: $n,\tau,m$ cancel
+= \frac K{\sigma T}=\frac{\pi^2k_B^2}{3e^2}=2.44\times10^{-8}\text{ W}\Omega\text K^{-2}
+- Good conductors of current are good conductors of heat.
+!! pi**2*kB**2/(3*q**2) ~ 2.44e-8
+## Intrinsic semiconductor [1,2]
+say Here heat creates carriers, and their number grows exponentially. This outweighs everything else, so the resistance falls. The slope in the plot of $\ln\rho$ against $\frac1T$ gives half the gap.
+- $\sigma=en_i(\mu_e+\mu_h)$. $n_i\propto T^{3/2}e^{-E_g/2k_BT}$ and $\mu\propto T^{-3/2}$: the powers cancel
+= \rho=\rho_0e^{E_g/2k_BT}
+- Logarithm: a straight line against $\frac1T$
+= \ln\rho=\ln\rho_0+\frac{E_g}{2k_B}\cdot\frac1T\ \Rightarrow\ \text{slope}=\frac{E_g}{2k_B}
+- The standard way to measure a gap. Mind the 2, and $\ln$ against $\log_{10}$ (factor 2.303).
+## Doped semiconductor, three regions
+say Three regions: cold, the donors hold on to their electrons; in the middle all are free and the number is constant; hot, the material's own carriers take over. Devices work in the middle region.
+- <b>Cold:</b> donors not yet ionised, $n$ grows with $e^{-E_d/2k_BT}$ (freeze-out). <b>Middle:</b> all donors ionised, $n=N_D$; $\rho$ even rises a little because the mobility falls. <b>Hot:</b> $n_i$ overtakes $N_D$, intrinsic behaviour.
+# Where the Fermi level lies
+fig fermilevel | Heating moves the Fermi level back to the middle of the gap.
+At the Fermi level the chance of finding an electron would be exactly ½, even if no state is there. Near the conduction band: many electrons. Near the valence band: many holes.
+## Pure material [3]
+say In pure material the Fermi level lies almost in the middle of the gap. If holes are heavier, their band has more places, and the level moves up a little. At $T=0$ it is exactly the middle.
+- $n=p$
+= N_ce^{-(E_c-E_F)/k_BT}=N_ve^{-(E_F-E_v)/k_BT}
+- Logarithm, with $\frac{N_v}{N_c}=\left(\frac{m_h^*}{m_e^*}\right)^{3/2}$
+= E_i=\frac{E_c+E_v}2+\tfrac34k_BT\ln\frac{m_h^*}{m_e^*}
+- The middle of the gap, exactly so at $T=0$ or for equal masses.
+## Doped [4,5]
+say Donors push the level towards the upper band, acceptors towards the lower one. Every factor of 10 in doping moves it by 60 meV. With more heat it goes back to the middle.
+- Write the densities relative to $E_i$: $n=n_ie^{(E_F-E_i)/k_BT}$. n-type $n=N_D$
+= E_F-E_i=k_BT\ln\frac{N_D}{n_i}
+- p-type $p=N_A$
+= E_i-E_F=k_BT\ln\frac{N_A}{n_i}
+- Ten times more doping: 60 meV closer to the band at 300 K. At $T\to0$ an n-type crystal has $E_F$ halfway between donor level and conduction band.
+## Thermal voltage [7]
+say Energy of heat expressed as a voltage. It is the scale for everything in diodes and transistors. Memorise 26 mV at 300 K.
+- The natural unit of voltage in all devices
+= \frac{k_BT}e=\frac{1.38\times10^{-23}\cdot300}{1.6\times10^{-19}}\approx26\text{ mV}
+!! kB*300/q ~ 0.02585
+ex Gap from two readings
+The resistance of a pure semiconductor falls from 1000 Ω at 300 K to 250 Ω at 330 K. Gap?
+- $\ln4=\frac{E_g}{2k_B}\left(\frac1{300}-\frac1{330}\right)$
+= E_g=0.79\text{ eV}
+!! log(4)*2*kB/q/(1/300-1/330) ~ 0.788
+ex Fermi level
+Si with $N_D=10^{22}$ m⁻³, $n_i=1.5\times10^{16}$ m⁻³ at 300 K. Position of $E_F$?
+- $\ln(6.7\times10^5)=13.4$
+= E_F-E_i=0.35\text{ eV}
+!! kB*300/q*log(1e22/1.5e16) ~ 0.347
+ex Residual resistance
+A wire has 10 Ω at 300 K and 1 Ω at 4 K. Resistance at 150 K, if the phonon part is $\propto T$?
+- Phonon part at 300 K: 9 Ω
+= R=1+4.5=5.5\ \Omega
+
+@@ p-n-junction-diode
+# A one-way street for current
+Bring p-type and n-type material together. Electrons near the border fall into holes near the border. What is left are fixed ions, negative on the p side, positive on the n side: a strip without free carriers, the <b>depletion region</b>. Its electric field stops further diffusion.
+* <b>Equilibrium:</b> diffusion of majority carriers = drift of minority carriers. $E_F$ is flat, no net current.
+* <b>Forward</b> (plus on p): barrier lower, strip narrower, current grows exponentially.
+* <b>Reverse:</b> barrier higher, strip wider, only a tiny constant $I_0$ from minority carriers.
+fig junction | Ions, charge density, field (a triangle) and potential.
+## Built-in voltage [0]
+say Electrons wander to the p side, holes to the n side, until the charges left behind stop them. So a voltage arises without a battery. You cannot measure it from outside, since the contacts cancel it.
+- Far from the border the Fermi level lies $k_BT\ln\frac{N_D}{n_i}$ above $E_i$ on the n side and $k_BT\ln\frac{N_A}{n_i}$ below it on the p side. To make $E_F$ flat, the bands must bend by the sum
+= V_{bi}=\frac{k_BT}e\ln\frac{N_AN_D}{n_i^2}
+- You cannot measure it with a voltmeter: contacts cancel it.
+## Charge, field, width [3,4,2]
+say Near the border there are no free carriers, only fixed charges. Both sides must have the same total, so the weakly doped side has the wider zone. Reverse voltage makes the zone wider.
+- The strip as a whole is neutral
+= N_Ax_p=N_Dx_n
+- It reaches farther into the <b>lightly</b> doped side.
+- Gauss's law on constant charge density: the field rises in a straight line to its largest value at the border
+= E_{max}=\frac{eN_Dx_n}\varepsilon
+- The voltage across the strip is the area of the triangle; $V$ is the applied forward voltage
+= V_{bi}-V=\tfrac12E_{max}W\ \Rightarrow\ E_{max}=\frac{2(V_{bi}-V)}W
+- With $x_n=\frac{N_A}{N_A+N_D}W$ put into the second line
+= W=\sqrt{\frac{2\varepsilon(V_{bi}-V)}e\left(\frac1{N_A}+\frac1{N_D}\right)}
+## A gradual junction
+say In real diodes the doping often changes gradually. The field is then a parabola. The exponent, $\frac13$ instead of $\frac12$, is used to recognise the kind of junction.
+- If the doping changes slowly, the charge density is a straight line instead of two steps, $\rho=ax$ for $|x|<\frac W2$. Integrate Gauss's law from the left edge, where $E=0$
+= E(x)=\frac1\varepsilon\int_{-W/2}^xax'\,dx'=-\frac a{2\varepsilon}\left(\frac{W^2}4-x^2\right)
+- A parabola, not a triangle, and strongest in the middle. The area under it is the voltage
+= V=\frac a{2\varepsilon}\left(\frac{W^3}4-\frac{W^3}{12}\right)=\frac{aW^3}{12\varepsilon}
+- So the width grows more slowly than for a sharp junction, where $W\propto V^{1/2}$
+= W\propto V^{1/3},\qquad C=\frac{\varepsilon A}W\propto V^{-1/3}
+## Capacitance [5]
+say Two charged layers with an insulating zone between them: that is a capacitor. Its thickness can be changed by voltage. This is how radios are tuned today.
+- Changing the voltage moves charge at the two edges, a distance $W$ apart: a plate capacitor
+= C_j=\frac{\varepsilon A}W\propto(V_{bi}-V)^{-1/2}
+- A varactor tunes radios this way. $\frac1{C^2}$ against $V$ is a straight line that yields $V_{bi}$.
+# The diode curve
+fig diodeiv | Slide the temperature.
+## Diode equation [1,8]
+say Forward voltage lowers the hill, and the current grows exponentially: ten times for every 60 mV. In reverse only a tiny constant current is left. For ratios you can neglect the 1.
+- Carriers able to climb the barrier: $e^{-e(V_{bi}-V)/k_BT}$. At $V=0$ this diffusion equals the drift $I_0$. Net current
+= I=I_0\left(e^{eV/\eta k_BT}-1\right)
+- $\eta=1$ for the ideal diode, up to 2 if carriers recombine in the strip. The curve is so steep that it looks like a switch at
+= \text{Si}\approx0.7\text{ V},\qquad\text{Ge}\approx0.3\text{ V}
+## Resistance for small signals [6]
+say For small signals the curve is a straight line at the working point. Its resistance depends only on the current: 26 Ω at 1 mA. It is not the same as $\frac VI$.
+- Differentiate, $I\gg I_0$
+= \frac{dI}{dV}=\frac{eI}{\eta k_BT}\ \Rightarrow\ r_d=\frac{\eta k_BT}{eI}\approx\frac{26\text{ mV}}I
+- Not the same as $\frac VI$.
+## Leakage and heat [7]
+say More heat makes more pairs, so the reverse current doubles every 10 degrees. The forward voltage falls by 2 mV per degree. So diodes serve as thermometers.
+- $I_0$ is carried by minority carriers, $\propto n_i^2\propto e^{-E_g/k_BT}$. As a rule of thumb
+= I_0\text{ doubles for about every }10°\text C
+- The forward voltage at constant current drops by about 2 mV per degree.
+# Rectifiers
+<b>Solving any diode circuit:</b> (1) take the diode out and find the voltage across its place; (2) if it is above the knee, replace the diode by a battery of 0.7 V (ideal: a wire), else by a gap; (3) solve. For two diodes assume states and check the signs.
+## Mean, ripple, efficiency [9]
+say Direct voltage is the average, heating is the effective value: do not mix them up. Full wave doubles the average and leaves less ripple. Efficiency compares useful power with total power.
+- Half wave: one hump per period
+= V_{dc}=\frac1{2\pi}\int_0^\pi V_m\sin\theta\,d\theta=\frac{V_m}\pi,\qquad V_{rms}=\frac{V_m}2
+- Full wave: two humps
+= V_{dc}=\frac{2V_m}\pi,\qquad V_{rms}=\frac{V_m}{\sqrt2}
+- Ripple = alternating part over DC
+= r=\sqrt{\frac{V_{rms}^2}{V_{dc}^2}-1}=1.21,\ 0.48
+- Efficiency = DC power over total power
+= \eta=\frac{V_{dc}^2}{V_{rms}^2}=\frac4{\pi^2}=40.5\,\%,\qquad\frac8{\pi^2}=81.1\,\%
+!! sqrt(pi**2/4-1) ~ 1.211
+!! sqrt(pi**2/8-1) ~ 0.483
+## Peak inverse voltage [10]
+say When the diode blocks, how much voltage must it bear? With the centre tap it is both halves of the coil together. The bridge halves this value, but needs four diodes.
+- Largest reverse voltage a diode must stand. Half wave: the whole input. Centre tap: output $V_m$ plus the other half $V_m$. Bridge: each diode only $V_m$
+= \text{half }V_m,\quad\text{centre tap }2V_m,\quad\text{bridge }V_m
+## Smoothing capacitor [11]
+say The capacitor fills up at the peak and feeds the load in between. Large $R$ and $C$ mean that it hardly sinks. Full wave refills twice as often, so half the ripple.
+- Between two peaks (time $\frac1f$) the capacitor feeds the load: $\Delta V=\frac{I_{dc}}{fC}=\frac{V_{dc}}{fRC}$. A sawtooth of height $\Delta V$ has the rms value $\frac{\Delta V}{2\sqrt3}$
+= r=\frac1{2\sqrt3fRC}\ (\text{half}),\qquad r=\frac1{4\sqrt3fRC}\ (\text{full})
+- Full wave is refilled twice as often. $f$ is the frequency of the mains.
+## Clippers and clampers
+say A clipper cuts off the top. A clamper keeps the shape and shifts the whole curve: the capacitor charges once and then acts like a battery. First ask when the diode conducts, and draw the output only then.
+- <b>Clipper:</b> diode with resistor cuts off all above (or below) a level, $V_{bias}\pm0.7$ V. <b>Clamper:</b> capacitor and diode shift the whole wave up or down without changing its shape; the capacitor charges to the peak and keeps it, since $RC\gg T$.
+ex Current ratio
+At which forward voltage does an ideal diode ($\eta=1$, 300 K) carry 1000 times its reverse current?
+- $e^{V/V_T}=1001$
+= V=6.91\cdot25.9\text{ mV}=0.179\text{ V}
+!! log(1001)*kB*300/q ~ 0.1786
+ex Width
+$N_A=10^{24}$, $N_D=10^{22}$ m⁻³ in Si ($\varepsilon_r=11.7$, $n_i=1.5\times10^{16}$). $V_{bi}$ and $W$?
+- $V_{bi}=0.0259\ln\frac{10^{46}}{2.25\times10^{32}}=0.81$ V
+= W=\sqrt{\frac{2\cdot11.7\varepsilon_0\cdot0.81}{e\cdot9.9\times10^{21}}}=0.33\ \mu\text{m}
+!! kB*300/q*log(1e46/2.25e32) ~ 0.813
+!! sqrt(2*11.7*eps0*0.813/q*(1e-24+1e-22)) ~ 0.326e-6
+ex Two diodes in parallel
+10 V feed a 1 kΩ resistor, behind it a Si and a Ge diode in parallel, both forward. Current through each?
+- Ge holds the voltage at 0.3 V, Si stays off
+= I_{Ge}=9.7\text{ mA},\qquad I_{Si}=0

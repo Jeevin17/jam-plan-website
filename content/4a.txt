@@ -1,0 +1,568 @@
+@@ coulomb-s-law-and-gauss-s-law
+# Charge and field
+Charge comes in two kinds; like kinds repel, unlike attract. It comes in whole steps of $e=1.6\times10^{-19}$ C, is never created or destroyed in total, and does not change with speed.
+How does one charge know about another across empty space? It does not need to. Each charge fills the space around it with an <b>electric field</b>, and another charge feels the field at the place where it is. The field is the force per unit charge on a tiny positive test charge, $\vec E=\vec F/q_0$. This is more than a trick: fields carry energy and momentum of their own.
+## Coulomb's law [0]
+say The force falls with the square of the distance and points along the line joining the charges. The form with vectors looks heavy, but it takes care of the direction by itself: put in positions, get components.
+- Measured: proportional to both charges, inverse square in the distance, along the connecting line
+= \vec F=\frac1{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}\hat r,\qquad k=\frac1{4\pi\varepsilon_0}=9\times10^9\text{ N m}^2/\text{C}^2
+- With position vectors no unit vector is needed
+= \vec F_{12}=kq_1q_2\frac{\vec r_1-\vec r_2}{|\vec r_1-\vec r_2|^3}
+- The exponent is exactly 2: only then is the field inside a charged shell zero, and that has been tested to better than one part in $10^{15}$.
+- In a dielectric the force is weaker by $\varepsilon_r$.
+## Superposition: field of any distribution [1]
+say Charges do not disturb each other: each makes its own field, and the arrows add. Cut a body into points and integrate. Always look for symmetry first and throw away the parts that cancel.
+- Forces add as vectors, so fields do too. Replace $q$ by $\rho\,d\tau'$ and add
+= \vec E(\vec r)=\frac1{4\pi\varepsilon_0}\int\frac{\rho(\vec r')(\vec r-\vec r')}{|\vec r-\vec r'|^3}d\tau'
+- Use $\lambda\,dl$ for a wire, $\sigma\,dA$ for a surface. <b>Look for symmetry first</b> to see which components cancel.
+fig efield | Drag the charges and change their signs. Lines start on plus and end on minus.
+# Fields by direct addition
+## Finite and infinite line [11]
+say Close to the middle of a long rod the field looks like that of an infinite line, far away like that of a point. The finite formula contains both. Test your answer with these two limits.
+- Point at distance $r$ from the wire. A piece $\lambda\,dx$ at $x=r\tan\theta$ gives across the wire
+= dE_\perp=\frac{k\lambda\,dx}{r^2+x^2}\cos\theta=\frac{k\lambda}r\cos\theta\,d\theta
+- Integrate between the angles at which the ends are seen
+= E_\perp=\frac{k\lambda}r(\sin\theta_1+\sin\theta_2)
+- On the bisector of a wire of length $L$: $\sin\theta=\frac{L/2}{\sqrt{r^2+L^2/4}}$ on both sides, $\lambda=\frac QL$
+= E=\frac1{4\pi\varepsilon_0}\frac Q{r\sqrt{r^2+L^2/4}}
+- Infinite wire: both sines are 1, $E=\frac{2k\lambda}r$. At the end of a half-infinite wire: $\frac{\sqrt2k\lambda}r$, at 45°.
+## Arc, seen from its centre
+say All parts of an arc are equally far away, so only their direction matters. A quarter gives $\frac{\sqrt2\,k\lambda}R$. For questions with bent wires, cut them into arcs and straight pieces.
+- Every piece $\lambda R\,d\theta$ has the same distance $R$. Measure $\theta$ from the middle line of an arc that opens by $2\alpha$. Sideways parts cancel in pairs
+= E=\frac1{4\pi\varepsilon_0}\int_{-\alpha}^{\alpha}\frac{\lambda R\cos\theta\,d\theta}{R^2}=\frac{\lambda\sin\alpha}{2\pi\varepsilon_0R}
+- Quarter circle: $\alpha=45°$. Half circle: $\alpha=90°$. Full circle: $\alpha=180°$ gives zero.
+- A full ring with $\lambda=\lambda_0\cos\theta$ is positive on one side and negative on the other, so both sides push the same way, against $\hat x$
+= E_x=-\frac{\lambda_0}{4\pi\varepsilon_0R}\int_0^{2\pi}\cos^2\theta\,d\theta=-\frac{\lambda_0}{4\varepsilon_0R}
+## Ring on its axis [9]
+say Sideways parts cancel, only the part along the axis is left. In the centre the field is zero, far away too, so there must be a maximum between: at $\frac R{\sqrt2}$.
+- Every piece is at the distance $\sqrt{z^2+R^2}$. Sideways parts cancel in pairs; the part along the axis has the factor $\cos\alpha=\frac z{\sqrt{z^2+R^2}}$
+= E=\frac1{4\pi\varepsilon_0}\frac{Qz}{(z^2+R^2)^{3/2}}
+- Largest where $\frac{dE}{dz}=0$
+= (z^2+R^2)-3z^2=0\ \Rightarrow\ z=\frac R{\sqrt2}
+- Near the centre $E\propto z$: a negative charge oscillates on the axis with $\omega=\sqrt{\frac{kQq}{mR^3}}$.
+## Disc and infinite sheet [10,4]
+say A disc is a set of rings. If you come very close, it looks infinite and the field does not depend on distance any more. That is why the field in a capacitor is uniform.
+- Disc = rings with $dQ=\sigma2\pi s\,ds$
+= E=\frac{\sigma z}{2\varepsilon_0}\int_0^R\frac{s\,ds}{(z^2+s^2)^{3/2}}=\frac\sigma{2\varepsilon_0}\left(1-\frac z{\sqrt{z^2+R^2}}\right)
+- Let $R\to\infty$
+= E=\frac\sigma{2\varepsilon_0}
+- The same at every distance: farther away each piece is weaker, but more pieces help.
+- Centre of an arc with opening angle $\phi$: $E=\frac{2k\lambda}R\sin\frac\phi2$.
+# Gauss's law
+Picture field lines as water streaming out of each charge. The number of lines through a closed surface tells how much charge is inside, whatever the shape of the surface and whatever is outside.
+## From Coulomb to Gauss [2]
+say Count field lines: as many leave a closed surface as belong to the charge inside. Charges outside send lines in and out again and add nothing. The law is always true, but useful only with symmetry.
+- Flux of a point charge through a small area seen under the solid angle $d\Omega$
+= d\Phi=\frac{kq}{r^2}dA_\perp=kq\,d\Omega
+- The distance has dropped out! Around an inside charge $\int d\Omega=4\pi$; an outside charge enters and leaves, total 0
+= \oint\vec E\cdot d\vec S=\frac{Q_{enc}}{\varepsilon_0}
+- Write $Q=\int\rho\,d\tau$ and use the divergence theorem. True for every volume, so
+= \nabla\cdot\vec E=\frac\rho{\varepsilon_0}
+- Flux through a cone of half angle $\theta$ with the charge at its tip: $\frac q{2\varepsilon_0}(1-\cos\theta)$.
+warn Gauss's law is always true, but it gives $E$ only if symmetry makes $E$ constant on the surface: spheres, infinite cylinders, infinite planes. $\vec E$ in the formula comes from <b>all</b> charges, not only the inner ones.
+## Long line [3]
+say Lines leave a long wire like the bristles of a round brush. Their number stays the same while the surface grows with $r$, so $E\propto\frac1r$ and not $\frac1{r^2}$.
+- Cylinder of radius $r$, length $l$ around it. Flux only through the curved side
+= E\cdot2\pi rl=\frac{\lambda l}{\varepsilon_0}\ \Rightarrow\ E=\frac\lambda{2\pi\varepsilon_0r}
+## Solid sphere [6]
+say Outside it acts like a point charge. Inside only the charge below you counts, which grows like $r^3$, while the area grows like $r^2$: so $E\propto r$. The maximum is at the surface.
+- Outside all charge is enclosed
+= E\cdot4\pi r^2=\frac Q{\varepsilon_0}\ \Rightarrow\ E=\frac Q{4\pi\varepsilon_0r^2}
+- Inside only the part within $r$
+= E\cdot4\pi r^2=\frac{\rho}{\varepsilon_0}\cdot\tfrac43\pi r^3\ \Rightarrow\ E=\frac{\rho r}{3\varepsilon_0}=\frac{Qr}{4\pi\varepsilon_0R^3}
+- If $\rho\propto r^n$, then inside $E\propto r^{n+1}$; outside always $\frac1{r^2}$.
+## Shell and cylinder [7,8]
+say In an empty shell there is no field, although charge is all around: near charge is little, far charge is much, and they balance exactly. For the cylinder the same with one dimension less.
+- Shell: nothing is enclosed inside, so $E_{in}=0$; outside as a point charge
+= E_{out}=\frac Q{4\pi\varepsilon_0r^2}
+- Solid cylinder, inside
+= E\cdot2\pi rl=\frac{\rho\,\pi r^2l}{\varepsilon_0}\ \Rightarrow\ E=\frac{\rho r}{2\varepsilon_0}
+## Surface of a conductor [5]
+say In a conductor charges move until the field inside is zero, so all lines leave on the outer side only. That is why it is $\frac\sigma{\varepsilon_0}$ and not half of it as for a single sheet.
+- A flat box half in the metal. Inside $E=0$, so flux leaves only on the outside
+= EA=\frac{\sigma A}{\varepsilon_0}\ \Rightarrow\ E=\frac\sigma{\varepsilon_0}
+- Twice the sheet value, because here all lines go to one side.
+## Hollow in a charged sphere [12]
+say Treat the hole as a ball of opposite charge put on top. The two fields add to something constant: inside the hole it is uniform and parallel to the line of centres. This trick with superposition is an exam favourite.
+- The hollow = full sphere with $+\rho$ plus a small sphere with $-\rho$. With $\vec r$ from the big and $\vec r'$ from the small centre
+= \vec E=\frac{\rho\vec r}{3\varepsilon_0}-\frac{\rho\vec r'}{3\varepsilon_0}=\frac{\rho\,\vec d}{3\varepsilon_0}
+- The same everywhere in the hollow. For a cylinder replace 3 by 2.
+<<9
+tip Missing charge trick: equal charges on a regular polygon give zero field at the centre. If one is removed, the field equals that of a single charge $-q$ at the empty place.
+ex Flux through one face
+A charge $q$ sits at a corner of a cube. Flux through each face that does not touch the corner?
+- Eight such cubes surround the charge, so the cube gets $\frac q{8\varepsilon_0}$. The three touching faces have $\vec E$ in their plane: no flux
+= \Phi=\frac q{24\varepsilon_0}
+ex Charge from a field
+$\vec E=ar^3\hat r$ in spherical coordinates. Charge density and charge inside $R$?
+- Divergence
+= \rho=\varepsilon_0\frac1{r^2}\frac d{dr}(ar^5)=5\varepsilon_0ar^2
+- Gauss directly
+= Q=\varepsilon_0\cdot aR^3\cdot4\pi R^2=4\pi\varepsilon_0aR^5
+ex Hydrogen-like cloud
+$\rho=\rho_0e^{-r/a}$ in all space. Total charge?
+- Gamma integral
+= Q=4\pi\rho_0\int_0^\infty r^2e^{-r/a}dr=8\pi\rho_0a^3
+
+@@ electric-potential
+# Height for charges
+Pushing a positive charge against the field costs work, like carrying a stone uphill. Work per charge is the <b>potential</b> $V$. It is a number, not a vector, so contributions simply add: this makes it the easiest way to a field. A charge "rolls" down the slope of $V$: $\vec E=-\nabla V$. All of this is possible because the electrostatic field has no whirls.
+fig potential | Compare $V$ and $E$ for a shell and a solid ball. $V$ never jumps, $E$ is its slope.
+## No whirls, so a potential exists [2,0]
+say A static field has no whirls, so the work does not depend on the way. Hence each place gets a number, volts, and the field points downhill. One number instead of three components: that is the gain.
+- For one point charge the work depends only on the distance
+= \int_a^b\vec E\cdot d\vec l=kq\int_{r_a}^{r_b}\frac{dr}{r^2}=kq\left(\frac1{r_a}-\frac1{r_b}\right)
+- Round a closed path it is zero, and by superposition for any charges
+= \oint\vec E\cdot d\vec l=0\ \Leftrightarrow\ \nabla\times\vec E=0
+- So the path does not matter and we may define
+= V(b)-V(a)=-\int_a^b\vec E\cdot d\vec l
+- For a tiny step $dV=-\vec E\cdot d\vec l$ must equal $\nabla V\cdot d\vec l$
+= \vec E=-\nabla V
+## Point charge and any distribution [1]
+say Potentials are plain numbers, so they add without directions. If a question gives several charges, find $V$ first and get $\vec E$ from its slope.
+- Zero at infinity
+= V(r)=-\int_\infty^r\frac{kq}{r'^2}dr'=\frac q{4\pi\varepsilon_0r}
+- Add up
+= V=\frac1{4\pi\varepsilon_0}\int\frac{\rho\,d\tau'}{|\vec r-\vec r'|}
+- For infinitely long wires or sheets infinity cannot be the zero; use differences: $V_B-V_A=\frac\lambda{2\pi\varepsilon_0}\ln\frac{r_A}{r_B}$.
+# Standard potentials
+## Ring and disc on the axis [4]
+say All points of the ring have the same distance, so no integral is needed. The disc is a sum of rings. It is much faster to differentiate this than to find the field directly.
+- All of the ring is equally far
+= V_{ring}=\frac Q{4\pi\varepsilon_0\sqrt{z^2+R^2}}
+- Disc = rings
+= V=\frac\sigma{2\varepsilon_0}\int_0^R\frac{s\,ds}{\sqrt{z^2+s^2}}=\frac\sigma{2\varepsilon_0}\left(\sqrt{z^2+R^2}-z\right)
+- Check: $-\frac{dV}{dz}$ gives back the field of the disc.
+## Shell and solid sphere [3]
+say Inside a shell the potential is constant, not zero: no force, but you had to climb up to it. In the solid ball it still rises inwards, up to $\frac32$ of the surface value in the centre.
+- Shell: outside $\frac{kQ}r$; inside there is no field, so $V$ keeps its surface value $\frac{kQ}R$.
+- Solid sphere: start at the surface and go in with $E=\frac{kQr}{R^3}$
+= V(r)=\frac{kQ}R+\int_r^R\frac{kQr'}{R^3}dr'=\frac{kQ}{2R}\left(3-\frac{r^2}{R^2}\right)
+- That is
+= V=\frac Q{8\pi\varepsilon_0R}\left(3-\frac{r^2}{R^2}\right),\qquad V_{centre}=\tfrac32V_{surface}
+warn $E=0$ does not mean $V=0$ (inside a shell), and $V=0$ does not mean $E=0$ (mid-plane of a dipole).
+# The dipole
+Two opposite charges $\pm q$ close together almost cancel far away. What is left is the dipole field. $\vec p=q\vec d$ points from minus to plus. Atoms in a field and polar molecules are dipoles.
+## Potential of a dipole [5]
+say Seen from afar plus and minus almost cancel. What is left depends on how much closer one of them is, and falls faster, like $\frac1{r^2}$. On the plane in the middle it is zero.
+- Exact
+= V=kq\left(\frac1{r_+}-\frac1{r_-}\right)=kq\frac{r_--r_+}{r_+r_-}
+- Far away the lines to both charges are parallel: $r_--r_+\approx d\cos\theta$, $r_+r_-\approx r^2$
+= V=\frac{kqd\cos\theta}{r^2}=\frac{\vec p\cdot\hat r}{4\pi\varepsilon_0r^2}
+- For many charges $\vec p=\sum q_i\vec r_i$. It does not depend on the origin if the total charge is 0.
+## Field of a dipole [6]
+say The field falls like $\frac1{r^3}$, and on the axis it is twice as strong as at the side at the same distance. On the axis it points along $\vec p$, at the side against it.
+- $-\nabla V$ in polar coordinates
+= E_r=-\frac{\partial V}{\partial r}=\frac{2kp\cos\theta}{r^3},\qquad E_\theta=-\frac1r\frac{\partial V}{\partial\theta}=\frac{kp\sin\theta}{r^3}
+- So
+= \vec E=\frac p{4\pi\varepsilon_0r^3}(2\cos\theta\,\hat r+\sin\theta\,\hat\theta),\qquad|\vec E|=\frac{kp}{r^3}\sqrt{1+3\cos^2\theta}
+- On the axis ($\theta=0$) $\frac{2kp}{r^3}$, on the equator $\frac{kp}{r^3}$ and opposite to $\vec p$: ratio 2.
+- Without coordinates: $\vec E=\frac k{r^3}[3(\vec p\cdot\hat r)\hat r-\vec p]$. The field makes the angle $\alpha$ with $\hat r$ where $\tan\alpha=\frac12\tan\theta$.
+## Dipole in an outside field [7]
+say A uniform field only turns the dipole until it points along the field. A field that gets stronger to one side also pulls it there. That is why a comb attracts paper that has no charge.
+- Equal and opposite forces with the lever $\vec d$
+= \vec\tau=\vec d\times q\vec E=\vec p\times\vec E
+- Energy of both charges
+= U=q\left[V(\vec r+\vec d)-V(\vec r)\right]=q\,\vec d\cdot\nabla V=-\vec p\cdot\vec E
+- If the field is not uniform, the two forces differ by the change of $\vec E$ along $\vec d$
+= \vec F=(\vec p\cdot\nabla)\vec E
+- Small swings: $\omega=\sqrt{\frac{pE}I}$. Work to turn from aligned to opposite: $2pE$.
+## Multipoles [8]
+say From far away you first see the total charge, then the dipole, then the quadrupole. Each one falls off faster by one more power. Find the first one that is not zero: it rules at large distances.
+- Expand $\frac1{|\vec r-\vec r'|}$ for $r\gg r'$
+= \frac1{\sqrt{r^2+r'^2-2rr'\cos\alpha}}=\frac1r+\frac{r'\cos\alpha}{r^2}+\frac{r'^2(3\cos^2\alpha-1)}{2r^3}+\dots
+- Each term integrated over the charge gives the total charge, the dipole moment, the quadrupole moment … So the term number $l$ falls as
+= V\propto\frac1{r^{l+1}},\qquad E\propto\frac1{r^{l+2}}
+- Far away the <b>first non-zero</b> term wins.
+<<8
+ex Potential from a field
+$\vec E=(2xy,\ x^2+2yz,\ y^2)$. Is it electrostatic? Find $V$.
+- Curl is zero: $2x=2x$, $2y=2y$, $0=0$
+= V=-(x^2y+y^2z)+C
+ex Four charges
+Charges $+q,+q,-q,-q$ sit on the corners of a square of side $a$, in this order round the square. Leading far potential?
+- Total charge 0. $\vec p$: two pairs, each $qa$, both pointing from the minus side to the plus side
+= p=2qa\ \Rightarrow\ V\propto\frac1{r^2}
+- With $+,-,+,-$ round the square $\vec p=0$: quadrupole, $V\propto\frac1{r^3}$.
+ex Speed from potential
+A proton starts at rest at the centre of a uniformly charged ball ($Q$, $R$) and flies out through a narrow tunnel. Speed far away?
+- Energy $eV_{centre}$
+= \tfrac12mv^2=\frac{3keQ}{2R}\ \Rightarrow\ v=\sqrt{\frac{3keQ}{mR}}
+
+@@ conductors-and-boundary-conditions
+# Charges that are free to run
+In a metal some electrons move freely. Put it in a field and they run until nothing pushes them any more, within about $10^{-18}$ s. From this single sentence follow all rules for conductors at rest:
+* inside $\vec E=0$, otherwise charges would still be moving;
+* the whole conductor has one potential;
+* there is no net charge in the bulk ($\rho=\varepsilon_0\nabla\cdot\vec E=0$): all extra charge sits on the surface;
+* just outside, $\vec E$ is normal to the surface;
+* charge gathers at sharp points, and the field is strongest there.
+fig conductor | Move the charge in the hollow. Inside things change, outside nothing does.
+# Crossing a charged surface
+## Normal component [0]
+say Lay a flat box over the surface. Charge on it is a source of lines, so the part of $E$ at right angles jumps. Without charge it does not jump.
+- A flat box across the surface, very thin, so only top and bottom count
+= (E_{2n}-E_{1n})A=\frac{\sigma A}{\varepsilon_0}\ \Rightarrow\ E_{2n}-E_{1n}=\frac\sigma{\varepsilon_0}
+## Tangential component [1]
+say A flat loop across the surface must give zero. So the part along the surface is the same on both sides. In a conductor it is zero, so outside the field stands at right angles.
+- A narrow loop across the surface; $\oint\vec E\cdot d\vec l=0$ and the short sides vanish
+= E_{1t}l-E_{2t}l=0\ \Rightarrow\ E_{1t}=E_{2t}
+- $V$ is continuous, because the step across is infinitely short while $E$ is finite: $V_1=V_2$.
+## With dielectrics [2]
+say In matter the free charges are the ones we control, and $\vec D$ counts only these. So $D_n$ is continuous when there is no free charge, while $E_n$ jumps. $E_t$ always stays continuous.
+- Same box, but with Gauss's law for $\vec D$, which counts only free charge
+= D_{2n}-D_{1n}=\sigma_f,\qquad E_{1t}=E_{2t}
+- Without free charge: $D_n$ and $E_t$ are continuous, while $E_n$ jumps.
+## Bending of field lines [6]
+say One part stays, the other changes, so the line has a kink. In the medium with larger $\varepsilon$ it leans further from the normal. It looks like refraction, but goes with the tangent.
+- No free charge. $\theta$ measured from the normal
+= \varepsilon_1E_1\cos\theta_1=\varepsilon_2E_2\cos\theta_2,\qquad E_1\sin\theta_1=E_2\sin\theta_2
+- Divide
+= \frac{\tan\theta_1}{\tan\theta_2}=\frac{\varepsilon_1}{\varepsilon_2}
+- In the medium with larger $\varepsilon$ the line bends <b>away</b> from the normal, opposite to light rays.
+# Fields and forces at a conductor
+## Field and surface charge [3]
+say The steeper the potential falls away from the metal, the more charge sits there. If you know $V$ in space, you get the charge without another integral.
+- Inside $E=0$, so the jump is the whole field
+= \vec E=\frac\sigma{\varepsilon_0}\hat n
+- With $E_n=-\frac{\partial V}{\partial n}$
+= \sigma=-\varepsilon_0\frac{\partial V}{\partial n}
+- This gives the induced charge once $V$ is known.
+## Pressure on the surface [4]
+say Each patch of charge feels only the field of the others, half of the total. The charges push outwards, whatever their sign. That is why a charged soap bubble grows.
+- A patch cannot push itself. Its own field is $\frac\sigma{2\varepsilon_0}$ on both sides. The rest of the world must supply $\frac\sigma{2\varepsilon_0}$, to cancel it inside and double it outside
+= P=\sigma\cdot\frac\sigma{2\varepsilon_0}=\frac{\sigma^2}{2\varepsilon_0}=\tfrac12\varepsilon_0E^2
+- Always outwards, whatever the sign of the charge.
+## Two spheres joined by a wire [5]
+say The wire makes the potentials equal, not the charges. The larger ball gets more charge, but the smaller one has more charge per area and a stronger field. So sparks start at sharp points.
+- Far apart, same potential
+= \frac{kQ_1}{R_1}=\frac{kQ_2}{R_2}\ \Rightarrow\ \frac{Q_1}{Q_2}=\frac{R_1}{R_2}
+- Divide by the areas
+= \frac{\sigma_1}{\sigma_2}=\frac{Q_1R_2^2}{Q_2R_1^2}=\frac{R_2}{R_1}
+- The small sphere has less charge but the stronger field: this is the lightning rod.
+# Hollows, earthing, plates
+## Induced charges
+say An earthed body has potential zero, not charge zero. The outer charge pulls opposite charge up from the ground. Write "sum of all potentials in the centre = 0" and solve.
+- Charge $q$ in a hollow: take a Gauss surface inside the metal, where $E=0$. So the inner wall carries exactly $-q$, and the outer surface $+q$ plus any extra charge.
+- The outer charge spreads as if the hollow did not exist. A closed metal box shields in one direction; it shields both ways only if it is earthed.
+- Earthing means $V=0$, not "no charge". Earthed sphere with $Q$ at distance $d$ from its centre: at the centre
+= \frac{kQ}d+\frac{kQ'}R=0\ \Rightarrow\ Q'=-\frac{QR}d
+- Large parallel plates: facing surfaces carry opposite charges, the two outermost surfaces carry equal charges, each half of the total.
+ex Three plates
+Two large plates carry $Q_1=6\ \mu$C and $Q_2=2\ \mu$C. Charges on the four surfaces?
+- Outer: half the sum; inner: half the difference
+= 4,\ +2,\ -2,\ 4\ \mu\text{C}
+ex Concentric shells
+Inner sphere (radius $a$) with $q$, thin outer shell (radius $b$) with $Q$. The inner one is now earthed. Its new charge?
+- Its potential must be 0
+= \frac{kq'}a+\frac{kQ}b=0\ \Rightarrow\ q'=-\frac abQ
+ex Force between half spheres
+A conducting sphere with charge $Q$ is cut in two halves. Force needed to hold them together?
+- Pressure times the projected area
+= F=\frac{\sigma^2}{2\varepsilon_0}\pi R^2,\quad\sigma=\frac Q{4\pi R^2}\ \Rightarrow\ F=\frac{Q^2}{32\pi\varepsilon_0R^2}
+
+@@ laplace-s-equation-and-image-charges
+# When you know the walls, not the charges
+In practice you know the voltages on metal parts, not where the charges have gone. Then you solve a differential equation for $V$ in the space between. In empty space it is Laplace's equation, and it has a beautiful meaning: <b>the value at a point is the average of the values around it</b>. So there is no maximum or minimum of $V$ in empty space, and no charge can be held at rest by electrostatic forces alone (Earnshaw).
+## The equations [0]
+say Where there is no charge, the potential at a point is the average of its surroundings. So it has no peaks or valleys there. And if you find a solution that fits the edges, it is the only one, however you guessed it.
+- Put $\vec E=-\nabla V$ into Gauss's law
+= \nabla\cdot(-\nabla V)=\frac\rho{\varepsilon_0}\ \Rightarrow\ \nabla^2V=-\frac\rho{\varepsilon_0}
+- Without charge
+= \nabla^2V=0
+key <b>Uniqueness:</b> if a function obeys the equation inside and has the right values on the walls, it is <b>the</b> solution. Proof: the difference $u$ of two solutions is 0 on the walls and obeys $\nabla^2u=0$. No maximum or minimum inside, so $u=0$ everywhere. Guessing is therefore allowed.
+## One variable [1]
+say If only one coordinate matters, two integrations are enough: a straight line between plates, $\frac1r$ between spheres, $\ln r$ between cylinders. The two constants come from the two given voltages.
+- Plates: $\frac{d^2V}{dx^2}=0$
+= V=ax+b
+- Spheres: $\frac d{dr}\left(r^2\frac{dV}{dr}\right)=0$ gives $r^2V'=$ const
+= V=\frac Ar+B
+- Cylinders: $\frac d{dr}\left(r\frac{dV}{dr}\right)=0$
+= V=A\ln r+B
+- Fit $A$ and $B$ to the two walls.
+# Two variables: separation
+## Separating x and y [2]
+say Assume a product. Then one side depends only on $x$, the other only on $y$, so both must be constant. One direction swings, the other grows or decays. Choose sines in the direction where the edges are at zero.
+- Try $V=X(x)Y(y)$ and divide by $XY$
+= \frac{X''}X+\frac{Y''}Y=0
+- The first term depends only on $x$, the second only on $y$. Their sum can vanish everywhere only if each is constant
+= X''=-k^2X,\qquad Y''=k^2Y
+- Sines and cosines in one direction, exponentials in the other. The oscillating direction is the one with zero potential on both sides.
+## The slot [3]
+say A square step at the edge is built from sines, as in Fourier. Each of them fades going inwards, the fine ones fastest. Deep inside only the first is left.
+- Earthed plates at $y=0$ and $y=a$, potential $V_0$ on the end $x=0$, zero for $x\to\infty$. The plates demand $\sin\frac{n\pi y}a$, infinity demands $e^{-n\pi x/a}$
+= V=\sum_nC_ne^{-n\pi x/a}\sin\frac{n\pi y}a
+- At $x=0$ this must be the constant $V_0$: a Fourier series
+= C_n=\frac2a\int_0^aV_0\sin\frac{n\pi y}ady=\frac{2V_0}{n\pi}(1-\cos n\pi)
+- Only odd $n$ survive
+= V=\frac{4V_0}\pi\sum_{n\ odd}\frac1ne^{-n\pi x/a}\sin\frac{n\pi y}a
+## Polar coordinates in the plane [4]
+say The same in polar coordinates, for long cylinders. Throw away what would explode: $r^{-n}$ and $\ln r$ inside, $r^n$ outside. In most exam questions only $n=1$ survives.
+- With $V=R(r)\Theta(\theta)$: $\Theta''=-n^2\Theta$, and $n$ must be whole so that $V$ repeats after $2\pi$
+= r\frac d{dr}\left(r\frac{dR}{dr}\right)=n^2R\ \Rightarrow\ R=r^n\text{ or }r^{-n}
+- For $n=0$: $R=a_0+b_0\ln r$. All together
+= V=a_0+b_0\ln r+\sum_n\left(a_nr^n+\frac{b_n}{r^n}\right)(c_n\cos n\theta+d_n\sin n\theta)
+- In 3D with symmetry about an axis: $V=\sum\left(A_lr^l+\frac{B_l}{r^{l+1}}\right)P_l(\cos\theta)$.
+## Conducting sphere in a uniform field [9]
+say The sphere shifts its charges until its inner field is zero. Outside they act like a dipole. At the poles the field is three times as strong as before, at the equator zero.
+- Far away $V=-E_0z=-E_0r\cos\theta$. Only the $\cos\theta$ terms can take part
+= V=\left(-E_0r+\frac B{r^2}\right)\cos\theta
+- $V=0$ on $r=R$ fixes $B=E_0R^3$
+= V=-E_0\left(r-\frac{R^3}{r^2}\right)\cos\theta
+- Surface charge
+= \sigma=-\varepsilon_0\frac{\partial V}{\partial r}\Big|_R=3\varepsilon_0E_0\cos\theta
+- At the poles the field is three times $E_0$. The sphere acts as a dipole $p=4\pi\varepsilon_0R^3E_0$.
+# Image charges
+fig image | The plane is a surface of $V=0$ between the charge and its mirror image.
+## Charge above an earthed plane [5]
+say Instead of the unknown charges on the plate we put a mirror charge behind it. In front of the plate nothing can tell the difference. The energy is only half that of two real charges, because behind the plate there is no field.
+- Forget the plane and put $-q$ at the mirror point. Then $V=0$ on the whole plane by symmetry, and above it only $q$ exists. Walls and equation fit: by uniqueness this is the answer.
+- The plane pulls like the image, at the distance $2d$
+= F=-\frac{q^2}{4\pi\varepsilon_0(2d)^2}
+- Work to bring $q$ from infinity
+= W=\int_\infty^d\frac{q^2}{16\pi\varepsilon_0z^2}dz=-\frac{q^2}{16\pi\varepsilon_0d}
+- Only half of the energy of two real charges $\pm q$, because there is field only on one side.
+## Induced charge [6]
+say Add up all the charge on the plate and you get exactly $-q$: every line from the charge ends on it. It sits densest right below the charge and thins out quickly.
+- Field on the plane at distance $r$: both charges add normal components
+= E_z=-\frac{2kqd}{(r^2+d^2)^{3/2}}\ \Rightarrow\ \sigma=\varepsilon_0E_z=-\frac{qd}{2\pi(r^2+d^2)^{3/2}}
+- Add rings
+= Q_{ind}=-qd\int_0^\infty\frac{r\,dr}{(r^2+d^2)^{3/2}}=-q
+## Two planes [8]
+say Like an object between two mirrors at an angle: images of images, until the circle closes. At 90° there are three. Alternate the signs and make sure that none lies in the real region.
+- Each image is mirrored again in the other plane. At the angle $\frac{180^\circ}n$ the images close up after a full turn: $2n$ charges on a circle with alternating signs, one of them real
+= N=2n-1
+- Right angle ($n=2$): three images $-q,+q,-q$.
+## Earthed sphere [7]
+say For a ball the mirror charge is smaller and lies nearer to the centre. Its place and size are chosen so that the ball has zero potential everywhere. If the ball is insulated, add an opposite charge in its centre.
+- Charge at the distance $a$ from the centre. Try an image $q'$ at $b=\frac{R^2}a$. For a point on the sphere, with $\theta$ measured from the axis
+= r_2^2=R^2+b^2-2Rb\cos\theta=\frac{R^2}{a^2}(a^2+R^2-2aR\cos\theta)=\frac{R^2}{a^2}r_1^2
+- So $\frac{r_2}{r_1}=\frac Ra$ everywhere on the sphere, and $\frac q{r_1}+\frac{q'}{r_2}=0$ gives
+= q'=-\frac Raq,\qquad b=\frac{R^2}a
+- Attraction: $F=\frac{kq^2Ra}{(a^2-R^2)^2}$. An insulated neutral sphere needs a further image $-q'$ at its centre.
+ex Average rule
+The six faces of a cube are held at 10, 20, 30, 40, 50, 60 V. Potential at the centre?
+- By symmetry every face counts equally
+= V=\frac{210}6=35\text{ V}
+ex Charge from a potential
+Between two plates $V=V_0\left(\frac xd\right)^{4/3}$ (vacuum diode). Charge density?
+- Poisson
+= \rho=-\varepsilon_0V''=-\frac{4\varepsilon_0V_0}{9d^{4/3}}x^{-2/3}
+ex Charge in a corner
+$q$ is at $(a,a)$ in front of two earthed planes at right angles. Force?
+- Images: $-q$ at $2a$ twice, $+q$ at $2\sqrt2a$
+= F=\frac{kq^2}{4a^2}\left(\sqrt2-\frac12\right)\ \text{towards the corner}
+
+@@ capacitors
+# Storing charge
+Two conductors carry $+Q$ and $-Q$. Double the charge and the field doubles everywhere, so the voltage doubles too. The ratio never changes: that is the <b>capacitance</b>, a property of the geometry and the material between, not of $Q$ or $V$.
+key Recipe for any capacitor: put $\pm Q$ on it → find $E$ with Gauss → $V=\int E\,dl$ → $C=\frac QV$.
+## Energy [0]
+say The first bit of charge is free, the last must be pushed against the full voltage. The average is one half. Use $\frac{Q^2}{2C}$ if the charge stays (battery removed) and $\frac12CV^2$ if the voltage stays.
+- By definition $C=\frac QV$. Charge it in small steps; at the charge $q$ the voltage is $\frac qC$
+= U=\int_0^Q\frac qCdq=\frac{Q^2}{2C}=\tfrac12CV^2=\tfrac12QV
+- Per volume of field: $u=\frac12\varepsilon E^2$.
+## Parallel plates [1]
+say Large plates have room, close plates attract each other well. So $C$ grows with area and falls with distance. The material between them helps by the factor $\varepsilon_r$.
+- $E=\frac\sigma{\varepsilon_0\varepsilon_r}=\frac Q{A\varepsilon_0\varepsilon_r}$ and $V=Ed$
+= C=\frac{\varepsilon_0\varepsilon_rA}d
+## Spheres [2]
+say Even a single ball is a capacitor, with the other plate at infinity. The Earth has less than 1 mF. This shows how large a farad is.
+- Between radii $a<b$
+= V=\frac Q{4\pi\varepsilon_0}\left(\frac1a-\frac1b\right)\ \Rightarrow\ C=4\pi\varepsilon_0\frac{ab}{b-a}
+- One sphere alone, $b\to\infty$
+= C=4\pi\varepsilon_0R
+- The Earth has only about 700 μF.
+!! 4*pi*eps0*6.37e6 ~ 709e-6
+## Cylinders [3]
+say For cables only the ratio of the radii matters. Take the field of a line, integrate to get the voltage, divide. This recipe, $E\to V\to C$, works for every shape.
+- $E=\frac\lambda{2\pi\varepsilon_0r}$
+= V=\frac\lambda{2\pi\varepsilon_0}\ln\frac ba\ \Rightarrow\ \frac CL=\frac{2\pi\varepsilon_0}{\ln(b/a)}
+# Networks
+## Parallel and series [4]
+say In parallel the areas add. In series the charge is the same and the voltages add, so the smallest one decides. It is the opposite of resistors.
+- Parallel: same voltage, charges add
+= Q=(C_1+C_2+\dots)V\ \Rightarrow\ C=\sum C_i
+- Series: same charge, voltages add
+= V=\frac Q{C_1}+\frac Q{C_2}+\dots\ \Rightarrow\ \frac1C=\sum\frac1{C_i}
+- Two in series divide the voltage the other way round: $V_1=\frac{C_2}{C_1+C_2}V$.
+- Filled side by side = parallel. Filled layer on layer = series.
+## Sharing charge [7]
+say Charge is kept, energy is not. The missing part goes into heat and radiation, even if the wire has no resistance. Look at the form: it is like a perfectly inelastic collision.
+- Connect plus to plus. Charge is conserved, the voltage becomes common
+= V=\frac{C_1V_1+C_2V_2}{C_1+C_2}
+- Energy before minus after
+= \Delta U=\tfrac12C_1V_1^2+\tfrac12C_2V_2^2-\tfrac12\frac{(C_1V_1+C_2V_2)^2}{C_1+C_2}=\tfrac12\frac{C_1C_2}{C_1+C_2}(V_1-V_2)^2
+- It is always lost as heat or radiation. The mathematics is that of a sticking collision.
+# Slabs and forces
+fig capacitor | Push the slab in, with and without the battery. Compare energy and charge.
+## Slab of thickness t [5]
+say Within the slab the field is weaker, so it counts only as thickness $\frac t{\varepsilon_r}$. For a metal it counts as nothing. The position of the slab does not matter.
+- Field $E_0=\frac\sigma{\varepsilon_0}$ in the air gap $d-t$, and $\frac{E_0}{\varepsilon_r}$ in the slab
+= V=\frac\sigma{\varepsilon_0}\left(d-t+\frac t{\varepsilon_r}\right)\ \Rightarrow\ C=\frac{\varepsilon_0A}{d-t+t/\varepsilon_r}
+- The position of the slab does not matter. Metal: $\varepsilon_r\to\infty$, $C=\frac{\varepsilon_0A}{d-t}$.
+<<5
+## Force between the plates [6]
+say One plate sits in the field of the other, and that is only half of the total field. The force does not depend on the distance as long as the charge is fixed.
+- One plate stands in the field of the <b>other</b> one only, $\frac\sigma{2\varepsilon_0}$
+= F=Q\cdot\frac\sigma{2\varepsilon_0}=\frac{Q^2}{2\varepsilon_0A}
+- Same from energy at constant $Q$: $F=-\frac{dU}{dx}$ with $U=\frac{Q^2x}{2\varepsilon_0A}$.
+## Slab pulled in at constant voltage [8]
+say The slab is drawn in because opposite charges sit closer then. At constant voltage the battery gives twice the energy that goes into the field; the other half does the work. In both cases it is pulled in.
+- Slab inserted by $x$, plate width $w$: $C=\frac{\varepsilon_0w}d[l+(\varepsilon_r-1)x]$
+= \frac{dC}{dx}=\frac{\varepsilon_0(\varepsilon_r-1)w}d
+- The battery supplies $V^2dC$, the field takes half of it, the other half is mechanical work
+= F=\tfrac12V^2\frac{dC}{dx}=\frac{\varepsilon_0(\varepsilon_r-1)wV^2}{2d}
+- The slab is pulled in with and without battery.
+warn At constant $V$ the force is $+\frac{dU}{dx}$, at constant $Q$ it is $-\frac{dU}{dx}$. The battery's work makes the difference; the direction of the force is the same.
+ex Two dielectrics
+A capacitor (area $A$, gap $d$) is filled half by thickness with $\varepsilon_r=2$ and half with $\varepsilon_r=6$. Capacitance?
+- Series
+= C=\frac{\varepsilon_0A}{\frac d{2\cdot2}+\frac d{2\cdot6}}=\frac{3\varepsilon_0A}d
+- Side by side it would be $\frac{2+6}2=4$ times $\frac{\varepsilon_0A}d$.
+ex Pulling plates apart
+A capacitor charged to $V$ and disconnected has its gap doubled. Work done?
+- $Q$ stays, $C$ halves, so $U=\frac{Q^2}{2C}$ doubles
+= W=\tfrac12CV^2
+ex Connecting two
+2 μF at 100 V is connected to an empty 3 μF capacitor. Final voltage and heat?
+- Charge 200 μC on 5 μF
+= V=40\text{ V},\qquad\Delta U=\tfrac12\cdot\tfrac65\cdot10^{-6}\cdot10^4=6\text{ mJ}
+
+@@ dielectrics-and-polarisation
+# Insulators answer too
+An insulator has no free charges, but a field still pulls the positive and negative parts of each molecule slightly apart, or turns molecules that are already dipoles (water). Each molecule becomes a small dipole along the field. Inside, the plus end of one touches the minus end of the next and they cancel. At the surface one layer is left without partner: the <b>bound charge</b>. Its field points against the outer one, so inside the field is weaker, by the factor $\varepsilon_r$.
+fig dielectric | Raise the field. Bound charge appears on the faces and weakens the inner field.
+## Polarisation [0]
+say In the field every molecule becomes a small dipole. $\vec P$ counts them per volume. In a simple material, twice the field means twice the polarisation.
+- $\vec P$ is the dipole moment per volume. For most materials it is proportional to the total field inside
+= \vec P=\frac{\sum\vec p}{\text{volume}}=\varepsilon_0\chi_e\vec E
+- $\chi_e$ is the susceptibility. $\vec E$ is the field <b>in</b> the material, bound charges included.
+## Bound charges [1]
+say Inside, plus and minus of neighbours cancel. At the surface they stay without a partner: a real charge layer $\vec P\cdot\hat n$. If $\vec P$ changes from place to place, some remains inside as well.
+- Shift all positive charge ($nq$ per volume) by $\vec d$. Through a surface element passes
+= dQ=nq\,\vec d\cdot d\vec S=\vec P\cdot d\vec S
+- At the outer surface it stays there
+= \sigma_b=\vec P\cdot\hat n
+- From a volume inside flows out $\oint\vec P\cdot d\vec S=\int\nabla\cdot\vec P\,d\tau$ and leaves the opposite behind
+= \rho_b=-\nabla\cdot\vec P
+- In total the bound charge is always zero.
+## The displacement field [2,3]
+say We do not know the bound charges in advance, so we hide them in $\vec D$. Its sources are only the free charges, and with symmetry you find it like $\vec E$ in vacuum. Then divide by $\varepsilon$.
+- Gauss's law with all charge
+= \varepsilon_0\nabla\cdot\vec E=\rho_f+\rho_b=\rho_f-\nabla\cdot\vec P
+- Bring $\vec P$ to the left
+= \nabla\cdot(\varepsilon_0\vec E+\vec P)=\rho_f
+- So define $\vec D$, which sees only the free charge that you control
+= \vec D=\varepsilon_0\vec E+\vec P,\qquad\nabla\cdot\vec D=\rho_f,\qquad\oint\vec D\cdot d\vec S=Q_f
+- Linear material
+= \vec D=\varepsilon_0(1+\chi_e)\vec E=\varepsilon\vec E,\qquad\varepsilon_r=1+\chi_e
+key Order of work: free charge → $\vec D$ by Gauss → $\vec E=\frac{\vec D}\varepsilon$ → $\vec P=\vec D-\varepsilon_0\vec E$ → bound charges.
+warn $\nabla\times\vec D$ need not be zero, so $\vec D$ is not simply "the field of the free charges". The Gauss shortcut needs symmetry.
+## Bound charge at a free charge [4]
+say The molecules turn towards the charge and cover most of it. From outside a charge in water seems 80 times smaller. That is why salt dissolves.
+- In a linear material
+= \vec P=\varepsilon_0\chi_e\vec E=\frac{\chi_e}{1+\chi_e}\vec D=\left(1-\frac1{\varepsilon_r}\right)\vec D
+- Take the divergence
+= \rho_b=-\left(1-\frac1{\varepsilon_r}\right)\rho_f
+- So a free charge $q$ in a dielectric is screened to $\frac q{\varepsilon_r}$. No free charge inside means no bound charge inside either.
+## Energy density [7]
+say In a dielectric you store more energy at the same field, because the molecules are stretched too. The formula contains both, the field and the tiny springs.
+- Adding free charge $\delta\rho_f=\nabla\cdot\delta\vec D$ at potential $V$ costs
+= \delta W=\int V\,\nabla\cdot\delta\vec D\,d\tau=\int\vec E\cdot\delta\vec D\,d\tau
+- For a linear material $\vec E\cdot\delta\vec D=\delta\left(\frac12\vec D\cdot\vec E\right)$
+= u=\tfrac12\vec D\cdot\vec E=\tfrac12\varepsilon E^2
+# Polarised bodies
+## Uniformly polarised sphere [5]
+say Two balls of opposite charge, slightly shifted. Inside, their fields give something uniform against $\vec P$, outside a perfect dipole. Learn $-\frac{\vec P}{3\varepsilon_0}$, it comes up all the time.
+- Two balls $\pm\rho$, shifted against each other by $\vec d$, with $\rho\vec d=\vec P$. Inside each field is $\frac{\rho\vec r}{3\varepsilon_0}$ from its own centre
+= \vec E_{in}=\frac\rho{3\varepsilon_0}(\vec r_+-\vec r_-)=-\frac{\rho\vec d}{3\varepsilon_0}=-\frac{\vec P}{3\varepsilon_0}
+- Outside: two point charges at the centres, a perfect dipole
+= \vec p=\tfrac43\pi R^3\vec P
+- The surface charge is $\sigma_b=P\cos\theta$. For a long cylinder polarised across: $-\frac{\vec P}{2\varepsilon_0}$; for a slab polarised across: $-\frac{\vec P}{\varepsilon_0}$.
+## Dielectric sphere in a uniform field [6]
+say The surface charges weaken the field inside, but the field stays uniform. For $\varepsilon_r\to\infty$ it goes to zero: then the ball behaves like metal.
+- The sphere polarises evenly, and its own field adds to $\vec E_0$
+= \vec E=\vec E_0-\frac{\vec P}{3\varepsilon_0},\qquad\vec P=\varepsilon_0(\varepsilon_r-1)\vec E
+- Eliminate $\vec P$
+= \vec E\left(1+\frac{\varepsilon_r-1}3\right)=\vec E_0\ \Rightarrow\ \vec E_{in}=\frac3{\varepsilon_r+2}\vec E_0
+- For $\varepsilon_r\to\infty$ it is 0: a conductor.
+## From molecules to the constant [8]
+say Each molecule feels the field of its neighbours, too. So the material reacts more than you would expect from a single molecule. The formula connects something you can measure with the property of one molecule.
+- One molecule feels the field without its own part. For a small sphere cut out round it the neighbours add $\frac{\vec P}{3\varepsilon_0}$
+= \vec E_{loc}=\vec E+\frac{\vec P}{3\varepsilon_0},\qquad\vec p=\alpha\vec E_{loc}
+- $N$ molecules per volume, $\vec P=N\vec p$
+= P\left(1-\frac{N\alpha}{3\varepsilon_0}\right)=N\alpha E
+- With $P=\varepsilon_0(\varepsilon_r-1)E$ solve
+= \frac{\varepsilon_r-1}{\varepsilon_r+2}=\frac{N\alpha}{3\varepsilon_0}
+<<6
+ex Metal ball in a dielectric shell
+A metal ball (radius $a$, charge $Q$) has a dielectric coat up to $b$. Find $E$ in the coat and the bound charge at $r=b$.
+- $D=\frac Q{4\pi r^2}$
+= E=\frac Q{4\pi\varepsilon_0\varepsilon_rr^2}
+- $P=\left(1-\frac1{\varepsilon_r}\right)D$, total on the outer face
+= Q_b=+Q\left(1-\frac1{\varepsilon_r}\right)
+ex Given polarisation
+A ball has $\vec P=k\vec r$. Bound charges and field?
+- $\nabla\cdot\vec r=3$
+= \rho_b=-3k,\qquad\sigma_b=kR
+- Inside $\vec D=0$ (no free charge, full symmetry)
+= \vec E=-\frac{k\vec r}{\varepsilon_0},\qquad\text{outside }0
+
+@@ electrostatic-energy
+# Where does the work go?
+Pushing like charges together costs work, and you get it back when they fly apart. So the energy is stored. Is it in the charges or in the field? You can calculate it either way and get the same number; for changing fields and light only the second view works: the energy sits <b>in the field</b>.
+## Point charges [0]
+say Bring the charges one after the other and add the work. Every pair counts once. In the form with $q_iV_i$ each pair appears twice, hence the $\frac12$.
+- Bring them in one after the other. The first is free, each next one feels the ones already there
+= W=k\frac{q_1q_2}{r_{12}}+k\frac{q_1q_3}{r_{13}}+k\frac{q_2q_3}{r_{23}}+\dots=\frac1{4\pi\varepsilon_0}\sum_{i<j}\frac{q_iq_j}{r_{ij}}
+- Count every pair twice and halve. The sum over $j$ is the potential at charge $i$ from all others
+= W=\tfrac12\sum_iq_iV_i
+- $n$ charges have $\frac{n(n-1)}2$ pairs. Keep the signs: $W$ can be negative.
+## Continuous charge [1]
+say The same for smeared charge. $V$ is the potential of the whole distribution. The integral only covers places where there is charge.
+- Replace $q_i$ by $\rho\,d\tau$
+= W=\tfrac12\int\rho V\,d\tau
+- $V$ now includes the charge itself, so this contains the energy of building the body (always positive).
+## Energy in the field [2]
+say Another way to look at it: the energy sits in the field, everywhere in space. The two pictures give the same total. Fields add, but energies do not, as the square has a mixed term.
+- Insert $\rho=\varepsilon_0\nabla\cdot\vec E$ and use the product rule $V\nabla\cdot\vec E=\nabla\cdot(V\vec E)-\vec E\cdot\nabla V$
+= W=\frac{\varepsilon_0}2\left[\oint V\vec E\cdot d\vec S+\int E^2d\tau\right]
+- At infinity $VE\,r^2\sim\frac1r\to0$. The surface term is gone if you integrate over <b>all space</b>
+= W=\frac{\varepsilon_0}2\int_{all\ space}E^2d\tau
+- Energies do not superpose: doubling all charges gives four times $W$, and two bodies have a cross term $\varepsilon_0\int\vec E_1\cdot\vec E_2\,d\tau$.
+fig energydensity | A charged ball: only one sixth of the energy lies inside.
+# Charged balls
+## Shell [3]
+say There is no field inside the shell, so all the energy is outside. Half of it lies between $R$ and $2R$.
+- Field only outside
+= W=\frac{\varepsilon_0}2\int_R^\infty\left(\frac{kQ}{r^2}\right)^24\pi r^2dr=\frac{Q^2}{8\pi\varepsilon_0R}
+- Same from $\frac12QV$ with $V=\frac{kQ}R$.
+## Solid sphere [4]
+say The solid ball has the energy of the shell plus the part inside, a fifth of it. So a sixth of the total is inside. If you are asked for the ratio inside to outside: $\frac15$.
+- Outside the same $\frac{kQ^2}{2R}$. Inside
+= \frac{\varepsilon_0}2\int_0^R\left(\frac{kQr}{R^3}\right)^24\pi r^2dr=\frac{kQ^2}{10R}
+- Sum
+= W=\frac{kQ^2}R\left(\frac12+\frac1{10}\right)=\frac35\,\frac{Q^2}{4\pi\varepsilon_0R}
+- Used for the Coulomb energy of nuclei: $\frac35\frac{kZ(Z-1)e^2}R$.
+## Two dipoles [5]
+say Two compass needles like to lie one behind the other, less so side by side in opposite directions. The energy falls with $\frac1{r^3}$, and so the force with $\frac1{r^4}$.
+- Dipole 2 in the field of dipole 1
+= U=-\vec p_2\cdot\vec E_1=-\vec p_2\cdot\frac k{r^3}\left[3(\vec p_1\cdot\hat r)\hat r-\vec p_1\right]
+- So
+= U=\frac1{4\pi\varepsilon_0r^3}\left[\vec p_1\cdot\vec p_2-3(\vec p_1\cdot\hat r)(\vec p_2\cdot\hat r)\right]
+- Lowest: head to tail on one line, $-\frac{2kp^2}{r^3}$. Side by side they prefer to be opposite, $-\frac{kp^2}{r^3}$.
+ex Square of charges
+Four charges $q$ on the corners of a square of side $a$. Energy, and work to take one away?
+- Four sides, two diagonals
+= W=\frac{kq^2}a\left(4+\sqrt2\right)
+- Taking one away releases $q\,V$ with $V=\frac{kq}a\left(2+\frac1{\sqrt2}\right)$
+= \Delta W=-\frac{kq^2}a\left(2+\frac1{\sqrt2}\right)
+ex Drops
+Eight equal charged drops (each with self-energy $W_0$) join into one. New self-energy?
+- Charge $8q$, radius $2r$
+= W=\frac{64}2W_0=32W_0
+ex Splitting a sphere
+Two far conducting spheres of equal radius, one with $Q$, one empty, are joined by a wire. Fraction of energy lost?
+- Before $\frac{kQ^2}{2R}$, after twice $\frac{k(Q/2)^2}{2R}$: half
+= \frac{\Delta W}W=\tfrac12

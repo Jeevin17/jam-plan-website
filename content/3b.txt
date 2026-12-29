@@ -1,0 +1,648 @@
+@@ doppler-effect
+# Why the ambulance changes its note
+A source sends out crests at equal time steps. If it runs after its own crests, they lie closer together in front of it and wider apart behind. If the listener runs towards the crests, they meet more of them per second. Both raise the pitch, but for different reasons, so for sound the two cases are <b>not</b> the same.
+fig doppler | Raise the speed of the source. In front the crests crowd; above the speed of sound they form a cone.
+## Sound [0]
+say A source that runs after its waves squeezes them: shorter waves, higher tone. An observer who runs towards them meets more crests per second. Choose the signs so that approaching makes the tone higher; then nothing can go wrong.
+- Moving source: during one period $\frac1f$ the source follows its crest by $\frac{v_s}f$. The wavelength in front is
+= \lambda'=\frac{v-v_s}f
+- Moving listener: crests approach at the relative speed $v+v_o$. Number met per second
+= f'=\frac{v+v_o}{\lambda'}=f\,\frac{v+v_o}{v-v_s}
+- For motion apart change the signs. All together
+= f'=f\,\frac{v\pm v_o}{v\mp v_s}
+- At an angle use only the velocity component along the line between the two, at the moment of <b>emission</b> for the source.
+- Wind: add its component along the direction source → listener to $v$ in both places.
+## Echo from a moving reflector [1]
+say Two steps: first the wall hears a changed tone, then it sends it back as a moving source. So the effect counts twice. Bats and speed cameras work like this.
+- The car first acts as a listener moving towards the source, then as a source sending back what it heard
+= f'=f\cdot\frac{v+u}v\cdot\frac v{v-u}=f\,\frac{v+u}{v-u}
+- For $u\ll v$: $\frac{\Delta f}f\approx\frac{2u}v$. Radar guns and ultrasound blood-flow meters use it.
+## Mach cone [5]
+say If the source is faster than its sound, all wave fronts pile up on a cone. You hear nothing until this cone passes over you, then the bang. The faster the plane, the narrower the cone.
+- The source is faster than its waves. In the time $t$ the wave spreads to radius $vt$ while the source is at $v_st$. All spheres touch a cone
+= \sin\theta=\frac{vt}{v_st}=\frac v{v_s}
+- $\frac{v_s}v$ is the Mach number. Light in water does the same behind fast electrons: Cherenkov radiation, $\cos\theta_c=\frac1{n\beta}$ for the direction of the light.
+# Light
+There is no medium for light, so only the relative velocity can matter. In addition the moving source's clock runs slow.
+## Along the line of sight [2,3]
+say For light only the relative velocity counts, since there is no medium. For small speeds the relative change of wavelength is simply $\frac vc$. Receding means longer waves: red shift.
+- Source approaching at $\beta c$. Classical crowding of crests gives $\frac f{1-\beta}$; time dilation lowers the emitted frequency to $f\sqrt{1-\beta^2}$
+= f'=f\,\frac{\sqrt{1-\beta^2}}{1-\beta}=f\sqrt{\frac{1+\beta}{1-\beta}}
+- Going away: $\beta\to-\beta$, the red shift. For slow sources expand
+= \frac{\Delta f}f\approx\beta\ \Rightarrow\ \frac{|\Delta\lambda|}\lambda\approx\frac vc
+## Sideways [4]
+say Even if the source passes sideways, its light is redder. Its clock runs slow, that is all. Sound knows nothing like it, so this is a pure effect of relativity.
+- At right angles to the line of sight no crowding happens, but the clock still runs slow
+= f'=f\sqrt{1-\beta^2}=\frac f\gamma
+- Sound has no such effect. It is a direct proof of time dilation.
+## Broadening of spectral lines [6]
+say The atoms in a gas fly towards us and away from us, so a sharp line is smeared out. Hot and light atoms move faster, so their lines are broader. At low temperature the lines get sharp.
+- Atoms in a hot gas move along the line of sight with a typical speed
+= v_x\sim\sqrt{\frac{k_BT}m}
+- Each shifts its line by $\lambda\frac{v_x}c$, so the line is spread
+= \Delta\lambda\propto\lambda\sqrt{\frac TM}
+- Full width at half maximum: $\Delta\lambda=\frac{2\lambda}c\sqrt{\frac{2k_BT\ln2}m}$.
+ex Two trains
+A train whistles at 500 Hz moving at 34 m/s towards a station; a listener on another train moves at 17 m/s away from it in the same direction, ahead ($v=340$). Frequency heard?
+- Source approaches, listener runs away
+= f'=500\cdot\frac{340-17}{340-34}=528\text{ Hz}
+!! 500*323/306 ~ 527.8
+ex Beats from a wall
+A source of 400 Hz moves at 4 m/s towards a wall ($v=340$). Beats heard by a listener standing <b>behind</b> the source?
+- Direct: source goes away; reflected: comes from the wall as if approaching
+= f_{beat}=400\left(\frac{340}{336}-\frac{340}{344}\right)=9.4\text{ Hz}
+!! 400*(340/336-340/344) ~ 9.41
+ex Red shift
+A hydrogen line of 486 nm is seen at 502 nm from a galaxy. Speed?
+- Small shift
+= v\approx c\,\frac{16}{486}=0.033c\approx9.9\times10^6\text{ m/s}
+!! 2.998e8*16/486 ~ 9.87e6
+
+@@ fermat-s-principle-and-image-formation
+# Light takes the stationary path
+When obstacles are much larger than the wavelength, light goes along rays. One sentence gives all of ray optics, <b>Fermat's principle</b>: of all neighbouring paths between two points, light takes the one whose travel time does not change to first order when the path is varied a little. Usually it is the quickest path. Neighbouring paths then arrive in step and add up; on all other paths the waves cancel.
+fig fermat | Move the crossing point. The time is stationary exactly where Snell's law holds.
+## Optical path [0]
+say Light takes the way for which small changes make no difference in time. In glass every metre counts $n$ times. So a detour through air can be quicker than the straight way through glass, and this is refraction.
+- Light in a medium travels at $\frac cn$. Time for a path
+= t=\int\frac{ds}{c/n}=\frac1c\int n\,ds
+- $\int n\,ds$ is the <b>optical path</b>. Fermat says it is stationary
+= \delta\int n\,ds=0
+- An image is a place where <b>all</b> rays from the object arrive with the same optical path.
+## Snell's law and total reflection [1]
+say Think of a lifeguard who runs fast and swims slowly: the quickest way has a kink. Going into a faster medium the ray bends away from the normal, until it runs along the surface. Beyond this angle all light comes back.
+- From A (height $a$ above the surface) through $x$ to B (depth $b$, side distance $d$)
+= ct=n_1\sqrt{a^2+x^2}+n_2\sqrt{b^2+(d-x)^2}
+- Differentiate and set to zero
+= \frac{n_1x}{\sqrt{a^2+x^2}}=\frac{n_2(d-x)}{\sqrt{b^2+(d-x)^2}}\ \Leftrightarrow\ n_1\sin\theta_1=n_2\sin\theta_2
+- For a mirror the same steps with $n_1=n_2$ give equal angles.
+- Through parallel layers $n\sin\theta$ stays the same, so only the first and last medium matter.
+- From dense to rare the refracted angle reaches 90° at
+= \sin\theta_c=\frac{n_2}{n_1}
+- Beyond it all light is reflected. An optical fibre accepts light up to $\sin\theta_a=\sqrt{n_{core}^2-n_{clad}^2}$.
+# One rule for signs
+Measure all distances from the pole or the lens centre. Along the incoming light is positive, against it negative; up is positive. A real object in front therefore has $u<0$. A converging lens has $f>0$, a concave mirror $f<0$.
+warn Put numbers in with their signs, and leave the sign of the unknown free. The result tells you by its sign where the image is.
+## A single spherical surface [3]
+say All image formulas follow from this one: refraction at a curved surface for rays near the axis. Decide on the sign rule first and never change it: distances against the light are negative.
+- A ray from the object hits the surface at the small height $h$. Its angles: $\alpha=\frac h{-u}$ before, $\beta=\frac hv$ after, and the normal makes $\gamma=\frac hR$.
+- Angles in the two triangles: $i=\alpha+\gamma$, $r=\gamma-\beta$. Snell for small angles
+= n_1\left(\frac h{-u}+\frac hR\right)=n_2\left(\frac hR-\frac hv\right)
+- Divide by $h$
+= \frac{n_2}v-\frac{n_1}u=\frac{n_2-n_1}R
+- This formula contains all the others.
+## Mirror [2]
+say A mirror is a surface where light turns round. The focal length is half the radius. Negative $m$ means upside down. For a rough check: an object outside $f$ of a concave mirror gives a real, inverted image.
+- Reflection is refraction with $n_2=-n_1$ (light turns back). Insert
+= -\frac{n_1}v-\frac{n_1}u=-\frac{2n_1}R\ \Rightarrow\ \frac1v+\frac1u=\frac2R=\frac1f
+- The ray to the pole is reflected at equal angles: $\frac{h_i}{v}=-\frac{h_o}{u}$ gives
+= m=-\frac vu
+## Lens maker's formula and the thin lens [4,5]
+say A lens is two such surfaces, one after the other. What matters is how much $n$ differs from the surroundings: in water a glass lens is about four times weaker. In a liquid with the same $n$ it disappears.
+- First surface, from the medium $n_m$ into glass $n_l$; its image $v_1$ is the object for the second surface
+= \frac{n_l}{v_1}-\frac{n_m}u=\frac{n_l-n_m}{R_1},\qquad\frac{n_m}v-\frac{n_l}{v_1}=\frac{n_m-n_l}{R_2}
+- Add: $v_1$ drops out. Divide by $n_m$
+= \frac1v-\frac1u=\left(\frac{n_l}{n_m}-1\right)\left(\frac1{R_1}-\frac1{R_2}\right)=\frac1f
+- The ray through the centre goes straight on, so
+= m=\frac vu
+- In a denser medium than itself a convex lens diverges. Glass ($1.5$) in water ($1.33$): $f$ becomes about 4 times longer.
+!! 0.5/(1.5/1.3333-1) ~ 4
+<<8
+## Measured from the focal points: Newton's form
+say Count distances from the focal points and the lens formula becomes a simple product. It also answers a favourite question: between object and real image there must be at least $4f$, otherwise no sharp image appears.
+- Let the object lie $x_O$ outside the first focal point and the real image $x_I$ outside the second, so the distances from the lens are $f+x_O$ and $f+x_I$
+= \frac1{f+x_O}+\frac1{f+x_I}=\frac1f
+- Multiply out. Everything cancels except one product, so $x_I$ against $x_O$ is a hyperbola
+= x_Ox_I=f^2
+- The distance from object to real image is $D=2f+x_O+x_I$. With a fixed product the sum is least when both are equal, $x_O=x_I=f$
+= D_{min}=4f
+## Flat surfaces: apparent depth and slab [9]
+say Rays leaving the water bend away from the normal, so the eye places the coin higher than it is. Everything looks $n$ times less deep. A slab shifts the image by a fixed amount, wherever it stands.
+- $R=\infty$: $\frac{n_2}v=\frac{n_1}u$. From water ($n$) to air
+= d'=\frac dn
+- A slab of thickness $t$: use it twice; the object seems nearer by
+= s=t-\frac tn=t\left(1-\frac1n\right)
+## Motion of images
+say If the object moves a little, the image moves $m^2$ times as much. So near the focus images race. For a mirror object and image go in opposite directions, for a lens in the same one.
+- Differentiate $\frac1v+\frac1u=\frac1f$ by time
+= v_I=-m^2v_O\ \text{(mirror, along the axis)},\qquad v_I=+m^2v_O\ \text{(lens)}
+- Across the axis simply $m\,v_O$. A short rod along the axis is magnified by $m^2$.
+# Systems of lenses
+## Matrices [11]
+say A ray near the axis is only a height and an angle. Each lens and each gap is a 2×2 matrix, and a whole instrument is their product. The first element the light meets stands on the right.
+- Describe a ray by height $y$ and angle $\theta$. In a gap of length $d$ the angle stays and the height grows
+= \begin{pmatrix}y'\\\theta'\end{pmatrix}=\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}y\\\theta\end{pmatrix}
+- A thin lens keeps the height and bends the ray towards the axis by $\frac yf$
+= \begin{pmatrix}y'\\\theta'\end{pmatrix}=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}\begin{pmatrix}y\\\theta\end{pmatrix}
+- Multiply the matrices from right to left. The lower left element of the product is $-\frac1F$.
+## Two lenses at a distance [6]
+say In contact the powers simply add. With a gap the ray has moved closer to the axis when it reaches the second lens, so that lens bends it less. This is the correction term with $d$.
+- Lens 1, gap, lens 2
+= \begin{pmatrix}1&0\\-\frac1{f_2}&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-\frac1{f_1}&1\end{pmatrix}
+- Lower left element
+= -\frac1F=-\frac1{f_2}-\frac1{f_1}+\frac d{f_1f_2}\ \Rightarrow\ \frac1F=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}
+- A lens cut across into two plano-convex halves: each has $2f$. Cut along the axis: each half keeps $f$ with half the light.
+## Thick lens [7]
+say Between the two surfaces the ray also changes its height a little. For a full glass ball you obtain $f=\frac{nR}{2(n-1)}$ from the centre. If the lens is thin, the extra term vanishes.
+- Same product with the two surfaces of powers $P_1=\frac{n-1}{R_1}$, $P_2=-\frac{n-1}{R_2}$ and the reduced gap $\frac tn$
+= \frac1f=P_1+P_2-\frac tnP_1P_2
+- Insert
+= \frac1f=(n-1)\left[\frac1{R_1}-\frac1{R_2}+\frac{(n-1)t}{nR_1R_2}\right]
+## Achromatic doublet [8]
+say Glass bends blue more than red, so a single lens has coloured edges. A strong lens and a weaker opposite one of another glass cancel this error but keep part of the power.
+- Differentiate the lens maker's formula with respect to $n$
+= d\left(\frac1f\right)=\frac{dn}{n-1}\cdot\frac1f=\frac\omega f
+- $\omega=\frac{n_b-n_r}{n-1}$ is the dispersive power. For two lenses in contact the total spread must vanish
+= \frac{\omega_1}{f_1}+\frac{\omega_2}{f_2}=0
+- So one lens converges, the other diverges, made of different glass. (Two lenses of the <b>same</b> glass can do it at the distance $d=\frac{f_1+f_2}2$.)
+# Prism
+## Minimum deviation [10]
+say When the ray passes the prism symmetrically, it is bent least. There it hardly changes when you turn the prism, and so it is easy to measure. A thin prism bends every ray by the same $(n-1)A$.
+- Geometry: $r_1+r_2=A$ and $\delta=i+e-A$. The path can be reversed, so $\delta$ is the same for $(i,e)$ and $(e,i)$. A single minimum must therefore have $i=e$
+= r=\frac A2,\qquad i=\frac{A+\delta_m}2
+- Snell
+= n=\frac{\sin\frac{A+\delta_m}2}{\sin\frac A2}
+- Thin prism, small angles
+= \delta\approx(n-1)A
+tip Object and real image of a convex lens are never closer than $4f$. With screen and object fixed at $D>4f$, two lens positions $d$ apart give an image: $f=\frac{D^2-d^2}{4D}$ and $m_1m_2=1$.
+ex Lens then mirror
+An object stands 30 cm in front of a convex lens, $f=20$ cm. Where and how large is the image?
+- $u=-30$
+= \frac1v=\frac1{20}-\frac1{30}=\frac1{60}\ \Rightarrow\ v=+60\text{ cm},\quad m=\frac{60}{-30}=-2
+- Real, inverted, twice as large.
+ex Glass ball
+Parallel light falls on a glass ball ($n=1.5$, radius $R$). Where is it focused?
+- First surface: $\frac{1.5}{v_1}=\frac{0.5}R$, $v_1=3R$. The second surface is $2R$ away, so $u_2=+R$, radius $-R$
+= \frac1v-\frac{1.5}R=\frac{1-1.5}{-R}\ \Rightarrow\ v=\frac R2
+- Half a radius behind the ball.
+ex Silvered lens
+A plano-convex lens ($f=40$ cm) is silvered on the flat side. What does it act like?
+- Light passes the lens twice and is reflected by a plane mirror
+= \frac1{F}=\frac2{f}\ \Rightarrow\ F=20\text{ cm}
+- It behaves like a concave mirror with focal length 20 cm.
+
+@@ interference-of-two-beams
+# Light plus light can be darkness
+Fields add, not intensities. If two crests meet you get four times the intensity of one wave; crest on trough gives nothing. The energy is not lost, only moved from the dark places to the bright ones.
+To see it, the phase difference must stay fixed for much longer than your eye or detector needs. The sources must be <b>coherent</b>. Two lamps emit independent wave trains, about $10^8$ random phase jumps per second, so their pattern jumps around and averages out. The way out: <b>split one wave in two</b> and let the parts take different routes.
+fig twoslit | Slide wavelength, slit distance and slit width.
+## Adding two beams [0]
+say Two waves meet: add the amplitudes first, then square. So two equal beams give between 0 and 4 times one beam, on average 2. No energy is lost, it is only moved from dark to bright places.
+- Two waves with phase difference $\delta$, as phasors
+= E^2=E_1^2+E_2^2+2E_1E_2\cos\delta
+- Intensity is proportional to the averaged square
+= I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta
+- Equal beams, with $1+\cos\delta=2\cos^2\frac\delta2$
+= I=4I_0\cos^2\frac\delta2
+- Incoherent light: $\cos\delta$ averages to 0 and $I=I_1+I_2$.
+## Phase from path [1,4]
+say Only the difference of the ways counts. A whole number of waves: bright; half a wave more: dark. In a medium use the optical path $n\times$ length.
+- One wavelength of extra optical path is one full turn
+= \delta=\frac{2\pi}\lambda\Delta
+- Bright when the turns are complete, dark at a half
+= \Delta=n\lambda,\qquad\Delta=\left(n+\tfrac12\right)\lambda
+# Young's double slit
+## Fringe positions [2,3]
+say The fringes are wider for a longer wave, a larger distance and closer slits. In a liquid the wave gets shorter, and so do the fringes, by the factor $n$. Many questions only need the ratio.
+- Draw the perpendicular from the nearer slit onto the longer ray: the extra path is
+= \Delta=d\sin\theta\approx d\,\frac yD
+- Exact check: $r_2^2-r_1^2=2yd$ and $r_1+r_2\approx2D$. Bright fringes
+= y_n=\frac{n\lambda D}d
+- Distance between neighbours
+= \beta=\frac{\lambda D}d,\qquad\theta_\beta=\frac\beta D=\frac\lambda d
+- In water $\lambda$, and so $\beta$, shrinks by $n$. White light: a white centre with coloured edges.
+## Visibility [5]
+say If one beam is weaker, the dark places are not quite dark. Visibility measures the contrast. Even an intensity ratio of 1 : 4 gives 0.8, so fringes survive a lot.
+- From $I_{max}=(\sqrt{I_1}+\sqrt{I_2})^2$ and $I_{min}=(\sqrt{I_1}-\sqrt{I_2})^2$
+= V=\frac{I_{max}-I_{min}}{I_{max}+I_{min}}=\frac{2\sqrt{I_1I_2}}{I_1+I_2}
+- Equal beams give 1. Partly coherent light: multiply by the degree of coherence.
+## A sheet in one beam [6]
+say A thin sheet delays one beam, and the whole pattern moves towards the covered slit. The spacing does not change. Count the shift in fringes: $\frac{(n-1)t}\lambda$.
+- In the thickness $t$ air is replaced by glass
+= \Delta=nt-t=(n-1)t
+- The central fringe goes where the geometric path makes up for it: $\frac{yd}D=(n-1)t$
+= \text{shift}=\frac Dd(n-1)t=\frac{(n-1)t}\lambda\,\beta
+- The whole pattern moves <b>towards</b> the covered slit. The fringe width stays.
+# Other ways to split a wave
+## Fresnel's biprism [7]
+say A thin double prism makes two images of one slit: these are the two coherent sources. Everything then goes on as in Young's experiment. The distance $D$ starts at the slit, not at the prism.
+- Each thin half with angle $\alpha$ bends light by $(n-1)\alpha$. Seen from the screen the source, at a distance $a$ behind the prism, appears twice, each image moved by $a(n-1)\alpha$
+= d=2a(n-1)\alpha
+- Then $\beta=\frac{\lambda D}d$ with $D$ from source to screen. In the lab $d=\sqrt{d_1d_2}$, from the two positions of a convex lens.
+## Lloyd's mirror [8]
+say The slit and its mirror image are the sources. The reflected beam loses half a wave, so the place at the mirror edge is dark and not bright. All fringes are exchanged compared with Young.
+- Direct light meets light from a flat mirror. The second source is the mirror image. Reflection at a denser medium turns the wave over
+= \delta=\frac{2\pi}\lambda\Delta+\pi
+- At the edge of the mirror $\Delta=0$, yet the fringe is <b>dark</b>: this proves the phase jump of $\pi$.
+## Coherence length [9]
+say A lamp sends short wave trains. If the path difference is longer than a train, the two halves no longer meet and there are no fringes. A pure colour means long trains.
+- A source with the spread $\Delta\lambda$ contains many colours. The fringes of $\lambda$ and $\lambda+\Delta\lambda$ are out of step when the number of waves differs by one
+= \frac{l_c}\lambda-\frac{l_c}{\lambda+\Delta\lambda}\approx1
+- So
+= l_c\approx\frac{\lambda^2}{\Delta\lambda}=\frac c{\Delta\nu}
+- Path differences larger than $l_c$ show no fringes. For a source of width $w$ at a distance $L$: the slits must be closer than about $\frac{\lambda L}w$.
+## Two plane waves crossing
+say Two plane waves at an angle make straight stripes with equal spacing. The larger the angle, the finer the stripes; the finest are half a wavelength apart, when the waves run against each other.
+- Wave vectors at $\pm\theta$ to the normal of the screen
+= \delta=2k\sin\theta\;x\ \Rightarrow\ \beta=\frac\lambda{2\sin\theta}
+ex Fringe order at a sheet
+A mica sheet ($n=1.58$) over one slit moves the 7th bright fringe to the centre, $\lambda=550$ nm. Thickness?
+- $(n-1)t=7\lambda$
+= t=\frac{7\cdot550}{0.58}=6.6\ \mu\text{m}
+!! 7*0.55/0.58 ~ 6.64
+ex Intensity between fringes
+In Young's experiment the intensity is $I_0$ at the centre. What is it a quarter fringe width away, and where is it $\frac{I_0}4$?
+- Phase $\delta=2\pi\frac y\beta=\frac\pi2$
+= I=I_0\cos^2\frac\pi4=\frac{I_0}2
+- $\cos^2\frac\delta2=\frac14$ gives $\delta=\frac{2\pi}3$
+= y=\frac\beta3
+ex Two colours
+650 nm and 520 nm light fall on a double slit, $d=2$ mm, $D=1.2$ m. Smallest distance from the centre where bright fringes coincide?
+- $n_1\cdot650=n_2\cdot520$ first for $n_1=4,\ n_2=5$
+= y=\frac{4\cdot650\times10^{-9}\cdot1.2}{2\times10^{-3}}=1.56\text{ mm}
+!! 4*650e-9*1.2/2e-3 ~ 1.56e-3
+
+@@ thin-films-newton-s-rings-michelson
+# Colours of a soap bubble
+Light reflected from the front of a thin film meets light reflected from the back. Two things decide the result: the extra path inside the film, and whether a reflection <b>turns the wave over</b>.
+key Reflection at a denser medium adds a phase $\pi$ (path $\frac\lambda2$). Reflection at a rarer medium adds nothing. Transmission never adds anything. Count the flips first: with one flip the usual conditions for bright and dark are swapped.
+## Path difference [0]
+say One ray is reflected at the top, one at the bottom. The second goes down and up, but on a slant. Surprisingly the path difference gets smaller for slanted light: factor $\cos r$, with the angle <b>inside</b> the film.
+- Inside the film the light goes down and up, each way of length $\frac t{\cos r}$
+= \text{optical path}=\frac{2nt}{\cos r}
+- Meanwhile the outer ray gains a head start, measured to the common wave front
+= 2t\tan r\,\sin i=2t\tan r\cdot n\sin r
+- Subtract
+= \Delta=\frac{2nt}{\cos r}(1-\sin^2r)=2nt\cos r
+- Add $\frac\lambda2$ if exactly one of the reflections is at a denser medium.
+warn The <b>cosine</b> of the angle <b>inside</b> the film. Tilting the film makes the path difference smaller, not larger.
+## Bright and dark in reflection [1]
+say Reflection from a denser medium costs half a wave. Count such reflections first: one of them exchanges bright and dark, two or none do not. This counting is where most mistakes happen.
+- One flip (soap film or oil in air): total $2nt\cos r+\frac\lambda2$. Bright if this is a whole number of waves
+= 2nt\cos r=\left(m+\tfrac12\right)\lambda,\qquad\text{dark: }2nt\cos r=m\lambda
+- A film much thinner than $\lambda$ is black in reflection.
+- In transmission the conditions are reversed: energy is conserved.
+## Wedge [2]
+say A wedge has a different thickness everywhere. From one stripe to the next it grows by half a wave, in the medium. Broad stripes mean a small angle; this is how one tests whether glass is flat.
+- The thickness grows along the wedge as $t=x\theta$. From one dark fringe to the next $2nt$ grows by $\lambda$
+= 2n\theta\,\beta=\lambda\ \Rightarrow\ \beta=\frac\lambda{2n\theta}
+- Straight, evenly spaced fringes; dark at the edge. A hair of diameter $D$ at the end of a wedge of length $L$: $\theta=\frac DL$.
+# Newton's rings
+fig newton | The air gap grows like $r^2$, so the rings crowd together outwards.
+## Radii [3,4]
+say Between a lens and a plate there is a wedge that gets steeper outwards, so the rings get closer. The radii grow like $\sqrt m$. In reflection the centre is dark because of the lost half wave.
+- Lens of radius $R$ on a flat plate. Pythagoras
+= R^2=r^2+(R-t)^2\ \Rightarrow\ t\approx\frac{r^2}{2R}
+- One flip, normal incidence. Dark: $2nt=m\lambda$
+= r_m^2=\frac{m\lambda R}n
+- Bright: $2nt=(m+\frac12)\lambda$
+= r_m^2=\left(m+\tfrac12\right)\frac{\lambda R}n
+- The centre is dark: $t=0$ but one flip. In transmitted light everything is reversed.
+## Measuring a wavelength [5]
+say The point of contact is never perfect, there is always some dust. If you use the difference of two squares of diameters, this error drops out. So never use one ring alone.
+- Dust can lift the lens by an unknown amount. Differences remove it. With $D=2r$, in air
+= D_{m+p}^2-D_m^2=4p\lambda R\ \Rightarrow\ \lambda=\frac{D_{m+p}^2-D_m^2}{4pR}
+## Index of a liquid [6]
+say With a liquid in the gap the waves are shorter and all rings shrink. The ratio of the squares gives $n$ at once.
+- With a liquid the squares of the diameters shrink by $n$
+= n=\frac{(D_{m+p}^2-D_m^2)_{air}}{(D_{m+p}^2-D_m^2)_{liquid}}
+# Coatings
+## Anti-reflection layer [7]
+say Two reflections should cancel. For this they must be opposite in phase (thickness a quarter wave) and equally strong ($n_c=\sqrt{n_g}$). The first alone gives a weak reflection, both together give none.
+- Coat of index $n_c$ with $1<n_c<n_g$: both reflections flip, so dark needs
+= 2n_ct=\frac\lambda2\ \Rightarrow\ t=\frac\lambda{4n_c}
+- They cancel fully only if equally strong
+= \frac{n_c-1}{n_c+1}=\frac{n_g-n_c}{n_g+n_c}\ \Rightarrow\ n_c=\sqrt{n_g}
+# Michelson interferometer
+A half-silvered plate sends light into two arms and joins it again. The eye sees interference from an "air film" whose thickness is the difference of the arms.
+## Counting fringes [8,10]
+say Moving the mirror by half a wave changes the way by a full one: one fringe passes. A gas cell or a sheet is passed twice, hence the 2 in front.
+- Moving one mirror by $d$ changes the path by $2d$. Each $\lambda$ brings the next fringe
+= 2d=N\lambda
+- A plate of thickness $t$ in one arm is passed twice
+= 2(n-1)t=N\lambda
+## Two close lines [9]
+say Two close colours have slightly different fringe spacing. Sometimes their bright places coincide, sometimes one fills the dark places of the other. From one blurred position to the next, one colour has gained exactly one wave.
+- The fringes of $\lambda_1$ and $\lambda_2$ go in and out of step. From one blurred position to the next, one line gains exactly one fringe
+= 2d=N\lambda_1=(N+1)\lambda_2\ \Rightarrow\ 2d\left(\frac1{\lambda_2}-\frac1{\lambda_1}\right)=1
+- So
+= \Delta\lambda=\frac{\lambda_1\lambda_2}{2d}\approx\frac{\lambda^2}{2d}
+- Sodium: 0.6 nm needs $d=0.29$ mm.
+!! 589.3e-9**2/(2*0.29e-3) ~ 0.6e-9
+ex Soap film colour
+A soap film ($n=1.33$) is 320 nm thick. Which visible colour is strongest in reflection at normal incidence?
+- $2nt=851$ nm $=(m+\frac12)\lambda$
+= \lambda=1702,\ 567,\ 340\text{ nm}\ \Rightarrow\ 567\text{ nm, green-yellow}
+!! 2*1.33*320/1.5 ~ 567
+ex Oil on water
+Oil ($n=1.45$) floats on water (1.33). Is the thinnest edge bright or dark?
+- Flip at the top (denser), none at the bottom (rarer): one flip, so dark. On glass ($1.5$) there would be two flips: bright.
+ex Rings
+The 5th dark ring has 3 mm and the 15th 6 mm diameter in air, $\lambda=600$ nm. $R$?
+- Use differences
+= R=\frac{(36-9)\times10^{-6}}{4\cdot10\cdot600\times10^{-9}}=1.125\text{ m}
+!! 27e-6/(40*600e-9) ~ 1.125
+
+@@ fraunhofer-diffraction-slits
+# Light bends round corners
+Send light through a narrow slit and it spreads, the more the narrower the slit. Huygens' picture explains it: every point of the opening sends out its own small wave. Straight ahead all arrive in step. At an angle they get out of step, and at certain angles they cancel completely. <b>Fraunhofer</b> diffraction means source and screen are effectively infinitely far (or lenses are used); <b>Fresnel</b> diffraction is the near case.
+fig diffraction | The slit width $b$ sets the envelope, the slit distance $d$ the fine fringes.
+## Single slit [0]
+say Think of the slit as a row of many little sources and add their arrows. Straight ahead all arrows are in line. To the side the chain bends, and its closing distance shrinks: $\frac{\sin\beta}\beta$.
+- Slice the slit of width $a$ into strips $dx$. The strip at $x$ has the extra path $x\sin\theta$
+= E=\frac{E_0}a\int_{-a/2}^{a/2}e^{ikx\sin\theta}dx
+- Integrate, with $\beta=\frac{ka\sin\theta}2=\frac{\pi a\sin\theta}\lambda$
+= E=E_0\,\frac{\sin\beta}\beta\ \Rightarrow\ I=I_0\left(\frac{\sin\beta}\beta\right)^2
+- $\beta$ is half the phase difference between the two edges. The pattern is the Fourier transform of the opening: narrow slit, wide pattern.
+## Dark places and the central width [1,2]
+say When the upper and lower half of the slit cancel in pairs, it is dark. This gives $a\sin\theta=n\lambda$, which looks like the condition for bright in the double slit. Do not mix them up! A narrower slit gives a wider picture.
+- $\sin\beta=0$ but $\beta\neq0$
+= \beta=m\pi\ \Leftrightarrow\ a\sin\theta=m\lambda,\quad m=\pm1,\pm2,\dots
+- Picture for $m=1$: each strip in the upper half has a partner $\frac a2$ lower with exactly $\frac\lambda2$ more path.
+- The central maximum reaches from $m=-1$ to $m=+1$
+= 2\theta=\frac{2\lambda}a,\qquad\text{on a screen in the focal plane: }\frac{2\lambda f}a
+- It is twice as wide as the others and holds about 90 % of the light.
+warn $a\sin\theta=m\lambda$ gives <b>minima</b> for a single slit, but $d\sin\theta=n\lambda$ gives <b>maxima</b> for two slits.
+## Side maxima [3]
+say The side peaks are weak, 4.7 % and 1.7 %. They lie nearly midway between the dark places, but not quite. Nearly all light, 90 %, is in the central peak.
+- Differentiate $\frac{\sin\beta}\beta$
+= \beta\cos\beta-\sin\beta=0\ \Rightarrow\ \tan\beta=\beta
+- Solutions $\beta=1.43\pi,\ 2.46\pi,\dots$, just before the half-way points. There $|\sin\beta|\approx1$
+= \frac{I_1}{I_0}\approx\frac1{(1.43\pi)^2+1}=0.047,\qquad\frac{I_2}{I_0}\approx0.017
+!! 1/((1.4303*pi)**2+1) ~ 0.0472
+# Two slits, properly
+## Double slit with finite width [4]
+say Two patterns multiplied: fine stripes from the distance of the slits, a broad envelope from the width of each. The envelope only makes the stripes brighter or darker; it does not move them.
+- Each slit sends the amplitude $E_0\frac{\sin\beta}\beta$. The two differ by the phase $2\gamma=\frac{2\pi d\sin\theta}\lambda$
+= I=I_0\left(\frac{\sin\beta}\beta\right)^2\cdot4\cos^2\gamma
+- Slow factor: diffraction envelope of one slit. Fast factor: Young's fringes. $I_0$ is the central intensity of one slit alone.
+## Missing orders [5]
+say Where the envelope is zero, a stripe that should be bright is missing. If $d$ is three times $a$, the 3rd, 6th, 9th are missing. From the first missing stripe you know $\frac da$ at once.
+- A bright fringe $d\sin\theta=n\lambda$ is invisible if it falls on a dark point of the envelope $a\sin\theta=m\lambda$. Divide
+= \frac da=\frac nm
+- $d=3a$: orders 3, 6, 9 are missing.
+## Fringes in the central peak [7]
+say Count the stripes up to the first missing order on both sides, plus the one in the middle. The stripe that falls on the edge itself does not count.
+- Inside $|a\sin\theta|<\lambda$ fit the orders $|n|<\frac da$. For whole $\frac da$
+= 2\left(\frac da-1\right)+1=2\,\frac da-1
+- The fringes at $n=\pm\frac da$ sit on the zeros and do not count. If $\frac da$ is not whole: $2\lfloor\frac da\rfloor+1$.
+## Round opening [6]
+say For a round hole the edges are shorter than the middle, so the pattern is a bit wider: factor 1.22. This disc is the smallest spot any lens can make.
+- For a circle of diameter $D$ the strips in the middle are longer than at the edges, which pushes the first zero outwards. The integral gives a Bessel function
+= I=I_0\left[\frac{2J_1(x)}x\right]^2,\quad x=\frac{\pi D\sin\theta}\lambda
+- Its first zero $x=3.832$
+= \sin\theta=\frac{3.832}\pi\cdot\frac\lambda D=1.22\,\frac\lambda D
+- The bright centre is the Airy disc.
+!! 3.8317/pi ~ 1.22
+ex Slit width
+Light of 600 nm, lens $f=1$ m. The first minima are 4 mm apart. Slit width?
+- Central width
+= \frac{2\lambda f}a=4\text{ mm}\ \Rightarrow\ a=0.3\text{ mm}
+ex Both kinds of fringes
+Slits of width 0.1 mm with centres 0.4 mm apart. How many bright fringes in the central peak, and how bright is the first order compared with the zeroth?
+- $\frac da=4$
+= 2\cdot4-1=7
+- At $n=1$: $\gamma=\pi$ and $\beta=\frac\pi4$
+= \frac I{I_{max}}=\left(\frac{\sin(\pi/4)}{\pi/4}\right)^2=\frac8{\pi^2}=0.81
+!! 8/pi**2 ~ 0.81
+
+@@ diffraction-grating
+# Many slits make sharp lines
+With two slits the bright fringes are broad: a little off the exact angle the two waves are still nearly in step. With thousands of slits, slits far apart get out of step at once, so everything except the exact directions is cancelled. The maxima stay where they were, but they become needle-sharp. Because each colour has its own angle, a grating makes a spectrum.
+fig grating | More slits: same places, sharper and higher peaks.
+## The grating equation [0]
+say In a grating thousands of slits agree only in very few directions: where neighbours differ by a whole number of waves. For light that falls in at an angle, add the path difference before the grating.
+- Neighbouring slits, distance $d$, must agree
+= d\sin\theta=n\lambda
+- If the light arrives at the angle $i$, there is an extra path before the grating
+= d(\sin i+\sin\theta)=n\lambda
+- $d=\frac1{\text{lines per length}}$. Zeroth order: all colours together.
+## Intensity [1,2]
+say $N$ slits in step give $N$ times the amplitude and $N^2$ times the intensity. In between, the arrows close to polygons and cancel. More slits make the lines brighter and sharper, but do not move them.
+- Add $N$ slits, each with amplitude $\frac{\sin\beta}\beta$ and phase step $2\gamma=\frac{2\pi d\sin\theta}\lambda$, with the many-arrow formula
+= I=I_0\left(\frac{\sin\beta}\beta\right)^2\left(\frac{\sin N\gamma}{\sin\gamma}\right)^2
+- At $\gamma=n\pi$ both sines vanish. L'Hôpital
+= \frac{\sin N\gamma}{\sin\gamma}\to\pm N\ \Rightarrow\ I_{max}=N^2I_0\left(\frac{\sin\beta}\beta\right)^2
+- Between two principal maxima lie $N-1$ zeros and $N-2$ weak maxima.
+- Orders are missing as for the double slit when $\frac da=\frac nm$. For $d=2a$ all even orders vanish.
+## Sharpness [3]
+say A tiny step to the side and the first and last slit are a whole wave apart; then everything cancels in pairs. The wider the whole grating, the smaller this step.
+- The first zero next to a maximum is where $N\gamma$ has grown by $\pi$, that is $d\sin\theta$ by $\frac\lambda N$
+= d\cos\theta\,\Delta\theta=\frac\lambda N\ \Rightarrow\ \Delta\theta=\frac\lambda{Nd\cos\theta}
+- $Nd$ is the total width of the grating: only the width counts.
+## Dispersion [4]
+say How far apart are two colours in angle? Higher order and finer lines spread them more. Dispersion separates the lines, sharpness makes them narrow: they are different things.
+- Differentiate $d\sin\theta=n\lambda$
+= d\cos\theta\,d\theta=n\,d\lambda\ \Rightarrow\ \frac{d\theta}{d\lambda}=\frac n{d\cos\theta}
+- Red is bent more than blue, the opposite of a prism.
+## Highest order [5]
+say The sine cannot be larger than 1, so there are only a few orders. Round down. In addition check for missing orders.
+- $\sin\theta\le1$
+= n_{max}=\left\lfloor\frac d\lambda\right\rfloor
+- In total $2n_{max}+1$ principal maxima.
+## Resolving power [6]
+say Two colours can be separated if the peak of one falls into the first gap of the other. It depends only on order and number of <b>lit</b> slits, not on their spacing.
+- Two colours are just separate when the angle between them equals the half-width
+= \frac n{d\cos\theta}\Delta\lambda=\frac\lambda{Nd\cos\theta}\ \Rightarrow\ R=\frac\lambda{\Delta\lambda}=nN
+- $N$ counts only the lines that are lit.
+ex Orders and angle
+A grating with 500 lines/mm, light of 600 nm. Angle of the second order and highest order?
+- $d=2\ \mu$m
+= \sin\theta_2=\frac{2\cdot0.6}2=0.6\ \Rightarrow\ \theta_2=36.9^\circ,\qquad n_{max}=\lfloor3.33\rfloor=3
+ex Sodium lines
+How many lines are needed to separate 589.0 and 589.6 nm in the second order?
+- Required $R=\frac{589.3}{0.6}=982$
+= N=\frac{982}2=491
+!! 589.3/0.6/2 ~ 491
+
+@@ rayleigh-criterion-and-resolving-power
+# How fine can you see?
+Every lens or mirror is also an opening, so even a perfect instrument turns a point into a small spot. Two stars whose spots overlap too much look like one. Rayleigh's agreement: they are <b>just resolved</b> when the centre of one pattern falls on the first dark ring of the other. Better optics cannot beat this limit; only a bigger opening or a shorter wavelength can.
+fig rayleigh | Bring the two peaks together. At the limit the dip is 19 % deep.
+## Telescope [0]
+say Every star is seen as a small disc, not as a point, because of diffraction. Two stars can be separated if the centre of one lies on the first dark ring of the other. A larger mirror sees finer details; magnification alone does not help.
+- The first dark ring of a round opening is at $1.22\frac\lambda D$, so that is the smallest angle
+= \theta_{min}=\frac{1.22\lambda}D,\qquad RP=\frac1{\theta_{min}}=\frac D{1.22\lambda}
+- Two points at a distance $L$ are resolved if they are at least $L\theta_{min}$ apart.
+## Rectangular opening [2]
+say For a slit the first dark place is at $\frac\lambda a$, without the 1.22. Look at the shape of the opening before you put in numbers.
+- Its first zero is at $a\sin\theta=\lambda$
+= \theta_{min}=\frac\lambda a
+## Microscope [1]
+say The finest detail is about half a wavelength. You can improve it with short waves (electrons!) or with oil between object and lens, which makes the light waves shorter.
+- The object is close and sends a wide cone of half angle $\alpha$ into the lens, in a medium of index $n$. For two self-luminous points a distance $s$ apart the path to the edge of the lens differs by $s\sin\alpha$ on each side, in total $2ns\sin\alpha$. The dark ring needs $1.22\lambda$
+= d_{min}=\frac{1.22\lambda}{2n\sin\alpha}=\frac{0.61\lambda}{NA}
+- $NA=n\sin\alpha$ is the numerical aperture. Oil between lens and object raises it to about 1.4. Electrons have a much smaller $\lambda$.
+## Depth of the dip [5]
+say At Rayleigh's limit the dip between the two peaks is about 20 %, which the eye can just see. So the criterion is a sensible agreement, not a law of nature.
+- Two slit patterns, the peak of one on the zero of the other. Half-way each has $\beta=\frac\pi2$
+= I=I_0\left(\frac{\sin(\pi/2)}{\pi/2}\right)^2=\frac4{\pi^2}I_0
+- Two of them
+= \frac{I_{mid}}{I_{max}}=\frac8{\pi^2}\approx0.81
+# Separating colours
+## Grating [4]
+say For a grating the same idea applied to two colours gives $nN$. A question with a given width and line density: first calculate the number of lines $N$.
+- The maximum of $\lambda+\Delta\lambda$ must fall on the first zero of $\lambda$. In path difference between neighbours
+= n(\lambda+\Delta\lambda)=n\lambda+\frac\lambda N
+- So
+= RP=\frac\lambda{\Delta\lambda}=nN
+## Prism [3]
+say A prism separates by how much $n$ changes with colour. What counts is the length of the base that the light uses, not the angle of the prism.
+- A prism of base $t$, beam width $a$. At minimum deviation Fermat ties the glass path to the path in air. For a slightly different $\lambda$ the wave front turns by
+= \Delta\delta=\frac{t\,\Delta n}a
+- It must reach the diffraction limit $\frac\lambda a$
+= t\,\Delta n=\lambda\ \Rightarrow\ RP=\frac\lambda{\Delta\lambda}=t\left|\frac{dn}{d\lambda}\right|
+- Only the base length and the glass count.
+warn Resolving power is not magnification and not dispersion. You can spread two lines far apart and still not separate them if they are broad.
+ex Headlights
+Headlights 1.2 m apart, pupil 3 mm, $\lambda=550$ nm. From how far can the eye separate them at best?
+- Smallest angle $1.22\cdot\frac{550\times10^{-9}}{3\times10^{-3}}=2.24\times10^{-4}$
+= L=\frac{1.2}{2.24\times10^{-4}}=5.4\text{ km}
+!! 1.2/(1.22*550e-9/3e-3) ~ 5365
+ex Prism base
+Glass has $\frac{dn}{d\lambda}=5\times10^4$ m⁻¹ near 589 nm. Base needed for the sodium doublet?
+- $RP=982$
+= t=\frac{982}{5\times10^4}=2\text{ cm}
+!! 982/5e4 ~ 0.0196
+
+@@ polarisation
+# The direction of the swing
+Light is a transverse wave: the electric field swings across the ray. There are two independent directions across, and everything in this lesson is about the two components and the <b>phase between them</b>. If the direction jumps at random: <b>unpolarised</b>. On one line: <b>linear</b>. The tip runs round a circle or an ellipse: <b>circular</b> or <b>elliptical</b>.
+fig polar | Slide the two amplitudes and the phase. Line, circle, ellipse.
+## The general state [2]
+say The tip of the electric arrow draws a curve once per period. Two parts at right angles and their phase difference decide which: it is a Lissajous figure with equal frequencies. In general an ellipse.
+- Two perpendicular components with the same frequency
+= E_x=a\cos(kz-\omega t),\qquad E_y=b\cos(kz-\omega t+\delta)
+- Eliminate the time as for Lissajous figures
+= \frac{E_x^2}{a^2}+\frac{E_y^2}{b^2}-\frac{2E_xE_y}{ab}\cos\delta=\sin^2\delta
+- An ellipse in general; the special cases follow.
+## Linear [3]
+say If both parts are in step or exactly out of step, the arrow swings on a line. The ratio of the amplitudes gives its direction.
+- For $\delta=0$ or $\pi$ the right side is zero and the left a perfect square
+= \left(\frac{E_x}a\mp\frac{E_y}b\right)^2=0\ \Rightarrow\ E_y=\pm\frac baE_x
+- A line at the angle $\tan^{-1}\frac ba$.
+## Circular [4]
+say Equal amplitudes, a quarter period apart: the arrow keeps its length and turns. Both conditions are needed; with unequal amplitudes it is an ellipse.
+- $a=b$ and $\delta=\pm\frac\pi2$
+= E_x^2+E_y^2=a^2
+- The size of $\vec E$ is constant and only its direction turns, once per period.
+- Which hand? Fix $z=0$, find $\vec E$ at $t=0$ and a moment later. Looking <b>towards the source</b>: clockwise is called right circular in optics. Read the definition in the question, since conventions differ.
+## Jones vectors [6]
+say Write the two amplitudes with their phases as a column. Every filter and plate is then a 2×2 matrix. The last one passed stands on the left.
+- Collect the complex amplitudes in a column
+= \begin{pmatrix}a\\be^{i\delta}\end{pmatrix}
+- Linear along $x$: $\begin{pmatrix}1\\0\end{pmatrix}$. At the angle $\theta$: $\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix}$. Circular, with $e^{\pm i\pi/2}=\pm i$ and length 1
+= \frac1{\sqrt2}\begin{pmatrix}1\\\pm i\end{pmatrix}
+- Sum of both circular states: $\propto\begin{pmatrix}1\\0\end{pmatrix}$. Linear light is a mixture of equal left and right circular light.
+# Making and measuring
+## Malus's law [0]
+say A polariser lets only the part along its axis through, so the amplitude gets $\cos\theta$ and the intensity its square. For unpolarised light the average of $\cos^2$ is one half. A third filter between two crossed ones lets light through again!
+- A polariser lets only the component along its axis pass
+= E=E_0\cos\theta\ \Rightarrow\ I=I_0\cos^2\theta
+- Unpolarised light contains all angles; the average of $\cos^2\theta$ is $\frac12$
+= I=\frac{I_0}2
+- Behind a polariser light is <b>linear along that axis</b>, whatever it was before.
+## Brewster's angle [1]
+say At one angle the reflected and the refracted ray are at right angles. The charges in the glass would have to radiate along their own direction of swing, which they cannot. So this part is missing in the reflected light.
+- The incoming field shakes the electrons in the glass, and these radiate the reflected ray. An oscillating charge does not radiate along its own line of motion. If the reflected ray points along the direction of the shaking (in the plane of incidence), it gets no light of that polarisation. This happens when reflected and refracted ray are at right angles
+= \theta_B+\theta_r=90^\circ
+- Snell
+= n_1\sin\theta_B=n_2\sin(90^\circ-\theta_B)=n_2\cos\theta_B\ \Rightarrow\ \tan\theta_B=\frac{n_2}{n_1}
+- The reflected light is then fully polarised <b>perpendicular</b> to the plane of incidence. From the other side the angle is $90^\circ-\theta_B$.
+## Slanted light: Fresnel's formulas
+say The same boundary conditions as at normal incidence, but the two directions of $\vec E$ must be treated apart. For $\theta=0$ both give the known result except for the sign convention. Near 90° everything is reflected, as you see on a road in low sun.
+- The parts of $\vec E$ and $\vec B$ along the surface must be continuous, and $B=\frac{nE}c$. Take $\vec E$ at right angles to the plane of incidence first
+= E_i+E_r=E_t,\qquad n_1(E_i-E_r)\cos\theta_i=n_2E_t\cos\theta_t
+- Eliminate $E_t$
+= r_\perp=\frac{n_1\cos\theta_i-n_2\cos\theta_t}{n_1\cos\theta_i+n_2\cos\theta_t}
+- With $\vec E$ in the plane, the cosines change places
+= (E_i-E_r)\cos\theta_i=E_t\cos\theta_t,\qquad n_1(E_i+E_r)=n_2E_t
+- Eliminate $E_t$ again
+= r_\parallel=\frac{n_2\cos\theta_i-n_1\cos\theta_t}{n_2\cos\theta_i+n_1\cos\theta_t}
+- $r_\parallel=0$ exactly at Brewster's angle. There the in-plane part passes both faces of a parallel slab <b>without any loss</b>, while the other part is weakened at each face.
+!! sqrt(3)*cos(pi/3) ~ cos(pi/6)
+## Degree of polarisation [5]
+say Real light is a mixture of polarised and natural light. Turn a filter: the natural part stays constant, the polarised part goes up and down. From maximum and minimum you get the share.
+- Partly polarised light = unpolarised part $I_u$ + linear part $I_p$. A turning polariser shows
+= I_{max}=\tfrac12I_u+I_p,\qquad I_{min}=\tfrac12I_u
+- So
+= P=\frac{I_p}{I_p+I_u}=\frac{I_{max}-I_{min}}{I_{max}+I_{min}}
+ex Three polarisers
+Unpolarised light $I_0$ meets two crossed polarisers. A third is put between them at 45°. What comes out?
+- Half, then twice $\cos^245^\circ$
+= I=\frac{I_0}2\cdot\frac12\cdot\frac12=\frac{I_0}8
+- At the angle $\theta$: $\frac{I_0}8\sin^22\theta$.
+ex Which state?
+$\vec E=E_0\left[\hat x\cos(kz-\omega t)+\hat y\sin(kz-\omega t)\right]$. State?
+- $\sin\alpha=\cos(\alpha-\frac\pi2)$, equal amplitudes, $\delta=-\frac\pi2$: circular.
+- At $z=0$: $E_x=E_0\cos\omega t$, $E_y=-E_0\sin\omega t$: it turns from $+x$ to $-y$, clockwise for an observer facing the source.
+ex Degree
+A turning polariser shows a maximum three times the minimum. Degree of polarisation?
+- Insert
+= P=\frac{3-1}{3+1}=50\,\%
+
+@@ double-refraction-and-optical-rotation
+# Crystals that treat two swings differently
+In glass the electrons are bound equally in all directions. In calcite or quartz they are not: a field along the special direction, the <b>optic axis</b>, meets another stiffness than a field across it. So there are two refractive indices, and one ray splits into two. The <b>ordinary</b> ray (field normal to the optic axis) obeys Snell's law with $n_o$ in all directions. The <b>extraordinary</b> ray has an index between $n_o$ and $n_e$ that depends on its direction. Along the optic axis both travel equally fast.
+## Positive and negative crystals [0]
+say In a crystal the light speed depends on the direction of swing. So one ray becomes two, which are polarised at right angles. "Positive" means that the extraordinary ray is the slower one.
+- Speed is $\frac cn$. Wave fronts from a point: a sphere for the ordinary ray and an ellipsoid for the extraordinary one, touching on the optic axis.
+- Calcite: the extraordinary ray is <b>faster</b> across the axis, its ellipsoid lies outside
+= v_e>v_o\ \Leftrightarrow\ n_e<n_o\quad\text{negative}
+- Quartz: the reverse
+= n_e>n_o\quad\text{positive}
+- Calcite: $n_o=1.658$, $n_e=1.486$. Quartz: $1.544$, $1.553$.
+# Wave plates
+fig waveplate | Linear light goes in. Slide the delay and the angle to the optic axis.
+## Phase delay [1]
+say Both parts run through the same plate at different speeds and come out with a phase difference. That is all a wave plate does. It takes away no light.
+- Cut a plate with the optic axis in its face. Both components go straight on, but with different speeds. Optical paths $n_ot$ and $n_et$
+= \delta=\frac{2\pi}\lambda|n_o-n_e|\,t
+## Quarter-wave plate [2]
+say A quarter wave of delay. With linear light at 45° it makes circular light, and turns circular back into linear. At 0° or 90° nothing happens, because only one part is present.
+- Delay by a quarter of a wave, $\delta=\frac\pi2$
+= t=\frac\lambda{4|n_o-n_e|}
+- Linear light at 45° has equal components: it becomes circular. Circular light becomes linear.
+## Half-wave plate [3]
+say Half a wave of delay flips one part. The direction of swing is mirrored at the axis, so it turns by twice the angle $\theta$. To turn it by 60° place the axis at 30°.
+- $\delta=\pi$: one component changes sign
+= t=\frac\lambda{2|n_o-n_e|}
+- Light at $+\theta$ to the axis leaves at $-\theta$: the plane is turned by $2\theta$. Right circular becomes left circular.
+- Odd multiples of these thicknesses do the same: $\frac{(2m+1)\lambda}{4|\Delta n|}$.
+<<5
+<<6
+## Plate between crossed polarisers [4]
+say Without the plate it is dark. The plate changes the polarisation, and some light gets through, most at 45°. If the delay is a whole wave, the plate is invisible. Colours appear since the delay depends on wavelength.
+- After the first polariser: components $E_0\cos\theta$ along and $E_0\sin\theta$ across the optic axis. The plate delays one by $\delta$. The crossed polariser passes their projections, with opposite signs
+= E=E_0\sin\theta\cos\theta\,(1-e^{i\delta})
+- Square the size with $|1-e^{i\delta}|^2=4\sin^2\frac\delta2$
+= I=I_0\sin^22\theta\,\sin^2\frac\delta2
+- $I_0$ is the intensity after the first polariser. Brightest at 45° with a half-wave plate; dark if the axis is along a polariser. $\delta$ depends on $\lambda$: this gives the colours of stressed plastic.
+warn An ideal wave plate never changes the intensity. Only a polariser does.
+# Optical rotation
+Some substances (sugar solution, quartz along its axis) turn the plane of linear light although they do not split it.
+## Fresnel's explanation [6]
+say Linear light is the sum of a left and a right circular wave. If one runs faster, their sum is again linear but turned. The angle is half the phase difference and grows with the length.
+- Linear light is a sum of left and right circular light. In a screw-shaped medium the two have different indices. After the thickness $t$ their phases are
+= \phi_L=\frac{2\pi n_Lt}\lambda,\qquad\phi_R=\frac{2\pi n_Rt}\lambda
+- Two arrows turning in opposite directions add to a line half-way between them. So the line has turned by half the difference
+= \theta=\frac{\phi_L-\phi_R}2=\frac{\pi t}\lambda(n_L-n_R)
+## Solutions [5]
+say Sugar molecules have a handedness, so their solution turns the polarisation. The angle counts the molecules on the way: concentration times length. Mind the units: length in decimetres.
+- Each molecule on the way contributes the same small turn, so the angle is proportional to length and concentration
+= \theta=[\alpha]\,l\,c
+- $l$ in decimetres and $c$ in g/cm³ by convention. $[\alpha]=66.5^\circ$ for cane sugar at 589 nm, 20 °C. It grows roughly like $\frac1{\lambda^2}$.
+ex Thickness of a quarter-wave plate
+Calcite, $\lambda=589$ nm. Thinnest quarter-wave plate?
+- $|\Delta n|=0.172$
+= t=\frac{589}{4\cdot0.172}=856\text{ nm}
+- Too thin to handle, so one uses quartz ($16\ \mu$m) or odd multiples.
+!! 589/(4*0.172) ~ 856
+!! 0.589/(4*0.009) ~ 16.4
+ex Two plates
+Linear light at 45° to the axes passes a quarter-wave plate and then a second one with the same axes. What comes out?
+- Total delay $\pi$, a half-wave plate: linear, turned by 90°.
+ex Sugar
+A 20 cm tube turns the plane by 13.3°. Concentration of the sugar solution?
+- $l=2$ dm
+= c=\frac{13.3}{66.5\cdot2}=0.1\text{ g/cm}^3

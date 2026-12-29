@@ -1,0 +1,654 @@
+@@ vector-calculus-grad-div-curl
+# Three questions you can ask a field
+A <b>scalar field</b> has a number at each point (temperature, potential). A <b>vector field</b> has an arrow at each point (wind, electric field). The operator $\nabla=\hat i\partial_x+\hat j\partial_y+\hat k\partial_z$ asks three questions.
+* <b>Gradient</b> of a scalar: which way is uphill, and how steep is it?
+* <b>Divergence</b> of a vector: does more flow out of a tiny box than into it? Is there a source here?
+* <b>Curl</b> of a vector: would a tiny paddle wheel placed here turn?
+fig field | Choose a field. Look for arrows spreading out (divergence) and arrows shearing or circling (curl).
+## Gradient and directional derivative [0]
+say On a map the gradient points straight uphill, and its length is the steepness. Walk at an angle to it and you climb more slowly, by the factor $\cos\theta$. Along a height line you do not climb at all, so the gradient stands at right angles to surfaces of equal value.
+- For a step $d\vec r=\hat s\,ds$ the total differential is a dot product
+= d\phi=\frac{\partial\phi}{\partial x}dx+\frac{\partial\phi}{\partial y}dy+\frac{\partial\phi}{\partial z}dz=\nabla\phi\cdot d\vec r
+- Divide by $ds$
+= \frac{d\phi}{ds}=\nabla\phi\cdot\hat s=|\nabla\phi|\cos\theta
+- Largest for $\theta=0$: the gradient points along the steepest climb and its size is that slope.
+- Along a surface $\phi=$ const we have $d\phi=0$, so $\nabla\phi$ is <b>normal to level surfaces</b>. That is how you get the normal of any surface.
+## Divergence = outflow per volume [1]
+say Put a tiny box into the flow and count what leaves minus what enters. Positive means that there is a source inside, zero means that what goes in comes out. Electric fields have divergence only where charge sits.
+- Take a box $dx\,dy\,dz$. Flux out of the right face minus flux into the left face
+= \left[A_x(x+dx)-A_x(x)\right]dy\,dz=\frac{\partial A_x}{\partial x}dx\,dy\,dz
+- The other two pairs of faces work the same way. Add and divide by the volume
+= \nabla\cdot\vec A=\frac{\partial A_x}{\partial x}+\frac{\partial A_y}{\partial y}+\frac{\partial A_z}{\partial z}
+## Curl = circulation per area [2]
+say Put a tiny paddle wheel into the flow. If it turns, the curl is not zero. A flow can run in straight lines and still have curl, when one side moves faster than the other.
+- Walk anticlockwise round a small rectangle in the $xy$ plane. Bottom and top sides
+= A_x(y)dx-A_x(y+dy)dx=-\frac{\partial A_x}{\partial y}dx\,dy
+- Right and left sides
+= A_y(x+dx)dy-A_y(x)dy=\frac{\partial A_y}{\partial x}dx\,dy
+- Per area this is the $z$ component
+= (\nabla\times\vec A)_z=\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}
+- Rectangles in the other two planes give the other components; the determinant is the way to remember all three.
+warn Curl does not mean "the arrows bend". The field $\hat\phi/\rho$ goes in circles but has zero curl away from the axis; the straight flow $v_x=y$ has curl.
+# Identities you must be able to use
+## Two second derivatives that always vanish [3]
+say A height landscape has no whirls: going round a loop always brings you back to the same height. And a whirl has no sources. When a question gives $\nabla\times\nabla\phi$ or $\nabla\cdot(\nabla\times\vec A)$, the answer is zero without calculation.
+- $z$ component of $\nabla\times\nabla\phi$
+= \partial_x\partial_y\phi-\partial_y\partial_x\phi=0
+- Divergence of a curl: every mixed derivative appears twice with opposite sign
+= \partial_x(\partial_yA_z-\partial_zA_y)+\partial_y(\partial_zA_x-\partial_xA_z)+\partial_z(\partial_xA_y-\partial_yA_x)=0
+- Consequences: a field with no curl is a gradient ($\vec E=-\nabla V$), a field with no divergence is a curl ($\vec B=\nabla\times\vec A$).
+## Curl of a curl [4]
+say This is BAC − CAB with $\nabla$ as two of the vectors. It is the step that turns Maxwell's equations into a wave equation, so it is worth knowing by heart.
+- Use BAC − CAB with $\nabla$ in place of the first two vectors, keeping $\nabla$ to the left of what it acts on
+= \nabla\times(\nabla\times\vec A)=\nabla(\nabla\cdot\vec A)-(\nabla\cdot\nabla)\vec A
+- Check the $x$ component: $\partial_y(\partial_xA_y-\partial_yA_x)-\partial_z(\partial_zA_x-\partial_xA_z)$. Add and subtract $\partial_x^2A_x$
+= \partial_x(\nabla\cdot\vec A)-\nabla^2A_x\quad\checkmark
+- This one line turns Maxwell's equations into the wave equation.
+## Product rules [5,6]
+say $\nabla$ is a derivative and a vector at the same time. As a derivative it acts on each factor in turn; as a vector it must keep the pattern of dot and cross. Both together give all the rules.
+- Each is the ordinary product rule, component by component
+= \nabla\cdot(\phi\vec A)=\sum\partial_i(\phi A_i)=\phi\nabla\cdot\vec A+\vec A\cdot\nabla\phi
+- $z$ component of $\nabla\times(\phi\vec A)$
+= \partial_x(\phi A_y)-\partial_y(\phi A_x)=\phi(\nabla\times\vec A)_z+(\nabla\phi\times\vec A)_z
+- For $\nabla\cdot(\vec A\times\vec B)$ let $\nabla$ act on $\vec A$ and on $\vec B$ in turn. Cyclic order gives $+$, the reversed order gives $-$
+= \nabla\cdot(\vec A\times\vec B)=\vec B\cdot(\nabla\times\vec A)-\vec A\cdot(\nabla\times\vec B)
+## The position vector [7]
+say $\nabla\cdot\vec r=3$ since each direction gives 1. For $r^n\hat r$ the field weakens with distance while the sphere grows; for $n=-2$ both effects cancel exactly. That is why the point charge field has no divergence outside the charge.
+- $\vec r=(x,y,z)$
+= \nabla\cdot\vec r=1+1+1=3,\qquad\nabla\times\vec r=0
+- From $r^2=x^2+y^2+z^2$: $\frac{\partial r}{\partial x}=\frac xr$, so $\nabla r=\hat r$ and
+= \nabla r^n=nr^{n-1}\hat r=nr^{n-2}\vec r
+- Write $r^n\hat r=r^{n-1}\vec r$ and use the product rule
+= \nabla\cdot(r^n\hat r)=3r^{n-1}+\vec r\cdot(n-1)r^{n-3}\vec r=(n+2)r^{n-1}
+- For $n=-2$ this is zero: the inverse-square field has no divergence away from the origin.
+# Spherical and cylindrical coordinates
+The rule is always: replace each coordinate step by the <b>true length</b> of that step. In spherical coordinates the lengths are $dr$, $r\,d\theta$, $r\sin\theta\,d\varphi$.
+## Gradient in spherical coordinates [8]
+say A step $d\theta$ moves you not by $d\theta$ but by $r\,d\theta$ metres. A slope is change per metre, so we must divide by $r$, and by $r\sin\theta$ for the other angle.
+- Slope = change divided by length
+= \nabla\phi=\hat r\frac{\partial\phi}{\partial r}+\hat\theta\frac1r\frac{\partial\phi}{\partial\theta}+\hat\varphi\frac1{r\sin\theta}\frac{\partial\phi}{\partial\varphi}
+## Divergence in curved coordinates [9,10]
+say Even if the field is equally strong further out, the surface it passes there is larger. So first multiply by the area, then differentiate, then divide by the volume. This explains all the strange factors in front.
+- Outflow through the two $r$ faces. The face area $r^2\sin\theta\,d\theta\,d\varphi$ grows with $r$, so it stays inside the derivative
+= \frac{\partial}{\partial r}\left(A_rr^2\right)\sin\theta\,dr\,d\theta\,d\varphi
+- The $\theta$ faces have area $r\sin\theta\,dr\,d\varphi$, the $\varphi$ faces $r\,dr\,d\theta$. Add and divide by $r^2\sin\theta\,dr\,d\theta\,d\varphi$
+= \nabla\cdot\vec A=\frac1{r^2}\frac{\partial(r^2A_r)}{\partial r}+\frac1{r\sin\theta}\frac{\partial(\sin\theta A_\theta)}{\partial\theta}+\frac1{r\sin\theta}\frac{\partial A_\varphi}{\partial\varphi}
+- Cylinder: faces $\rho\,d\varphi\,dz$, $d\rho\,dz$, $\rho\,d\rho\,d\varphi$, volume $\rho\,d\rho\,d\varphi\,dz$
+= \nabla\cdot\vec A=\frac1\rho\frac{\partial(\rho A_\rho)}{\partial\rho}+\frac1\rho\frac{\partial A_\varphi}{\partial\varphi}+\frac{\partial A_z}{\partial z}
+## Radial Laplacian [11]
+say Divergence of the gradient for functions that depend on the distance only. The factor $r^2$ is the growing area of the sphere, $\rho$ that of the cylinder. For $\nabla^2f=0$ you get $\frac1r$ in space and $\ln\rho$ for a line.
+- Laplacian = divergence of gradient. For $f(r)$ the gradient is $f'\hat r$, so
+= \nabla^2f=\frac1{r^2}\frac d{dr}\left(r^2\frac{df}{dr}\right)\ \text{(sphere)},\qquad\frac1\rho\frac d{d\rho}\left(\rho\frac{df}{d\rho}\right)\ \text{(cylinder)}
+- Setting it to zero gives $f=a+\frac br$ for the sphere and $f=a+b\ln\rho$ for the cylinder: the potentials of a point and of a line charge.
+## The point source [12]
+say Everywhere outside the origin the answer is zero, yet the flux through any sphere is $-4\pi$. The only way out: everything sits in the one point. The delta function is the name for this.
+- For $\hat r/r^2$ the divergence is 0 everywhere except at $r=0$. But the flux through a sphere of any radius is
+= \oint\frac{\hat r}{r^2}\cdot d\vec S=\frac1{R^2}\cdot4\pi R^2=4\pi
+- By Gauss's theorem the volume integral of the divergence must be $4\pi$, all of it at the origin. That is what a delta function does
+= \nabla\cdot\left(\frac{\hat r}{r^2}\right)=4\pi\delta^3(\vec r)
+- Since $\nabla\frac1r=-\frac{\hat r}{r^2}$
+= \nabla^2\left(\frac1r\right)=-4\pi\delta^3(\vec r)
+ex Directional derivative and normal
+For $\phi=x^2y+yz$ at $(1,2,-1)$ find the slope along $\vec a=(2,1,2)$ and the largest slope.
+- Gradient
+= \nabla\phi=(2xy,\ x^2+z,\ y)=(4,0,2)
+- Unit direction $\hat a=\frac13(2,1,2)$
+= \frac{d\phi}{ds}=\frac{8+0+4}3=4
+- Largest slope
+= |\nabla\phi|=\sqrt{20}\approx4.47
+ex When is a field incompressible?
+Find $n$ such that $\vec F=r^n\vec r$ has zero divergence for $r\neq0$.
+- $\vec F=r^{n+1}\hat r$, so with the rule above
+= \nabla\cdot\vec F=(n+3)r^n=0\ \Rightarrow\ n=-3
+- That is the Coulomb field $\vec r/r^3$.
+
+@@ multiple-integrals
+# Cutting a body into pieces that fit it
+A multiple integral adds up "value × tiny piece" over a region. All the skill lies in choosing pieces that match the shape: then the limits become constants and the integral falls apart into easy one-variable factors.
+fig coords | The volume element in each system. Watch the outer edges grow with the distance from the axis.
+<<2
+## Area and volume elements [0,1]
+say Always build the little box from three real lengths: $dr$, $r\,d\theta$ and $r\sin\theta\,d\varphi$. Their product is the volume element. Fix $r=R$ and drop $dr$ to get the area on a sphere.
+- A small step in one coordinate has a true length. Polar: outward $dr$, sideways an arc $r\,d\theta$. The two are at right angles
+= dA=r\,dr\,d\theta
+- Cylinder: add the height $dz$
+= dV=\rho\,d\rho\,d\varphi\,dz
+- Sphere: along the meridian the arc is $r\,d\theta$. Along the circle of latitude the radius is only $r\sin\theta$, so the arc is $r\sin\theta\,d\varphi$
+= dV=r^2\sin\theta\,dr\,d\theta\,d\varphi,\qquad dA_{sphere}=R^2\sin\theta\,d\theta\,d\varphi
+warn In physics $\theta$ runs from $0$ to $\pi$ and $\varphi$ from $0$ to $2\pi$. Letting both run to $2\pi$ counts the sphere twice.
+## Solid angle [2]
+say A solid angle is the share of the sky that something covers. The whole sky is $4\pi$, half of it $2\pi$. A cone with half opening $\alpha$ covers a round cap, and its area on the unit sphere is the solid angle.
+- Solid angle is area on a sphere divided by the square of its radius
+= d\Omega=\frac{dA}{R^2}=\sin\theta\,d\theta\,d\varphi
+- Whole sphere
+= \int_0^{2\pi}d\varphi\int_0^\pi\sin\theta\,d\theta=2\pi\cdot2=4\pi
+- Cone with half angle $\alpha$
+= \Omega=2\pi\int_0^\alpha\sin\theta\,d\theta=2\pi(1-\cos\alpha)
+# Reversing the order of integration
+If the inner integral is impossible, draw the region, describe it with the other variable first, and rewrite the limits. Nothing else changes.
+## Line integrals [3]
+say Cut the path into small steps, take the part of the force along each step, and add. With a parameter $t$ for the path, everything becomes an ordinary integral. The direction of travel decides the sign.
+- A path is a curve $\vec r(t)$. In the time $dt$ the point moves $d\vec r=\frac{d\vec r}{dt}dt$
+= \int_C\vec F\cdot d\vec r=\int_{t_1}^{t_2}\vec F(\vec r(t))\cdot\frac{d\vec r}{dt}dt
+- Recipe: write $x,y,z$ and $dx,dy,dz$ in terms of one parameter, insert, integrate.
+## Flux through a surface z = g(x, y) [4]
+say A sloping roof has more area than its floor, but we do not have to calculate it. The factor for the larger area and the length of the normal vector cancel, and only an integral over the flat floor remains.
+- Two edges of a small patch of the surface
+= \vec a=(1,0,g_x)dx,\qquad\vec b=(0,1,g_y)dy
+- Their cross product is the normal times the area
+= \hat n\,dS=\vec a\times\vec b=(-g_x,-g_y,1)\,dx\,dy
+- Dot with $\vec F$
+= \iint\vec F\cdot\hat n\,dS=\iint(-F_xg_x-F_yg_y+F_z)\,dx\,dy
+- The size gives the surface area itself: $dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$.
+## Centroid [5]
+say The centroid is the balance point: each slice counts with its size. Slices near the base of a hemisphere are larger, so the balance point lies below the middle, at $\frac38R$ and not at $\frac12R$.
+- Balance the body on a knife edge at $\bar x$: the total turning effect must vanish
+= \int(x-\bar x)\,dm=0
+- So
+= \bar x=\frac1M\int x\,dm
+- Example, solid half ball: slices at height $z$ have area $\pi(R^2-z^2)$
+= \bar z=\frac{\int_0^Rz\,\pi(R^2-z^2)dz}{\frac23\pi R^3}=\frac{\pi R^4/4}{2\pi R^3/3}=\frac{3R}8
+## Volumes worth knowing [6]
+say Slice the body, find the area of a slice, add up. An ellipsoid is a ball stretched by different factors along three axes, so its volume is that of the ball times the stretching factors.
+- Ball: the three factors separate
+= V=2\pi\cdot2\cdot\frac{R^3}3=\frac43\pi R^3
+- Cone: a slice at distance $z$ from the tip has radius $\frac{Rz}h$
+= V=\int_0^h\pi\frac{R^2z^2}{h^2}dz=\frac13\pi R^2h
+- Ellipsoid: put $x=au$, $y=bv$, $z=cw$. The Jacobian is $abc$ and the region becomes a unit ball
+= V=\frac43\pi abc
+ex Reverse the order
+Evaluate $\int_0^1dx\int_x^1e^{y^2}dy$.
+- $e^{y^2}$ has no elementary antiderivative. The region is the triangle $0<x<y<1$, so do $x$ first
+= \int_0^1e^{y^2}dy\int_0^ydx=\int_0^1ye^{y^2}dy
+- Now it is easy
+= \frac{e-1}2\approx0.859
+!! (e-1)/2 ~ 0.859
+ex Volume between two surfaces
+Find the volume between $z=x^2+y^2$ and $z=4$.
+- Cylindrical coordinates, $0<\rho<2$, height $4-\rho^2$
+= V=2\pi\int_0^2(4-\rho^2)\rho\,d\rho=2\pi\left[2\rho^2-\frac{\rho^4}4\right]_0^2=8\pi
+ex Line integral along a helix
+$\vec F=(y,-x,z)$ along $\vec r=(\cos t,\sin t,t)$ from $t=0$ to $2\pi$.
+- Insert, with $d\vec r=(-\sin t,\cos t,1)dt$
+= \vec F\cdot\frac{d\vec r}{dt}=-\sin^2t-\cos^2t+t=t-1
+- Integrate
+= \int_0^{2\pi}(t-1)dt=2\pi^2-2\pi\approx13.5
+!! 2*pi**2-2*pi ~ 13.46
+
+@@ green-s-gauss-s-and-stokes-theorems
+# One idea behind three theorems
+In one dimension $\int_a^bf'dx=f(b)-f(a)$: adding all the small changes inside leaves only the two ends. The theorems of Green, Gauss and Stokes say the same in more dimensions: <b>add up a derivative over a region and only the boundary is left</b>. The reason is always that neighbouring cells share a wall, and what leaves one enters the other.
+fig stokes | Circulations of neighbouring cells cancel along every shared edge. Only the outer edge survives.
+## Divergence theorem (Gauss) [0]
+say Fill the volume with tiny boxes. What flows out of one box flows into its neighbour, so everything inside cancels and only the outer skin counts. Use it when the surface is closed: a simple volume integral often replaces six surface integrals.
+- For one tiny box we know
+= \text{flux out}=(\nabla\cdot\vec F)\,dV
+- Fill the volume with boxes and add. At every inner wall the flux out of one box is the flux into the next, so the pair cancels. Only the outer surface remains
+= \oint_S\vec F\cdot d\vec S=\int_V(\nabla\cdot\vec F)\,dV
+## Stokes' theorem [1]
+say Tile the surface with tiny loops. Neighbours share an edge and run along it in opposite directions, so only the outer rim survives. It follows that every surface with the same rim gives the same answer: choose the flat one.
+- For one tiny loop
+= \text{circulation}=(\nabla\times\vec F)\cdot d\vec S
+- Cover the surface with loops. Each inner edge is walked twice in opposite directions and cancels
+= \oint_C\vec F\cdot d\vec l=\int_S(\nabla\times\vec F)\cdot d\vec S
+- The direction of $C$ and the normal follow the right-hand rule. Any surface with the same edge gives the same answer, so choose the flattest one.
+## Green's theorem [2]
+say Stokes' theorem in the plane. It turns a walk round a curve into an integral over the area inside. If $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$ is a constant, the answer is just this constant times the area.
+- It is Stokes in the plane: $\vec F=(P,Q,0)$ and $d\vec S=\hat k\,dx\,dy$
+= \oint_C(P\,dx+Q\,dy)=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dx\,dy
+- The curve is walked anticlockwise, with the region on the left.
+# Useful special cases
+## Area and volume from the boundary [3,4]
+say Choose a field whose divergence is constant and the theorem measures volume from the skin alone. For $\vec r$ the divergence is 3, hence the factor $\frac13$. It is also the quick answer to $\oint\vec r\cdot d\vec S=3V$.
+- Choose $P=-\frac y2$, $Q=\frac x2$ in Green. Then $Q_x-P_y=1$
+= A=\frac12\oint_C(x\,dy-y\,dx)
+- For the ellipse $x=a\cos t$, $y=b\sin t$ the integrand is $ab\,dt$, so $A=\pi ab$.
+- Choose $\vec F=\vec r$ in Gauss, with $\nabla\cdot\vec r=3$
+= V=\frac13\oint_S\vec r\cdot d\vec S
+## Gradient version [5]
+say The same cancelling between neighbours for a pressure instead of a flow. It shows for example that a constant pressure pushes a closed body nowhere, and that a pressure that grows with depth gives buoyancy.
+- Apply Gauss to $\vec F=\phi\,\vec c$ with a constant vector $\vec c$, so $\nabla\cdot\vec F=\vec c\cdot\nabla\phi$
+= \vec c\cdot\oint_S\phi\,d\vec S=\vec c\cdot\int_V\nabla\phi\,dV
+- True for every $\vec c$, so
+= \oint_S\phi\,d\vec S=\int_V\nabla\phi\,dV
+- With $\phi=$ pressure this is Archimedes' law. With $\phi=1$ it says $\oint d\vec S=0$ for any closed surface.
+## Conservative fields [6]
+say Four sentences that mean the same: no curl, zero round every loop, no dependence on the path, a potential exists. Test the curl first; if it is zero, choose the easiest path you can think of.
+- If $\nabla\times\vec F=0$ everywhere in a region without holes, Stokes gives for every loop
+= \oint\vec F\cdot d\vec l=0
+- Then two paths between the same points agree, and we may define
+= U(\vec r)=-\int_{\vec r_0}^{\vec r}\vec F\cdot d\vec l\ \Rightarrow\ \vec F=-\nabla U
+- And if $\vec F=-\nabla U$, its curl vanishes identically. All three statements are the same.
+warn Look for singular points before you use a theorem. For $\vec F=\hat\phi/\rho$ the curl is 0 for $\rho>0$, but $\oint\vec F\cdot d\vec l=2\pi$ round the axis. For $\hat r/r^2$ the flux is $4\pi$ if the origin is inside, 0 if outside.
+ex Close an open surface
+Find the flux of $\vec F=(x,y,z)$ up through the hemisphere $x^2+y^2+z^2=R^2$, $z>0$.
+- Close it with the disc $z=0$. Total outward flux by Gauss
+= 3\cdot\frac23\pi R^3=2\pi R^3
+- Through the disc $\vec F\cdot(-\hat k)=-z=0$. So the hemisphere alone gives
+= 2\pi R^3
+ex Green instead of four line integrals
+Evaluate $\oint(x^2y\,dx+xy^2dy)$ anticlockwise round the unit square $0\le x,y\le1$.
+- Integrand
+= Q_x-P_y=y^2-x^2
+- Over the square
+= \frac13-\frac13=0
+ex Choose the simplest surface
+$\vec F=(-y,x,z^3)$. Find the circulation round the circle $x^2+y^2=4$, $z=0$, anticlockwise from above.
+- $\nabla\times\vec F=(0,0,2)$. Use the flat disc
+= \oint\vec F\cdot d\vec l=2\cdot4\pi=8\pi
+
+@@ first-order-differential-equations
+# What a differential equation says
+$\frac{dy}{dx}=f(x,y)$ attaches a slope to every point of the plane. A solution is a curve that follows these slopes everywhere. There is a whole family of such curves, one for each constant $C$; the initial condition picks one.
+<b>Order</b> is the highest derivative. <b>Degree</b> is the power of that highest derivative after the equation has been cleared of roots and fractions. <b>Linear</b> means $y$ and its derivatives appear only to the first power and are not multiplied together.
+fig slopefield | Click a starting point: the curve follows the little slopes.
+key Which method? Try in this order: 1. separable, 2. linear in $y$ (or linear in $x$ if you swap the roles), 3. exact, 4. depends only on $y/x$, 5. Bernoulli, 6. a substitution suggested by the equation such as $u=x+y$.
+## Separable equations [0]
+say If all the $y$ can be brought to one side and all the $x$ to the other, each side is an ordinary integral. Try this first, always. Put the starting values in at once and you avoid trouble with the constant.
+- Bring all $y$ to one side
+= \frac{dy}{dx}=f(x)g(y)\ \Rightarrow\ \frac{dy}{g(y)}=f(x)\,dx
+- By the chain rule $\int\frac1{g(y)}\frac{dy}{dx}dx=\int\frac{dy}{g(y)}$, so both sides may be integrated separately
+= \int\frac{dy}{g(y)}=\int f(x)\,dx+C
+- Also check $g(y)=0$: these constant solutions can get lost when dividing.
+## Linear equations [1]
+say The left side almost looks like the derivative of a product. The factor $\mu$ makes it exactly that, and then one integration finishes the job. Bring the equation to the form $y'+Py=Q$ first, with 1 in front of $y'$.
+- $y'+Py=Q$. The left side is almost the derivative of a product. Multiply by an unknown $\mu(x)$ and demand
+= \mu y'+\mu Py=(\mu y)'=\mu y'+\mu'y
+- This needs
+= \mu'=\mu P\ \Rightarrow\ \mu=e^{\int P\,dx}
+- Then integrate
+= \mu y=\int\mu Q\,dx+C
+- The term $\frac C\mu$ is the solution without forcing, the rest is one forced solution.
+## Exact equations [2]
+say The equation says that some function does not change along the solution. So the solutions are the height lines of this function: find it as you would find a potential, and set it equal to a constant.
+- If $M_y=N_x$ there is a function $f$ with $df=M\,dx+N\,dy$. The equation says
+= df=0\ \Rightarrow\ f(x,y)=C
+- Find $f=\int M\,dx+\int(\text{terms of }N\text{ without }x)\,dy$. If the equation is not exact, look for an integrating factor.
+## Homogeneous equations [3]
+say If only the ratio $\frac yx$ matters, the picture looks the same at every scale. So use this ratio as the new variable, and the equation separates.
+- The right side depends only on the ratio $v=\frac yx$. Put $y=vx$ and differentiate
+= \frac{dy}{dx}=v+x\frac{dv}{dx}=F(v)
+- Now it separates
+= \int\frac{dv}{F(v)-v}=\ln|x|+C
+## Bernoulli equations [4]
+say The power $y^n$ spoils a linear equation. Dividing by it and calling $y^{1-n}$ a new variable repairs it. Look for "linear, but with a power of $y$ on the right".
+- Divide $y'+Py=Qy^n$ by $y^n$
+= y^{-n}y'+Py^{1-n}=Q
+- With $v=y^{1-n}$ we have $v'=(1-n)y^{-n}y'$, so multiply by $(1-n)$
+= v'+(1-n)Pv=(1-n)Q
+- This is linear in $v$.
+# Two applications in every exam
+## Relaxation to equilibrium [5]
+say The further you are from the final value, the faster you go towards it. This gives an exponential approach. Falling bodies with drag, cooling tea, charging capacitors: read off start, end and $\tau$, and write down the answer.
+- Many systems return at a rate proportional to the distance from the final value: charging capacitor, cooling body, falling body with drag
+= \frac{dy}{dt}=-\frac{y-y_\infty}\tau
+- Let $u=y-y_\infty$: $\frac{du}{dt}=-\frac u\tau$
+= y=y_\infty+(y_0-y_\infty)e^{-t/\tau}
+- After one $\tau$ 63 % of the way is done, after $3\tau$ 95 %, after $5\tau$ 99.3 %.
+!! 1-exp(-5) ~ 0.993
+## Orthogonal trajectories [6]
+say Two curves cross at right angles when the product of their slopes is $-1$. So replace $y'$ by $-\frac1{y'}$ in the equation of the family and solve again. Field lines and equipotentials are the physical example.
+- Two curves cross at right angles when the product of slopes is $-1$. So find the differential equation of the family (eliminate its constant!) and replace
+= \frac{dy}{dx}\to-\frac{dx}{dy}
+- Example $y=cx^2$: $\frac{dy}{dx}=2cx=\frac{2y}x$. Replace and solve
+= -\frac{dx}{dy}=\frac{2y}x\ \Rightarrow\ \frac{x^2}2+y^2=C
+- Field lines and equipotentials are such a pair. In polar form replace $r\frac{d\theta}{dr}\to-\frac1r\frac{dr}{d\theta}$.
+ex Linear equation
+Solve $xy'+2y=x^2$ with $y(1)=1$.
+- Standard form $y'+\frac2xy=x$, so $\mu=e^{2\ln x}=x^2$
+= (x^2y)'=x^3
+- Integrate
+= x^2y=\frac{x^4}4+C
+- $y(1)=1$ gives $C=\frac34$
+= y=\frac{x^2}4+\frac3{4x^2}
+ex Swap the roles
+Solve $\frac{dy}{dx}=\frac1{x+y^2}$.
+- Not linear in $y$, but turn it over
+= \frac{dx}{dy}-x=y^2
+- Linear in $x$ with $\mu=e^{-y}$
+= xe^{-y}=\int y^2e^{-y}dy=-(y^2+2y+2)e^{-y}+C
+- So
+= x=Ce^y-(y^2+2y+2)
+ex Cooling
+A body cools from 80 °C to 60 °C in 10 min in a room at 20 °C. When does it reach 40 °C?
+- Distances from 20 °C: $60\to40$ in 10 min
+= \tau=\frac{10}{\ln(60/40)}=24.7\text{ min}
+- $60\to20$
+= t=\tau\ln3=27.1\text{ min}
+!! 10*log(3)/log(1.5) ~ 27.1
+
+@@ second-order-linear-equations-constant-coefficients
+# The equation of everything that oscillates
+Newton's law with a spring, Kirchhoff's law with a coil and a capacitor, Schrödinger's equation in a constant potential: all have the form $ay''+by'+cy=R(x)$. Because the equation is linear, solutions can be added. So the complete answer is
+= y=\underbrace{y_c}_{\text{free motion, 2 constants}}+\underbrace{y_p}_{\text{one forced motion}}
+fig damped2 | The three types of free motion: overdamped, critical, oscillating. They are the three cases of the roots below.
+## The auxiliary equation [0]
+say The exponential is the only function that stays itself when differentiated. Put it in, and the differential equation becomes a quadratic. The rest is school algebra.
+- We need a function whose derivatives look like itself. Try $y=e^{mx}$
+= (am^2+bm+c)e^{mx}=0
+- The exponential is never zero, so
+= am^2+bm+c=0
+## Three cases for the roots [1,2,3]
+say Two real roots: two exponentials. A double root: one of them gets an extra factor $x$, since we need two different solutions. Complex roots: the real part is the growth, the imaginary part the oscillation.
+- Real and different: two independent exponentials
+= y=C_1e^{m_1x}+C_2e^{m_2x}
+- Equal roots $m$: one solution is missing. Take two nearly equal roots and form the combination $\frac{e^{(m+\epsilon)x}-e^{mx}}\epsilon$. As $\epsilon\to0$ it becomes $xe^{mx}$
+= y=(C_1+C_2x)e^{mx}
+- Complex $\alpha\pm i\beta$: use Euler's formula on $e^{\alpha x}e^{\pm i\beta x}$ and collect real parts
+= y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)
+- For real problems remember: positive $\alpha$ grows, negative $\alpha$ decays, $\alpha=0$ oscillates for ever.
+## Independent solutions and the Wronskian [8]
+say A second-order equation needs two starting values, so it needs two solutions that are not multiples of each other. The Wronskian tests this. If it is zero at one point, it is zero everywhere.
+- To match any $y(x_0)$ and $y'(x_0)$ we must solve
+= C_1y_1+C_2y_2=y_0,\qquad C_1y_1'+C_2y_2'=y_0'
+- This is possible only if the determinant is not zero
+= W=y_1y_2'-y_2y_1'\neq0
+- Its change follows from the equation: $W'=-\frac baW$, so $W=W_0e^{-bx/a}$. It is either never zero or always zero.
+# The forced part with the operator D
+Write $D=\frac d{dx}$. The equation is $F(D)y=R$ with $F(D)=aD^2+bD+c$, and formally $y_p=\frac1{F(D)}R$.
+## Exponential forcing [4]
+say Push with an exponential and the system answers with the same exponential, only with another size. If the push is one of its own motions, the size would be infinite; then a factor $x$ appears instead.
+- $D$ acting on $e^{kx}$ just multiplies by $k$
+= F(D)e^{kx}=F(k)e^{kx}\ \Rightarrow\ y_p=\frac{e^{kx}}{F(k)}
+- If $F(k)=0$, the driver is itself a free motion: resonance. Try $xe^{kx}$; then $F(D)(xe^{kx})=xF(k)e^{kx}+F'(k)e^{kx}$
+= y_p=\frac{xe^{kx}}{F'(k)}
+- For a double root: $\frac{x^2e^{kx}}{F''(k)}$.
+## Sine and cosine forcing [5]
+say Differentiating a sine twice gives the sine back with $-k^2$. So $D^2$ may simply be replaced by $-k^2$. This works as long as the bottom does not become zero.
+- $D^2\sin kx=-k^2\sin kx$, so wherever $D^2$ appears put $-k^2$
+= \frac1{D^2+a^2}\sin kx=\frac{\sin kx}{a^2-k^2}
+- If a single $D$ is left in the denominator, multiply above and below to get $D^2$, for example $\frac1{D+2}=\frac{D-2}{D^2-4}$.
+## Resonance [6]
+say Pushing a swing in its own rhythm. Each push adds something, so the swing grows steadily: hence the factor $x$. The answer is a quarter period behind the push, so a sine push gives a cosine.
+- For $k\to a$ take $\mathrm{Im}\frac1{D^2+a^2}e^{iax}$ and use the $F(k)=0$ rule with $F'(ia)=2ia$
+= \frac{xe^{iax}}{2ia}=\frac x{2a}(\sin ax-i\cos ax)
+- Imaginary part belongs to $\sin$, real part to $\cos$
+= \frac1{D^2+a^2}\sin ax=-\frac{x\cos ax}{2a},\qquad\frac1{D^2+a^2}\cos ax=\frac{x\sin ax}{2a}
+- The amplitude grows in proportion to $x$ (that is, to time).
+## The shift rule [7]
+say An exponential in front can be pulled out if you replace $D$ by $D+k$. The problem that is left contains only the simpler $V$. Use it for products such as $e^{x}\sin x$ or $xe^{2x}$.
+- Differentiate a product
+= D(e^{kx}V)=e^{kx}(D+k)V
+- Repeating it for every power of $D$
+= F(D)(e^{kx}V)=e^{kx}F(D+k)V\ \Rightarrow\ \frac1{F(D)}e^{kx}V=e^{kx}\frac1{F(D+k)}V
+- Polynomial forcing: expand $\frac1{F(D)}$ in rising powers of $D$ and stop when the derivatives vanish.
+## Euler–Cauchy equation [9]
+say Each derivative is accompanied by the same power of $x$. Then powers $x^m$ do the job that exponentials do elsewhere. In fact $x=e^t$ turns it into the case with constant coefficients.
+- In $x^2y''+axy'+by=0$ each derivative is paid back by a power of $x$, so try $y=x^m$
+= m(m-1)+am+b=0
+- Equal roots: $y=x^m(C_1+C_2\ln x)$. Complex $\alpha\pm i\beta$: $x^\alpha[C_1\cos(\beta\ln x)+C_2\sin(\beta\ln x)]$. With $x=e^t$ it is a constant-coefficient equation in $t$, which explains the logarithms.
+ex Complete problem with resonance
+Solve $y''-3y'+2y=e^x$.
+- Roots of $m^2-3m+2=0$ are 1 and 2
+= y_c=C_1e^x+C_2e^{2x}
+- $F(1)=0$, so use $F'(D)=2D-3$, $F'(1)=-1$
+= y_p=-xe^x
+- Sum
+= y=C_1e^x+C_2e^{2x}-xe^x
+ex Initial conditions
+$y''+4y'+13y=0$, $y(0)=0$, $y'(0)=6$. Find $y$.
+- Roots
+= m=-2\pm3i\ \Rightarrow\ y=e^{-2x}(A\cos3x+B\sin3x)
+- $y(0)=0$ gives $A=0$; $y'(0)=3B=6$
+= y=2e^{-2x}\sin3x
+ex Polynomial forcing
+Find a particular solution of $y''+y'+y=x^2$.
+- Expand
+= \frac1{1+D+D^2}=1-(D+D^2)+(D+D^2)^2-\dots=1-D+0\cdot D^2+\dots
+- Apply
+= y_p=x^2-2x
+- Check: $2+(2x-2)+x^2-2x=x^2$ ✓
+
+@@ matrices-and-determinants
+# A matrix is a machine for vectors
+Put a vector in, get another vector out. The columns of the matrix are simply the images of the axes $\hat i,\hat j,\dots$ The <b>determinant</b> is the factor by which areas (volumes) grow; negative means the orientation is flipped; zero means that the space is squashed flat and the machine cannot be run backwards.
+Some directions survive the machine unturned: only stretched. These are the <b>eigenvectors</b>, and the stretch is the <b>eigenvalue</b>. In a basis of eigenvectors the matrix becomes just a list of stretches, and every problem becomes easy.
+fig matrix | Turn the input vector until the output lies on the same line. You have found an eigenvector.
+## The eigenvalue equation [0]
+say A matrix turns and stretches vectors. A few special directions are only stretched, not turned: the eigenvectors, and the eigenvalue is the stretching factor. A non-zero vector can be sent to zero only if the determinant is zero.
+- We look for $\vec v\neq0$ with
+= A\vec v=\lambda\vec v\ \Leftrightarrow\ (A-\lambda I)\vec v=0
+- If $A-\lambda I$ had an inverse, the only solution would be $\vec v=0$. So it must not have one
+= \det(A-\lambda I)=0
+- An $n\times n$ matrix gives a polynomial of degree $n$ with $n$ roots. Put each root back to find its vector.
+## Trace and determinant [1,2]
+say The trace is the sum of the eigenvalues, the determinant their product. For a 2×2 matrix these two numbers are enough. In multiple choice questions they rule out most options within seconds.
+- The characteristic polynomial written with its roots
+= \det(A-\lambda I)=(\lambda_1-\lambda)(\lambda_2-\lambda)\cdots
+- Put $\lambda=0$
+= \det A=\lambda_1\lambda_2\cdots\lambda_n
+- Compare the coefficient of $\lambda^{n-1}$: only the diagonal product contributes, so $\sum\lambda_i=\sum A_{ii}=\mathrm{Tr}A$.
+- For $2\times2$ this is the whole equation
+= \lambda^2-(\mathrm{Tr}A)\lambda+\det A=0
+tip In a multiple-choice question first check trace and determinant of each option set. Often that alone decides.
+## Rules for determinants [4]
+say The determinant is the factor by which volumes grow. This explains the rules: two equal rows make a flat box with no volume, and stretching all $n$ directions by $k$ gives $k^n$. Forgetting the power $n$ is the classic mistake.
+- $\det$ is the volume factor. Two machines in a row multiply their factors
+= \det(AB)=\det A\det B
+- $AA^{-1}=I$ then gives $\det A^{-1}=\frac1{\det A}$.
+- $kA$ stretches all $n$ directions by $k$
+= \det(kA)=k^n\det A
+- Swapping two rows changes the sign; adding a multiple of one row to another changes nothing; two equal rows give 0. Use row operations to create zeros before expanding.
+## Transpose and inverse of a product [5]
+say You put on socks, then shoes. To undo it, shoes come off first. The same with products of matrices: the order turns round for the inverse, the transpose and the dagger.
+- Element by element
+= (AB)^T_{ij}=\sum_kA_{jk}B_{ki}=\sum_k(B^T)_{ik}(A^T)_{kj}=(B^TA^T)_{ij}
+- For the inverse check directly
+= (B^{-1}A^{-1})(AB)=B^{-1}B=I
+- Shoes and socks: undo the last action first.
+## Inverse of a 2×2 matrix [3]
+say Exchange the two on the diagonal, change the sign of the other two, divide by the determinant. If the determinant is zero, area was squashed to nothing and cannot be brought back: no inverse.
+- Multiply out
+= \begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}
+- Divide by $ad-bc$
+= A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}
+- General case: $A^{-1}=\frac{\mathrm{adj}A}{\det A}$ with $\det(\mathrm{adj}A)=(\det A)^{n-1}$.
+# Special matrices
+<<3
+## Why the names matter [6,7]
+say Hermitian matrices stretch by real factors, so they describe things you can measure. Unitary matrices keep all lengths, so their factors can only be phases with modulus 1. This is why the first are observables and the second time development in quantum mechanics.
+- The definitions: Hermitian $A^\dagger=A$, unitary $U^\dagger U=I$, orthogonal $O^TO=I$ (a real unitary matrix: it keeps lengths). $\dagger$ means transpose and conjugate.
+- Hermitian: compute $\vec v^\dagger A\vec v$ in two ways
+= \lambda\,\vec v^\dagger\vec v=\vec v^\dagger A\vec v=(A\vec v)^\dagger\vec v=\lambda^*\vec v^\dagger\vec v\ \Rightarrow\ \lambda=\lambda^*
+- Anti-Hermitian: the same steps give $\lambda=-\lambda^*$, so $\lambda$ is imaginary or 0.
+- Unitary keeps lengths
+= |\vec v|^2=|U\vec v|^2=|\lambda|^2|\vec v|^2\ \Rightarrow\ |\lambda|=1
+- Hermitian matrices with $\lambda_1\ne\lambda_2$ also have perpendicular eigenvectors: $(\lambda_1-\lambda_2)\vec v_2^\dagger\vec v_1=0$. Quantum mechanics rests on these two facts.
+## Diagonalisation and powers [9]
+say Use the eigenvectors as axes and the matrix does nothing but stretch along them. Applying it 100 times is then easy: raise each eigenvalue to the power 100.
+- Put the eigenvectors side by side as columns of $P$. Then
+= AP=(\lambda_1\vec v_1,\lambda_2\vec v_2,\dots)=PD
+- So
+= D=P^{-1}AP,\qquad A=PDP^{-1}
+- In a power the inner pairs $P^{-1}P$ cancel
+= A^n=PD^nP^{-1}
+- The same holds for any function: $e^A$ has eigenvalues $e^{\lambda_i}$, hence $\det e^A=e^{\mathrm{Tr}A}$.
+## Cayley–Hamilton [8]
+say A matrix satisfies its own eigenvalue equation. So $A^2$ can always be written with $A$ and $I$, and so can every higher power and the inverse. It is the short way to $A^{-1}$ or $A^5$ without multiplying.
+- Let $p(\lambda)=\det(A-\lambda I)$. For a matrix that can be diagonalised
+= p(A)=P\,p(D)\,P^{-1}=P\,\mathrm{diag}(p(\lambda_1),p(\lambda_2),\dots)P^{-1}=0
+- (By continuity it is true for all matrices.) For $2\times2$
+= A^2=(\mathrm{Tr}A)A-(\det A)I
+- Multiply by $A^{-1}$ for a quick inverse: $A^{-1}=\frac{(\mathrm{Tr}A)I-A}{\det A}$.
+## Linear systems [10]
+say Each equation is a plane. Three planes meet in one point, in a line, or not at all. A determinant that is not zero means exactly one solution. For $A\vec x=0$ it is the other way round: you need $\det A=0$ to get anything except zero.
+- $A\vec x=\vec b$. If $\det A\neq0$, multiply by $A^{-1}$: exactly one solution.
+- If $\det A=0$, some $\vec v\neq0$ has $A\vec v=0$. So the homogeneous system has infinitely many solutions, and $A\vec x=\vec b$ has either none or infinitely many.
+- Rank test: compare the rank of $A$ with that of $(A|\vec b)$. Different: no solution. Equal to the number of unknowns: one. Equal but smaller: infinitely many.
+## Rotation matrix [11]
+say A turn in the plane changes every direction, so there can be no real eigenvector. That is why the eigenvalues are complex. In three dimensions the axis itself is not turned and has eigenvalue 1, and so the trace is $1+2\cos\theta$.
+- The images of the axes: $\hat i\to(\cos\theta,\sin\theta)$ and $\hat j\to(-\sin\theta,\cos\theta)$. Write them as columns
+= R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+- $\mathrm{Tr}=2\cos\theta$, $\det=1$
+= \lambda^2-2\lambda\cos\theta+1=0\ \Rightarrow\ \lambda=\cos\theta\pm i\sin\theta=e^{\pm i\theta}
+- No real eigenvector: a rotation turns every direction of the plane. In three dimensions the axis has $\lambda=1$, and $\mathrm{Tr}R=1+2\cos\theta$ gives the angle.
+ex Eigenvalues and a high power
+$A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Find $A^{10}$.
+- Trace 4, determinant 3: $\lambda=3$ and 1 with vectors $(1,1)$ and $(1,-1)$. Then
+= A^n=\frac12\begin{pmatrix}3^n+1&3^n-1\\3^n-1&3^n+1\end{pmatrix}
+- With $3^{10}=59049$
+= A^{10}=\begin{pmatrix}29525&29524\\29524&29525\end{pmatrix}
+!! (3**10+1)/2 ~ 29525
+ex Eigenvalues without a determinant
+All entries of a $3\times3$ matrix are 1. Find its eigenvalues.
+- The rows are equal, the rank is 1, so two eigenvalues are 0. The trace gives the third
+= \lambda=3,0,0
+ex When does the system have solutions?
+$x+y+z=1$, $x+2y+4z=k$, $x+4y+10z=k^2$. For which $k$ is it solvable?
+- Subtract rows: $y+3z=k-1$ and $3y+9z=k^2-1$. The left sides are proportional, so we need
+= k^2-1=3(k-1)\ \Rightarrow\ (k-1)(k-2)=0
+- $k=1$ or $k=2$, with infinitely many solutions in both cases.
+
+@@ complex-numbers
+# Numbers that can turn
+Multiplying by $-1$ turns the number line by 180°. The number $i$ is the turn by 90°: doing it twice gives $-1$. So a complex number $x+iy$ is an arrow in a plane, and multiplication means "stretch and turn". That is why everything that rotates or oscillates is easiest in complex form.
+fig argand | Multiply two numbers: the lengths multiply, the angles add.
+## Cartesian and polar form [0]
+say A complex number is an arrow in the plane. Adding is easy in $x$ and $y$, multiplying is easy with length and angle. Draw it before you calculate the angle, since $\tan^{-1}$ cannot tell opposite directions apart.
+- From the triangle with legs $x$ and $y$
+= x=r\cos\theta,\quad y=r\sin\theta\ \Rightarrow\ r=\sqrt{x^2+y^2},\quad\tan\theta=\frac yx
+- So $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$, by Euler's formula below.
+warn $\arctan\frac yx$ cannot tell $(1,1)$ from $(-1,-1)$. Sketch the point first; if $x<0$, add $\pi$.
+## Euler's formula [1]
+say $e^{i\theta}$ is the point on the unit circle at the angle $\theta$. A growing $\theta$ makes it run round the circle. So multiplying by $e^{i\theta}$ only turns an arrow and never changes its length; multiplying by $i$ is a turn by 90°.
+- Put $i\theta$ into the series of $e^x$. The powers of $i$ run $1,i,-1,-i$
+= e^{i\theta}=1+i\theta-\frac{\theta^2}2-\frac{i\theta^3}6+\frac{\theta^4}{24}+\dots
+- Sort real and imaginary terms: the cosine and the sine series appear
+= e^{i\theta}=\cos\theta+i\sin\theta
+- At $\theta=\pi$
+= e^{i\pi}=-1
+## De Moivre [2]
+say Multiplying adds angles, so the $n$-th power multiplies the angle by $n$. For something like $(1+i\sqrt3)^{10}$ always change to length and angle first.
+- Raise to the power $n$ in the exponential form
+= (\cos\theta+i\sin\theta)^n=\left(e^{i\theta}\right)^n=e^{in\theta}=\cos n\theta+i\sin n\theta
+- Compare real parts to get identities. For $n=3$
+= \cos3\theta=\cos^3\theta-3\cos\theta\sin^2\theta=4\cos^3\theta-3\cos\theta
+## Sine and cosine from exponentials [4]
+say A real oscillation is two arrows turning in opposite directions; their imaginary parts cancel. With these forms the powers and products of sines become simple algebra.
+- Write Euler for $\theta$ and for $-\theta$, then add and subtract
+= \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}
+- For an imaginary angle: $\cos(iy)=\cosh y$ and $\sin(iy)=i\sinh y$. So a complex sine can be larger than 1.
+## Conjugate and modulus [3]
+say The conjugate is the mirror image below the real axis. Number times mirror image gives the squared length, a real number. That is how you get rid of $i$ in a denominator.
+- $\bar z=x-iy$ is the mirror image in the real axis
+= z\bar z=(x+iy)(x-iy)=x^2+y^2=|z|^2
+- Divide by $z|z|^2$
+= \frac1z=\frac{\bar z}{|z|^2}
+- Also $|z_1z_2|=|z_1||z_2|$ and $\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}$: for a modulus you never need to multiply out.
+# Roots and logarithms
+## The n-th roots [5]
+say There are $n$ roots, equally spaced on a circle like the corners of a regular polygon. The first angle is $\frac\theta n$, and the next ones follow at steps of $\frac{2\pi}n$. If you find only one root, you have missed the rest.
+- An angle is only fixed up to full turns, so $z=re^{i(\theta+2\pi k)}$. Take the $n$th root
+= z^{1/n}=r^{1/n}\exp\left[\frac{i(\theta+2\pi k)}n\right],\qquad k=0,1,\dots,n-1
+- The roots sit on a circle, evenly spaced by $\frac{2\pi}n$: the corners of a regular polygon.
+## Roots of unity add to zero [6]
+say Arrows to the corners of a regular polygon pull equally in all directions, so they cancel. The same picture explains the dark places of a grating.
+- $\omega=e^{2\pi i/n}$. Geometric series
+= 1+\omega+\dots+\omega^{n-1}=\frac{\omega^n-1}{\omega-1}=0
+- Picture: arrows to the corners of a regular polygon balance. For cube roots $1+\omega+\omega^2=0$ and $\omega^3=1$.
+## Logarithm [7]
+say The angle of an arrow is known only up to full turns, so the logarithm has infinitely many values, spaced by $2\pi i$. The principal value takes the angle between $-\pi$ and $\pi$. That is how $i^i$ can be a real number.
+- Take $\ln$ of $z=re^{i(\theta+2\pi k)}$
+= \ln z=\ln r+i(\theta+2\pi k)
+- The principal value has $k=0$ and $-\pi<\theta\le\pi$. Powers are defined through it: $z^w=e^{w\ln z}$.
+## Triangle inequality [8]
+say Two sides of a triangle together are at least as long as the third. They are equal only when both arrows point the same way.
+- Square the length of the sum
+= |z_1+z_2|^2=|z_1|^2+|z_2|^2+2\,\mathrm{Re}(z_1\bar z_2)\le(|z_1|+|z_2|)^2
+- because a real part is never larger than the modulus. One side of a triangle is never longer than the other two together; likewise $|z_1-z_2|\ge\big||z_1|-|z_2|\big|$.
+# Curves in the complex plane
+$|z-a|=R$ is a circle round $a$. $|z-a|=|z-b|$ is the perpendicular bisector of $ab$. $|z-a|+|z-b|=2c$ is an ellipse with foci $a$ and $b$. $\arg(z-a)=\alpha$ is a ray. If in doubt put $z=x+iy$.
+ex The famous i to the i
+Find the principal value of $i^i$.
+- $i=e^{i\pi/2}$
+= i^i=\left(e^{i\pi/2}\right)^i=e^{-\pi/2}\approx0.208
+!! exp(-pi/2) ~ 0.208
+ex A large power
+Compute $(1+i)^{20}$.
+- $1+i=\sqrt2e^{i\pi/4}$
+= (1+i)^{20}=2^{10}e^{5\pi i}=-1024
+ex Sum of cosines
+Evaluate $\cos\frac{2\pi}5+\cos\frac{4\pi}5+\cos\frac{6\pi}5+\cos\frac{8\pi}5$.
+- It is the real part of the fifth roots of unity without the root 1
+= 0-1=-1
+
+@@ error-analysis-of-experimental-data
+# No measurement without an error
+A result such as $9.7$ m/s² says nothing until you know whether it is $\pm0.1$ or $\pm2$. <b>Random errors</b> scatter the readings to both sides and shrink when you repeat. <b>Systematic errors</b> (a wrong zero, a badly calibrated scale) push all readings the same way and never shrink by averaging. Precise means little scatter; accurate means close to the truth.
+fig errors | Change the scatter and the number of readings. The mean settles down like $1/\sqrt N$.
+## Why the mean is the best value [0]
+say We want one number that is as close as possible to all readings. If "close" means the smallest sum of squared distances, the answer is the mean. So the mean is not just a habit, it follows from this demand.
+- Choose the value $a$ that makes the total squared deviation smallest
+= \frac{d}{da}\sum(x_i-a)^2=-2\sum(x_i-a)=0
+- So
+= a=\bar x=\frac1N\sum x_i
+- By construction the deviations from the mean add to zero.
+## Median and mode [1]
+say The mean listens to every reading, also to a wrong one. The median asks only who stands in the middle, so it ignores a wild value. Compare the two: if they differ much, look for an outlier.
+- Minimise the sum of the <b>absolute</b> deviations $\sum|x_i-a|$ instead. Moving $a$ to the right helps every value on the right and hurts every value on the left, so balance is reached with equally many on both sides: the middle value.
+- With an even number of values every point between the two middle ones is equally good; by convention take their average.
+- One wild reading shifts the mean but hardly the median. The mode is the most frequent value.
+## Standard deviation [2]
+say The typical distance of a reading from the mean. Squares are used because the plain deviations always add to zero. "Mean of the squares minus square of the mean" is the quick way on the calculator.
+- The typical distance from the mean: average the squares, then take the root
+= \sigma^2=\frac1N\sum(x_i-\bar x)^2=\frac1N\sum x_i^2-2\bar x\cdot\bar x+\bar x^2
+- Hence the short form
+= \sigma=\sqrt{\overline{x^2}-\bar x^2}
+- Adding a constant to all data leaves $\sigma$ unchanged; multiplying by $k$ multiplies it by $|k|$.
+## Why N − 1 for a sample [3]
+say The mean was calculated from the same readings, so it lies a little too close to them, and the spread comes out too small. Dividing by $N-1$ repairs this. With one single reading you know nothing about the spread, and the formula says so: $\frac00$.
+- We measure deviations from $\bar x$, which was computed from the same data and sits too close to them. The true mean $\mu$ satisfies
+= \sum(x_i-\mu)^2=\sum(x_i-\bar x)^2+N(\bar x-\mu)^2
+- On average the left side is $N\sigma^2$ and the last term is $N\cdot\frac{\sigma^2}N=\sigma^2$, so $\sum(x_i-\bar x)^2$ averages to $(N-1)\sigma^2$
+= s=\sqrt{\frac1{N-1}\sum(x_i-\bar x)^2}
+# How errors travel through a formula
+## General rule [5]
+say Each error passes on with the slope of the function: where the function is steep, a small error does much harm. Independent errors are equally often up and down, so they add like the sides of a right-angled triangle.
+- Small deviations of $x$ and $y$ change $f$ by
+= \delta f=\frac{\partial f}{\partial x}\delta x+\frac{\partial f}{\partial y}\delta y
+- Square and average. For independent errors the average of $\delta x\,\delta y$ is zero
+= \sigma_f^2=\left(\frac{\partial f}{\partial x}\right)^2\sigma_x^2+\left(\frac{\partial f}{\partial y}\right)^2\sigma_y^2
+## Sum, difference, and the error of the mean [6,4]
+say For sums and differences add the squares of the absolute errors, also for a difference: errors never cancel on purpose. Averaging $N$ readings improves the result only by $\sqrt N$. Four times the work halves the error.
+- $f=x\pm y$: both derivatives are $\pm1$
+= \sigma_f=\sqrt{\sigma_x^2+\sigma_y^2}
+- Even for a difference the errors add in squares: subtracting two nearly equal numbers is dangerous.
+- Mean of $N$ readings: each enters with the weight $\frac1N$
+= \sigma_{\bar x}^2=N\cdot\frac{s^2}{N^2}\ \Rightarrow\ \sigma_{\bar x}=\frac s{\sqrt N}
+- For half the error take four times as many readings.
+## Products and powers [7]
+say For products the relative errors count, in percent. A power multiplies the percentage: a quantity that enters cubed must be measured three times as carefully.
+- $f=x^ay^b$: take the logarithm and differentiate
+= \ln f=a\ln x+b\ln y\ \Rightarrow\ \frac{\delta f}f=a\frac{\delta x}x+b\frac{\delta y}y
+- Independent errors add in squares
+= \frac{\sigma_f}f=\sqrt{\left(a\frac{\sigma_x}x\right)^2+\left(b\frac{\sigma_y}y\right)^2}
+## Maximum possible error [8]
+say Here we assume the worst: all errors push the same way. So nothing is squared, the percentages simply add. Use it when the question says "maximum error"; use the squares when it says standard or random error.
+- In the worst case all deviations conspire with the same sign, so take absolute values and add
+= \left(\frac{\Delta f}f\right)_{max}=|a|\frac{\Delta x}x+|b|\frac{\Delta y}y
+warn Read the wording. "Maximum" or "percentage error" with no more information: add directly. "Independent", "random" or "standard deviation": add squares.
+## Counting experiments [9]
+say Random events such as decays scatter by the square root of their number. 100 counts are good to 10 %, 10 000 counts to 1 %. To be ten times better you must count a hundred times longer.
+- In radioactive counting events are independent, with a small probability $p$ in each of many short intervals. For $n$ intervals the variance is $np(1-p)\approx np$, equal to the mean count
+= \sigma_N=\sqrt N,\qquad\frac{\sigma_N}N=\frac1{\sqrt N}
+- For 1 % accuracy you need 10 000 counts.
+tip Least count: vernier = main division − vernier division; screw gauge = pitch / number of divisions. For a straight-line fit $y=mx+c$: $m=\frac{\overline{xy}-\bar x\bar y}{\overline{x^2}-\bar x^2}$, and the line passes through $(\bar x,\bar y)$.
+ex Pendulum
+$g=4\pi^2L/T^2$ with $L$ known to 1 % and $T$ to 2 %. Find the maximum and the standard percentage error of $g$.
+- Maximum
+= 1+2\cdot2=5\,\%
+- Independent errors
+= \sqrt{1^2+4^2}=4.1\,\%
+!! sqrt(17) ~ 4.12
+ex When the variable appears twice
+$R=\frac{R_1R_2}{R_1+R_2}$ with $R_1=100\pm3$ Ω, $R_2=200\pm4$ Ω. Maximum error of $R$?
+- $R_1$ occurs above and below, so do not add percentages. Use $\frac1R=\frac1{R_1}+\frac1{R_2}$
+= \frac{\Delta R}{R^2}=\frac{\Delta R_1}{R_1^2}+\frac{\Delta R_2}{R_2^2}
+- With $R=66.7$ Ω
+= \Delta R=4444\,(3\times10^{-4}+1\times10^{-4})=1.8\ \Omega
+!! (200/3)**2*(3/1e4+4/4e4) ~ 1.78
+ex Counting with background
+400 counts with the source and 100 without it, in equal times. Net count and its error?
+- Net 300. Errors add in squares
+= \sigma=\sqrt{400+100}=22.4
+!! sqrt(500) ~ 22.36

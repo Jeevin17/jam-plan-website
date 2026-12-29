@@ -1,0 +1,647 @@
+@@ galilean-relativity-and-einstein-s-postulates
+# Who is moving?
+In a smooth train with closed blinds no experiment tells you whether you move. That is the <b>principle of relativity</b>, and it is as old as Galileo. The frames in which Newton's first law holds are called <b>inertial frames</b>; each moves at constant velocity with respect to the others. In an accelerating car trees seem to accelerate with nothing pushing them: that frame is not inertial.
+fig frames | Frame S′ slides along $x$ with speed $v$. The origins meet at $t=0$.
+## Galilean transformation [0]
+say On a smooth train you can play table tennis as at home. Speeds differ between observers, accelerations do not, so mechanics is the same for both. Time was taken as equal for all without a thought.
+- An event happens at $x,t$ in S. The origin of S′ has moved by $vt$, and everybody was thought to share one time
+= x'=x-vt,\qquad y'=y,\qquad z'=z,\qquad t'=t
+- Differentiate: velocities subtract
+= u'=u-v
+- Differentiate again: $v$ is constant
+= a'=a
+- So $F=ma$ looks the same in both frames. Momentum and kinetic energy have different values, but their conservation laws hold in both.
+# Light does not play along
+By $u'=u-v$ light should have the speed $c-v$ for someone running after it. But Maxwell's equations contain one fixed speed, $c=\frac1{\sqrt{\mu_0\varepsilon_0}}$. Speed with respect to what? People invented a medium, the ether, and looked for the wind of ether that the moving Earth should feel.
+## What Michelson and Morley expected [3]
+say If light had a carrier, the Earth would move through it, and light would take a little longer in one direction. Turning the apparatus should shift the fringes. Nothing was seen: the carrier does not exist.
+- Two arms of length $L$, one along the wind, one across. Along: speed $c-v$ out and $c+v$ back
+= t_\parallel=\frac L{c-v}+\frac L{c+v}=\frac{2L}c\frac1{1-v^2/c^2}\approx\frac{2L}c\left(1+\frac{v^2}{c^2}\right)
+- Across: the light must aim into the wind, speed $\sqrt{c^2-v^2}$
+= t_\perp=\frac{2L}{\sqrt{c^2-v^2}}\approx\frac{2L}c\left(1+\frac{v^2}{2c^2}\right)
+- Difference $\frac{Lv^2}{c^3}$. Turning the apparatus by 90° swaps the arms and doubles the effect; in fringes ($c\,\Delta t/\lambda$)
+= \Delta N=\frac{2Lv^2}{\lambda c^2}
+- With $L=11$ m and $v=30$ km/s: 0.4 fringe expected. Observed: nothing, in every season.
+!! 2*11*(3e4)**2/(5.5e-7*c**2) ~ 0.4
+## Einstein's way out
+say If everyone measures the same $c$, then something else must give way: time and length. That sounds strange, but it is only the price for this one experimental fact.
+- <b>Postulate 1.</b> All laws of physics are the same in all inertial frames.
+- <b>Postulate 2.</b> The speed of light in vacuum is $c$ for every inertial observer, whatever the motion of the source.
+- Speed is distance over time. If the speed is the same for both observers but the distance is not, then the <b>times</b> cannot be the same either.
+# The factor γ
+fig gamma | Close to 1 up to about half the speed of light, then it runs away.
+## Light clock [1]
+say In a moving clock light must run along a slant, and that is longer. As it cannot go faster, the tick takes longer. No mechanism is broken: time itself passes more slowly.
+- A clock: light bouncing between two mirrors a distance $d$ apart. At rest one trip takes $t_0=\frac dc$.
+- The clock moves sideways at $v$. The light now travels on a slanted path, but still at $c$
+= (ct)^2=d^2+(vt)^2
+- Solve for $t$ with $d=ct_0$
+= t=\frac{t_0}{\sqrt{1-v^2/c^2}}=\gamma t_0,\qquad\gamma=\frac1{\sqrt{1-\beta^2}},\quad\beta=\frac vc
+- $\gamma$ is never below 1 and grows without limit as $v\to c$.
+## Slow speeds [2]
+say In everyday life $\gamma$ is almost 1, so nobody notices. The first correction is $\frac{v^2}{2c^2}$. Use this expansion whenever $v\ll c$; the calculator would only show 1.
+- Binomial expansion for small $\beta$
+= \gamma=(1-\beta^2)^{-1/2}\approx1+\frac{v^2}{2c^2}
+- For a jet plane $\gamma-1$ is about $3\times10^{-13}$, which is why nobody had noticed.
+!! 0.5*(250/c)**2 ~ 3.48e-13
+## Values worth knowing [4]
+say These values come up again and again because the roots are nice: 0.6 gives $\frac54$, 0.8 gives $\frac53$. If you see one of them in a question, the answer will also be a simple fraction.
+- Look for right-angled triangles with whole sides: $1-\beta^2=\frac1{\gamma^2}$
+= \beta=0.6:\ \gamma=\frac1{\sqrt{0.64}}=1.25,\qquad\beta=0.8:\ \gamma=\frac1{\sqrt{0.36}}=\tfrac53
+- Also $\beta=\frac{\sqrt3}2$ gives $\gamma=2$, and $\beta=\frac{12}{13}$ gives $\gamma=\frac{13}5$. For very fast particles $1-\beta\approx\frac1{2\gamma^2}$.
+ex Which speed?
+At what speed is $\gamma=3$?
+- $\beta=\sqrt{1-\frac19}$
+= \beta=\frac{2\sqrt2}3=0.943
+ex Galilean invariants
+Two bodies collide. Which are equal in two Galilean frames: total momentum, momentum change, kinetic energy, energy lost in the collision?
+- Velocities shift by the same $\vec v$, so differences survive: the momentum change and the lost energy are the same. Total momentum and kinetic energy are not.
+
+@@ lorentz-transformations
+# Rewriting space and time
+A friend stands on the road (frame S), you pass on a scooter (S′). A firecracker goes off; your friend notes $x,t$. What do you note? The answer must give the same speed for light to both of you. It costs something: you no longer agree on time, and not even on what happens "at the same time".
+## Derivation from the two postulates [0]
+say The transformation must be linear and keep the light speed. These two demands leave only one possibility. New compared with Galileo: time also depends on the place.
+- Uniform motion must stay uniform, so the relation is linear. The point $x'=0$ moves at $v$
+= x'=\gamma(x-vt)
+- where $\gamma$ is still unknown. By postulate 1 the way back looks the same with $-v$
+= x=\gamma(x'+vt')
+- A flash starts at the common origin. By postulate 2 $x=ct$ and $x'=ct'$
+= ct'=\gamma(c-v)t,\qquad ct=\gamma(c+v)t'
+- Multiply both
+= c^2=\gamma^2(c^2-v^2)\ \Rightarrow\ \gamma=\frac1{\sqrt{1-v^2/c^2}}
+- Eliminate $x'$ from the first two equations
+= t'=\gamma\left(t-\frac{vx}{c^2}\right)
+- Sideways nothing happens: $y'=y$, $z'=z$. (Two equal rings meeting head-on: if moving rings shrank sideways, each would have to fit inside the other.)
+## Inverse and differences [1,2]
+say Who is moving is only a question of view: exchange $v$ for $-v$ and you go back. In exercises always use the differences between two events. Write down first which event has which values.
+- Change the sign of $v$ and swap the primes
+= x=\gamma(x'+vt'),\qquad t=\gamma\left(t'+\frac{vx'}{c^2}\right)
+- The equations are linear, so for two events simply subtract
+= \Delta x'=\gamma(\Delta x-v\Delta t),\qquad\Delta t'=\gamma\left(\Delta t-\frac{v\Delta x}{c^2}\right)
+- <b>Always work with events.</b> Write down $\Delta x$, $\Delta t$ in one frame, then transform. This solves every puzzle.
+- For $v\ll c$ Galileo returns.
+# Simultaneous for whom?
+## A frame where two events are simultaneous [5]
+say Two things that happen at the same time for me need not do so for you. If the events are far apart in space and close in time, a frame can be found in which they are simultaneous.
+- Demand $\Delta t'=0$
+= \Delta t=\frac{v\Delta x}{c^2}\ \Rightarrow\ v=\frac{c^2\Delta t}{\Delta x}
+- Possible only if $v<c$, that is $|\Delta x|>c|\Delta t|$.
+- Conversely, events simultaneous in S ($\Delta t=0$) have $\Delta t'=-\frac{\gamma v\Delta x}{c^2}$ in S′: the event farther ahead in the direction of motion happens <b>earlier</b> for you.
+## A frame where they share a place [6]
+say If somebody can travel from one event to the other, both happen at the same place for this person: here and now, here and later. The clock on this wrist shows the shortest time of all.
+- Demand $\Delta x'=0$
+= v=\frac{\Delta x}{\Delta t}
+- Possible only if $|\Delta x|<c|\Delta t|$. That is the frame travelling from one event to the other.
+# What everybody agrees on
+## The invariant interval [3]
+say Observers disagree on time and distance, but not on this combination. It is like the length of a stick that is turned: the components change, the length does not. Often the quickest way to an answer.
+- Insert the transformation
+= c^2\Delta t'^2-\Delta x'^2=\gamma^2\left[\left(c\Delta t-\frac{v\Delta x}c\right)^2-(\Delta x-v\Delta t)^2\right]
+- The mixed terms $\mp2v\Delta x\Delta t$ cancel
+= =\gamma^2\left(1-\frac{v^2}{c^2}\right)(c^2\Delta t^2-\Delta x^2)=c^2\Delta t^2-\Delta x^2
+- With $y,z$ unchanged
+= s^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2
+- It plays the part that length plays for rotations.
+## Cause and effect [4]
+say If light can get from one event to the other, their order is the same for all, and one can cause the other. If not, the order depends on the observer, and there can be no influence.
+- $s^2>0$, <b>timelike</b>: a slower-than-light traveller can be at both events. Their order is the same for everybody; one can cause the other.
+- $s^2=0$, <b>lightlike</b>: joined by a light ray.
+- $s^2<0$, <b>spacelike</b>: no signal can link them; the order depends on the observer.
+= s^2>0\ \text{timelike},\qquad s^2=0\ \text{lightlike},\qquad s^2<0\ \text{spacelike}
+ex Two lamps
+In S, lamp A flashes at $x=0$, $t=0$ and lamp B at $x=900$ m, $t=1$ μs. In which frame are they simultaneous? How far apart there?
+- $c\Delta t=300$ m $<\Delta x$: spacelike
+= v=\frac{c\cdot300}{900}=\frac c3
+- Interval
+= \Delta x'=\sqrt{900^2-300^2}=849\text{ m}
+!! sqrt(900**2-300**2) ~ 848.5
+ex Shortest time
+Two events are 5 μs and 1200 m apart. Shortest possible time between them for any observer?
+- In the frame where they share a place, $\Delta t'=\frac sc$
+= \Delta t'=\sqrt{5^2-4^2}=3\ \mu\text{s}
+ex Transform an event
+An event has $x=600$ m, $t=1$ μs in S. Find $x',t'$ for $v=0.6c$.
+- $\gamma=1.25$, $vt=180$ m
+= x'=1.25\cdot420=525\text{ m},\quad t'=1.25(1-1.2)=-0.25\ \mu\text{s}
+
+@@ time-dilation-and-length-contraction
+# Slow clocks, short rods
+Two definitions decide everything here.
+* <b>Proper time</b> $\Delta\tau$: measured by <b>one clock that is present at both events</b>. It is the shortest time anyone measures.
+* <b>Proper length</b> $L_0$: measured by someone <b>at rest with respect to the object</b>. It is the longest length anyone measures.
+key Before computing ask: who is present at both events with one clock? That observer has the proper time. All others multiply by $\gamma$.
+## Time dilation [0]
+say The time between two events is shortest for the clock that is present at both. For all others it is longer by $\gamma$. First ask: who carries the clock? That is proper time.
+- A clock rests at $x'$ in S′ and ticks twice: $\Delta x'=0$. Inverse transformation
+= \Delta t=\gamma\left(\Delta t'+\frac{v\Delta x'}{c^2}\right)=\gamma\,\Delta\tau
+- Moving clocks run slow. The effect is mutual: each says it of the other, without contradiction, because they compare different pairs of events.
+## Length contraction [1]
+say You measure the length of a moving rod by marking both ends at the same time. For the rod you did not do this at the same time. So it seems shorter to you, and only along the motion.
+- A rod rests in S′ with $\Delta x'=L_0$. In S you must mark both ends <b>at the same time</b>, $\Delta t=0$
+= \Delta x'=\gamma(\Delta x-v\Delta t)\ \Rightarrow\ L_0=\gamma L\ \Rightarrow\ L=\frac{L_0}\gamma
+- Only the direction of motion shrinks.
+warn Never write $L=\gamma L_0$ or $\Delta\tau=\gamma\Delta t$. Test: moving time longer, moving length shorter.
+# Muons
+fig muon | Two views of one muon. Both agree that it arrives.
+Muons are made 10 km up and live 2.2 μs on average. Even at the speed of light that is only 660 m. Yet they reach the ground. For us their clocks run slow. For the muon its own clock is right, but the atmosphere is contracted. Both ways give the same number of survivors.
+## Distance and survival [3,2]
+say Two ways to the same result. From the ground the muon lives longer; for the muon the mountain is lower. Choose one and never use both at once.
+- Life in our frame $\gamma\tau$, speed $\beta c$
+= d=\gamma\beta c\,\tau
+- Decay goes by the particle's own clock, $t'=\frac t\gamma$
+= N=N_0e^{-t'/\tau}=N_0e^{-t/\gamma\tau}
+- With half-life: $N=N_0\,2^{-t/\gamma T_{1/2}}$.
+# Rods at an angle, moving density
+## Tilted rod [4]
+say Only the part along the motion shrinks. So the rod looks steeper and shorter. Break it into components, change one, and put it together again.
+- A rod of length $L_0$ makes the angle $\theta_0$ with the motion in its own frame. Only the part along the motion shrinks
+= L_x=\frac{L_0\cos\theta_0}\gamma,\qquad L_y=L_0\sin\theta_0
+- Angle
+= \tan\theta'=\frac{L_y}{L_x}=\gamma\tan\theta_0
+- Length
+= L=L_0\sqrt{\cos^2\theta_0(1-\beta^2)+\sin^2\theta_0}=L_0\sqrt{1-\beta^2\cos^2\theta_0}
+- The moving rod looks steeper.
+## Volume and density [5]
+say The box gets shorter in one direction, so density of number grows by $\gamma$. Mass density grows twice, as energy increases as well: $\gamma^2$.
+- One of three edges shrinks
+= V=\frac{V_0}\gamma
+- With the relativistic mass $\gamma m$ inside the volume $\frac{V_0}\gamma$
+= \rho=\frac{\gamma m}{V_0/\gamma}=\gamma^2\rho_0
+- If a question counts rest mass or charge or particle number, there is only one factor: $\rho=\gamma\rho_0$. Read carefully.
+ex Muon count
+Muons at $0.98c$ ($\gamma=5$) start 9 km up, $\tau=2.2$ μs. What share arrives?
+- $t=\frac{9000}{0.98c}=30.6$ μs, $\gamma\tau=11$ μs
+= \frac N{N_0}=e^{-2.78}=6\,\%
+- Without relativity it would be $e^{-13.9}\approx10^{-6}$.
+!! exp(-9000/(0.98*c)/(2.2e-6/sqrt(1-0.98**2))) ~ 0.063
+ex Twins
+A traveller goes to a star 8 light years away at $0.8c$ and straight back. How much older is each twin?
+- Earth: $\frac{16}{0.8}=20$ years
+= \text{traveller: }\frac{20}{5/3}=12\text{ years}
+- Not symmetric: the traveller changes frames at the turning point.
+ex Train and tunnel
+A train of proper length 500 m passes a tunnel of 400 m at $0.6c$. Does it fit, seen from the tunnel? Seen from the train?
+- Tunnel frame: 400 m train, just fits. Train frame: tunnel is 320 m, it never fits.
+- Both are right: "both ends inside at the same time" is a statement about simultaneity.
+ex Cube
+A cube moves along one edge with $\gamma=2$. By what factor does its rest-mass density change, and what is the ratio of its volume?
+- One edge halves
+= V=\tfrac12V_0,\qquad\rho=2\rho_0\ (\text{rest mass}),\quad4\rho_0\ (\text{relativistic mass})
+
+@@ relativistic-velocity-addition-and-doppler-shift
+# Speeds that refuse to add
+Two rockets fly towards each other at $0.8c$ each. By common sense one sees the other come at $1.6c$. But a velocity is a distance divided by a time, and both are different for the rocket. The right rule never exceeds $c$.
+fig veladd | Relativistic sum of two equal speeds against the everyday sum (dashed).
+## Along the motion [0]
+say Speeds do not simply add; the denominator makes sure that nothing gets beyond $c$. Test: put in $u'=c$ and $c$ comes out. For small speeds the denominator is 1 and we have the old rule.
+- Divide the Lorentz equations for differences
+= u_x'=\frac{\Delta x'}{\Delta t'}=\frac{\gamma(\Delta x-v\Delta t)}{\gamma(\Delta t-v\Delta x/c^2)}=\frac{u_x-v}{1-u_xv/c^2}
+- Backwards, $v\to-v$
+= u_x=\frac{u_x'+v}{1+u_x'v/c^2}
+- Test with light: $u_x'=c$ gives $\frac{c+v}{1+v/c}=c$. Always $c$.
+## Across the motion [1]
+say Lengths across the motion are the same, but time is not. So sideways speed changes too, by $\frac1\gamma$. This is easily forgotten in questions about two directions.
+- $\Delta y'=\Delta y$, but the time changes
+= u_y'=\frac{\Delta y}{\gamma(\Delta t-v\Delta x/c^2)}=\frac{u_y}{\gamma(1-u_xv/c^2)}
+tip Two bodies, "relative velocity as seen by one of them": jump into the frame of the one, so $v$ = its velocity, and transform the other. The rate at which their distance shrinks <b>as seen by you</b> is just $u_1+u_2$ and may exceed $c$.
+## Light in moving water [5]
+say Fizeau measured light in flowing water and found that it is only partly carried along. Seen with relativity this is simply addition of velocities. It was an early proof.
+- In the water light runs at $\frac cn$; the water moves at $v$
+= u=\frac{c/n+v}{1+v/nc}\approx\left(\frac cn+v\right)\left(1-\frac v{nc}\right)\approx\frac cn+v\left(1-\frac1{n^2}\right)
+- Fizeau measured this "dragging" fifty years before relativity explained it.
+# Doppler effect for light
+## Source and observer on one line [2]
+say Approaching compresses the waves, and in addition the moving clock runs slow. For light there is only one formula, no matter who moves. Twice the shift for a mirror: apply it twice.
+- The source sends crests every $T_0$ on its own clock and approaches at $\beta c$. In our frame the crests leave every $\gamma T_0$, and the next one starts $\beta c\gamma T_0$ nearer
+= T=\gamma T_0(1-\beta)=T_0\sqrt{\frac{1-\beta}{1+\beta}}
+- Frequency
+= f'=f\sqrt{\frac{1+\beta}{1-\beta}}
+- Moving apart: swap the signs (red shift). Only the <b>relative</b> velocity matters, unlike sound.
+## At any angle [3]
+say Along the line you get the full effect, at right angles only the slow clock is left. This one formula contains all cases. Check in which frame the angle is measured.
+- A light wave has $\omega=ck$. Energy and momentum of a photon transform like $t$ and $x$: $\omega'=\gamma(\omega-vk_x)$ with $k_x=\frac\omega c\cos\theta$
+= f'=\gamma f(1-\beta\cos\theta)
+- $\theta$ is the angle in the frame of $f$ between the light and the observer's velocity. $\theta=0$, running away from the light: red shift.
+- <b>Transverse Doppler effect:</b> for $\theta=90°$ a factor $\gamma$ remains, pure time dilation. Sound has nothing like it.
+## Aberration [4]
+say If you run through the rain, the drops seem to come from the front. The same with light: a fast traveller sees all the stars crowd together ahead. Fast sources shine mainly forwards.
+- Use $u_x=c\cos\theta$ in the velocity rule, $u_x'=c\cos\theta'$
+= \cos\theta'=\frac{\cos\theta-\beta}{1-\beta\cos\theta}
+- Light emitted sideways in the source's frame is thrown forward: $\cos\theta=\beta$, that is $\sin\theta=\frac1\gamma$ (headlight effect).
+ex Approaching rockets
+Two rockets at $0.8c$ towards each other. Speed of one seen from the other?
+- $\frac{1.6}{1+0.64}$
+= u=0.976c
+!! 1.6/1.64 ~ 0.9756
+ex At right angles
+A flies along $x$ at $0.6c$, B along $y$ at $0.8c$ (ground frame). Speed of B seen from A?
+- $u_x'=-0.6c$, $u_y'=\frac{0.8c}{1.25}=0.64c$
+= u'=\sqrt{0.36+0.41}\,c=0.877c
+!! sqrt(0.36+0.64**2) ~ 0.877
+ex Red light turned green
+How fast must you drive to see red light (650 nm) as green (520 nm)?
+- $\frac{1+\beta}{1-\beta}=1.25^2=1.5625$
+= \beta=\frac{0.5625}{2.5625}=0.22
+!! 0.5625/2.5625 ~ 0.2195
+
+@@ mass-energy-and-momentum
+# Mass is energy at rest
+Push a body with constant force: Newton says it passes $c$ after a while. Nature says no. Close to $c$ the push still adds momentum and energy, but hardly any speed. And even a body at rest holds the enormous energy $mc^2$. One gram is 90 TJ, a day's output of a large power station.
+In this course $m$ is always the rest mass, the same for everybody.
+## Momentum and energy [0]
+say A body at rest already contains energy, $mc^2$. Motion adds $(\gamma-1)mc^2$, and this becomes infinite at $c$. That is why no body with mass can reach the speed of light.
+- Momentum must be conserved in every frame. $m\frac{dx}{dt}$ fails, because $dt$ changes. Use the particle's own time, on which all agree: $d\tau=\frac{dt}\gamma$
+= \vec p=m\frac{d\vec x}{d\tau}=\gamma m\vec v
+- Work from rest, with $F=\frac{dp}{dt}$
+= K=\int F\,dx=\int v\,dp=\gamma mv^2-\int_0^v\gamma mv\,dv=\gamma mv^2+mc^2\sqrt{1-\tfrac{v^2}{c^2}}-mc^2
+- Collect
+= K=(\gamma-1)mc^2
+- So energy is $E=\gamma mc^2$ = rest energy $mc^2$ + kinetic energy. For small speeds $K\approx\frac12mv^2$.
+## Energy and momentum together [1,3]
+say Like a right-angled triangle: $E$ is the long side, $pc$ and $mc^2$ are the short ones. For light the mass side is missing. In most exercises this is better than calculating $\gamma$.
+- Square and subtract
+= E^2-p^2c^2=\gamma^2m^2c^4\left(1-\frac{v^2}{c^2}\right)=m^2c^4
+- So
+= E^2=p^2c^2+m^2c^4
+- $m=0$ is possible: then
+= E=pc
+- The combination $E^2-p^2c^2$ is the same in every frame, also for a whole <b>system</b> of particles. It is the best tool in this chapter.
+fig epctriangle | $E$ is the hypotenuse, $pc$ and $mc^2$ are the sides.
+## Two handy forms [2,4]
+say Often kinetic energy is given and momentum is wanted. Then this form avoids the speed. For small $K$ you get $\sqrt{2mK}$, for large ones $\frac Kc$.
+- Divide $p=\gamma mv$ by $E=\gamma mc^2$
+= v=\frac{pc^2}E
+- Put $E=K+mc^2$
+= p^2c^2=(K+mc^2)^2-m^2c^4\ \Rightarrow\ pc=\sqrt{K^2+2Kmc^2}
+- $K\ll mc^2$: $p=\sqrt{2mK}$. $K\gg mc^2$: $pc\approx K$.
+## Numbers in MeV [9]
+say Compare the kinetic energy with these rest energies: if it is much smaller, calculate classically; if it is about the same, use relativity. An electron at 100 keV already needs it, a proton does not.
+- Use $E=mc^2$ once and then forget kilograms: $1\text{ eV}=1.6\times10^{-19}$ J
+= m_ec^2=0.511,\quad m_pc^2=938.3,\quad m_nc^2=939.6,\quad1u=931.5\ \text{MeV}
+!! me*c**2/q/1e6 ~ 0.511
+!! mp*c**2/q/1e6 ~ 938.3
+!! 1.66054e-27*c**2/q/1e6 ~ 931.5
+# Changing frame, changing speed
+## Transformation [5]
+say Energy and momentum change like time and place. So the combination $E^2-p^2c^2$ is the same for everybody. This is the mass, and it does not depend on the motion.
+- $p_x=m\frac{dx}{d\tau}$ and $\frac E{c^2}=m\frac{dt}{d\tau}$. $d\tau$ is common, so they transform like $x$ and $t$
+= p_x'=\gamma\left(p_x-\frac{vE}{c^2}\right),\qquad E'=\gamma(E-vp_x)
+## Force [8]
+say At high speed a force makes a body hardly faster, but heavier in its behaviour. Along the motion that is stronger ($\gamma^3$) than across ($\gamma$).
+- $F=\frac d{dt}(\gamma mv)$. Along the motion $\frac{d\gamma}{dt}=\gamma^3\frac{va}{c^2}$
+= F_\parallel=m\left(\gamma+\gamma^3\frac{v^2}{c^2}\right)a=\gamma^3ma
+- Across the motion $\gamma$ stays constant
+= F_\perp=\gamma ma
+- So the acceleration is in general not parallel to the force.
+# Decay and creation
+## Decay at rest [6]
+say The particle was at rest, so the pieces fly apart with equal and opposite momenta. The lighter piece gets more of the energy. If two equal ones arise, each has exactly half.
+- $M\to m_1+m_2$, $c=1$. Equal and opposite momenta: $E_1^2-m_1^2=E_2^2-m_2^2$ with $E_2=M-E_1$
+= E_1^2-m_1^2=M^2-2ME_1+E_1^2-m_2^2
+- Solve
+= E_1=\frac{M^2+m_1^2-m_2^2}{2M}\quad(\times c^2)
+- The energies are sharp. (In β decay they are not: that is how the neutrino was discovered.)
+## Threshold [7]
+say To make new particles, energy is needed, but not all of it can be used: part must stay in the motion of the whole. For the least amount all products move together. Two beams against each other are much better.
+- Beam particle 1 hits particle 2 at rest. At threshold all products move together with no relative motion, so for the system $E^2-p^2=\left(\sum m_f\right)^2$
+= (E_1+m_2)^2-p_1^2=m_1^2+m_2^2+2E_1m_2=\left(\sum m_f\right)^2
+- With $E_1=K+m_1$
+= K_{th}=\frac{\left(\sum m_f\right)^2-(m_1+m_2)^2}{2m_2}c^2
+- Antiproton, $p+p\to p+p+p+\bar p$: $\frac{16-4}2m_p=6m_p=5.6$ GeV. More than $2m_p$, because the products must keep moving.
+ex Sticky collision
+A body $m$ at $0.6c$ hits an equal one at rest and sticks. Mass and speed of the lump?
+- $E=1.25m+m=2.25m$, $p=0.75m$ ($c=1$)
+= M=\sqrt{2.25^2-0.75^2}\,m=2.12m,\qquad v=\frac{0.75}{2.25}c=\frac c3
+- More than $2m$: the lost kinetic energy is now rest mass (heat).
+!! sqrt(2.25**2-0.75**2) ~ 2.121
+ex Work
+Work to bring an electron from $0.6c$ to $0.8c$?
+- $\gamma$ from 1.25 to 1.667
+= W=0.417\cdot0.511=0.213\text{ MeV}
+!! (5/3-1.25)*0.511 ~ 0.2129
+ex Pion
+$\pi^+\to\mu^++\nu$ at rest, $m_\pi=139.6$, $m_\mu=105.7$ MeV. Kinetic energy of the muon?
+- $E_\mu=\frac{139.6^2+105.7^2}{2\cdot139.6}=109.8$
+= K=4.1\text{ MeV}
+!! (139.6**2+105.7**2)/(2*139.6)-105.7 ~ 4.12
+
+@@ blackbody-radiation
+# The glow that broke classical physics
+Every hot body glows. A <b>black body</b>, one that absorbs all light falling on it, glows best, and its spectrum depends on nothing but temperature. A small hole in a hot oven is a nearly perfect one. Classical physics predicted infinite energy at short wavelengths. In 1900 Planck saved the day with an assumption he did not like himself: light energy comes in packets $h\nu$.
+fig planck | Raise the temperature: the peak moves to shorter wavelengths, the area grows as $T^4$.
+## Mean energy of a mode [9]
+say Classically each mode gets $k_BT$. Planck: energy comes only in portions $h\nu$. If a portion is much larger than $k_BT$, the mode goes empty. This saves us from infinite energy at short waves.
+- A standing wave of frequency $\nu$ may hold only $0,h\nu,2h\nu,\dots$. With $x=\frac{h\nu}{k_BT}$ and Boltzmann weights
+= \langle E\rangle=\frac{\sum nh\nu\,e^{-nx}}{\sum e^{-nx}}=-h\nu\frac d{dx}\ln\frac1{1-e^{-x}}=\frac{h\nu}{e^{h\nu/k_BT}-1}
+- Large packets, $h\nu\gg k_BT$, are hardly ever made: these modes are frozen. That cures the infinity.
+## Counting modes and Planck's law [0]
+say Two factors: how many modes there are (more at high frequency) and how full each is (less at high frequency). The product rises and then falls: the famous curve.
+- Standing waves in a box: whole numbers $n_x,n_y,n_z$, with $k=\frac{\pi n}L$. One eighth of a shell, times 2 polarisations
+= g(\nu)\,d\nu=2\cdot\tfrac18\cdot4\pi n^2dn\Big/L^3=\frac{8\pi\nu^2}{c^3}d\nu
+- Times the mean energy
+= u(\nu)\,d\nu=\frac{8\pi h\nu^3}{c^3}\frac{d\nu}{e^{h\nu/k_BT}-1}
+## In wavelength [1]
+say When changing from frequency to wavelength the width of the interval changes too: $d\nu=\frac c{\lambda^2}d\lambda$. If you forget it, the power of $\lambda$ is wrong.
+- $\nu=\frac c\lambda$, and $|d\nu|=\frac c{\lambda^2}d\lambda$ must be changed too
+= u(\lambda)\,d\lambda=\frac{8\pi hc}{\lambda^5}\frac{d\lambda}{e^{hc/\lambda k_BT}-1}
+## Two limits [2,3]
+say For long waves the portions are tiny and nobody notices them: the classical law of Rayleigh and Jeans. For short waves the exponential rules: Wien. Check any formula with these two limits.
+- $h\nu\ll k_BT$: $e^x-1\approx x$
+= u(\nu)\approx\frac{8\pi\nu^2}{c^3}k_BT
+- Rayleigh–Jeans, the classical result, $k_BT$ per mode. In wavelength $\frac{8\pi k_BT}{\lambda^4}$.
+- $h\nu\gg k_BT$: drop the 1
+= u(\nu)\approx\frac{8\pi h\nu^3}{c^3}e^{-h\nu/k_BT}
+- Wien.
+# Peak and total
+## Displacement law [4]
+say Hot bodies glow white, less hot ones red. The peak wanders to shorter waves, and $\lambda T$ stays the same. The Sun with 5800 K has its peak at 500 nm.
+- Maximum of $u(\lambda)$, with $x=\frac{hc}{\lambda k_BT}$
+= \frac d{dx}\frac{x^5}{e^x-1}=0\ \Rightarrow\ x=5(1-e^{-x})\ \Rightarrow\ x=4.965
+- So
+= \lambda_{max}T=\frac{hc}{4.965k_B}=2.898\times10^{-3}\text{ m K}
+!! h*c/(4.965114*kB) ~ 2.898e-3
+## Peak in frequency [5]
+say In frequency the peak does not lie at $\frac c{\lambda_{max}}$! It is another curve with another variable. So look at which of the two the question asks for.
+- Maximum of $\frac{x^3}{e^x-1}$: $x=3(1-e^{-x})$
+= x=2.82\ \Rightarrow\ h\nu_{max}=2.82\,k_BT
+warn $\nu_{max}\ne\frac c{\lambda_{max}}$. The two curves are densities in different variables.
+## Stefan–Boltzmann [6]
+say The area below the whole curve grows with the fourth power. Twice as hot means 16 times the power. Together with Wien: if the peak has a third of the wavelength, the power is 81 times as large.
+- Total energy density, with $\int_0^\infty\frac{x^3dx}{e^x-1}=\frac{\pi^4}{15}$
+= u=\frac{8\pi(k_BT)^4}{h^3c^3}\cdot\frac{\pi^4}{15}\propto T^4
+- Power per area leaving a hole is $\frac c4u$ (next step)
+= E=\sigma T^4,\qquad\sigma=\frac{2\pi^5k_B^4}{15h^3c^2}=5.67\times10^{-8}\text{ W m}^{-2}\text{K}^{-4}
+!! 2*pi**5*kB**4/(15*h**3*c**2) ~ 5.67e-8
+## Density, flux, pressure [8]
+say Radiation in a cavity goes in all directions, so only a quarter of $uc$ comes out through a hole. And only a third of the energy density acts as pressure on each wall.
+- Light flies in all directions. Half goes towards the wall, and the average of the component $c\cos\theta$ over that half is $\frac c2$
+= E=\tfrac12\cdot\tfrac c2\,u=\frac c4u
+- Momentum $\frac Ec$, reflected, averaged with $\langle\cos^2\theta\rangle=\frac13$
+= p=\frac u3
+## Real bodies [7]
+say Real bodies radiate less, by the factor $\varepsilon$. Good absorbers are good radiators. A body also receives radiation from its surroundings, so only the difference counts.
+- A good absorber is a good emitter (Kirchhoff): emissivity $\varepsilon$ = absorptivity. It sends out $\varepsilon\sigma AT^4$ and receives $\varepsilon\sigma AT_0^4$ from the surroundings
+= P=\varepsilon\sigma A(T^4-T_0^4)
+- Close to $T_0$: $\approx4\varepsilon\sigma AT_0^3(T-T_0)$, Newton's law of cooling.
+## Number of photons [10]
+say The number of photons is not fixed, they come and go: so their chemical potential is zero. The number grows with $T^3$, the energy with $T^4$, so the mean energy per photon is about $2.7k_BT$.
+- Divide by $h\nu$ before integrating: one power less
+= n=\frac{8\pi}{c^3}\int_0^\infty\frac{\nu^2d\nu}{e^{h\nu/k_BT}-1}\propto T^3
+- Mean energy per photon is $2.7k_BT$.
+ex Sun
+The Sun's spectrum peaks at 500 nm. Surface temperature, and power per m²?
+- Wien
+= T=5800\text{ K},\qquad\sigma T^4=6.4\times10^7\text{ W/m}^2
+!! 2.898e-3/5e-7 ~ 5796
+!! sb*5796**4 ~ 6.4e7
+ex Earth
+Temperature of a black planet at the Earth's distance, sunlight 1360 W/m²?
+- Absorbs on $\pi R^2$, radiates from $4\pi R^2$
+= T=\left(\frac{1360}{4\sigma}\right)^{1/4}=278\text{ K}
+!! (1360/(4*sb))**0.25 ~ 278.3
+ex Cooling time
+A small black ball in vacuum at $T\approx0$ surroundings cools from $T_1$ to $\frac{T_1}2$. How does the time depend on radius?
+- $mc\frac{dT}{dt}=-\sigma AT^4$
+= t=\frac{mc}{3\sigma A}\left(\frac8{T_1^3}-\frac1{T_1^3}\right)\propto\frac mA\propto R
+
+@@ photoelectric-effect
+# Light arrives in lumps
+Shine light on a metal and electrons jump out. Three facts wave theory cannot explain: below a certain frequency <b>nothing</b> comes out however bright the light; the energy of the electrons depends on the colour, not on the brightness; and they come <b>at once</b>, even in very weak light.
+Einstein's answer (1905): light is absorbed in lumps $h\nu$, one lump by one electron.
+key Frequency decides the energy of each electron. Intensity decides how many there are.
+fig photoelectric | Left: $K_{max}$ against frequency, slope $h$. Right: current against voltage.
+## The photon [4,3]
+say Light is absorbed in portions, each $h\nu$. More intensity means more portions, not larger ones. The number 1240 eV nm turns wavelength into energy in your head.
+- Energy, and with $E=pc$ the momentum
+= E=h\nu=\frac{hc}\lambda,\qquad p=\frac Ec=\frac h\lambda
+- In convenient units
+= hc=6.626\times10^{-34}\cdot3\times10^8\text{ J m}=1240\text{ eV nm}
+- Visible light: 1.8 eV (red) to 3.1 eV (violet).
+!! h*c/q*1e9 ~ 1239.8
+## Einstein's equation [0,1]
+say One photon, one electron. Part of the energy pays the exit, the rest is speed. If the portion is too small, nothing comes out, however bright the light may be. If there are several frequencies in the light, the highest one counts.
+- To leave the metal an electron pays at least the work function $\phi$. The fastest ones pay only this
+= h\nu=\phi+K_{max}
+- To measure $K_{max}$, let them run against a voltage until even the fastest turn back
+= K_{max}=eV_0
+- $K_{max}=0$ is the limit
+= \nu_0=\frac\phi h,\qquad\lambda_0=\frac{hc}\phi
+## Millikan's straight line [2]
+say The stopping voltage turns back even the fastest electrons. Plotted against frequency it gives a line with the same slope $\frac he$ for all metals; only the crossing point differs. So one can measure $h$.
+- Solve for the stopping potential
+= V_0=\frac he\nu-\frac\phi e
+- The slope $\frac he$ is the same for all metals; only the intercept changes.
+warn If anode and cathode are different metals, the <b>contact potential</b> comes in, and the measured $V_0$ contains the work function of the collector: $eV_0=h\nu-\phi_{collector}$.
+## Current [5]
+say The current counts electrons, so it grows with the number of photons and not with their energy. For the same power, blue light has fewer photons than red.
+- Photons per second $\frac P{h\nu}$. A fraction $\eta$ (quantum yield) frees an electron
+= I_s=\eta\,e\,\frac P{h\nu}
+- At the same power, light of higher frequency has <b>fewer</b> photons: smaller current, but larger $V_0$.
+## Why a free electron cannot absorb a photon
+say Energy and momentum cannot both be right if the electron is alone. A third partner, the metal or the atom, has to take the momentum. So the effect needs bound electrons.
+- Take the electron at rest. Momentum conservation gives $p=\frac{h\nu}c$, energy conservation
+= \sqrt{p^2c^2+m^2c^4}=pc+mc^2
+- Squaring gives $2pc\cdot mc^2=0$, so $p=0$. Impossible. In a metal the crystal takes the recoil.
+ex Two wavelengths
+Light of 400 nm gives a stopping potential of 1.0 V. What does 300 nm give?
+- $\phi=3.10-1.0=2.1$ eV
+= V_0=4.13-2.10=2.03\text{ V}
+!! 1240/300-(1240/400-1) ~ 2.033
+ex Photocurrent
+1 mW of 310 nm light falls on a cathode with a yield of 0.1 %. Current?
+- 4 eV per photon: the full current would be $\frac{1\text{ mW}}{4\text{ V}}=0.25$ mA
+= I=0.25\ \mu\text{A}
+ex Charged ball
+An isolated metal ball ($\phi=2.3$ eV, radius 1 cm) is lit with 200 nm light. Highest potential, and number of electrons lost?
+- Stops when $eV=K_{max}=6.2-2.3$
+= V=3.9\text{ V},\qquad N=\frac{4\pi\varepsilon_0RV}e=2.7\times10^7
+!! 4*pi*eps0*0.01*3.9/q ~ 2.71e7
+
+@@ compton-effect
+# Billiards with light
+X-rays scattered by carbon come out with a longer wavelength, and the change depends only on the angle. A wave would shake the electrons at its own frequency and leave with that same frequency. But if a photon is a particle with energy $h\nu$ and momentum $\frac h\lambda$, it hits an electron like a billiard ball, gives it some energy and leaves with less.
+fig compton | Photon in from the left; scattered photon and recoiling electron.
+## The shift [0,1]
+say A photon hits an electron like a billiard ball and gives away some energy. Its wavelength grows. The shift depends only on the angle, not on the wavelength or on the material.
+- Electron at rest before. Momentum of the electron after is the difference of the photon momenta; by the cosine rule
+= p_e^2=p^2+p'^2-2pp'\cos\theta
+- Energy, with $c=1$ for a moment
+= p+m=p'+\sqrt{p_e^2+m^2}\ \Rightarrow\ p_e^2=(p-p')^2+2m(p-p')
+- Equate: $p^2$ and $p'^2$ cancel
+= pp'(1-\cos\theta)=m(p-p')\ \Rightarrow\ \frac1{p'}-\frac1p=\frac{1-\cos\theta}m
+- With $p=\frac h\lambda$ and $c$ restored
+= \Delta\lambda=\lambda'-\lambda=\frac h{m_ec}(1-\cos\theta)
+- The constant in front
+= \lambda_C=\frac h{m_ec}=2.426\text{ pm}
+- The shift does not depend on $\lambda$ or on the material. For visible light it is a millionth part, for X-rays several per cent.
+!! h/(me*c) ~ 2.426e-12
+<<4
+tip Peak without shift: photons also hit tightly bound electrons. Then the whole atom recoils, and its Compton wavelength is tens of thousands of times smaller.
+## Energies [2,3]
+say The electron gets what the photon has lost. For visible light the shift is far too small compared with the wavelength. You notice it only with X-rays and gamma rays.
+- $E=\frac{hc}\lambda$ in the equation above: $\frac1{E'}-\frac1E=\frac{1-\cos\theta}{m_ec^2}$
+= E'=\frac E{1+\frac E{m_ec^2}(1-\cos\theta)}
+- The electron gets the rest
+= K=E-E'=hc\left(\frac1\lambda-\frac1{\lambda+\Delta\lambda}\right)=E\frac{\Delta\lambda}{\lambda+\Delta\lambda}
+## Largest recoil energy [4]
+say The electron gets most when the photon flies straight back. But it can never get everything. This maximum is seen in detectors as the "Compton edge".
+- Straight back, $1-\cos\theta=2$
+= K_{max}=E-\frac E{1+2E/m_ec^2}=\frac{2E^2}{m_ec^2+2E}
+- This is the "Compton edge" in γ spectra. The photon can never give up everything. For very large $E$ the back-scattered photon keeps $\frac{m_ec^2}2=256$ keV.
+## Direction of the electron [5]
+say Momentum is conserved in both directions, so the angles of photon and electron are tied together. The electron always flies forward, at most at 90°.
+- Momentum along and across
+= p_e\cos\varphi=p-p'\cos\theta,\qquad p_e\sin\varphi=p'\sin\theta
+- Divide
+= \cot\varphi=\frac{p/p'-\cos\theta}{\sin\theta}
+- $\frac p{p'}=1+\epsilon(1-\cos\theta)$ with $\epsilon=\frac E{m_ec^2}$, and $\frac{1-\cos\theta}{\sin\theta}=\tan\frac\theta2$
+= \cot\varphi=(1+\epsilon)\tan\frac\theta2=\left(1+\frac E{m_ec^2}\right)\tan\frac\theta2
+- The electron always goes forward, $\varphi\le90°$.
+ex 90 degrees
+Photons of 0.511 MeV are scattered at 90°. Energy of the photon and of the electron, direction of the electron?
+- $\epsilon=1$
+= E'=\tfrac12E=0.256\text{ MeV},\quad K=0.256\text{ MeV},\quad\cot\varphi=2\Rightarrow\varphi=26.6°
+!! degrees(atan(0.5)) ~ 26.57
+ex Find the wavelength
+At 180° the photon loses half of its energy. Wavelength of the incoming photon?
+- $\lambda'=2\lambda$, so $\Delta\lambda=\lambda=2\lambda_C$
+= \lambda=4.85\text{ pm}
+ex Largest relative change
+Why use X-rays and not light of 500 nm? Relative shift at 90°?
+- $\frac{2.43\times10^{-12}}{5\times10^{-7}}$
+= 5\times10^{-6}
+- against 3.4 % at 71 pm.
+!! 2.426/71 ~ 0.0342
+
+@@ bohr-s-atomic-model
+# Why atoms do not collapse
+An electron circling a nucleus is accelerated, should radiate, and by classical physics would crash into the nucleus within $10^{-11}$ s. Bohr simply forbade it with three rules:
+* Only certain orbits exist, and on them the electron does not radiate.
+* On these orbits the angular momentum is a whole multiple of $\hbar$.
+* A photon is sent out only in a jump, with $h\nu=E_i-E_f$.
+Not the last word (quantum mechanics replaced it), but for hydrogen the energies are exactly right.
+fig hydrogen | Levels and series. A series is named after the level where the jump ends.
+## Quantum rule and speed [0,2]
+say The electron is a wave, and the wave must fit round the circle. That allows only certain orbits. In hydrogen the electron runs at about $\frac c{137}$, so relativity hardly matters.
+- The rule. De Broglie later explained it: a whole number of waves fits the circle, $2\pi r=n\lambda=\frac{nh}{mv}$
+= L=mvr=n\hbar
+- Coulomb force makes the circle, $\frac{Ze^2}{4\pi\varepsilon_0r}=mv^2$. Divide by $mvr=n\hbar$
+= v_n=\frac{Ze^2}{4\pi\varepsilon_0n\hbar}=\frac Zn\alpha c,\qquad\alpha=\frac{e^2}{4\pi\varepsilon_0\hbar c}\approx\frac1{137}
+- $\alpha c=2.19\times10^6$ m/s, less than 1 % of $c$: relativity may be ignored for light atoms.
+!! q**2/(4*pi*eps0*hbar) ~ 2.19e6
+## Radius [1]
+say Larger $n$, larger orbit, with the square of $n$. A stronger nucleus pulls it closer. Hydrogen in its ground state measures 0.53 Å.
+- $r=\frac{n\hbar}{mv_n}$
+= r_n=\frac{4\pi\varepsilon_0\hbar^2}{me^2}\frac{n^2}Z=0.529\,\frac{n^2}Z\text{ Å}
+!! 4*pi*eps0*hbar**2/(me*q**2)*1e10 ~ 0.529
+## Energy [3]
+say Energy is negative because the electron is bound. Kinetic energy is $+13.6$ eV, potential $-27.2$ eV: one is always half the other. For He⁺ multiply by $Z^2=4$.
+- For the Coulomb force $mv^2=\frac{Ze^2}{4\pi\varepsilon_0r}$, so $K=-\frac12U$
+= E=K+U=-K=\tfrac12U
+- Insert the speed
+= E_n=-\tfrac12m\alpha^2c^2\frac{Z^2}{n^2}=-13.6\,\frac{Z^2}{n^2}\text{ eV}
+- Negative: bound. Ionisation from level $n$ costs $13.6\frac{Z^2}{n^2}$ eV.
+!! 0.5*me*(q**2/(4*pi*eps0*hbar))**2/q ~ 13.6
+# Spectrum
+## Lines and series [4,5]
+say In a jump down a photon carries off the difference. A series has the name of the level where the jumps end. The longest wave belongs to the smallest jump, the shortest to a jump from infinity.
+- Jump $n_2\to n_1$
+= \frac{hc}\lambda=13.6\,Z^2\left(\frac1{n_1^2}-\frac1{n_2^2}\right)\ \Rightarrow\ \frac1\lambda=RZ^2\left(\frac1{n_1^2}-\frac1{n_2^2}\right)
+- $R=\frac{13.6\text{ eV}}{hc}=1.097\times10^7$ m⁻¹.
+= \text{Lyman }1\,(\text{UV}),\ \text{Balmer }2\,(\text{visible}),\ \text{Paschen }3,\ \text{Brackett }4,\ \text{Pfund }5\,(\text{IR})
+- Longest line of a series: from the next level. Series limit (shortest): from $n_2=\infty$, $\lambda=\frac{n_1^2}{RZ^2}$.
+!! 13.6057*q/(h*c) ~ 1.097e7
+## Number of lines [6]
+say Count the pairs of levels. This holds for a gas with many atoms. A single atom can only take one way down.
+- Many atoms in level $n$ can end in every pair of levels
+= \binom n2=\frac{n(n-1)}2
+- One single atom gives at most $n-1$ photons.
+# Refinements
+## Moving nucleus [7,10]
+say The nucleus moves a little as well. So use the reduced mass. For positronium both are equally heavy: all energies are half, all distances twice as large.
+- Both bodies circle the centre of mass. For the relative motion replace $m_e$ by the reduced mass $\mu=\frac{m_eM}{m_e+M}$. Energy is proportional to it
+= R_M=R_\infty\frac\mu{m_e}=\frac{R_\infty}{1+m_e/M}
+- That is how deuterium was discovered: lines shifted by 0.03 %.
+- Positronium (electron and positron): $\mu=\frac{m_e}2$
+= E_n=-\frac{6.8}{n^2}\text{ eV}
+- radius twice as large. Muonic hydrogen: $\mu=186m_e$, 2.5 keV, radius 186 times smaller.
+## Scaling [8]
+say Do not learn all formulas; put them together from $r\propto\frac{n^2}Z$ and $v\propto\frac Zn$. Everything else, time, current, field, follows from these two.
+- Period and field at the nucleus, $T=\frac{2\pi r}v$ and $B=\frac{\mu_0I}{2r}$ with $I=\frac eT$
+= T\propto\frac{n^2/Z}{Z/n}=\frac{n^3}{Z^2},\qquad B\propto\frac1{rT}\propto\frac{Z^3}{n^5}
+- Current $\propto\frac{Z^2}{n^3}$, acceleration $\propto\frac{Z^3}{n^4}$.
+## Magnetic moment [9]
+say A circling electron is a small current loop and so a small magnet. Its strength comes in steps of the Bohr magneton. The ratio to the angular momentum is always $\frac e{2m}$.
+- Current times area
+= \mu=\frac{ev}{2\pi r}\pi r^2=\frac{evr}2=\frac e{2m}L=n\frac{e\hbar}{2m_e}
+- The unit
+= \mu_B=\frac{e\hbar}{2m_e}=9.27\times10^{-24}\text{ J/T}
+!! q*hbar/(2*me) ~ 9.27e-24
+- Correspondence: for large $n$ the frequency of the jump $n\to n-1$ equals the frequency of revolution. Quantum physics turns into classical physics.
+ex Unknown ion
+A hydrogen-like ion has the ionisation energy 122.4 eV. Which one? Wavelength of its first Lyman line?
+- $Z^2=9$: Li²⁺. $E=\frac34\cdot122.4=91.8$ eV
+= \lambda=\frac{1240}{91.8}=13.5\text{ nm}
+!! 1240/91.8 ~ 13.5
+ex Collision
+Electrons of 12.5 eV pass through hydrogen gas in the ground state. Which lines appear?
+- $n=3$ needs 12.09 eV, $n=4$ needs 12.75 eV: up to $n=3$
+- Three lines: 3→1 (102.6 nm), 2→1 (121.6 nm), 3→2 (656 nm).
+!! 1240/(13.6*5/36) ~ 656.5
+ex Same line
+Which jump of He⁺ has the same wavelength as the first Balmer line of H?
+- $Z=2$ doubles both numbers
+= 6\to4
+ex Recoil
+Speed of a hydrogen atom after sending out the Lyman α photon (10.2 eV)?
+- $p=\frac Ec$
+= v=\frac{10.2\text{ eV}}{m_pc}=3.3\text{ m/s}
+!! 10.2*q/(c*mp) ~ 3.26
+
+@@ x-rays
+# Light from a hard stop
+Shoot electrons of some 10 keV at a metal block. Most of their energy becomes heat, about 1 % X-rays, in two ways.
+* <b>Braking radiation:</b> the nuclei bend the electrons and slow them down. Any photon energy is possible up to all the electron has: a smooth spectrum with a sharp end.
+* <b>Characteristic lines:</b> an inner electron of the target is knocked out, an outer one falls in. Sharp lines, a fingerprint of the element.
+fig xray | Smooth part with its edge at $\lambda_{min}$, and sharp lines of the target.
+## Shortest wavelength [0]
+say X-rays arise when fast electrons are stopped suddenly in metal, much as a braked car squeals. An electron can lose its energy bit by bit or in a single photon. The single photon is the limit: nothing shorter is possible. This edge depends only on the voltage, not on the metal, whereas a higher current only makes the radiation stronger.
+- One electron gives all its energy to one photon
+= eV=\frac{hc}{\lambda_{min}}\ \Rightarrow\ \lambda_{min}=\frac{hc}{eV}=\frac{1240}V\text{ nm}
+- It depends on the voltage only, not on the target. The lines depend on the target, not on the voltage. It is the photoelectric effect run backwards.
+## Names of the lines [2,3]
+say On top of the smooth curve stand sharp lines. A fast electron has knocked out an inner electron, and another one from further out falls into the gap. K means the gap was in the innermost shell, $\alpha$ that the neighbour fell in, $\beta$ that it came from one shell further. These lines are the fingerprint of the metal.
+- The shells $n=1,2,3$ are called K, L, M. The letter tells where the electron <b>ends</b>, the Greek index how far it came
+= K_\alpha:L\to K,\qquad K_\beta:M\to K,\qquad L_\alpha:M\to L
+- A K hole is needed, and the other K electron still screens one charge of the nucleus: Bohr with $Z-1$
+= E_{K\alpha}=13.6(Z-1)^2\left(1-\tfrac14\right)=\tfrac34(13.6\text{ eV})(Z-1)^2
+- $K_\beta$ has more energy and is weaker. $E_{K\beta}=E_{K\alpha}+E_{L\alpha}$.
+- To knock out the K electron takes the full binding energy, more than $E_{K\alpha}$: all K lines appear together or not at all.
+## Moseley's law [1]
+say The falling electron does not feel the full charge of the nucleus, since one electron is still inside and covers one unit: so $Z-1$. The root of the frequency plotted against $Z$ is a straight line. That is how Moseley put the elements in the right order and found gaps in the table.
+- Root of the energy formula
+= \sqrt\nu=\sqrt{\frac{3\cdot13.6\text{ eV}}{4h}}\,(Z-1)=a(Z-b)
+- A straight line in $Z$, $b\approx1$ for K, about 7.4 for L. It showed that the order of the elements is decided by the nuclear charge, not by the mass.
+## Absorption [4]
+say Each layer takes away the same share of what arrives. So the intensity falls exponentially and never quite reaches zero. Heavy elements absorb much more: bones show up in the picture, and lead protects.
+- Each thin layer removes the same fraction
+= dI=-\mu I\,dx\ \Rightarrow\ I=I_0e^{-\mu x}
+- Half is left after
+= x_{1/2}=\frac{\ln2}\mu=\frac{0.693}\mu
+- $\mu$ grows strongly with $Z$ (about $Z^4$ per atom) and falls with energy as $E^{-3}$, with jumps at the K and L edges. So bones stand out against flesh, and lead protects.
+tip X-ray wavelengths are about as long as the distance between atoms: that is why they are diffracted by crystals (Bragg, Unit 7).
+ex Tube
+A tube runs at 40 kV. Shortest wavelength? By how much does it change at 50 kV?
+- Insert
+= 0.031\text{ nm}\to0.0248\text{ nm}
+- Moves to shorter wavelengths; the lines stay where they are.
+ex Element
+A $K_\alpha$ line has 0.154 nm. Which element?
+- $E=8050$ eV, $(Z-1)^2=\frac{8050}{10.2}=789$
+= Z=29\ (\text{copper})
+!! sqrt(1240/0.154/10.2)+1 ~ 29.1
+ex Ratio
+Ratio of the $K_\alpha$ wavelengths for $Z=41$ and $Z=21$?
+- $\lambda\propto(Z-1)^{-2}$
+= \left(\frac{20}{40}\right)^2=\frac14

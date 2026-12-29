@@ -1,0 +1,619 @@
+@@ zener-diode-and-voltage-regulation
+# A diode that likes to break down
+Every diode breaks down at some reverse voltage. In a Zener diode this is wanted: at a sharp voltage $V_Z$ the current shoots up while the voltage stays put. Two mechanisms: <b>Zener effect</b> (below about 5 V, heavy doping, thin strip, electrons tunnel through; $V_Z$ falls when heated) and <b>avalanche</b> (above about 6 V, fast carriers knock out others; $V_Z$ rises when heated).
+fig c_zener | The Zener takes up every change of current, the load voltage stays $V_Z$.
+key Three states: forward = ordinary diode; reverse below $V_Z$ = gap; reverse at $V_Z$ = battery of $V_Z$.
+## Step 1: is it on? [0]
+say A Zener diode is a valve that opens at a fixed voltage in reverse direction. Below that voltage it does nothing at all, as if it were not there. So first take it out of the circuit in your mind and find the voltage at its place with the simple divider. If this is less than $V_Z$, the diode stays off, and you already have the answer.
+- Take the Zener out. The load gets, by the divider rule
+= V_{open}=\frac{V_iR_L}{R_s+R_L}
+- It breaks down only if
+= V_{open}\ge V_Z
+- Otherwise the load has $V_{open}$ and the Zener current is 0. Most wrong answers come from skipping this step.
+## Step 2: currents and power [1,2]
+say Once it is on, it holds its voltage, and the output is simply $V_Z$. Now work from left to right: the resistor $R_s$ takes the rest of the voltage, and that gives the total current. The load takes what it needs, and the Zener swallows the remainder. If the load takes less, the Zener takes more: the sum stays the same.
+- On: the load voltage is $V_Z$
+= I_s=\frac{V_i-V_Z}{R_s},\qquad I_L=\frac{V_Z}{R_L}
+- Junction rule: what the load does not take goes through the Zener
+= I_Z=I_s-I_L
+- Heat in the Zener, greatest <b>without load</b>
+= P_Z=V_ZI_Z
+# Design limits
+## Smallest load [4]
+say A small load resistor takes much current. At some point nothing remains for the Zener, it switches off, and the voltage breaks down. The limit is where the Zener current is just zero. So a regulator has a <b>smallest</b> load resistor. The largest one is given by the power the Zener can bear.
+- At the edge $V_{open}=V_Z$
+= \frac{V_iR_L}{R_s+R_L}=V_Z\ \Rightarrow\ R_{L,min}=\frac{R_sV_Z}{V_i-V_Z}
+- Likewise smallest input: $V_{i,min}=V_Z\left(1+\frac{R_s}{R_L}\right)$.
+## Choosing the series resistor [3]
+say Look for the worst case. The Zener suffers most when the input is highest and the load takes least: then the resistor must be large enough. It threatens to go out when the input is lowest and the load takes most: then the resistor must be small enough. Between these limits you may choose.
+- Worst case one: low input, large load current. The Zener must still get $I_{Z,min}$
+= R_{max}=\frac{V_{i,min}-V_Z}{I_{Z,min}+I_{L,max}}
+- Worst case two: high input, small load current. The Zener must not burn
+= R_{min}=\frac{V_{i,max}-V_Z}{I_{Z,max}+I_{L,min}}
+- $I_{Z,max}=\frac{P_{max}}{V_Z}$. If no minimum current is given take 0.
+## Quality of regulation [5]
+say A real Zener is not perfect: a little more current raises its voltage slightly, as if a small resistor $r_z$ were in series. Changes at the input are divided between $R_s$ and $r_z$, and only the small part reaches the output. With 500 Ω and 5 Ω, a change of 1 V becomes 10 mV.
+- A real Zener has a small resistance $r_z$. A change of the input is divided between $R_s$ and $r_z$ (load large)
+= \frac{\Delta V_o}{\Delta V_i}\approx\frac{r_z}{R_s+r_z}
+ex Standard
+$V_i=20$ V, $R_s=200$ Ω, $V_Z=12$ V, $R_L=600$ Ω. All currents?
+- $V_{open}=15$ V: on. $I_s=40$ mA, $I_L=20$ mA
+= I_Z=20\text{ mA},\qquad P_Z=0.24\text{ W}
+ex It is off
+Same circuit with $R_L=200$ Ω?
+- $V_{open}=10$ V $<12$ V
+= V_L=10\text{ V},\qquad I_Z=0
+ex Range of the input
+$R_s=220$ Ω, $R_L=1.2$ kΩ, $V_Z=20$ V, $I_{Z,max}=60$ mA. Which inputs are allowed?
+- $V_{min}=20\cdot\frac{1420}{1200}=23.7$ V; $I_L=16.7$ mA
+= V_{max}=20+0.0767\cdot220=36.9\text{ V}
+!! 20*1420/1200 ~ 23.67
+!! 20+(0.06+20/1200)*220 ~ 36.87
+
+@@ bipolar-junction-transistor
+# A small current steering a big one
+Three layers, npn or pnp. The <b>emitter</b> (heavily doped) sends carriers into the <b>base</b>. The base is so thin and lightly doped that 98 to 99 % of them slip through before they recombine, and the <b>collector</b> gathers them. The small base current thus controls a current a hundred times larger, like a hand on a tap.
+In the symbol the arrow on the emitter shows the current: out = npn, in = pnp.
+<<5
+## Currents and gains [0,1]
+say Of a hundred electrons from the emitter, 99 fly through the thin base and one is lost there. This one is the base current. So a small current controls one that is $\beta$ times larger.
+- Junction rule
+= I_E=I_B+I_C
+- Definitions
+= \alpha=\frac{I_C}{I_E}\ (0.95-0.995),\qquad\beta=\frac{I_C}{I_B}\ (20-400)
+- Divide the first line by $I_C$
+= \frac1\alpha=1+\frac1\beta\ \Rightarrow\ \alpha=\frac\beta{1+\beta},\qquad\beta=\frac\alpha{1-\alpha}
+- A tiny change of $\alpha$ is a big change of $\beta$: 0.98 → 49, 0.99 → 99.
+## Leakage [2]
+say A little current flows even without a base current. The transistor amplifies it like any other. In silicon it is hardly noticeable at room temperature, but it grows with heat.
+- The reverse collector junction passes $I_{CBO}$ of its own
+= I_C=\alpha I_E+I_{CBO}
+- Put $I_E=I_B+I_C$ and solve
+= I_C=\beta I_B+(1+\beta)I_{CBO}
+- With open base the leakage is amplified
+= I_{CEO}=(1+\beta)I_{CBO}
+# Three ways to connect it
+## Common base, emitter, collector [3,4,5]
+say Which terminal is shared by input and output? Common emitter amplifies both and turns the sign. Common collector amplifies only current and is used as a buffer. Common base amplifies only voltage.
+- The name tells which terminal belongs to both input and output.
+- <b>Base:</b> input is the emitter (low resistance), current gain $\frac{I_C}{I_E}$
+= A_i=\alpha<1,\quad\text{high voltage gain, in phase}
+- <b>Emitter:</b> input is the base, output the collector
+= A_i=\beta,\quad\text{high voltage and power gain, }180°
+- <b>Collector:</b> input the base, output the emitter, which simply follows at a distance of 0.7 V
+= A_i=\frac{I_E}{I_B}=1+\beta,\quad A_v\approx1,\ \text{in phase, high input and low output resistance}
+<<6
+# The working point
+fig bjt | Slide the base current and watch the Q-point on the load line.
+## Load line [6]
+say The supply divides between resistors and transistor. All possible pairs of $V_{CE}$ and $I_C$ lie on this line. If your calculated $I_C$ is beyond its end, the transistor is in saturation and $V_{CE}\approx0.2$ V: always check.
+- Outer loop from the supply to ground, $I_E\approx I_C$
+= V_{CE}=V_{CC}-I_C(R_C+R_E)
+- A straight line in the output curves. The transistor cannot carry more than
+= I_{C,sat}\approx\frac{V_{CC}}{R_C+R_E}
+- then $V_{CE}\approx0.2$ V: saturation, a closed switch. At $I_C=0$, $V_{CE}=V_{CC}$: an open switch. An amplifier sits in the middle.
+## Fixed bias [7]
+say The base current is set by the supply and one resistor. Simple, but the collector current then depends on $\beta$, which differs in every transistor and rises with heat.
+- Loop over $R_B$ and the base
+= V_{CC}=I_BR_B+V_{BE}\ \Rightarrow\ I_B=\frac{V_{CC}-V_{BE}}{R_B}
+- $I_C=\beta I_B$ then changes with every transistor. With emitter resistor: $I_B=\frac{V_{CC}-V_{BE}}{R_B+(1+\beta)R_E}$. With $R_B$ taken from the collector instead of the supply: $I_B=\frac{V_{CC}-V_{BE}}{R_B+(1+\beta)R_C}$.
+fig c_divider | Voltage-divider bias, the most stable of the simple circuits.
+## Divider bias [8]
+say The divider holds the base at a fixed voltage. Then the emitter sits 0.7 V lower, and the resistor there sets the current. $\beta$ does not appear any more. This is the standard circuit, and in exams mostly the approximate way is enough.
+- If the divider current is much larger than $I_B$
+= V_B=\frac{R_2V_{CC}}{R_1+R_2}
+- The emitter follows
+= I_E=\frac{V_B-V_{BE}}{R_E}
+- $\beta$ does not appear at all. If $I_C$ wants to rise, $V_E$ rises, $V_{BE}$ shrinks and pulls it back. Exact: Thevenin with $R_1\parallel R_2$.
+## Collector-to-base bias
+say The base is fed from the collector. If the current rises, the collector voltage falls, and so does the base current: the circuit brakes itself. Note that both currents flow through $R_C$.
+- $R_B$ goes from the collector to the base, not to the supply. So $R_C$ carries $I_C+I_B=I_E$. Walk from $V_{CC}$ through $R_C$, $R_B$, the junction and $R_E$ to ground
+= V_{CC}=I_E(R_C+R_E)+I_BR_B+V_{BE}
+- Insert $I_E=(\beta+1)I_B$
+= I_B=\frac{V_{CC}-V_{BE}}{R_B+(\beta+1)(R_C+R_E)}
+- It steadies itself: more $I_C$ lowers the collector voltage, and this lowers $I_B$. For large $\beta$ the current no longer depends on $\beta$
+= I_C\to\frac{V_{CC}-V_{BE}}{R_C+R_E}
+!! 100*(12-0.7)/(150+101*6) ~ 1.495
+## Stability factor [9]
+say How much does the collector current rise if the leakage does? $S=1$ would be ideal, $1+\beta$ is bad. A resistor at the emitter makes it small, since it brakes every increase.
+- How strongly leakage shifts the working point. Fixed bias: $I_B$ constant, so from the leakage formula
+= S=\frac{\partial I_C}{\partial I_{CBO}}=1+\beta
+- Ideal is 1. Divider bias comes close: $S\approx1+\frac{R_1\parallel R_2}{R_E}$.
+warn Always check at the end: with the assumption "active" you must get $V_{CE}>0.2$ V. If not, it is saturated and $I_C=I_{C,sat}$, not $\beta I_B$.
+ex Fixed bias
+$V_{CC}=12$ V, $R_B=240$ kΩ, $R_C=2.2$ kΩ, $\beta=50$. Working point?
+- $I_B=47$ μA, $I_C=2.35$ mA
+= V_{CE}=6.8\text{ V}
+!! 12-50*(11.3/240e3)*2200 ~ 6.82
+ex Saturated?
+Same circuit with $\beta=150$?
+- $\beta I_B=7.06$ mA, but $I_{C,sat}=\frac{11.8}{2.2}=5.4$ mA
+= \text{saturated: }I_C=5.4\text{ mA}
+ex Divider
+$V_{CC}=18$ V, $R_1=39$ kΩ, $R_2=8.2$ kΩ, $R_C=3.3$ kΩ, $R_E=1$ kΩ. $I_C$ and $V_{CE}$?
+- $V_B=3.13$ V, $V_E=2.43$ V
+= I_C\approx2.43\text{ mA},\qquad V_{CE}=7.6\text{ V}
+!! 18*8.2/47.2-0.7 ~ 2.427
+!! 18-2.427*4.3 ~ 7.56
+
+@@ single-stage-ce-amplifier
+# From wiggle to big wiggle
+First the DC working point is set. Then a small signal wiggles the base current; the collector current wiggles $\beta$ times as much; and $R_C$ turns it into a voltage. When the input goes up, more current flows, more voltage drops across $R_C$, and the collector goes <b>down</b>: the output is upside down.
+fig c_fixed | Common-emitter stage: input at the base, output at the collector.
+key Two circuits in one. <b>DC:</b> capacitors are gaps. <b>AC:</b> capacitors are wires, and the supply $V_{CC}$ counts as ground.
+## Emitter resistance [0]
+say At the working point the base–emitter diode behaves for small signals like a resistor of $\frac{26\text{ mV}}{I_E}$. More current means less resistance and more gain. All gain formulas start from it.
+- The base–emitter junction is a diode with $r=\frac{V_T}I$
+= r_e=\frac{26\text{ mV}}{I_E}
+- Transconductance: change of collector current per change of $V_{BE}$
+= g_m=\frac{dI_C}{dV_{BE}}=\frac{I_C}{V_T}\approx\frac1{r_e}
+## Voltage gain [1]
+say A small change at the base makes a change of current, which appears at the collector as a large voltage. More current means more drop, so the output falls when the input rises: the minus sign. For signals the supply counts as ground, so $R_C$ and $R_L$ are in parallel.
+- Input signal across $r_e$, output signal across what the collector sees: $R_C$ and, through the coupling capacitor, $R_L$
+= v_i=i_er_e,\qquad v_o=-i_c(R_C\parallel R_L)
+- $i_c\approx i_e$
+= A_v=-\frac{R_C\parallel R_L}{r_e}
+- In h-parameters $h_{ie}=\beta r_e$, $h_{fe}=\beta$
+= A_v=-\frac{h_{fe}(R_C\parallel R_L)}{h_{ie}}
+- Without load just $R_C$. The gain grows with the DC current.
+## Without bypass capacitor [2]
+say Without the capacitor the emitter moves along with the signal and works against it. The gain falls to a ratio of two resistors. But now it no longer depends on the transistor: stable instead of large.
+- The signal then also drops across $R_E$: $v_i=i_e(r_e+R_E)$
+= A_v=-\frac{R_C\parallel R_L}{r_e+R_E}\approx-\frac{R_C}{R_E}
+- Much smaller, but stable and hardly distorted: negative feedback.
+## Input and output resistance [3]
+say What the source sees and what the load sees. A high input and a low output resistance would be good. In this circuit neither is ideal, so stages load each other.
+- Seen from the base each emitter ohm counts $\beta$ times, since $i_b=\frac{i_e}{1+\beta}$. Both divider resistors go to AC ground
+= R_{in}=R_1\parallel R_2\parallel\beta r_e,\qquad R_{out}\approx R_C
+## Emitter follower [4]
+say The emitter follows the base at a distance of 0.7 V. No voltage gain, but it can drive heavy loads. It stands between a weak source and a hungry load.
+- Output at the emitter
+= A_v=\frac{R_E}{r_e+R_E}\approx1
+- Input resistance and, looking back into the emitter, output resistance (small source resistance)
+= R_{in}\approx\beta R_E,\qquad R_{out}\approx r_e
+- No voltage gain, but it drives heavy loads: a buffer.
+## Power gain and decibels [5,6]
+say Power gain is voltage gain times current gain. For voltages it is 20 times the logarithm, for power 10 times, because power goes with the square. Decibels of successive stages simply add.
+- $P=VI$
+= A_p=|A_vA_i|
+- Logarithmic scale; power goes with voltage squared, hence the 2
+= 10\log_{10}A_p,\qquad20\log_{10}|A_v|
+- 20 dB = 10 times the voltage; 3 dB = twice the power. Decibels of stages add.
+## Efficiency limits [7]
+say In class A current flows all the time, even without a signal: at most 25 %, with a transformer 50 %. In class B two transistors share the work, up to 78.5 %. The price is distortion where they change over.
+- Class A with a resistor: the supply gives $V_{CC}I_Q$, the largest sine has amplitudes $\frac{V_{CC}}2$ and $I_Q$
+= \eta=\frac{\frac12\cdot\frac{V_{CC}}2I_Q}{V_{CC}I_Q}=25\,\%
+- With a transformer the amplitude can reach $V_{CC}$: 50 %.
+- Class B: two transistors, each for one half wave. Supply $\frac2\pi V_{CC}I_m$, output $\frac12V_{CC}I_m$
+= \eta=\frac\pi4=78.5\,\%
+ex Gain
+A CE stage has $I_E=1.3$ mA, $R_C=4$ kΩ, $R_L=4$ kΩ. Gain, also in dB?
+- $r_e=20$ Ω, $2$ kΩ
+= A_v=-100,\qquad40\text{ dB}
+ex Bypass capacitor breaks
+$R_E=480$ Ω in that stage and the bypass capacitor fails (open). New gain?
+- $\frac{2000}{500}$
+= A_v=-4
+- The DC working point stays.
+ex Power
+Input resistance 1 kΩ, load 4 kΩ, voltage gain 100. Power gain in dB?
+- $A_p=\frac{(100v)^2/4000}{v^2/1000}=2500$
+= 34\text{ dB}
+!! 10*log(2500)/log(10) ~ 33.98
+
+@@ two-stage-rc-coupled-amplifier
+# One stage feeding the next
+If one stage gives 100, two should give 10 000. The output of the first is led through a <b>coupling capacitor</b> to the base of the second. The capacitor passes the signal but blocks DC, so that the working points do not disturb each other.
+## Total gain [0]
+say What the first stage delivers is amplified by the second: gains multiply, decibels add. Two minus signs give plus, so two stages do not turn the signal over.
+- The second amplifies what the first delivers
+= A=A_1A_2
+- Logarithm
+= A_{dB}=A_{1,dB}+A_{2,dB}
+- Two inversions: the output is in phase with the input.
+## Loading [1]
+say The second stage takes current from the first and so reduces its gain. Therefore calculate from back to front: first the input resistance of the second, then the first.
+- For the first stage the input of the second is a load in parallel to $R_{C1}$
+= A_1=-\frac{R_{C1}\parallel R_{in2}}{r_{e1}},\qquad R_{in2}=R_1\parallel R_2\parallel\beta r_{e2}
+- Forgetting this is the usual mistake. Work from the last stage back to the first.
+# Gain against frequency
+fig freqresponse | The gain falls to 70.7 % (−3 dB) at $f_L$ and $f_H$.
+In the middle the capacitors do not matter. At low frequency the coupling capacitors hinder the signal. At high frequency tiny stray capacitances (some pF, made larger by the Miller effect) short it to ground.
+## Low end [2]
+say At low frequencies the coupling capacitor lets little through. At $f_L$ it is 71 %. Larger capacitors shift this limit downwards.
+- Coupling capacitor in series with the input resistance $R$: a high pass
+= \left|\frac{v_{out}}{v_{in}}\right|=\frac R{\sqrt{R^2+1/\omega^2C^2}}
+- With $f_L=\frac1{2\pi RC}$
+= |A_L|=\frac{A_m}{\sqrt{1+(f_L/f)^2}}
+## High end [3]
+say At high frequencies small unwanted capacitances short the signal out. You cannot remove them, only make the resistors smaller. Then the gain falls as well.
+- Stray capacitance across the output: a low pass
+= |A_H|=\frac{A_m}{\sqrt{1+(f/f_H)^2}},\qquad f_H=\frac1{2\pi RC_{stray}}
+- Far beyond the corner the gain falls by 20 dB per decade, for each such capacitor.
+## Bandwidth and half power [5,4]
+say Between the two limits the gain is flat. At the limits the power is halved, that is −3 dB. In audio the band should reach from 20 Hz to 20 kHz.
+- At $f=f_L$ or $f_H$ the root is $\sqrt2$
+= |A|=\frac{A_m}{\sqrt2}=0.707A_m\quad(-3\text{ dB})
+- Voltage 0.707 means power ½. Phase shift there 45°.
+= BW=f_H-f_L
+## Several equal stages [6]
+say Each stage takes a little off at the edges. Together they reach −3 dB earlier. So several stages have more gain, but a narrower band.
+- $n$ stages: the total must fall by $\sqrt2$
+= \left(1+\frac{f^2}{f_H^2}\right)^{n/2}=\sqrt2\ \Rightarrow\ f_H'=f_H\sqrt{2^{1/n}-1}
+- Low end the same way
+= f_L'=\frac{f_L}{\sqrt{2^{1/n}-1}}
+- $n=2$: factor 0.644. More gain, less bandwidth.
+!! sqrt(2**0.5-1) ~ 0.6436
+## Negative feedback [7]
+say Part of the output is taken off the input. Gain is lost, but everything else gets better: wider band, less distortion, no dependence on the transistor. Gain times bandwidth stays the same.
+- A part $\beta$ of the output is subtracted from the input: $v_o=A(v_i-\beta v_o)$
+= A_f=\frac A{1+A\beta}
+- With $A=\frac{A_m}{1+if/f_H}$ the same algebra gives a new corner
+= f_H'=f_H(1+A\beta)\ \Rightarrow\ BW_f=BW(1+A\beta)
+- Gain times bandwidth stays constant. If $A\beta\gg1$ then $A_f\approx\frac1\beta$: independent of the transistor. Changes shrink too: $\frac{dA_f}{A_f}=\frac1{1+A\beta}\frac{dA}A$.
+ex Loaded stage
+$R_{C1}=5$ kΩ, $r_{e1}=25$ Ω, second stage $R_{in2}=1.25$ kΩ with gain −120. Total gain?
+- $5\parallel1.25=1$ kΩ, $A_1=-40$
+= A=4800\ (73.6\text{ dB})
+!! 20*log(4800)/log(10) ~ 73.6
+ex Coupling capacitor
+Input resistance 1.6 kΩ. Which capacitor gives $f_L=50$ Hz?
+- $C=\frac1{2\pi fR}$
+= C=2.0\ \mu\text{F}
+!! 1/(2*pi*50*1600) ~ 1.99e-6
+ex Feedback
+$A=1000$ with $\pm10\,\%$ spread, $\beta=0.01$. Gain and spread with feedback?
+- $1+A\beta=11$
+= A_f=90.9,\qquad\pm0.9\,\%
+
+@@ oscillators-and-the-barkhausen-condition
+# A wave out of nothing
+Hold a microphone near its loudspeaker and it howls: the sound goes round in a loop, amplified each time. An oscillator does this on purpose. An amplifier replaces what is lost, a filter in the loop picks the frequency, and the unavoidable noise is the seed.
+fig feedback | Amplifier $A$, feedback network $\beta$. With $A\beta=1$ no input is needed.
+## Closed loop and Barkhausen condition [0,1]
+say An oscillator is an amplifier that supplies its own input. For this the signal must come back after one round in the same size and the same phase. If it comes back smaller, it dies out; if larger, it grows until the amplifier reaches its limit. No input signal is needed: the noise that is always there contains the right frequency.
+- The input of the amplifier is signal plus fed-back part
+= V_o=A(V_i+\beta V_o)\ \Rightarrow\ A_f=\frac A{1-A\beta}
+- An output with $V_i=0$ is possible only if the denominator vanishes
+= A\beta=1:\qquad|A\beta|=1,\quad\angle A\beta=0°\text{ or }360°
+- To start, $|A\beta|$ must be a little above 1; the growing wave is then limited by the amplifier's own curvature.
+- An inverting amplifier (180°) needs a network that turns another 180°; a non-inverting one needs a network with 0°.
+# RC oscillators (audio)
+## Wien bridge [3]
+say An RC network that turns the phase by zero at just one frequency, and there lets one third pass. So the amplifier needs a gain of exactly 3 and must not turn the sign: non-inverting. For $R_f=2R_1$ it runs with a clean sine. It is the standard for sound frequencies.
+- Network: $R,C$ in series, then $R,C$ in parallel to ground. $Z_s=R+\frac1{i\omega C}$, $Z_p=\frac R{1+i\omega RC}$
+= \beta=\frac{Z_p}{Z_s+Z_p}=\frac1{3+i\left(\omega RC-\frac1{\omega RC}\right)}
+- No phase shift when the bracket is zero
+= \omega=\frac1{RC}\ \Rightarrow\ f=\frac1{2\pi RC},\qquad\beta=\tfrac13
+- So the gain must be 3; with a non-inverting op-amp
+= 1+\frac{R_f}{R_1}=3\ \Rightarrow\ R_f=2R_1
+## Phase shift oscillator [2]
+say An inverting amplifier turns the phase by 180°, so three RC sections must supply the other 180°, about 60° each. They weaken the signal to $\frac1{29}$, and so the gain must be at least 29. The frequency is $\frac1{2\pi RC\sqrt6}$.
+- Three sections of $C$ in series and $R$ to ground. Solving the ladder with $x=\frac1{\omega RC}$
+= \beta=\frac1{1-5x^2-i(6x-x^3)}
+- Real for $x^2=6$
+= f=\frac1{2\pi\sqrt6RC},\qquad\beta=\frac1{1-30}=-\frac1{29}
+- The minus is the 180°. The inverting amplifier needs
+= |A|\ge29
+- Each section turns 60° on average (not exactly, since they load one another).
+# LC oscillators (radio)
+## Hartley and Colpitts [4,5]
+say For high frequencies one takes a coil and a capacitor, as a resonant circuit swings by itself. Part of its voltage is fed back. Hartley taps the coil, Colpitts divides the capacitor. For Colpitts the two capacitors count in series.
+- Three reactances in a ring: the loop current resonates where their sum is zero, $X_1+X_2+X_3=0$.
+- Hartley, tapped coil: the two parts are in series and coupled
+= \omega(L_1+L_2+2M)=\frac1{\omega C}\ \Rightarrow\ f=\frac1{2\pi\sqrt{LC}},\quad L=L_1+L_2+2M
+- Colpitts, split capacitor, both in series
+= f=\frac1{2\pi\sqrt{LC}},\qquad C=\frac{C_1C_2}{C_1+C_2}
+- The tap turns the phase by 180°, the transistor by another 180°.
+tip Memory: Hart<b>L</b>ey splits the coil <b>L</b>, <b>C</b>olpitts splits the <b>C</b>.
+## Crystal [6]
+say A quartz crystal vibrates mechanically and is thereby connected electrically. It behaves like a resonant circuit with extremely small losses. So its frequency is accurate to about one part in a million. Every clock and every computer uses one.
+- A quartz plate vibrates mechanically and answers electrically (piezo effect). It acts as a series LCR circuit with large $L$ and tiny $C$ and $R$
+= f_s=\frac1{2\pi\sqrt{LC}},\qquad Q\sim10^4\text{ to }10^6
+- So sharp that a watch loses less than a second per day. Thinner plate, higher frequency.
+<<3
+ex Design a Wien bridge
+$f=1$ kHz with $C=10$ nF. $R$? And $R_f$ for $R_1=10$ kΩ?
+- $R=\frac1{2\pi fC}$
+= R=15.9\text{ k}\Omega,\qquad R_f=20\text{ k}\Omega
+!! 1/(2*pi*1000*1e-8) ~ 15915
+ex Colpitts
+$C_1=100$ pF, $C_2=400$ pF, $L=20$ μH. Frequency?
+- $C=80$ pF
+= f=3.98\text{ MHz}
+!! 1/(2*pi*sqrt(20e-6*80e-12)) ~ 3.98e6
+ex Will it oscillate?
+$A=-20$ with a three-section RC network?
+- $20<29$: no, the wave dies away.
+
+@@ operational-amplifiers
+# The amplifier you can treat as ideal
+An op-amp amplifies the <b>difference</b> of its two inputs by an enormous factor, $10^5$ or more. Nobody uses that gain directly. Instead you feed a part of the output back to the − input, and then a few resistors alone decide what the circuit does.
+Ideal: infinite input resistance, zero output resistance, infinite gain. The output can never pass the supply, $\pm V_{sat}$.
+key Two golden rules (with negative feedback): <b>1.</b> $V_-=V_+$ (virtual short). <b>2.</b> No current flows into the inputs. Then write the junction rule at the − input. That solves every problem.
+Why rule 1? The output is finite and the gain is huge, so the difference $\frac{V_o}A$ is practically zero.
+fig opamp | Choose inverting or non-inverting and change the resistors.
+## Inverting amplifier [0]
+say The minus input is held at zero by the feedback, though it is not connected to ground. The input current cannot flow into the amplifier, so it must go on through $R_f$. The ratio of the resistors is the gain.
+- + input grounded, so $V_-=0$ (virtual ground). Junction rule
+= \frac{V_i-0}{R_1}=\frac{0-V_o}{R_f}\ \Rightarrow\ V_o=-\frac{R_f}{R_1}V_i
+- The source sees $R_1$ going to virtual ground
+= R_{in}=R_1
+## Non-inverting amplifier and follower [1,2]
+say Both inputs have the same voltage, and the divider returns part of the output. So the gain is $1+\frac{R_f}{R_1}$, always at least 1. With a direct connection you get the follower: same voltage, but no load for the source.
+- Signal at +, so $V_-=V_i$
+= \frac{V_i}{R_1}=\frac{V_o-V_i}{R_f}\ \Rightarrow\ V_o=\left(1+\frac{R_f}{R_1}\right)V_i,\qquad R_{in}\to\infty
+- $R_f=0$, $R_1=\infty$
+= V_o=V_i
+- Useful because it takes no current from the source.
+# Calculating with voltages
+## Adder and subtractor [3,4]
+say Several currents meet at the virtual ground and add up there. For a subtractor use superposition: first set one input to zero, then the other. That works for every circuit with several inputs.
+- Several inputs into the virtual ground: their currents add
+= V_o=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}+\dots\right)
+- Difference: $V_1$ through $R_1$ to −, $V_2$ through the divider $R_1,R_f$ to +. Add both effects
+= V_o=-\frac{R_f}{R_1}V_1+\left(1+\frac{R_f}{R_1}\right)\frac{R_f}{R_1+R_f}V_2=\frac{R_f}{R_1}(V_2-V_1)
+tip Signals at both inputs: use superposition. Set one to zero, treat it as inverting, then the other as non-inverting, and add.
+## Integrator and differentiator [5,6]
+say A capacitor collects charge: with it in the feedback, the output is the integral. With it at the input it is the slope. A square wave becomes a triangle and the reverse.
+- Capacitor in the feedback: $\frac{V_i}R=-C\frac{dV_o}{dt}$
+= V_o=-\frac1{RC}\int V_i\,dt
+- Square wave in, triangle out.
+- Capacitor at the input: $C\frac{dV_i}{dt}=-\frac{V_o}R$
+= V_o=-RC\frac{dV_i}{dt}
+- Triangle in, square out. Noise is amplified as well.
+## Logarithm [7]
+say The current of a diode grows exponentially with voltage. Put it in the feedback and the amplifier must produce the logarithm. Exchange diode and resistor and you have the exponential. So one can multiply with analogue circuits.
+- Diode in the feedback, $I=I_0e^{V_D/V_T}$ with $V_D=-V_o$ and $I=\frac{V_i}R$
+= V_o=-V_T\ln\frac{V_i}{RI_0}
+- Diode at the input: exponential. Log, add, exponential = a multiplier.
+# Without or with positive feedback
+## Comparator [11]
+say Without feedback the golden rules do not hold: the tiniest difference drives the output to its limit. So it only answers "greater or smaller". With positive feedback it gets two thresholds and ignores noise.
+- Without feedback the smallest difference drives the output to its limit
+= V_o=\pm V_{sat}
+- + for $V_+>V_-$. With <b>positive</b> feedback $\beta=\frac{R_1}{R_1+R_2}$ the switching level depends on the state: $\pm\beta V_{sat}$ (Schmitt trigger). The golden rule 1 does <b>not</b> hold here.
+# Real op-amps
+## Common-mode rejection [8]
+say Good amplifiers amplify only the difference of the inputs, not what both have in common, such as mains hum. CMRR says how well this works. The common part is the <b>mean</b> of the two inputs.
+- A disturbance equal at both inputs should have no effect. In reality, with $V_d=V_+-V_-$, $V_c=\frac{V_++V_-}2$
+= V_o=A_dV_d+A_cV_c,\qquad CMRR=\left|\frac{A_d}{A_c}\right|
+- Often in dB, $20\log_{10}$; 100 dB is usual.
+## Gain and bandwidth [9]
+say More gain means less bandwidth; the product is fixed. With 1 MHz you get a gain of 100 up to 10 kHz.
+- The open-loop gain falls as $\frac1f$ beyond a low corner. Feedback cuts the gain and widens the band by the same factor
+= A\times BW=\text{const}
+- 1 MHz op-amp with gain 100: 10 kHz.
+## Slew rate [10]
+say The output can change only at a limited rate. Large and fast signals become triangles. Unlike bandwidth this depends on the amplitude.
+- The output cannot change faster than $SR$. Steepest slope of $V_p\sin2\pi ft$
+= 2\pi fV_p\le SR\ \Rightarrow\ SR=2\pi f_{max}V_{peak}
+- Beyond that a sine turns into a triangle.
+ex Superposition
+$V_1=1$ V through 10 kΩ to −, $R_f=30$ kΩ, $V_+=2$ V. Output?
+- $-3\cdot1+4\cdot2$
+= V_o=5\text{ V}
+ex Saturation
+Gain −50, input 0.5 V, supply ±15 V. Output?
+- −25 V is not possible
+= V_o\approx-15\text{ V}
+ex Feedback through a T of resistors
+Inverting circuit, $R_1=1$ MΩ. Feedback: 1 MΩ from − to a node, 1 kΩ from the node to ground, and 1 MΩ from the node to the output. Gain?
+- Current $I=\frac{V_i}{R_1}$ gives the node $-V_i$. Out of the node: $I+\frac{V_i}{1\text{ k}\Omega}$ flows through the last 1 MΩ
+= V_o=-V_i\left(1+1+1000\right)\approx-1000V_i
+ex Highest frequency
+$SR=0.5$ V/μs, output amplitude 10 V. Highest undistorted frequency?
+- Insert
+= f=\frac{0.5\times10^6}{2\pi\cdot10}=8\text{ kHz}
+!! 0.5e6/(20*pi) ~ 7958
+
+@@ number-systems-and-binary-arithmetic
+# Counting with two fingers
+$357=3\cdot10^2+5\cdot10^1+7\cdot10^0$. The base 10 is an accident of our hands. A switch knows only two states, so computers count in base 2. Base 8 and 16 are shorthand for long binary numbers.
+fig bits | Each lamp is one binary place. Four lamps make one hex digit.
+## Value of a number [0,6]
+say We have ten digits because we have ten fingers; a switch has only two states. In every system the place tells the worth: units, then the base, then its square and so on. After the point it goes on with fractions: $\frac12,\frac14,\frac18$. So add up the places where there is a 1.
+- Each place is worth $b$ times the place to its right, also behind the point
+= N=\sum_id_i\,b^i
+- $(101101.011)_2=32+8+4+1+\frac14+\frac18=45.375$
+- Base 16 needs six more digits
+= A=10,\ B=11,\ C=12,\ D=13,\ E=14,\ F=15
+## Converting
+say From decimal to binary: divide by 2 again and again and read the remainders from bottom to top. For the part after the point multiply by 2 and read the whole numbers from top to bottom. Hexadecimal and octal are only short forms: four or three binary digits make one sign. So go from one to the other by way of binary.
+- <b>From decimal, whole part:</b> divide by the base again and again; the remainders, read from last to first, are the digits. $35\to17\,r1\to8\,r1\to4\,r0\to2\,r0\to1\,r0\to0\,r1$: $(100011)_2$. Reason: the first remainder is the ones digit, and so on.
+- <b>Fraction:</b> multiply by the base; the whole parts, first to last, are the digits. $0.625\to1.25\to0.5\to1.0$: $(0.101)_2$. Some never end: $0.1$ is periodic in base 2.
+- <b>Between 2, 8, 16:</b> group from the point, 3 bits per octal digit, 4 bits per hex digit
+= (4F)_{16}=0100\,1111=001\,001\,111=(117)_8
+# Arithmetic
+## Adding and subtracting [1,2]
+say As at school, only that you carry already at 2: $1+1=10$. And $1+1+1=11$. When borrowing you fetch a two, not a ten. Check your result in decimal.
+- As in school, but you carry at 2
+= 0+0=0,\quad0+1=1,\quad1+1=10,\quad1+1+1=11
+- Borrowing brings 2
+= 0-1=1\text{ with borrow }1
+- $1011+0110=10001$ (11 + 6 = 17).
+## Complements [3]
+say How do you write a negative number with only 0 and 1? As on a car's mileage counter: one step back from 0000 is 1111. So 1111 stands for −1. Turning over all digits and adding 1 gives the negative of every number.
+- With $n$ bits the number $2^n-B$ behaves like $-B$, because $2^n$ is a 1 that drops out on the left. And $2^n-1$ is all ones, so subtracting $B$ from it flips each bit
+= -B\ \to\ (2^n-1-B)+1=\text{flip every bit},\ +1
+- 1's complement: only flip. 2's: flip and add 1. Short cut: copy from the right up to and including the first 1, flip the rest.
+## Subtracting by adding [4]
+say With this the computer needs no circuit for subtracting: it adds the negative. A carry at the very front is simply dropped. If there is no carry, the result is negative and you must form the complement once more to read it.
+- $A+(2^n-B)=2^n+(A-B)$
+- $A\ge B$: the $2^n$ appears as a carry, drop it. $A<B$: no carry, the result is $2^n-|A-B|$, negative; complement again to read its size
+= A-B=A+\text{2's complement of }B
+- $9-5$: $1001+1011=1\,0100\to4$. $5-9$: $0101+0111=1100$, no carry, complement $0100$: $-4$.
+- With 1's complement a carry must be added at the right end.
+## Range [5]
+say With $n$ bits there are $2^n$ patterns. If half are used for negative numbers, 8 bits reach from −128 to +127. There is one more negative number because zero takes up a place on the positive side. Beyond this the sign turns over by mistake: overflow.
+- $n$ bits have $2^n$ patterns
+= \text{unsigned: }0\text{ to }2^n-1,\qquad\text{2's complement: }-2^{n-1}\text{ to }2^{n-1}-1
+- 8 bits: 0…255 or −128…127. The leading bit has the weight $-2^{n-1}$: it shows the sign. Overflow: two numbers of equal sign give a result of the other sign.
+## Gray code [7]
+say In normal counting several digits may change at once, from 0111 to 1000 even all four. If they do not switch at exactly the same time, wrong values appear in between. In Gray code only one digit changes at each step. Each new digit is the XOR of two neighbours.
+- Neighbouring numbers differ in one bit only, so a sensor between two positions errs by at most one step. Keep the leading bit, then XOR neighbours
+= g_i=b_i\oplus b_{i+1}
+- $1011\to1110$. Back: $b_i=g_i\oplus b_{i+1}$, starting from the left.
+warn BCD writes each decimal digit in 4 bits: 35 is 0011 0101 in BCD but 100011 in binary.
+ex Unknown base
+In which base is $41+14=110$ correct?
+- $4b+1+b+4=b^2+b$, so $b^2-4b-5=0$
+= b=5
+- $21+9=30$ ✓.
+ex Negative number
+8-bit 2's complement of −37?
+- $37=00100101$, flip $11011010$, add 1
+= 11011011=(DB)_{16}
+ex Read it
+Which number is 11110110 in 8-bit 2's complement?
+- Complement: $00001010$
+= -10
+
+@@ boolean-algebra-and-de-morgan-s-theorems
+# Algebra with only 0 and 1
+Boole made logic into arithmetic: 1 is true, 0 is false, + means OR, · means AND, a bar means NOT. $1+1=1$, for true or true is just true. The gain: a tangled circuit becomes a formula, and a formula can be simplified.
+key Since each variable has just two values, any law can be <b>proved by trying them all</b> (a truth table).
+## Basic laws [0,1,2]
+say Here the letters are statements which are true or false. AND is written like multiplying, OR like adding. But $A+A=A$: saying something twice does not make it more true. So there are no 2s and no squares here.
+- With constants
+= A+0=A,\quad A\cdot1=A,\quad A+1=1,\quad A\cdot0=0
+- With itself and its opposite: one of $A,\bar A$ is always 1, the other 0
+= A+\bar A=1,\quad A\bar A=0,\quad\bar{\bar A}=A
+- Repetition adds nothing: no powers and no factors
+= A+A=A,\qquad AA=A
+- Duality: swap + with · and 0 with 1, and a true law stays true.
+## Distribution [4]
+say Multiplying out works as usual, but the reverse is also true: OR distributes over AND. This is new and seems wrong at first. Prove it with a small table and then use it to pull terms together.
+- As usual
+= A(B+C)=AB+AC
+- And, unlike ordinary algebra, its dual. Multiply out
+= (A+B)(A+C)=A+AC+AB+BC=A(1+B+C)+BC=A+BC
+## Absorption [3]
+say "I come if it is dry, or if it is dry and warm" simply means "if it is dry". The longer term adds nothing. In the exam look for this first: often most terms disappear within one line.
+- Take out $A$
+= A+AB=A(1+B)=A,\qquad A(A+B)=A+AB=A
+- With the second distribution law
+= A+\bar AB=(A+\bar A)(A+B)=A+B
+## De Morgan [5]
+say "Not (tea or coffee)" means "no tea and no coffee". Break the line and change the sign. For several levels work from the outside in. With this rule every circuit can be built from NAND alone.
+- "Not (A or B)" means "neither A nor B". Proof: $\bar A\bar B$ behaves as the opposite of $A+B$, because
+= (A+B)+\bar A\bar B=(A+B+\bar A)(A+B+\bar B)=1,\qquad(A+B)\bar A\bar B=0
+- So
+= \overline{A+B}=\bar A\cdot\bar B,\qquad\overline{A\cdot B}=\bar A+\bar B
+- Rule: break the bar, change the sign. For long expressions work from the outer bar inwards.
+fig venn | First and second fill the same area, third and fourth too: de Morgan.
+## Consensus [6]
+say A term can be superfluous though it is not contained in any single other term. If $A$ is true, the first term already covers it; if not, the second does. You often find it with the map more easily than with algebra.
+- $BC$ is covered by the other two: write $BC=BC(A+\bar A)$
+= AB+\bar AC+ABC+\bar ABC=AB(1+C)+\bar AC(1+B)=AB+\bar AC
+# From table to formula
+## Two standard forms [7]
+say From a truth table you get the formula mechanically. For each row with 1 write an AND of all variables, and join them with OR. Or take the rows with 0 and do it the other way round. Take the version with fewer rows.
+- <b>SOP:</b> for each row with output 1 write a product (variable plain for 1, barred for 0) and add them
+= \text{SOP}=\sum m\ (\text{rows with }1)
+- <b>POS:</b> for each row with output 0 write a sum (plain for 0, barred for 1) and multiply
+= \text{POS}=\prod M\ (\text{rows with }0)
+- Take whichever has fewer rows.
+## Karnaugh map [8]
+say The table is laid out so that neighbours differ in just one variable. Two neighbouring ones mean: this variable does not matter. Make the groups as large as possible, 1, 2, 4 or 8, and note that the edges are also neighbours.
+- Arrange the rows so that neighbours differ in one variable (order 00, 01, 11, 10). Two neighbouring ones: $XY+X\bar Y=X$, the variable drops out. So
+= \text{a group of }2^k\text{ cells removes }k\text{ variables}
+- Groups of 1, 2, 4, 8, as large as possible, overlapping allowed, edges are neighbours, all four corners form a group. "Don't care" cells may be used if helpful.
+## How many functions? [9]
+say With $n$ inputs there are $2^n$ rows, and each row can be 0 or 1. So for two inputs there are 16 functions. AND, OR, XOR and so on are just the ones that got names.
+- $n$ variables have $2^n$ rows, each with output 0 or 1
+= 2^{2^n}
+- 16 gates with two inputs, 256 with three.
+<<2
+ex Simplify
+$Y=AB+A(B+C)+B(B+C)$
+- $AB+AB+AC+B+BC$, and $B$ absorbs $AB$ and $BC$
+= Y=B+AC
+ex Long bar
+Simplify $\overline{\overline{AB}\cdot\overline{CD}}$.
+- Break the outer bar
+= AB+CD
+- So NAND–NAND is the same as AND–OR.
+ex Karnaugh
+$Y=\sum m(0,2,5,7)$ with $A,B,C$ ($A$ the leading bit). Simplest form?
+- 000, 010 share $\bar A\bar C$; 101, 111 share $AC$
+= Y=\bar A\bar C+AC=\overline{A\oplus C}
+
+@@ logic-gates-and-truth-tables
+# Formulas made of transistors
+A gate is a small circuit that performs one Boolean operation. Voltages near 0 mean 0, near 5 V (or 3.3 V) mean 1.
+fig gates | Tap the inputs; the row of the truth table lights up.
+## Basic gates and their opposites [0,1]
+say Think of switches and a lamp. AND: two switches in series, both must be on. OR: two in parallel, one is enough. NOT turns the answer round. NAND and NOR are these with a NOT behind them, and they are the ones that are easiest to build.
+- AND: all inputs 1. OR: at least one. NOT: turns over
+= Y=AB,\qquad Y=A+B,\qquad Y=\bar A
+- NAND: 0 only if all are 1. NOR: 1 only if all are 0
+= Y=\overline{AB},\qquad Y=\overline{A+B}
+## XOR and XNOR [2,3]
+say XOR asks "are the two different?", like the two switches on a staircase. XNOR asks "are they the same?". So one compares bits with XNOR and adds them with XOR.
+- XOR is 1 for the rows 01 and 10 (inputs different)
+= A\oplus B=A\bar B+\bar AB
+- XNOR for 00 and 11 (inputs equal). De Morgan shows it is the opposite
+= \overline{A\bar B+\bar AB}=(\bar A+B)(A+\bar B)=AB+\bar A\bar B
+- More inputs: XOR gives 1 for an <b>odd</b> number of ones.
+## All in one table [4]
+say Do not memorise the whole table. Remember for each gate its one exceptional row: AND gives 1 only for 11, OR gives 0 only for 00. NAND and NOR are the reverse, XOR marks the two rows in the middle.
+- Go through the four rows
+= \begin{array}{cc|cccccc}A&B&AND&OR&NAND&NOR&XOR&XNOR\\0&0&0&0&1&1&0&1\\0&1&0&1&1&0&1&0\\1&0&0&1&1&0&1&0\\1&1&1&1&0&0&0&1\end{array}
+## XOR facts [7]
+say XOR with 1 turns a bit over, XOR with 0 leaves it. In a long chain only one thing counts: is the number of ones odd? So chains can be solved in your head. This is also used to find transmission errors.
+- Insert in $A\bar B+\bar AB$
+= A\oplus0=A,\quad A\oplus1=\bar A,\quad A\oplus A=0,\quad A\oplus\bar A=1
+- XOR with 1 flips, with 0 passes: a controlled inverter. Order does not matter, so in long chains cancel equal pairs.
+# Universal gates
+## Bubbles [10]
+say A small circle means "not". By De Morgan you may push circles through a gate if you change AND to OR. Two circles on one line cancel. Many frightening circuits of NAND gates become simple in this way.
+- De Morgan read as pictures
+= \overline{AB}=\bar A+\bar B:\ \text{NAND}=\text{OR with inverted inputs}
+= \overline{A+B}=\bar A\bar B:\ \text{NOR}=\text{AND with inverted inputs}
+- A bubble may be pushed through a gate if you swap AND and OR.
+## Everything from NAND [5]
+say With enough NAND gates you can build everything. A NAND with both inputs joined is a NOT. A NAND followed by a NOT is an AND, and an OR comes from De Morgan. Therefore factories need only one type.
+- NOT: $\overline{AA}=\bar A$ (1). AND: NAND then NOT (2). OR: $\overline{\bar A\bar B}$ (3). NOR: OR then NOT (4).
+- XOR (4): with $N=\overline{AB}$
+= \overline{\overline{AN}\cdot\overline{BN}}=AN+BN=A(\bar A+\bar B)+B(\bar A+\bar B)=A\bar B+\bar AB
+- XNOR needs one more NOT
+= \text{NOT }1,\ \text{AND }2,\ \text{OR }3,\ \text{NOR }4,\ \text{XOR }4,\ \text{XNOR }5
+## Everything from NOR [6]
+say The same works with NOR; the roles of AND and OR are exchanged. So OR is cheap here and AND needs three. Remember one list, the other is its mirror image.
+- Duality swaps AND↔OR, NAND↔NOR, XOR↔XNOR
+= \text{NOT }1,\ \text{OR }2,\ \text{AND }3,\ \text{NAND }4,\ \text{XNOR }4,\ \text{XOR }5
+## Two crossed NANDs remember one bit
+say So far the output depended only on the inputs. If the output is led back to the input, the circuit remembers what happened before. This is the smallest memory of a computer: one bit.
+- Connect the output of each gate to an input of the other. The free inputs are $S$ and $R$
+= P=\overline{S\,Q},\qquad Q=\overline{R\,P}
+- Start at the input that is 0: a NAND with any 0 gives 1. For $S=1$, $R=0$
+= Q=1\ \Rightarrow\ P=\overline{1\cdot1}=0
+- $S=0$, $R=1$ gives the mirror image $P=1$, $Q=0$. With $S=R=1$ both states satisfy the equations: the circuit <b>keeps</b> the last one. $S=R=0$ forces $P=Q=1$ and is not used.
+# Adding with gates
+## Half adder [8]
+say Adding two bits gives a sum and a carry. The sum is 1 if just one bit is 1: XOR. The carry is 1 if both are: AND. It cannot take in a carry from before, so it is only "half".
+- $0+0=00$, $0+1=01$, $1+1=10$: the sum bit is 1 if the inputs differ, the carry if both are 1
+= S=A\oplus B,\qquad C=AB
+## Full adder [9]
+say For longer numbers the carry of the place before must be added too. Two half adders and an OR do it. The sum is the XOR of all three, and the carry is 1 when at least two of the three are 1.
+- Three inputs, with the carry $C_i$ from the right. The sum bit is 1 for an odd number of ones
+= S=A\oplus B\oplus C_i
+- Carry: at least two ones. Either both $A,B$, or exactly one of them together with $C_i$
+= C_o=AB+C_i(A\oplus B)
+- Two half adders and an OR. A chain of $n$ full adders adds $n$-bit numbers.
+warn In waveform questions cut the time axis at each edge, make a small table, and read the gate column by column.
+ex Read a circuit
+$A$ and $B$ go into a NOR; $A$ and $B$ also into an AND; both outputs into a NOR. Function?
+- $\overline{\bar A\bar B+AB}$
+= Y=A\oplus B
+ex Chain
+Simplify $A\oplus B\oplus A\oplus1$.
+- The $A$ cancel
+= \bar B
+ex Alarm
+An alarm $Y$ shall ring if the key is out ($K=0$) and door $D$ or window $W$ is open (1). With NAND gates of two inputs only: how many?
+- $Y=\bar K(D+W)$. OR takes 3, $\bar K$ 1, AND 2
+= 6
+- Shorter: $\bar KD+\bar KW$: $\bar K$ 1, two NANDs, one NAND
+= 4

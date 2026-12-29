@@ -1,0 +1,571 @@
+@@ newton-s-laws-and-applications
+# Force does not keep things moving, it changes motion
+Slide a book and it stops, so it seems that motion needs a push. But the book stops because friction pushes against it. Take friction away and it would go on for ever. This is the first law: <b>with no net force the velocity stays constant</b>. It also tells you which observers may use Newton's laws: those in <b>inertial frames</b>, where a free body really does move uniformly.
+The third law says forces come in pairs: if A pushes B, B pushes A equally and oppositely. The two forces act on <b>different</b> bodies, so they never cancel each other in one diagram.
+## Second law and impulse [0,1]
+say Force is the rate at which momentum changes. A small force for a long time does the same as a large one for a short time; only the area under the force–time curve matters. That is why you bend your knees when you land.
+- The law in its general form: force is the rate of change of momentum
+= \vec F=\frac{d\vec p}{dt}=\frac{d(m\vec v)}{dt}
+- If the mass is constant
+= \vec F=m\frac{d\vec v}{dt}=m\vec a
+- Integrate the general form over the time of action
+= \vec J=\int_{t_1}^{t_2}\vec F\,dt=\vec p_2-\vec p_1
+- The impulse is the area under the force-time curve. For a sudden blow the force is unknown but its impulse is easy: just the change of momentum.
+key The method for every problem: 1. isolate one body. 2. Draw every force on it (weight, normal, tension, friction, spring). 3. Put one axis along the acceleration. 4. Write $\sum F=ma$ per axis. 5. Add the constraint (string length, contact, rolling). Count: unknowns = equations.
+# Motion with constant acceleration
+## Kinematic equations
+say With constant acceleration the velocity is a straight line, and the area below it is the distance. All the formulas are ways to read this one drawing. They are wrong as soon as the acceleration changes.
+- Integrate $\vec a=$ const twice
+= \vec v=\vec u+\vec at,\qquad\vec s=\vec ut+\tfrac12\vec at^2
+- Multiply $\vec a=\frac{\vec v-\vec u}t$ by the average velocity to remove the time
+= v^2=u^2+2\vec a\cdot\vec s
+- Distance in the $n$th second: $s(n)-s(n-1)$
+= s_n=u+\frac a2(2n-1)
+fig projectile | Change speed, angle and launch height. Try 30° and 60°: same range.
+## Projectile [8]
+say Sideways nothing happens, downwards it falls: two simple motions at the same time. Remove the time and you have a parabola. The form with $R$ is handy when the range is known.
+- Horizontally there is no force, vertically only gravity
+= x=u\cos\theta\,t,\qquad y=u\sin\theta\,t-\tfrac12gt^2
+- Landing: $y=0$ again
+= T=\frac{2u\sin\theta}g
+- Range $x(T)$, with $2\sin\theta\cos\theta=\sin2\theta$
+= R=\frac{u^2\sin2\theta}g
+- At the top the vertical velocity is zero
+= H=\frac{(u\sin\theta)^2}{2g}
+- Insert $t=\frac x{u\cos\theta}$ in $y$: a parabola
+= y=x\tan\theta-\frac{gx^2}{2u^2\cos^2\theta}=x\tan\theta\left(1-\frac xR\right)
+- Maximum range at 45°. $\theta$ and $90^\circ-\theta$ give the same $R$; then $R=4\sqrt{H_1H_2}$ and $T_1T_2=\frac{2R}g$.
+## Projectile up a slope
+say Turn the axes until $x$ lies along the slope. Then gravity has two parts, and landing simply means $y=0$. The range is largest when you throw along the bisector between the slope and the vertical.
+- Slope angle $\beta$, launch angle $\alpha$ measured from the slope. Tilt the axes: gravity has the parts $-g\cos\beta$ across and $-g\sin\beta$ along
+= T=\frac{2u\sin\alpha}{g\cos\beta}
+- Range along the slope
+= R=\frac{2u^2\sin\alpha\cos(\alpha+\beta)}{g\cos^2\beta},\qquad R_{max}=\frac{u^2}{g(1+\sin\beta)}
+# Strings and pulleys
+fig pulley | Atwood machine. Give the pulley a mass and watch the two tensions separate.
+## Atwood machine [3]
+say One rope, so one tension and one size of acceleration. The difference of the weights drives, the sum of the masses resists. Check the limits: equal masses give $a=0$ and $T=mg$.
+- A massless string on a massless, frictionless pulley has the same tension everywhere. The string length is fixed, so both bodies have the same acceleration $a$.
+- Heavy side $m_1$ goes down, light side $m_2$ up
+= m_1g-T=m_1a,\qquad T-m_2g=m_2a
+- Add the equations: $T$ drops out
+= a=\frac{(m_1-m_2)g}{m_1+m_2}
+- Put back
+= T=\frac{2m_1m_2g}{m_1+m_2}
+- The pulley's support carries $2T$, which is <b>less</b> than $(m_1+m_2)g$, because the centre of mass accelerates down.
+## Constraints
+say A rope does not stretch, so its length stays constant. Write the length, differentiate twice, and you have the relation between the accelerations. Do this before you write any force equation.
+- A taut string keeps its length. Write the length as a sum of straight pieces and differentiate
+= \sum_i\dot\ell_i=0
+- One moving pulley with string ends moving at $v_1$ and $v_2$
+= v_P=\frac{v_1+v_2}2
+- Quick rule: for an ideal string the total work of the tensions is zero, $\sum\vec T_i\cdot\vec a_i=0$. For bodies in contact the velocity components <b>across</b> the surface are equal.
+# Friction
+fig friction | Pull harder and harder. Static friction grows with the pull, then breaks to the lower kinetic value.
+## Laws of friction and the angle of repose [2]
+say Static friction is no fixed force: it gives exactly what is needed, up to the limit $\mu_sN$. First find out what is needed, then compare. At the angle of repose the needed value has just reached the limit.
+- At rest, friction is a servant: exactly as large as needed, up to a limit
+= f_s\le\mu_sN
+- Sliding, it has a fixed size and opposes the <b>relative</b> motion of the surfaces
+= f_k=\mu_kN
+- Raise a slope slowly. The block stays while friction can balance the pull along the slope
+= mg\sin\theta=f_s\le\mu_smg\cos\theta
+- It just slips at
+= \tan\theta_{repose}=\mu_s
+## Sliding down a slope [4]
+say Friction always works against the motion that would happen. If the body is about to slip down, friction points up, and the other way round. Between the two limits there is a whole range of forces for which nothing moves.
+- Across the slope there is no acceleration
+= N=mg\cos\theta
+- Along the slope
+= ma=mg\sin\theta-\mu_kmg\cos\theta\ \Rightarrow\ a=g(\sin\theta-\mu_k\cos\theta)
+- Going <b>up</b>, friction also points down the slope: the deceleration is $g(\sin\theta+\mu_k\cos\theta)$.
+- A force $F$ along the slope can hold the block at rest anywhere in the range
+= mg(\sin\theta-\mu\cos\theta)\le F\le mg(\sin\theta+\mu\cos\theta)
+warn Find $N$ first, every time. Pulling at an angle $\alpha$ upwards gives $N=mg-F\sin\alpha$. The smallest pull that moves a block on a floor is $F=\frac{\mu mg}{\sqrt{1+\mu^2}}$, at $\tan\alpha=\mu$.
+## Rope round a post [5]
+say Every bit of rope is pressed on the post by the tension and holds a little of it. The more tension there is, the more is held, and this gives an exponential. Three turns let a child hold a ship.
+- A small piece covering the angle $d\theta$ is pressed on the post by the tensions at its ends
+= dN=2T\sin\frac{d\theta}2\approx T\,d\theta
+- At the point of slipping friction makes up the difference of tension
+= dT=\mu\,dN=\mu T\,d\theta
+- Separate and integrate
+= \ln\frac{T_2}{T_1}=\mu\theta\ \Rightarrow\ T_2=T_1e^{\mu\theta}
+- Three turns with $\mu=0.3$ give a factor $e^{5.65}\approx285$. The radius of the post does not matter.
+!! exp(0.3*6*pi) ~ 285
+fig wedge | Both move. The heavier the wedge, the closer to an ordinary slope.
+## Block on a free wedge
+say The wedge runs away under the block, so the block does not fall along the slope as seen from the ground. Work with the acceleration relative to the wedge and use that nothing pushes sideways from outside. For $M\to\infty$ you must get back $g\sin\theta$.
+- Work in the frame of the wedge, which accelerates with $A$. Add the pseudo force $mA$ on the block. Across the slope
+= N+mA\sin\theta=mg\cos\theta
+- The wedge itself is pushed by $N$
+= MA=N\sin\theta
+- Eliminate $N$
+= A=\frac{mg\sin\theta\cos\theta}{M+m\sin^2\theta},\qquad a_{rel}=\frac{(M+m)g\sin\theta}{M+m\sin^2\theta}
+- If the wedge is pushed so that the block does not slide: $A=g\tan\theta$.
+# Motion through air
+## Drag proportional to speed [6]
+say As the body gets faster, drag grows until it balances the weight; then the speed stays constant. The way there is an exponential with the time $\frac mb$. After three such times the body is practically there.
+- Falling from rest
+= m\frac{dv}{dt}=mg-bv
+- The speed stops growing when drag balances weight: $v_t=\frac{mg}b$. Separate
+= \int_0^v\frac{dv}{v_t-v}=\frac bm\int_0^tdt\ \Rightarrow\ -\ln\left(1-\frac v{v_t}\right)=\frac{bt}m
+- So
+= v=\frac{mg}b\left(1-e^{-bt/m}\right)
+- Integrate for the distance: $x=v_tt-v_t\tau(1-e^{-t/\tau})$ with $\tau=\frac mb$.
+## Drag proportional to the square of the speed [7]
+say The same story with a drag that grows faster. The terminal speed now goes with the square root of the weight. Early it falls freely, late at constant speed, and tanh joins the two.
+- Terminal speed from $mg=cv_t^2$
+= v_t=\sqrt{\frac{mg}c}
+- Write the equation as
+= \frac{dv}{dt}=g\left(1-\frac{v^2}{v_t^2}\right)
+- Use $\int\frac{dx}{1-x^2}=\tanh^{-1}x$ with $x=\frac v{v_t}$
+= v=v_t\tanh\left(\frac{gt}{v_t}\right)
+- With distance instead of time: $v^2=v_t^2(1-e^{-2gx/v_t^2})$.
+# Circles
+## Banked road [9]
+say On a banked road the normal force leans inwards and does part of the work of friction. At one speed no friction is needed, $v^2=rg\tan\theta$. Going faster, friction points down the bank; going slower, up.
+- Moving in a horizontal circle of radius $r$ needs the inward force $\frac{mv^2}r$. Without friction only $N$ has an inward part
+= N\sin\theta=\frac{mv^2}r,\qquad N\cos\theta=mg
+- Divide
+= \tan\theta=\frac{v^2}{rg}
+- With friction the fastest safe speed is
+= v_{max}^2=rg\,\frac{\mu+\tan\theta}{1-\mu\tan\theta}
+- A conical pendulum obeys the same two equations with $T$ instead of $N$: $T_{period}=2\pi\sqrt{\frac{L\cos\theta}g}$.
+warn "Centripetal force" is not an extra force. It is the name for the inward sum of the real forces. Never draw it as one more arrow.
+tip Cut a string: its tension drops to 0 at once. A <b>spring</b> keeps its force at that instant because its length has not changed yet.
+ex Two blocks stacked
+A 2 kg block lies on a 4 kg block on a smooth floor; $\mu_s=0.3$ between them. What is the largest horizontal force on the lower block without slipping? ($g=10$)
+- The upper block is dragged only by friction
+= a_{max}=\mu_sg=3\text{ m/s}^2
+- Both move together
+= F=(2+4)\cdot3=18\text{ N}
+- If instead the force acts on the <b>upper</b> block: the lower one is moved by friction 6 N, so $a=1.5$ and $F=6\cdot1.5=9$ N.
+ex Time-dependent force
+A force $F=F_0(1-t/T)$ acts on a mass $m$ from rest for $0<t<T$. Find the final speed and distance.
+- Speed is the area of the triangle over $m$
+= v=\frac{F_0T}{2m}
+- Integrate $v(t)=\frac{F_0}m\left(t-\frac{t^2}{2T}\right)$
+= x=\frac{F_0}m\left(\frac{T^2}2-\frac{T^2}6\right)=\frac{F_0T^2}{3m}
+ex A chain slipping off a table
+A chain of length $L$ lies on a smooth table with a length $b$ hanging over. Released from rest. Speed when the end leaves?
+- Hanging part $x$ pulls the whole chain
+= \lambda L\,v\frac{dv}{dx}=\lambda gx
+- Integrate from $b$ to $L$
+= v=\sqrt{\frac{g(L^2-b^2)}L}
+
+@@ velocity-and-acceleration-in-polar-and-cylindrical-coordinates
+# When the axes themselves turn
+For a planet, a bead on a spinning rod or a point on a spiral, the natural description is "how far, and in which direction": $r$ and $\theta$. The unit vector $\hat r$ points outwards, $\hat\theta$ at right angles to it, towards growing $\theta$. The catch: unlike $\hat i$ and $\hat j$, these vectors <b>turn while the body moves</b>. All extra terms below come from that single fact.
+fig polarcoord | A point on a spiral. Watch the unit vectors swing round with it.
+## How the unit vectors change [0]
+say $\hat r$ always points at the particle. When the particle moves round, the arrow turns with it, though its length stays 1. Its tip moves sideways, so the change of $\hat r$ points along $\hat\theta$. All that follows comes from this.
+- Write them in fixed axes
+= \hat r=\cos\theta\,\hat i+\sin\theta\,\hat j,\qquad\hat\theta=-\sin\theta\,\hat i+\cos\theta\,\hat j
+- Differentiate, with $\theta=\theta(t)$
+= \dot{\hat r}=\dot\theta(-\sin\theta\,\hat i+\cos\theta\,\hat j)=\dot\theta\,\hat\theta
+- Likewise
+= \dot{\hat\theta}=-\dot\theta(\cos\theta\,\hat i+\sin\theta\,\hat j)=-\dot\theta\,\hat r
+- A vector of fixed length can only change sideways, by angle times length. That is all these lines say.
+## Velocity [1]
+say The velocity has two parts: how fast you go away from the centre, and how fast you go round it. The second is $r\dot\theta$, because the same turning rate means more metres further out.
+- The position is $\vec r=r\hat r$. Product rule
+= \vec v=\dot r\,\hat r+r\,\dot{\hat r}=\dot r\,\hat r+r\dot\theta\,\hat\theta
+- Outward speed plus sideways speed; $v^2=\dot r^2+r^2\dot\theta^2$.
+## Acceleration [2]
+say Four terms, each with a meaning: $\ddot r$ speeding up outwards, $-r\dot\theta^2$ the pull towards the centre needed for a circle, $r\ddot\theta$ turning faster, and $2\dot r\dot\theta$ because moving outwards while turning needs a sideways push.
+- Differentiate each of the three factors
+= \vec a=\ddot r\hat r+\dot r\dot{\hat r}+\dot r\dot\theta\hat\theta+r\ddot\theta\hat\theta+r\dot\theta\dot{\hat\theta}
+- Insert the rates of the unit vectors and collect
+= \vec a=(\ddot r-r\dot\theta^2)\hat r+(r\ddot\theta+2\dot r\dot\theta)\hat\theta
+- Meaning: $\ddot r$ radial speeding up; $-r\dot\theta^2$ centripetal; $r\ddot\theta$ the rotation speeding up; $2\dot r\dot\theta$ appears when you move outwards while turning. One half of it comes from turning the radial velocity, the other half from reaching places that move faster.
+warn In polar coordinates $a_r\neq\ddot r$. For a circle $\ddot r=0$, but $a_r=-r\dot\theta^2$.
+## The transverse part is angular momentum [3]
+say If the force points only to the centre, nothing pushes sideways, so $r^2\dot\theta$ cannot change. Come closer and you turn faster, like a skater who pulls in the arms.
+- Multiply $a_\theta$ by $r$
+= ra_\theta=r^2\ddot\theta+2r\dot r\dot\theta=\frac d{dt}(r^2\dot\theta)
+- So
+= a_\theta=\frac1r\frac d{dt}(r^2\dot\theta)
+- If the force is purely radial, $r^2\dot\theta$ is constant: Kepler's second law in one line.
+# Three dimensions
+## Cylindrical [4]
+say Polar coordinates with a lift: the height $z$ is an ordinary straight direction whose unit vector never turns. So it adds only $\ddot z$ and mixes with nothing.
+- Add a fixed axis $\hat z$ that does not turn. Its terms are simply $\dot z$ and $\ddot z$
+= \vec v=\dot\rho\hat\rho+\rho\dot\varphi\hat\varphi+\dot z\hat z
+- and
+= \vec a=(\ddot\rho-\rho\dot\varphi^2)\hat\rho+(\rho\ddot\varphi+2\dot\rho\dot\varphi)\hat\varphi+\ddot z\hat z
+## Spherical speed [5]
+say Three steps at right angles to each other: outwards, along a meridian, along a circle of latitude with radius $r\sin\theta$. Pythagoras gives the square of the speed. For Lagrange-type problems this is all you need.
+- Three steps at right angles in the time $dt$: $dr$, $r\,d\theta$, $r\sin\theta\,d\varphi$. Pythagoras, divided by $dt^2$
+= v^2=\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\varphi^2
+- This is what you need for every kinetic energy in spherical coordinates. The radial acceleration is $a_r=\ddot r-r\dot\theta^2-r\sin^2\theta\,\dot\varphi^2$.
+# Along the path itself
+## Tangential and normal acceleration [6]
+say Your car can do two things: change its speed or change its direction. The first gives the part along the road, the second the part $\frac{v^2}R$ towards the inside of the bend. At constant speed only the second is left.
+- Write $\vec v=v\hat t$ and differentiate
+= \vec a=\frac{dv}{dt}\hat t+v\frac{d\hat t}{dt}
+- While the body goes $ds=v\,dt$ along a curve of radius $R$, the tangent turns by $\frac{ds}R$
+= \frac{d\hat t}{dt}=\frac vR\hat n\ \Rightarrow\ \vec a=\frac{dv}{dt}\hat t+\frac{v^2}R\hat n
+- The first part changes the speed, the second only the direction. Hence $a_t=\frac{\vec a\cdot\vec v}v$.
+## Radius of curvature [7]
+say At each point the curve can be replaced by the circle that fits best. A sharp bend has a small $R$. For a projectile at the top, $R=\frac{v_x^2}g$ is quicker, because gravity itself is the normal acceleration there.
+- In $\vec v\times\vec a$ only the normal part of $\vec a$ survives
+= |\vec v\times\vec a|=v\cdot\frac{v^2}R\ \Rightarrow\ R=\frac{|\vec v|^3}{|\vec v\times\vec a|}
+- Use $x$ itself as the time: $\vec v=(1,y')$, $\vec a=(0,y'')$
+= R=\frac{(1+y'^2)^{3/2}}{|y''|}
+<<4
+ex Bead on a rotating rod
+A bead slides without friction on a straight rod that turns in a horizontal plane at constant $\omega$. At $t=0$: $r=r_0$, $\dot r=0$. Find $r(t)$ and the sideways force.
+- No force along the rod, so $a_r=0$
+= \ddot r-\omega^2r=0\ \Rightarrow\ r=r_0\cosh\omega t
+- The rod pushes sideways
+= N=2m\dot r\omega=2mr_0\omega^2\sinh\omega t
+ex Logarithmic spiral
+A particle moves on $r=ae^{\theta}$ with constant $\dot\theta=\omega$. Show that $a_r=0$ and find $|\vec a|$.
+- $\dot r=\omega r$ and $\ddot r=\omega^2r$
+= a_r=\omega^2r-r\omega^2=0,\qquad a_\theta=2\dot r\omega=2\omega^2r
+- So the acceleration is purely transverse, although $\ddot r\neq0$.
+ex Curvature of a throw
+A ball is thrown at speed $u$ and angle $\theta$. Radius of curvature at the top?
+- There $v=u\cos\theta$ and gravity is fully normal
+= g=\frac{v^2}R\ \Rightarrow\ R=\frac{u^2\cos^2\theta}g
+
+@@ rotating-frames-centrifugal-and-coriolis
+# Forces that nobody exerts
+On a merry-go-round you feel pushed outwards, and a ball thrown straight to a friend curves away. Seen from the ground nothing pushes: the ball flies straight and the friend moves. Newton's laws hold in the ground frame. If you insist on using them on the disc, you must add correcting terms, the <b>pseudo forces</b>. They have no partner (no third law), are proportional to mass, and vanish when you step off the disc.
+fig coriolis | The same throw from outside (straight) and from the disc (curved).
+## Rates of change in two frames [0]
+say A vector that rests in the room seems to turn for somebody on a merry-go-round. So the two observers disagree about its change, and the difference is exactly the turning $\vec\omega\times\vec A$. Everything else in this chapter follows by using it twice.
+- A vector that is <b>fixed in the turning frame</b> sweeps round a cone. In the time $dt$ its tip moves by $\omega\,dt$ times its distance from the axis
+= d\vec A=\vec\omega\,dt\times\vec A
+- If it also changes as seen from the turning frame, add that change
+= \left(\frac{d\vec A}{dt}\right)_{in}=\left(\frac{d\vec A}{dt}\right)_{rot}+\vec\omega\times\vec A
+## Newton's law in the rotating frame [1]
+say On the merry-go-round Newton's law fails unless you add extra forces. Nobody exerts them: they are the price for using axes that turn. Then you may calculate as if the frame were at rest.
+- Apply the rule to $\vec r$
+= \vec v_{in}=\vec v_{rot}+\vec\omega\times\vec r
+- Apply it again to $\vec v_{in}$. The term $\vec\omega\times\vec v_{rot}$ turns up twice: once from differentiating $\vec\omega\times\vec r$ and once from the rule itself
+= \vec a_{in}=\vec a_{rot}+2\vec\omega\times\vec v_{rot}+\vec\omega\times(\vec\omega\times\vec r)+\dot{\vec\omega}\times\vec r
+- Insert $\vec F=m\vec a_{in}$ and solve for $m\vec a_{rot}$
+= m\vec a_{rot}=\vec F-2m\vec\omega\times\vec v_{rot}-m\vec\omega\times(\vec\omega\times\vec r)-m\dot{\vec\omega}\times\vec r
+## Reading the terms [2,3]
+say Centrifugal: always outwards from the axis, also for a body at rest. Coriolis: only for a body that moves, always at right angles to its velocity, so it bends the path but does no work.
+- Use BAC − CAB with $\rho$ the distance from the axis
+= -m\vec\omega\times(\vec\omega\times\vec r)=m\left[\omega^2\vec r-\vec\omega(\vec\omega\cdot\vec r)\right]=m\omega^2\vec\rho
+- That is the <b>centrifugal</b> force $m\omega^2\rho$, away from the axis. It acts on bodies at rest too and has the potential $-\frac12m\omega^2\rho^2$.
+- The <b>Coriolis</b> force acts only on moving bodies
+= \vec F_{cor}=-2m\,\vec\omega\times\vec v_{rot}
+- It is always at right angles to the velocity, so it does no work. It bends paths but changes no speed.
+# On the turning Earth
+$\omega=7.29\times10^{-5}$ rad/s. Local axes at latitude $\lambda$: up, north, east. The Earth's axis has the parts $\omega\sin\lambda$ (up) and $\omega\cos\lambda$ (north).
+## Effective gravity [4]
+say The turning Earth throws you outwards a little, so a balance shows less than the true weight. The effect is largest at the equator and zero at the poles. It is only about 0.3 %.
+- Distance from the axis is $R\cos\lambda$, so the centrifugal acceleration is $\omega^2R\cos\lambda$. Its upward part is another factor $\cos\lambda$
+= g_{eff}\approx g-\omega^2R\cos^2\lambda
+- At the equator the loss is $0.034$ m/s². The plumb line is also tilted by about $\frac{\omega^2R\sin\lambda\cos\lambda}g$.
+!! 7.29e-5**2*6.37e6 ~ 0.0339
+## Sideways deflection [5]
+say Seen from above on the northern hemisphere, everything that moves is pushed to its right; on the southern to its left. The air that flows into a low-pressure region is turned like this, and so storms rotate.
+- For horizontal motion only the upward part of $\vec\omega$ gives a horizontal force
+= a=2\omega v\sin\lambda
+- To the right in the northern half, to the left in the southern, zero at the equator. It turns the winds round low-pressure areas.
+## Falling stone drifts east [6]
+say The top of a tower is further from the axis and so moves faster eastwards than its foot. The falling stone keeps this extra speed and lands east of the plumb line. The effect is millimetres for 100 m.
+- Downward speed $v\approx gt$. The north part of $\vec\omega$ gives an eastward acceleration
+= \ddot x=2\omega\cos\lambda\,gt
+- Integrate twice
+= x=\tfrac13\omega g\cos\lambda\,t^3
+- Insert $t=\sqrt{2h/g}$
+= d=\frac13\omega g\cos\lambda\left(\frac{2h}g\right)^{3/2}
+- Why east? The top of the tower is farther from the axis and moves faster than its foot. A stone thrown <b>up</b> from the ground lands to the <b>west</b>, with four times the drift for the same height.
+## Foucault's pendulum [7]
+say The pendulum keeps its plane of swing, and the floor turns below it. At the pole one sees a full turn per day, at the equator none. In between only the vertical part of the Earth's rotation counts, $\omega\sin\lambda$.
+- Only the vertical part of the Earth's rotation turns the floor under the swing plane
+= \omega_F=\omega\sin\lambda\ \Rightarrow\ T=\frac{2\pi}{\omega\sin\lambda}=\frac{24\text{ h}}{\sin\lambda}
+- At the pole one turn a day, at the equator none.
+## Surface of a rotating liquid [8]
+say In the turning bucket each drop feels gravity downwards and centrifugal force outwards. The surface stands at right angles to their sum, so it gets steeper outwards: a parabola. Air pressure has no influence.
+- In the turning frame the liquid is at rest. The surface must be normal to gravity plus centrifugal force
+= \frac{dz}{dr}=\frac{\omega^2r}g
+- Integrate
+= z=\frac{\omega^2r^2}{2g}
+- In a cylinder of radius $R$ the edge rises and the centre sinks by the same $\frac{\omega^2R^2}{4g}$, because a paraboloid fills half of its cylinder.
+tip In a lift accelerating up with $a$ use $g+a$; in a car accelerating with $a$ use $\sqrt{g^2+a^2}$ tilted by $\tan^{-1}\frac ag$.
+ex Coin on a turntable
+A coin at 10 cm from the axis, $\mu=0.4$, $g=10$. At which $\omega$ does it slip?
+- In the turning frame friction must balance the centrifugal force
+= m\omega^2r=\mu mg\ \Rightarrow\ \omega=\sqrt{\frac{0.4\cdot10}{0.1}}=6.3\text{ rad/s}
+!! sqrt(40) ~ 6.32
+ex Train rails
+A 400 t train moves at 30 m/s at latitude 30° N. Sideways force on the rails?
+- Coriolis
+= F=2m\omega v\sin\lambda=2\cdot4\times10^5\cdot7.29\times10^{-5}\cdot30\cdot0.5=875\text{ N}
+- To the right of the motion, whatever the direction of the track.
+!! 2*4e5*7.29e-5*30*0.5 ~ 875
+
+@@ work-energy-and-conservative-forces
+# Energy: the shortcut past time
+Newton's law gives the whole motion as a function of time. Often you only want the speed at some place. Then multiply force by distance instead: <b>work</b>. The time drops out and vectors become numbers.
+## Work–energy theorem [0]
+say Force times distance ends up as kinetic energy. You need no time and no acceleration, only the start and the end. Use it when a question gives distances and asks for speeds. All forces count here, friction as well.
+- Work is the part of the force along the path, summed
+= W=\int\vec F\cdot d\vec r=\int m\frac{d\vec v}{dt}\cdot\vec v\,dt
+- Because $\frac d{dt}(v^2)=2\vec v\cdot\frac{d\vec v}{dt}$
+= W_{net}=\int d\left(\tfrac12mv^2\right)=\Delta K
+- It holds for <b>every</b> kind of force, friction included, as long as you add the work of all of them.
+## Power [3]
+say Power is how fast work is done. At constant power the force becomes smaller as the car gets faster, so the acceleration falls. For constant power write $Pt=\frac12mv^2$ and not $v=at$.
+- Work done in $dt$ is $\vec F\cdot d\vec r$
+= P=\frac{dW}{dt}=\vec F\cdot\vec v
+- With constant power from rest: $\frac12mv^2=Pt$, so $v\propto t^{1/2}$ and $x\propto t^{3/2}$.
+# Forces that give back what they take
+Lift a stone and gravity takes energy; let it down and you get all of it back. Such forces are <b>conservative</b>. Friction never pays back.
+## Conservative forces and potential energy [1]
+say For some forces the work does not depend on the road taken. Then you can give each place a number, the potential energy, and the force points downhill in this landscape. The curl test shows whether such numbers exist.
+- If the work does not depend on the path, define $U$ as minus the work
+= U(\vec r)=-\int_{ref}^{\vec r}\vec F\cdot d\vec r\ \Rightarrow\ dU=-\vec F\cdot d\vec r
+- Compare with $dU=\nabla U\cdot d\vec r$
+= \vec F=-\nabla U
+- The curl of a gradient vanishes, which gives the test
+= \nabla\times\vec F=0\qquad\left(\text{in the plane: }\frac{\partial F_x}{\partial y}=\frac{\partial F_y}{\partial x}\right)
+- The force points <b>downhill</b> on the potential landscape.
+## Energy conservation [2]
+say What kinetic energy loses, potential energy gains. Friction takes energy out of this account: the loss equals its work. First decide whether anything like friction or a hit is present; only then set the energies equal.
+- Split the net work into conservative and other forces
+= \Delta K=-\Delta U+W_{non\text{-}cons}
+- So $E=\frac12mv^2+U$ changes only through the others
+= \Delta E=W_{non\text{-}cons}
+- Without them $\frac12mv^2+U=E$ is constant.
+# Reading a potential curve
+fig potwell | Move the ball. The slope is the force, the curvature decides the stability.
+Draw a horizontal line at height $E$. The body can only be where $U\le E$. Where the line meets the curve the speed is zero: a <b>turning point</b>. The gap between line and curve is the kinetic energy.
+## Equilibrium [4]
+say Think of a ball in a landscape $U(x)$. It can rest where the ground is level. In a valley it comes back after a small push, on a hilltop it rolls away.
+- No force means no slope
+= F=-U'(x_0)=0
+- Move a little by $\xi$. The force there is $-U''(x_0)\xi$
+= U''>0:\ \text{pushes back, stable}\qquad U''<0:\ \text{pushes away, unstable}
+- If $U''=0$ too, look at the first non-zero derivative: even order and positive means stable, odd order means unstable.
+## Small oscillations [5]
+say Every valley looks like a parabola if you go close enough. So every small oscillation is harmonic, and the "spring constant" is the curvature $U''$ at the bottom. This is one of the most frequently asked ideas in JAM.
+- Near a minimum every smooth curve is a parabola
+= U\approx U_0+\tfrac12U''(x_0)\xi^2
+- That is a spring with $k=U''(x_0)$
+= \omega=\sqrt{\frac{U''(x_0)}m}
+- This formula solves a whole family of exam questions: write $U$, find its minimum, take the second derivative.
+## Time from energy [6]
+say Energy gives the speed at every place. Time is distance divided by speed, added up over the path. The turning points are where the root becomes zero.
+- Solve $E=\frac12m\dot x^2+U$ for the speed
+= \frac{dx}{dt}=\sqrt{\frac2m(E-U(x))}
+- Separate
+= t=\int_{x_1}^{x_2}\frac{dx}{\sqrt{\frac2m(E-U(x))}}
+- The period is twice the integral between the turning points. For $U=C|x|^n$ scaling gives $T\propto A^{1-n/2}$: only for $n=2$ is it independent of the amplitude.
+# The vertical circle
+fig vertcircle | Lower the speed at the bottom and find where the string goes slack.
+## Speeds for a full circle [7]
+say At the top the rope may go slack, but gravity alone must still give the centripetal force: $v^2\ge gR$. Energy conservation brings this down to $5gR$ at the bottom. For a stiff rod $v=0$ at the top is enough, and so $4gR$ below.
+- At the top gravity and tension both point to the centre
+= T+mg=\frac{mv_{top}^2}R
+- A string can only pull, $T\ge0$
+= v_{top}\ge\sqrt{gR}
+- Energy between bottom and top (height $2R$)
+= v_{bottom}^2=v_{top}^2+4gR\ge5gR
+- At an angle $\beta$ from the bottom: $T=\frac{mv^2}R+mg\cos\beta$, and $T_{bottom}-T_{top}=6mg$ always.
+- With a <b>rigid rod</b> the rod can push, so $v_{top}\ge0$ and $v_{bottom}\ge2\sqrt{gR}$.
+warn For $\sqrt{2gR}<v_{bottom}<\sqrt{5gR}$ the string goes slack above the horizontal and the ball leaves the circle as a projectile. It does not stop there.
+ex Leaving a sphere
+A particle slides from rest from the top of a smooth sphere of radius $R$. At what height does it leave?
+- Contact is lost when $N=0$
+= mg\cos\theta=\frac{mv^2}R
+- Energy
+= v^2=2gR(1-\cos\theta)
+- Together $\cos\theta=\frac23$: at the height $\frac{2R}3$ above the centre.
+ex Oscillation in a molecular potential
+$U=\frac a{x^{12}}-\frac b{x^6}$. Find the equilibrium distance and the depth of the well.
+- $U'=0$
+= x_0^6=\frac{2a}b
+- Insert
+= U(x_0)=\frac{ab^2}{4a^2}-\frac{b^2}{2a}=-\frac{b^2}{4a}
+- And $U''(x_0)=\frac{18b^2}{a\,x_0^2}$, so $\omega=\sqrt{\frac{18b^2}{ma\,x_0^2}}$.
+!! 156*1/2**(14/6)-42/2**(8/6) ~ 18/2**(1/3)
+ex Is it conservative?
+$\vec F=(2xy+z^3,\ x^2,\ 3xz^2)$. Find $U$.
+- All cross derivatives match: $2x=2x$, $3z^2=3z^2$, $0=0$
+= U=-(x^2y+xz^3)
+
+@@ motion-under-a-central-force
+# One centre, two conserved quantities
+A central force always points along the line to one fixed point and depends only on the distance: $\vec F=F(r)\hat r$. Gravity, the Coulomb force and a spring fixed at one end are examples. Two facts follow with no calculation: there is no torque about the centre, so <b>angular momentum is constant</b>; and the force has a potential, so <b>energy is constant</b>. These two numbers, $E$ and $L$, decide the whole orbit.
+## Angular momentum and equal areas [0]
+say A force towards the centre has no lever arm, so it cannot change the angular momentum. The line to the Sun therefore sweeps equal areas in equal times: near means fast. This holds for every central force, not only for gravity.
+- The torque vanishes because the force is parallel to $\vec r$
+= \frac{d\vec L}{dt}=\vec r\times F(r)\hat r=0
+- $\vec L$ is fixed in direction, and $\vec r$ is always normal to it: the motion stays in a <b>plane</b>. In that plane
+= L=mr\cdot r\dot\theta=mr^2\dot\theta=\text{const}
+- In $dt$ the line to the centre sweeps a thin triangle with base $r\,d\theta$
+= dA=\tfrac12r\cdot r\,d\theta\ \Rightarrow\ \frac{dA}{dt}=\frac{r^2\dot\theta}2=\frac L{2m}
+## Two bodies become one [8]
+say Two bodies that pull each other can be replaced by one body with the reduced mass and the distance between them. It is always smaller than the smaller mass. If one body is very heavy, $\mu$ is just the mass of the light one.
+- Forces between two bodies are equal and opposite
+= m_1\ddot{\vec r}_1=\vec F,\qquad m_2\ddot{\vec r}_2=-\vec F
+- Divide by the masses and subtract, with $\vec r=\vec r_1-\vec r_2$
+= \ddot{\vec r}=\left(\frac1{m_1}+\frac1{m_2}\right)\vec F
+- This is one body with the <b>reduced mass</b>
+= \mu\ddot{\vec r}=\vec F,\qquad\mu=\frac{m_1m_2}{m_1+m_2}
+- If one mass is huge, $\mu$ is the small mass. If both are equal, $\mu=\frac m2$.
+# From two dimensions to one
+fig effpot | Move the energy line. Between the turning points the body swings in and out while it goes round.
+## Effective potential and energy [1,2]
+say The angular motion can be hidden in a term $\frac{L^2}{2mr^2}$ that acts like a wall near the centre. What is left is motion along a line in the potential $U_{eff}$. Draw it: valley means circular orbit, two turning points mean a bound orbit.
+- The energy in polar coordinates
+= E=\tfrac12m\dot r^2+\tfrac12mr^2\dot\theta^2+U(r)
+- Replace $\dot\theta=\frac L{mr^2}$. The sideways motion becomes a function of $r$ alone
+= E=\tfrac12m\dot r^2+\underbrace{\frac{L^2}{2mr^2}+U(r)}_{U_{eff}(r)}
+- So $r$ moves like a particle on a line in the potential $U_{eff}$. The term $\frac{L^2}{2mr^2}$ is the <b>centrifugal barrier</b>: it keeps a body with $L\neq0$ away from the centre.
+warn Substitute $\dot\theta$ only in the energy, not in a Lagrangian. And at a turning point $\dot r=0$, but the body is still moving sideways.
+## Circular orbits and their stability [4,5,6]
+say A circular orbit sits at the bottom of the valley of $U_{eff}$. It is stable only if it really is a valley: for forces $r^n$ this requires $n>-3$. Push the planet a little and it swings in and out while it goes round.
+- A circle has $\dot r=0$ all the time, so it sits at the minimum of $U_{eff}$
+= U_{eff}'(r_0)=0\ \Leftrightarrow\ |F(r_0)|=\frac{L^2}{mr_0^3}=\frac{mv^2}{r_0}
+- For $F=-Cr^n$: $U_{eff}'=Cr^n-\frac{L^2}{mr^3}$. Differentiate once more and use $\frac{L^2}m=Cr_0^{n+3}$
+= U_{eff}''(r_0)=nCr_0^{n-1}+3Cr_0^{n-1}=(n+3)Cr_0^{n-1}
+- Stable if this is positive
+= n>-3
+- After a small push the radius oscillates like any body in a minimum
+= \omega_r=\sqrt{\frac{U_{eff}''(r_0)}m}=\sqrt{n+3}\;\omega_\theta
+- For $n=-2$: $\omega_r=\omega_\theta$, the orbit closes after one turn. For $n=1$: $\omega_r=2\omega_\theta$, an ellipse centred on the force.
+# The shape of the orbit
+## Binet's equation [3]
+say For the shape of the orbit time is not needed. With $u=\frac1r$ the equation becomes that of an oscillator, and for gravity its solution is a cosine: an ellipse, parabola or hyperbola. The energy decides which.
+- Use $u=\frac1r$ and the angle instead of time
+= \dot r=\frac{dr}{d\theta}\dot\theta=-\frac1{u^2}\frac{du}{d\theta}\cdot\frac{Lu^2}m=-\frac Lm\frac{du}{d\theta}
+- Once more
+= \ddot r=-\frac{L^2u^2}{m^2}\frac{d^2u}{d\theta^2}
+- Insert in $m(\ddot r-r\dot\theta^2)=F$
+= \frac{d^2u}{d\theta^2}+u=-\frac m{L^2u^2}F\left(\frac1u\right)
+- For $F=-\frac k{r^2}=-ku^2$ the right side is the constant $\frac{mk}{L^2}$, so
+= r=\frac p{1+e\cos\theta},\quad p=\frac{L^2}{mk},\quad e=\sqrt{1+\frac{2EL^2}{mk^2}}
+- Used backwards the equation finds the force from a given orbit.
+<<5
+## Virial theorem [7]
+say Over a long time kinetic and potential energy keep a fixed proportion. For a spring they are equal, for gravity $\langle U\rangle=-2\langle K\rangle$. So a satellite that loses energy becomes faster.
+- For motion that stays bounded, look at $G=\vec p\cdot\vec r$. Its long-time average rate of change is zero
+= \left\langle\frac{dG}{dt}\right\rangle=\left\langle\vec p\cdot\vec v\right\rangle+\left\langle\vec F\cdot\vec r\right\rangle=0
+- $\vec p\cdot\vec v=2K$. For $U\propto r^k$: $\vec F\cdot\vec r=-r\frac{dU}{dr}=-kU$
+= 2\langle K\rangle=k\langle U\rangle
+- Spring $k=2$: $\langle K\rangle=\langle U\rangle$. Gravity $k=-1$: $\langle K\rangle=-\frac12\langle U\rangle=-E$.
+ex Find the force from the orbit
+A particle moves on a circle that passes through the force centre: $r=2a\cos\theta$. Which force?
+- $u=\frac{\sec\theta}{2a}$, and $u''+u=\frac{2\sec^3\theta}{2a}=8a^2u^3$
+= F=-\frac{L^2u^2}m\cdot8a^2u^3
+- So
+= F=-\frac{8a^2L^2}{m\,r^5}
+ex Circular orbit in a linear potential
+$U=kr$ with $k>0$. Find the radius of the circular orbit for given $L$, and the ratio $\omega_r/\omega_\theta$.
+- Force $-k$ is constant, $n=0$
+= k=\frac{L^2}{mr_0^3}\ \Rightarrow\ r_0=\left(\frac{L^2}{mk}\right)^{1/3}
+- Ratio
+= \frac{\omega_r}{\omega_\theta}=\sqrt3
+ex Closest approach
+A free particle comes from infinity with speed $v$ and impact parameter $b$ into $U=\frac\alpha{r^2}$. Closest distance?
+- $L=mvb$; at the turning point
+= \tfrac12mv^2=\frac{m v^2b^2}{2r^2}+\frac\alpha{r^2}
+- So
+= r_{min}=\sqrt{b^2+\frac{2\alpha}{mv^2}}
+
+@@ gravitation-and-kepler-s-laws
+# One law from the apple to the galaxy
+Every mass attracts every other mass with a force that falls as the square of the distance. Kepler had found from observations: (1) planets move on ellipses with the Sun at a <b>focus</b>; (2) the line to the Sun sweeps equal areas in equal times; (3) $T^2\propto a^3$. Newton showed that all three follow from the inverse-square law.
+## Force and potential energy [0]
+say The force weakens with the square of the distance. The energy is zero far away and negative nearby: the body sits in a hole, and you must pay to pull it out. $mgh$ is only the approximation near the ground.
+- The law
+= \vec F=-\frac{GMm}{r^2}\hat r
+- Work against it, from infinity ($U=0$) to $r$
+= U(r)=-\int_\infty^r\vec F\cdot d\vec r=\int_\infty^r\frac{GMm}{r^2}dr=-\frac{GMm}r
+- Negative: you must pay energy to pull the bodies apart.
+## Gauss's law for gravity [1]
+say Gravity spreads out from a mass like light from a lamp, so the total through any closed surface depends only on the mass inside. Everything you know from Gauss's law in electricity can be carried over; only the sign is always attractive.
+- Exactly as for charges: a point mass has the field $\frac{GM}{r^2}$ and a sphere the area $4\pi r^2$. The distance cancels
+= \oint\vec g\cdot d\vec S=-\frac{GM}{r^2}\cdot4\pi r^2=-4\pi GM
+- By adding point masses it is true for any distribution, counting only the mass inside. To translate from electrostatics replace $\frac1{4\pi\epsilon_0}\to-G$.
+## A solid ball, inside and outside [2]
+say From outside a ball acts like a point in its centre. Inside, only the part below you pulls, and so $g$ falls to zero at the centre in a straight line. The potential, however, is deepest there: $\frac32$ of its surface value.
+- Outside, the whole mass acts as if at the centre. Inside, only the mass below you counts
+= M_{enc}=M\frac{r^3}{R^3}\ \Rightarrow\ g=\frac{GM_{enc}}{r^2}=\frac{GMr}{R^3}
+- Integrate the field from infinity to $R$ and on to $r$
+= V(r)=-\frac{GM}R-\int_r^R\frac{GMr'}{R^3}dr'=-\frac{GM}{2R^3}(3R^2-r^2)
+- At the centre $V=-\frac{3GM}{2R}$: 1.5 times the surface value. Inside a hollow shell $g=0$ and $V=-\frac{GM}R$ is constant.
+- A frictionless tunnel through the Earth is a spring: $T=2\pi\sqrt{\frac Rg}\approx84$ min, for any straight tunnel.
+!! 2*pi*sqrt(6.371e6/9.81)/60 ~ 84.4
+## How g changes with height and depth [3]
+say Going up you move away from the whole Earth; going down you lose only the shell above you. So at the same small distance $g$ falls twice as fast with height as with depth.
+- Height $h\ll R$
+= g_h=\frac{GM}{(R+h)^2}=g\left(1+\frac hR\right)^{-2}\approx g\left(1-\frac{2h}R\right)
+- Depth $d$: use the linear inside field at $r=R-d$
+= g_d=g\,\frac{R-d}R=g\left(1-\frac dR\right)
+warn The formula with $\frac{2h}R$ is only for small heights. For $h=R$ use $\frac g4$. And distances in all orbit formulas are from the <b>centre</b>: add $R$ to every height.
+# Orbits
+fig kepler | Change the ellipse. The shaded sectors have equal areas and take equal times.
+## The orbit equation [4,10]
+say All bound orbits are ellipses with the Sun in one focus, not in the centre. $e$ says how stretched the ellipse is. For exam problems you usually need only $r_{min}=a(1-e)$ and $r_{max}=a(1+e)$.
+- Binet's equation with $F=-GMm\,u^2$ has a constant right side
+= \frac{d^2u}{d\theta^2}+u=\frac{GMm^2}{L^2}\ \Rightarrow\ u=\frac{GMm^2}{L^2}(1+e\cos\theta)
+- So
+= r=\frac{L^2/GMm^2}{1+e\cos\theta}
+- Put $\theta=0$ and $\theta=\pi$. The sum of the two distances is the long axis $2a$
+= r_{min}=\frac p{1+e}=a(1-e),\qquad r_{max}=\frac p{1-e}=a(1+e)
+- The denominator can reach zero (escape to infinity) only if $e\ge1$. With $e^2=1+\frac{2EL^2}{G^2M^2m^3}$ from below: $E<0$ ellipse, $E=0$ parabola, $E>0$ hyperbola.
+## Energy depends only on a [5]
+say All orbits with the same long axis have the same energy, whether round or thin. The shape is then fixed by the angular momentum. A negative energy means bound, zero just escapes, positive passes by once.
+- At the nearest and farthest points the velocity is normal to $\vec r$, so $\dot r=0$ there
+= E=\frac{L^2}{2mr^2}-\frac{GMm}r\ \Leftrightarrow\ r^2+\frac{GMm}Er-\frac{L^2}{2mE}=0
+- The two roots are $r_{min}$ and $r_{max}$. Their sum is $2a$
+= 2a=-\frac{GMm}E\ \Rightarrow\ E=-\frac{GMm}{2a}
+- Their product is $a^2(1-e^2)$
+= a^2(1-e^2)=-\frac{L^2}{2mE}\ \Rightarrow\ e=\sqrt{1+\frac{2EL^2}{G^2M^2m^3}}
+## Vis-viva [6]
+say Speed at any point of any orbit from one line. It is energy conservation with $E=-\frac{GMm}{2a}$. Put $a=r$ for a circle, $a=\infty$ for escape.
+- Write the energy at any point of the orbit
+= \tfrac12mv^2-\frac{GMm}r=-\frac{GMm}{2a}
+- Solve
+= v^2=GM\left(\frac2r-\frac1a\right)
+- This single formula answers most satellite questions.
+## Third law [7]
+say The larger the orbit, the longer the year, for two reasons: the way is longer and the motion slower. The shape does not matter, only $a$. For two satellites of the same planet take ratios, and the constants vanish.
+- The ellipse has area $\pi ab$ with $b=a\sqrt{1-e^2}$, swept at the rate $\frac L{2m}$
+= T=\frac{\pi ab}{L/2m}
+- From above $L^2=GMm^2a(1-e^2)$, so $\frac b L=\frac{\sqrt a}{m\sqrt{GM}}$
+= T=\frac{2\pi a^{3/2}}{\sqrt{GM}}\ \Rightarrow\ T^2=\frac{4\pi^2}{GM}a^3
+- For two comparable masses replace $M$ by $M+m$.
+## Orbital and escape speed [8]
+say In orbit gravity gives just the centripetal force. To escape you need twice the kinetic energy, so $\sqrt2$ times the speed. The mass of the rocket and the direction do not matter.
+- Circle: $r=a$ in vis-viva
+= v_{orb}=\sqrt{\frac{GM}r}
+- Escape: just reach infinity with nothing left, $E=0$
+= v_{esc}=\sqrt{\frac{2GM}R}=\sqrt{2gR}=11.2\text{ km/s for the Earth}
+- For a circle $K=-E$, $U=2E$. Air drag lowers $E$, so $K$ <b>rises</b>: a falling satellite gets faster.
+!! sqrt(2*9.81*6.371e6) ~ 11180
+## Self-energy of a ball [9]
+say Build the ball layer by layer from dust: each new layer falls onto what is already there and releases energy. The sum is what you would need to blow the planet apart.
+- Build it from shells. When the ball has radius $r$ its mass is $M\frac{r^3}{R^3}$ and the next shell adds $dm=\frac{3Mr^2}{R^3}dr$
+= dU=-\frac{Gm(r)\,dm}r=-\frac{3GM^2r^4}{R^6}dr
+- Integrate
+= U=-\frac35\frac{GM^2}R
+ex Moving to a higher orbit
+A satellite of mass $m$ goes from a circular orbit of radius $r$ to one of radius $3r$. Energy needed?
+- $E=-\frac{GMm}{2r}$ at each radius
+= \Delta E=\frac{GMm}{2r}\left(1-\frac13\right)=\frac{GMm}{3r}
+ex Comet
+A comet has $r_{max}/r_{min}=3$. Find $e$ and the ratio of speeds.
+- From $\frac{1+e}{1-e}=3$
+= e=\tfrac12
+- Angular momentum: $r_{min}v_{max}=r_{max}v_{min}$, so the speeds are as $3:1$.
+ex Shot from a planet
+A body is launched vertically with half the escape speed. How high does it get?
+- Energy, with $v^2=\frac14\cdot\frac{2GM}R$
+= \frac{GM}{4R}-\frac{GM}R=-\frac{GM}{R+h}
+- So $R+h=\frac{4R}3$
+= h=\frac R3
+ex Low orbit
+Show that a satellite just above the surface has a period that depends only on the density.
+- $T=2\pi\sqrt{\frac{R^3}{GM}}$ with $M=\frac43\pi R^3\rho$
+= T=\sqrt{\frac{3\pi}{G\rho}}

@@ -1,0 +1,537 @@
+@@ systems-of-particles-and-angular-momentum
+# One point moves simply, whatever the body does
+Throw a hammer. It tumbles in a confusing way, yet one point flies on a clean parabola: the <b>centre of mass</b>. The reason is Newton's third law. Inside the hammer every atom pulls its neighbours, but these forces come in equal and opposite pairs and cancel in the sum. Only outside forces are left.
+fig com | Drag the masses. The centre of mass always sits closer to the heavier one.
+## Motion of the centre of mass [0,1]
+say Forces inside a system come in pairs and cancel. So the centre of mass moves as if all the mass and all the outer forces were in this one point. A shell that bursts in flight: its centre of mass goes on along the same parabola.
+- Define the mass-weighted average position
+= \vec R=\frac{\sum m_i\vec r_i}M,\qquad M=\sum m_i
+- Differentiate once
+= M\vec V_{cm}=\sum m_i\vec v_i=\vec P
+- and again. Internal forces cancel in pairs
+= M\ddot{\vec R}=\sum_i\vec F_i=\vec F_{ext}\ \Leftrightarrow\ \frac{d\vec P}{dt}=\vec F_{ext}
+- No outside force: $\vec P$ and $\vec V_{cm}$ stay constant. If $\vec F_{ext}$ vanishes only along $x$, then only $P_x$ is conserved. This is the key to "man walks on a boat" and "block slides on a free wedge".
+# Finding the centre of mass
+<<3
+## The standard bodies [5]
+say The centre of mass is the average position, weighted by mass. Cut-out parts are treated as negative mass. Use symmetry first: it must lie on every axis of symmetry.
+- Half ring, radius $R$: piece $dm=\frac M\pi d\theta$ at height $R\sin\theta$
+= \bar y=\frac1\pi\int_0^\pi R\sin\theta\,d\theta=\frac{2R}\pi
+- Half disc: made of half rings with centre at $\frac{2r}\pi$ and mass $\sigma\pi r\,dr$
+= \bar y=\frac{\int_0^R\frac{2r}\pi\pi r\,dr}{\pi R^2/2}=\frac{2R^3/3}{\pi R^2/2}=\frac{4R}{3\pi}
+- Hollow hemisphere: by Archimedes a slice of height $dz$ has the area $2\pi R\,dz$ at every height, so the mass is spread evenly over the height
+= \bar z=\frac R2
+- Solid hemisphere: made of hemispherical shells with centre at $\frac r2$
+= \bar z=\frac{\int_0^R\frac r2r^2dr}{\int_0^Rr^2dr}=\frac{R^4/8}{R^3/3}=\frac{3R}8
+- Solid cone: slices at distance $z$ from the tip have area $\propto z^2$
+= \bar z=\frac{\int_0^hz^3dz}{\int_0^hz^2dz}=\frac{3h}4\ \text{from the tip}=\frac h4\ \text{from the base}
+- A body with a hole: treat the hole as negative mass
+= \vec R=\frac{M_0\vec R_0-M_h\vec R_h}{M_0-M_h}
+# Angular momentum
+## Torque and angular momentum [2]
+say Torque does to rotation what force does to motion. Without an outer torque the angular momentum stays, in size and in direction. Choose the reference point so that unknown forces pass through it: then they have no torque.
+- For one particle $\vec L=\vec r\times\vec p$. Differentiate; $\dot{\vec r}\times\vec p=\vec v\times m\vec v=0$
+= \frac{d\vec L}{dt}=\vec r\times\vec F=\vec\tau
+- For many particles the internal pairs contribute $(\vec r_1-\vec r_2)\times\vec F_{12}$, zero when the force acts along the connecting line. So
+= \frac{d\vec L}{dt}=\vec\tau_{ext}
+- Valid about any fixed point, and also about the centre of mass even when it accelerates.
+warn $\vec L$ needs no circular motion. A particle on a straight line has $L=mvd$ about a point at distance $d$ from that line.
+## Splitting the angular momentum [3]
+say Angular momentum has two parts: the body as a whole moving along, and its spin round its own centre. The Earth has both, one for the year and one for the day. The first depends on the reference point, the second does not.
+- Write $\vec r_i=\vec R+\vec r_i'$ and $\vec v_i=\vec V+\vec v_i'$. By definition $\sum m_i\vec r_i'=0$ and $\sum m_i\vec v_i'=0$, so the mixed terms vanish
+= \vec L=\vec R\times M\vec V+\sum\vec r_i'\times m_i\vec v_i'=\vec R\times\vec P+\vec L_{cm}
+- "Orbital" plus "spin": the Earth has both.
+## Splitting the kinetic energy [4]
+say The energy of moving together can never be used up in a collision, because total momentum is conserved. Only the energy of the relative motion can turn into heat or new particles.
+- Same substitution
+= K=\tfrac12MV^2+\vec V\cdot\underbrace{\sum m_i\vec v_i'}_{0}+\sum\tfrac12m_iv_i'^2
+- For two bodies $v_1'=\frac{m_2}Mv_{rel}$ and $v_2'=\frac{m_1}Mv_{rel}$
+= K_{rel}=\tfrac12\frac{m_1m_2}{m_1+m_2}v_{rel}^2=\tfrac12\mu v_{rel}^2
+- Internal forces can change only $K_{rel}$. The first part is locked by momentum conservation; that is why not all energy is available in a collision.
+ex Man on a boat
+A 60 kg man walks 4 m along a 180 kg boat on still water. How far does the boat move?
+- No horizontal outside force: the centre of mass stays
+= 60(4-x)=180x\ \Rightarrow\ x=1\text{ m}
+ex Disc with a hole
+From a disc of radius $R$ a disc of radius $\frac R2$ touching the rim is cut out. Where is the centre of mass?
+- Hole: mass $\frac M4$ at $\frac R2$
+= \bar x=\frac{0-\frac M4\cdot\frac R2}{\frac{3M}4}=-\frac R6
+- On the side away from the hole.
+ex Shell bursting in flight
+A shell explodes at the top of its path into two equal parts; one falls straight down from rest. Where does the other land, if the range without explosion were $R$?
+- Both parts land together, since both start with zero vertical velocity. The centre of mass still lands at $R$
+= \frac12\cdot\frac R2+\frac12x=R\ \Rightarrow\ x=\frac{3R}2
+ex Two blocks and a spring
+Masses 1 kg and 2 kg on a smooth floor are joined by a spring, $k=600$ N/m. The 2 kg block gets a speed of 3 m/s. Largest compression?
+- Only the relative energy goes into the spring, $\mu=\frac23$ kg
+= \tfrac12\cdot\tfrac23\cdot9=\tfrac12\cdot600\,x^2\ \Rightarrow\ x=0.1\text{ m}
+
+@@ variable-mass-systems
+# When the body gains or loses mass
+$\vec F=m\vec a$ was written for a fixed set of particles. A rocket is not one: gas leaves all the time. The cure is to take the <b>whole</b> system (rocket and the gas thrown out in $dt$) and use momentum conservation for it. The result is an extra force on the rocket, the thrust.
+warn Do not start from $F=\frac{d(mv)}{dt}$ with only the rocket's $m$ and $v$. It is right only if the added or lost mass has zero velocity in your frame.
+fig rocket | Burn fuel. The last kilograms of fuel give the most speed.
+## The general equation [0]
+say Take the body and the small piece that joins or leaves as one system; for this system momentum balance is safe. The result looks like Newton's law with an extra force, thrust. Never use $F=\frac d{dt}(mv)$ blindly.
+- A mass $dm$ with velocity $\vec w$ joins a body ($m,\vec v$). Momentum before: $m\vec v+dm\,\vec w$. After: $(m+dm)(\vec v+d\vec v)$. The difference is $\vec F_{ext}dt$
+= m\,d\vec v+dm\,\vec v-dm\,\vec w=\vec F_{ext}dt
+- With $\vec v_{rel}=\vec w-\vec v$, the velocity of the added mass seen from the body
+= m\frac{d\vec v}{dt}=\vec F_{ext}+\vec v_{rel}\frac{dm}{dt}
+- For lost mass $dm<0$; the same formula holds.
+## Thrust and lift-off [2,3]
+say The rocket pushes gas backwards, and the gas pushes the rocket forwards. No air is needed. It lifts off only when thrust exceeds the weight at the start, when the tank is full.
+- A rocket throws gas backwards at the speed $u$ relative to itself: $v_{rel}=-u$ and $\frac{dm}{dt}<0$, so the last term points forward
+= F_{th}=u\left|\frac{dm}{dt}\right|
+- It rises from the pad only if the thrust beats the weight
+= u\left|\frac{dm}{dt}\right|>m_0g
+- Starting acceleration: $a_0=\frac u{m_0}\left|\frac{dm}{dt}\right|-g$.
+## The rocket equation [1]
+say Each kilogram of fuel gives more speed when the rocket has become light. The gain is therefore a logarithm of the mass ratio: doubling the speed means squaring the ratio. That is the reason for several stages.
+- Vertical flight in constant gravity
+= m\frac{dv}{dt}=-u\frac{dm}{dt}-mg
+- Divide by $m$ and integrate
+= \int dv=-u\int_{m_0}^m\frac{dm}m-g\int dt
+- So
+= v=v_0+u\ln\frac{m_0}m-gt
+- To reach a speed $2u$ you need $\frac{m_0}m=e^2=7.4$. That is why rockets have stages.
+# Three classic cases
+## Raindrop growing in mist [4]
+say The collected mist is at rest and has to be brought up to speed. So part of gravity's work goes into the new mass and the drop falls with less than $g$. The number in front depends on the law of growth, so derive it anew each time.
+- The mist is at rest, so $w=0$ and $v_{rel}=-v$
+= m\frac{dv}{dt}=mg-v\frac{dm}{dt}\ \Leftrightarrow\ \frac{d(mv)}{dt}=mg
+- If $\frac{dm}{dt}=kmv$ (mass swept up in proportion to $mv$): $\frac{dv}{dt}=g-kv^2$, with terminal speed $\sqrt{g/k}$.
+- If the radius grows evenly from zero, $m\propto t^3$
+= \frac{d(t^3v)}{dt}=gt^3\ \Rightarrow\ v=\frac{gt}4,\ a=\frac g4
+- If the radius grows by sweeping up all mist in its way ($\frac{dm}{dt}\propto r^2v$), then $a=\frac g7$.
+## Sand on a conveyor belt [5]
+say Every grain that lands has to be accelerated to the belt's speed. The needed power is $v^2\frac{dm}{dt}$, but only half of it is found as kinetic energy. The other half goes into heat while the grain slips.
+- The belt has constant speed, the sand arrives with no horizontal velocity. The momentum grows only through the mass
+= F=v\frac{dm}{dt}
+- Power of the motor
+= P=Fv=v^2\frac{dm}{dt}
+- The sand gains only $\frac12v^2\frac{dm}{dt}$. The other half becomes heat while the sand slips on the belt.
+## Falling chain [6]
+say The part already lying on the table has a weight, and in addition the arriving links must be stopped. Stopping them needs twice as much. Together it is three times the weight of what is already there.
+- A chain of mass $\lambda$ per length falls link by link onto a table. After a fall $x$ its speed is $v^2=2gx$, because the hanging part falls freely.
+- Weight already on the table: $\lambda xg$. In addition the links arriving are stopped
+= F_{stop}=v\frac{dm}{dt}=\lambda v^2=2\lambda gx
+- Sum
+= N=3\lambda gx
+- When the last link lands the table feels three times the weight of the chain.
+ex Rocket numbers
+A 1000 kg rocket has exhaust speed 2 km/s. Which burn rate is needed to start with $a=g$ upward? ($g=10$)
+- Thrust must be $2m_0g$
+= \left|\frac{dm}{dt}\right|=\frac{2\cdot1000\cdot10}{2000}=10\text{ kg/s}
+ex Leaking wagon, filling wagon
+Two wagons roll freely at speed $v_0$. Rain falls straight down into the first at the rate $\alpha$. From the second, water leaks through a hole in the floor. Speeds later?
+- First: the rain has no horizontal momentum, total momentum stays
+= v=\frac{m_0v_0}{m_0+\alpha t}
+- Second: the leaking water leaves with the speed of the wagon, $v_{rel}=0$: the speed stays $v_0$.
+
+@@ collisions
+# A short, violent meeting
+During a hit the forces between the bodies are huge and last perhaps a thousandth of a second. In this time gravity and friction change nothing worth mentioning. So <b>momentum is always conserved</b> in a collision. Kinetic energy is conserved only if the bodies spring back perfectly.
+fig collision | Change masses, speeds and $e$. The velocity of the centre of mass never changes.
+## Coefficient of restitution [0]
+say $e$ compares the speed of separation with the speed of approach. $e=1$ is a perfect bounce, $e=0$ sticks together. Along the surface, without friction, nothing changes; $e$ acts only in the direction of the hit.
+- Look from the centre-of-mass frame: both bodies come in, stop, and are pushed apart. The hit has two phases, squeezing (impulse $J_1$) and springing back ($J_2=eJ_1$).
+- The first impulse kills the relative velocity, the second builds it up again in reverse
+= v_2-v_1=e(u_1-u_2)\ \Rightarrow\ e=\frac{v_2-v_1}{u_1-u_2}
+- $e=1$ elastic, $e=0$ the bodies stick.
+## Elastic collision in one dimension [1]
+say Two conditions, momentum and energy, for two unknown speeds. The easy form is: relative speed turns round. Remember three cases: equal masses exchange speeds; a heavy one hardly notices; a light one bounces back from a heavy one.
+- Momentum and energy, each sorted by body
+= m_1(u_1-v_1)=m_2(v_2-u_2),\qquad m_1(u_1^2-v_1^2)=m_2(v_2^2-u_2^2)
+- Divide the second by the first: $u_1+v_1=u_2+v_2$. That is $e=1$. Insert into the first
+= v_1=\frac{(m_1-m_2)u_1+2m_2u_2}{m_1+m_2},\qquad v_2=\frac{(m_2-m_1)u_2+2m_1u_1}{m_1+m_2}
+- Equal masses swap velocities. A heavy body hitting a light one at rest goes on; the light one leaves with $2u$. A light body bounces back from a wall with $-u$. From a wall that <b>moves</b> towards it at $V$: $u+2V$.
+## Sticking together, and the energy lost [2,3]
+say In the frame of the centre of mass the total momentum is zero. After sticking together everything rests there, so all of the relative energy is lost. In general the share $1-e^2$ of it goes.
+- With $e=0$ both move with the centre of mass
+= v=\frac{m_1u_1+m_2u_2}{m_1+m_2}
+- For any $e$: the part $\frac12MV_{cm}^2$ cannot change. The relative part before is $\frac12\mu(u_1-u_2)^2$, afterwards the relative velocity is $e$ times as large
+= \Delta K=\tfrac12\mu(1-e^2)(u_1-u_2)^2
+- The general result for the velocities
+= v_1=V_{cm}-\frac{em_2}{m_1+m_2}(u_1-u_2),\qquad v_2=V_{cm}+\frac{em_1}{m_1+m_2}(u_1-u_2)
+## Energy handed over [4]
+say How much energy can a moving ball hand over? All of it if the masses are equal, very little if they differ much. That is why neutrons are slowed down with light nuclei such as hydrogen and not with lead.
+- Target at rest, elastic, head-on: $v_2=\frac{2m_1u_1}{m_1+m_2}$
+= \frac{K_2}{K_1}=\frac{m_2v_2^2}{m_1u_1^2}=\frac{4m_1m_2}{(m_1+m_2)^2}
+- Equal masses transfer everything. This is why neutrons are slowed best by hydrogen.
+## Bouncing ball [5]
+say Each bounce keeps the share $e$ of the speed, so $e^2$ of the height. Flight times form a geometric series with a finite sum: infinitely many bounces in a finite time.
+- The floor does not move, so each bounce gives $v\to ev$ and $h=\frac{v^2}{2g}$ shrinks by $e^2$
+= h_n=e^{2n}h_0
+- First fall $t_0=\sqrt{2h_0/g}$, then up and down $2et_0$, $2e^2t_0,\dots$
+= t=t_0(1+2e+2e^2+\dots)=\sqrt{\frac{2h_0}g}\,\frac{1+e}{1-e}
+- Total distance: $h_0\frac{1+e^2}{1-e^2}$.
+## Ballistic pendulum [7]
+say Two steps with two different laws. During the hit only momentum is conserved, since heat is produced. During the swing only energy is conserved. Mixing them up is the most frequent mistake.
+- Step 1, the hit: momentum only
+= mu=(m+M)V
+- Step 2, the swing: energy only
+= V=\sqrt{2gh}
+- Together
+= u=\frac{m+M}m\sqrt{2gh}
+warn Never use energy conservation across step 1. The bullet loses the fraction $\frac M{m+M}$ of its energy as heat.
+# Two dimensions
+## Equal masses fly apart at 90°
+say Momentum gives a triangle, energy says it obeys Pythagoras. So there is a right angle between the two paths. This holds only for equal masses, elastic, with one at rest, unless the hit is head-on.
+- One at rest, elastic, equal masses
+= \vec u=\vec v_1+\vec v_2,\qquad u^2=v_1^2+v_2^2
+- Square the first and compare
+= 2\vec v_1\cdot\vec v_2=0
+## Largest scattering angle [6]
+say A heavy ball cannot be thrown far off its way by a light one. In the centre-of-mass frame everything can happen, but adding the large common velocity folds all directions forward.
+- $m_1>m_2$ at rest. In the centre-of-mass frame body 1 has the speed $v_1'=\frac{m_2u}{m_1+m_2}$ before and after, in any direction. Add $V_{cm}=\frac{m_1u}{m_1+m_2}$
+= \vec v_1=\vec V_{cm}+\vec v_1'
+- The tip of $\vec v_1$ lies on a circle of radius $v_1'$ round the tip of $\vec V_{cm}$. The largest angle is the tangent from the origin
+= \sin\theta_{max}=\frac{v_1'}{V_{cm}}=\frac{m_2}{m_1}
+- For a slanted hit on a smooth wall only the normal velocity is reversed (times $e$); the part along the wall stays.
+ex Find e from the heights
+A ball dropped from 2 m rises to 1.28 m. Find $e$ and the total time until it rests ($g=10$).
+- $e^2=\frac{1.28}2$
+= e=0.8
+- Time
+= t=\sqrt{0.4}\cdot\frac{1.8}{0.2}=5.7\text{ s}
+!! sqrt(0.4)*9 ~ 5.69
+ex Energy loss
+A 2 kg body at 3 m/s hits a 1 kg body at rest and sticks. Loss?
+- $\mu=\frac23$ kg
+= \Delta K=\tfrac12\cdot\tfrac23\cdot9=3\text{ J}
+- One third of the original 9 J.
+ex Chain of collisions
+A neutron collides head-on and elastically with a carbon nucleus (12 times heavier). What fraction of its energy is left?
+- The rest after the transfer
+= 1-\frac{4\cdot12}{13^2}=\left(\frac{11}{13}\right)^2=0.716
+!! (11/13)**2 ~ 0.716
+
+@@ moment-of-inertia-and-fixed-axis-rotation
+# Mass is not enough: it matters where it sits
+Pushing a door near the hinge is hard, near the handle easy. And a wheel with a heavy rim is harder to spin up than a solid disc of the same mass. For rotation the resistance is not $m$ but $\sum mr^2$: mass far from the axis counts with the <b>square</b> of its distance.
+<<1
+fig inertia | Choose a body and move the axis. The added $Md^2$ is the parallel-axis theorem.
+## Where I comes from [0]
+say In rotation, the outer parts are faster than the inner ones. So mass far from the axis counts much more, with the square of the distance. $I$ is the "mass" for rotation, and it depends on the axis.
+- Each piece of a rigid body circles the axis with $v=\omega r_\perp$
+= K=\sum\tfrac12m_i(\omega r_i)^2=\tfrac12\omega^2\sum m_ir_i^2
+- The sum depends only on the body and the axis
+= I=\int r_\perp^2\,dm=Mk^2
+- $k$, the radius of gyration, is the distance at which all the mass could sit to give the same $I$.
+## Laws of rotation [3]
+say Every law of straight motion has a twin: $F\to\tau$, $m\to I$, $v\to\omega$, $p\to L$. If you can solve the first, translate and you can solve the second.
+- Torque of the tangential force on each piece: $dF=dm\,\alpha r$
+= \tau=\int r\,dF=\alpha\int r^2dm=I\alpha
+- In the same way
+= L=\int r\,v\,dm=I\omega,\qquad K=\tfrac12I\omega^2=\frac{L^2}{2I}
+- Work $dW=\tau\,d\theta$
+= P=\tau\omega
+# Two theorems that save integrals
+## Parallel axes [1]
+say The axis through the centre of mass is always the easiest. Any parallel axis costs $Md^2$ more, as if the whole mass were moved. You must start from the centre of mass: two arbitrary axes cannot be joined directly.
+- Measure $\vec r'$ from the centre of mass, and shift the axis by $\vec d$
+= I=\int(\vec r'-\vec d)^2dm=\int r'^2dm-2\vec d\cdot\int\vec r'dm+Md^2
+- The middle integral is zero because $\vec r'$ starts at the centre of mass
+= I=I_{cm}+Md^2
+warn One of the two axes must go through the centre of mass. To go from axis A to axis B, pass through the centre: subtract, then add.
+## Perpendicular axes [2]
+say For a flat sheet only: Pythagoras $r^2=x^2+y^2$ makes the axis through the sheet the sum of the two in the sheet. With symmetry both are equal, and each is half.
+- For a flat body in the plane $z=0$
+= I_z=\int(x^2+y^2)dm=I_y+I_x
+- Only for flat bodies: with thickness, $I_x$ and $I_y$ contain extra $z^2$ terms.
+# The standard bodies
+## Rod [4]
+say The same rod is four times harder to turn about its end than about its middle, because the mass lies further out. The two results are joined by the parallel axis theorem; check it once.
+- $dm=\frac MLdx$
+= I_{cm}=\frac ML\int_{-L/2}^{L/2}x^2dx=\frac{ML^2}{12}
+- Shift by $\frac L2$
+= I_{end}=\frac{ML^2}{12}+\frac{ML^2}4=\frac{ML^2}3
+## Ring and disc [5,6]
+say In a ring all the mass is at distance $R$, so $MR^2$ needs no integral. A disc has mass at all distances between 0 and $R$ and gets half. About a diameter each has half of its own value again.
+- Ring: all mass at $R$, so $I=MR^2$.
+- Disc: rings with $dm=\frac{2M}{R^2}r\,dr$
+= I=\frac{2M}{R^2}\int_0^Rr^3dr=\tfrac12MR^2
+- About a diameter: $I_x=I_y$ by symmetry, so each is half of $I_z$
+= I_{ring}=\tfrac12MR^2,\qquad I_{disc}=\tfrac14MR^2
+- About a tangent in the plane add $MR^2$: ring $\frac32$, disc $\frac54$.
+## Hollow and solid sphere [7]
+say For a shell use that all three axes are equal: the sum of the three gives $\frac23MR^2$ without angles. The solid ball is a stack of shells, and as it has mass near the centre, its value is smaller.
+- Shell: by symmetry $I_x=I_y=I_z$, and their sum is
+= 3I=\int2(x^2+y^2+z^2)dm=2MR^2\ \Rightarrow\ I_{shell}=\tfrac23MR^2
+- Solid: made of shells with $dm=\frac{3M}{R^3}r^2dr$
+= I=\int_0^R\tfrac23r^2\,\frac{3M}{R^3}r^2dr=\tfrac25MR^2
+## Plate and cone [8,9]
+say Cut the body into pieces you already know, rods or discs, and add. A cone is a pile of discs that get smaller, so its factor $\frac3{10}$ is less than the $\frac12$ of the cylinder.
+- Rectangle $a\times b$: about an axis in its plane it behaves like a rod: $\frac{Ma^2}{12}$ and $\frac{Mb^2}{12}$. Perpendicular axes
+= I_z=\frac{M(a^2+b^2)}{12}
+- Cone: discs of radius $r=\frac{Rz}h$, each $dI=\frac12r^2dm$, $dm=\frac{3M}{h^3}z^2dz$
+= I=\int_0^h\frac{R^2z^2}{2h^2}\cdot\frac{3M}{h^3}z^2dz=\frac3{10}MR^2
+- A hollow cone has $\frac12MR^2$. Stretching a body along its axis never changes $I$ about that axis: a cylinder has the $I$ of a disc.
+# Bodies that swing and fall
+## Physical pendulum [10]
+say Any body on a nail is a pendulum. Gravity acts on the centre of mass, the mass resists with $I$. There is one distance $d=k$ for the shortest period; and two different points can give the same period.
+- Pivot at distance $d$ from the centre of mass, small angle $\theta$
+= I\ddot\theta=-Mgd\sin\theta\approx-Mgd\,\theta
+- Hence, with $I=M(k^2+d^2)$
+= T=2\pi\sqrt{\frac I{Mgd}}=2\pi\sqrt{\frac{k^2+d^2}{gd}}
+- Smallest period: $d=k$, then $T=2\pi\sqrt{2k/g}$. Two pivots on opposite sides with equal $T$ and $d_1+d_2=\ell$ give $T=2\pi\sqrt{\ell/g}$ (Kater).
+## Falling hinged rod [11]
+say The centre of mass falls and the energy goes into rotation. The free end comes down with more than $g$, and so a coin lying there is left behind.
+- A rod standing on its hinge tips over. The centre falls by $\frac L2(1-\cos\theta)$
+= \tfrac12\cdot\frac{ML^2}3\omega^2=Mg\frac L2(1-\cos\theta)
+- So
+= \omega=\sqrt{\frac{3g(1-\cos\theta)}L}
+- Released from horizontal: $\alpha=\frac{Mg L/2}{ML^2/3}=\frac{3g}{2L}$, so the free end starts with $\frac32g$ and the hinge carries only $\frac{Mg}4$.
+ex Pulley with mass
+Masses 3 kg and 1 kg hang over a disc pulley of 4 kg. Acceleration? ($g=10$)
+- The pulley adds $\frac I{R^2}=\frac{4}2=2$ kg of inertia
+= a=\frac{(3-1)\cdot10}{3+1+2}=3.3\text{ m/s}^2
+ex Hitting a rod
+A ball of mass $m$ and speed $v$ hits the free end of a rod ($M$, $L$, hinged at the other end, at rest) at right angles and sticks. Angular velocity?
+- The hinge pushes, so momentum is not conserved, but about the hinge angular momentum is
+= mvL=\left(\frac{ML^2}3+mL^2\right)\omega
+- So
+= \omega=\frac{3mv}{(M+3m)L}
+ex Disc with a hole
+A hole of radius $\frac R2$ touching the rim is cut out of a disc (full mass $M$, radius $R$). $I$ about the axis through the original centre?
+- Hole: mass $\frac M4$, by parallel axes
+= I_h=\tfrac12\cdot\frac M4\cdot\frac{R^2}4+\frac M4\cdot\frac{R^2}4=\frac{3MR^2}{32}
+- Subtract
+= I=\frac{MR^2}2-\frac{3MR^2}{32}=\frac{13}{32}MR^2
+
+@@ rolling-rotation-with-translation
+# Two motions at once
+A rolling wheel moves forward and turns about its centre. Pure rolling means that the point touching the ground is <b>at rest</b> for an instant. So the friction there is static, and it does no work. You may see the motion in two equivalent ways: translation plus rotation about the centre, or one pure rotation about the contact point.
+fig rolling | Start with slipping. Friction slows the sliding and speeds the turning until $v=\omega R$.
+## The rolling condition [0]
+say Rolling without slipping means that the point touching the ground is at rest at that moment. In one turn the wheel moves forward by its circumference. The top moves with $2v$. If it slips, $v=R\omega$ no longer holds.
+- The contact point has the forward velocity $v$ and the backward velocity $\omega R$ from turning. At rest means
+= v=R\omega\ \Rightarrow\ a=R\alpha
+- The top point moves at $2v$. A point at height $h$ on the vertical diameter moves at $\omega h$.
+## Kinetic energy [1]
+say Energy is divided between moving forward and turning. The larger $\frac{k^2}{R^2}$, the more goes into turning. You may also see it as pure rotation about the contact point: the same result.
+- Add both motions
+= K=\tfrac12Mv^2+\tfrac12Mk^2\omega^2
+- Insert $\omega=\frac vR$
+= K=\tfrac12Mv^2\left(1+\frac{k^2}{R^2}\right)
+## The number that decides everything [5]
+say Mass and radius drop out of every rolling race; only the way the mass is spread counts. Mass outside (ring) is slow, mass inside (solid ball) is fast. A block that slides without friction beats them all.
+- From $I=Mk^2$ with the moments of inertia of each body
+= \frac{k^2}{R^2}:\quad\text{ring }1,\quad\text{hollow sphere }\tfrac23,\quad\text{disc, cylinder }\tfrac12,\quad\text{solid sphere }\tfrac25
+- It is the share of energy that goes into turning compared with moving. Neither mass nor radius matters.
+# Down a slope
+## Acceleration and the friction needed [2,4]
+say Friction makes the body turn, but it does no work because the contact point rests. If the slope is too steep, friction cannot provide the turning, and it slips. For the ring the limit is $\tan\theta=2\mu$.
+- Along the slope, and turning about the centre (only friction has a torque)
+= Mg\sin\theta-f=Ma,\qquad fR=Mk^2\frac aR
+- The second gives $f=Ma\frac{k^2}{R^2}$. Insert
+= a=\frac{g\sin\theta}{1+k^2/R^2}
+- The friction that is needed
+= f=\frac{Mg\sin\theta}{1+R^2/k^2}
+- It must not exceed $\mu_sMg\cos\theta$
+= \mu_s\ge\frac{\tan\theta}{1+R^2/k^2}
+- Solid sphere: $\mu_s\ge\frac27\tan\theta$. Disc: $\frac13\tan\theta$. Ring: $\frac12\tan\theta$.
+## Speed at the bottom [3]
+say Energy conservation in one line: height becomes two kinds of kinetic energy. The path does not matter, only the height, as long as it rolls. Compared with sliding, the speed is smaller by $\sqrt{1+k^2/R^2}$.
+- Static friction does no work, so energy is conserved
+= Mgh=\tfrac12Mv^2\left(1+\frac{k^2}{R^2}\right)\ \Rightarrow\ v=\sqrt{\frac{2gh}{1+k^2/R^2}}
+- The race down a slope: solid sphere, disc, hollow sphere, ring. A frictionless sliding block beats them all.
+# From sliding to rolling
+## A ball thrown without spin [6]
+say At first the ball slides: friction slows it down and at the same time makes it turn. When both fit together it rolls and friction disappears. The angular momentum about a point on the floor is conserved, which gives $\frac57v_0$ in one line.
+- Sliding friction $\mu Mg$ slows the centre and turns the ball
+= v=v_0-\mu gt,\qquad\omega R=\frac{\mu MgR^2}It=\frac52\mu gt
+- Rolling starts when both are equal
+= v_0=\tfrac72\mu gt\ \Rightarrow\ t=\frac{2v_0}{7\mu g},\qquad v_f=\tfrac57v_0
+- Shortcut: friction acts through the contact point, so angular momentum about a point on the floor is conserved: $Mv_0R=Mv_fR(1+\frac25)$. $\mu$ does not matter for $v_f$.
+## Where to hit a billiard ball [7]
+say A push gives forward motion, and its lever arm gives spin. At just one height both fit together, and the ball rolls from the start: $\frac25R$ above the centre for a solid ball. At any other height it slides first.
+- A horizontal impulse $J$ at the height $h$ above the centre
+= J=Mv,\qquad Jh=I_{cm}\omega
+- Rolling from the start needs $v=\omega R$
+= h=\frac{I_{cm}}{MR}
+- For a solid ball $h=\frac25R$, that is $\frac75R$ above the table. Lower: the ball skids; higher: it spins too fast.
+## Rolling in a bowl [8]
+say Like a pendulum of length $R-r$, but slower, since part of the energy goes into the rolling. Use $R-r$, because that is the path of the centre.
+- Ball of radius $r$ in a bowl of radius $R$. The centre moves on a circle of radius $R-r$: speed $(R-r)\dot\phi$. Energy for small $\phi$
+= E=\tfrac12M\left(1+\frac{k^2}{r^2}\right)(R-r)^2\dot\phi^2+\tfrac12Mg(R-r)\phi^2
+- Compare with a spring: $\omega^2$ = stiffness over inertia
+= \omega=\sqrt{\frac g{(R-r)(1+k^2/r^2)}}
+warn Rolling friction force is <b>not</b> $\mu N$. It is whatever the equations demand, and it may even be zero (constant speed on a flat floor) or point forwards.
+ex Pulling a spool
+A solid cylinder is pulled by a force $F$ at its top, horizontally, and rolls. Acceleration and friction?
+- About the contact point: $I=\frac32MR^2$, torque $F\cdot2R$
+= a=R\alpha=\frac{4F}{3M}
+- Friction from $F+f=Ma$
+= f=\frac F3\ \text{forwards}
+ex Yo-yo
+A disc unrolls from a fixed string. Find $a$ and the tension.
+- It "rolls" on the vertical string
+= a=\frac g{1+\frac12}=\frac{2g}3,\qquad T=\frac{Mg}3
+ex Rolling up
+A ring and a solid sphere roll with the same speed $v$ onto a slope. Ratio of the heights reached?
+- $h=\frac{v^2}{2g}(1+\frac{k^2}{R^2})$
+= \frac{h_{ring}}{h_{sphere}}=\frac2{7/5}=\frac{10}7
+
+@@ inertia-tensor-and-principal-axes
+# Why one number is not enough
+Spin a dumbbell about an axis that is not one of its symmetry axes: it pulls at the bearings and tries to wobble. The reason is that its angular momentum $\vec L$ does <b>not</b> point along $\vec\omega$. A number times $\vec\omega$ would always point along $\vec\omega$, so $I$ must be more than a number: a $3\times3$ matrix that can turn a vector.
+fig tensor | A square plate turned about its corner. The moment of inertia depends on the direction of the axis.
+## The tensor [0,1,2]
+say For a body that turns about a crooked axis, $\vec L$ and $\vec\omega$ need not be parallel. One number cannot describe this, so we need a table of nine. The numbers off the diagonal measure how unbalanced the body is.
+- Each piece has $\vec v=\vec\omega\times\vec r$. Use BAC − CAB
+= \vec L=\sum m\,\vec r\times(\vec\omega\times\vec r)=\sum m\left[r^2\vec\omega-\vec r(\vec r\cdot\vec\omega)\right]
+- The $x$ component
+= L_x=\sum m(y^2+z^2)\,\omega_x-\sum m\,xy\,\omega_y-\sum m\,xz\,\omega_z
+- Read off the matrix in $\vec L=\mathbf I\vec\omega$. Diagonal: ordinary moments of inertia
+= I_{xx}=\sum m(y^2+z^2),\quad I_{yy}=\sum m(x^2+z^2),\quad I_{zz}=\sum m(x^2+y^2)
+- Off the diagonal: products of inertia, <b>with a minus</b>
+= I_{xy}=-\sum m\,xy,\quad I_{yz}=-\sum m\,yz,\quad I_{zx}=-\sum m\,zx
+- The matrix is symmetric. If the body has the mirror plane $x\to-x$, every product containing $x$ cancels.
+## Kinetic energy and any axis [3,5]
+say If you know the table for one set of axes, you know the moment of inertia about every axis through this point. No new integral: just multiply by the direction from the left and from the right.
+- With $v^2=\vec v\cdot(\vec\omega\times\vec r)=\vec\omega\cdot(\vec r\times\vec v)$
+= K=\tfrac12\sum mv^2=\tfrac12\vec\omega\cdot\vec L=\tfrac12\vec\omega\cdot\mathbf I\cdot\vec\omega
+- For $\vec\omega=\omega\hat n$ compare with $K=\frac12I\omega^2$
+= I_{\hat n}=\hat n\cdot\mathbf I\cdot\hat n
+- In principal axes $I=I_1\cos^2\alpha+I_2\cos^2\beta+I_3\cos^2\gamma$ and $K=\frac12(I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2)$.
+# Principal axes
+## An eigenvalue problem [4]
+say Every body has three axes at right angles about which it turns without wobbling. They are the eigenvectors of the table. An axis of symmetry is always one of them, so often you see them without calculation.
+- Look for axes with $\vec L$ parallel to $\vec\omega$
+= \mathbf I\vec\omega=I\vec\omega\ \Rightarrow\ \det(\mathbf I-I\mathbf1)=0
+- $\mathbf I$ is real and symmetric, so there are always three real values and three axes at right angles.
+- Symmetry axes are principal axes. A body fixed on such an axis spins without shaking its bearings.
+- Useful checks: $I_1+I_2+I_3=2\sum mr^2$, and $I_1+I_2\ge I_3$ (equality for flat bodies).
+## Cube: the same about every axis [7]
+say Inertia does not see the corners of the cube. Three equal values on the diagonal mean that every direction is alike, just as for a ball. So the axis through opposite corners also gives $\frac{Ma^2}6$.
+- By symmetry all products vanish and all moments are equal. About an axis normal to a face the cube is a stack of square plates
+= I=\frac{M(a^2+a^2)}{12}=\frac{Ma^2}6
+- So $\mathbf I=\frac{Ma^2}6\mathbf 1$ and for any unit vector
+= \hat n\cdot\mathbf I\cdot\hat n=\frac{Ma^2}6
+- Also about the space diagonal. For an axis along an edge use parallel axes: $\frac{Ma^2}6+M\frac{a^2}2=\frac23Ma^2$.
+# Free spinning
+## Euler's equations [6]
+say Written in axes fixed to the body, Newton's law for rotation gets extra terms, because these axes turn. They explain why a thrown book turns quietly about its longest and shortest axes and tumbles about the middle one.
+- In axes fixed to the body $\mathbf I$ is constant, but the axes turn. Use the rule for rates in rotating frames
+= \vec\tau=\left(\frac{d\vec L}{dt}\right)_{body}+\vec\omega\times\vec L
+- With $\vec L=(I_1\omega_1,I_2\omega_2,I_3\omega_3)$ the first component is
+= \tau_1=I_1\dot\omega_1+\omega_2I_3\omega_3-\omega_3I_2\omega_2
+- That is
+= I_1\dot\omega_1-(I_2-I_3)\omega_2\omega_3=\tau_1
+- With no torque, rotation about the axes of largest and smallest $I$ is stable, about the middle one unstable: throw a book and see.
+ex Tensor of point masses
+Masses $m$ at $(a,a,0)$ and $(-a,-a,0)$. Find $\mathbf I$ and the principal moments.
+- Sum over both
+= \mathbf I=2ma^2\begin{pmatrix}1&-1&0\\-1&1&0\\0&0&2\end{pmatrix}
+- Eigenvalues of the block: 0 and 2
+= I=0,\ 4ma^2,\ 4ma^2
+- The 0 belongs to the line through both masses, as it must.
+ex Plate about its diagonal
+$I$ of a rectangular plate $a\times b$ about its diagonal?
+- Principal moments in the plane: $I_a=\frac{Mb^2}{12}$ about the axis along $a$, and $I_b=\frac{Ma^2}{12}$. The diagonal has $\cos^2\alpha=\frac{a^2}{a^2+b^2}$
+= I=\frac{M}{12}\cdot\frac{b^2a^2+a^2b^2}{a^2+b^2}=\frac{Ma^2b^2}{6(a^2+b^2)}
+
+@@ fluid-motion-continuity-euler-bernoulli
+# Fluid at rest
+A fluid cannot resist being sheared, so at rest it pushes at right angles on every surface, equally in all directions: this push per area is the <b>pressure</b>. Pressure grows with depth because each layer carries everything above it.
+## Pressure and buoyancy
+say Pressure grows with depth, so the push from below is greater than the one from above. The difference is the weight of the liquid that would fill the place of the body. A floating body pushes away exactly its own weight.
+- Balance a layer of thickness $dz$
+= \frac{dp}{dz}=-\rho g\ \Rightarrow\ p=p_0+\rho gh
+- Add up the pressure on all sides of a body. The bottom is pushed harder than the top
+= F_B=-\oint p\,d\vec S\ \to\ \rho_fgV_{in}
+- Floating: $\frac{V_{in}}V=\frac{\rho_{body}}{\rho_f}$. In an accelerated tank replace $\vec g$ by $\vec g-\vec a$; the surface tilts by $\tan\theta=\frac ag$.
+# Describing flow
+## Conservation of mass [0]
+say What flows in must flow out, for nothing is stored. So where the pipe is narrow, the liquid must be faster. This is the conservation of mass and nothing else.
+- Mass in a fixed volume can change only by flowing through its surface
+= \frac d{dt}\int\rho\,dV=-\oint\rho\vec v\cdot d\vec S=-\int\nabla\cdot(\rho\vec v)\,dV
+- True for every volume, so
+= \frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec v)=0
+- Steady flow of a liquid through a pipe: what enters must leave
+= A_1v_1=A_2v_2
+## Incompressible and irrotational [1]
+say Zero divergence means that no volume is created. No whirls means that the velocity comes from a potential. Both together give Laplace's equation, so flow problems and electrostatics have the same solutions.
+- Expand the divergence
+= \frac{\partial\rho}{\partial t}+\vec v\cdot\nabla\rho+\rho\nabla\cdot\vec v=0
+- The first two terms are the density change felt by a drifting drop. If the density of each drop stays the same
+= \nabla\cdot\vec v=0
+- If also $\nabla\times\vec v=0$, the velocity is a gradient
+= \vec v=\nabla\phi,\qquad\nabla^2\phi=0
+- Flow problems then have the same mathematics as electrostatics.
+## Vorticity [10]
+say The vorticity is twice the turning rate of a small cork. A liquid turning like a solid has it everywhere; a bathtub vortex with $v\propto\frac1r$ has none outside the centre: the cork goes round but does not turn.
+- For a rigid rotation $\vec v=\vec\omega\times\vec r=(-\omega y,\omega x,0)$
+= \nabla\times\vec v=2\omega\hat z
+- So the <b>vorticity</b> $\vec\Omega=\nabla\times\vec v$ is twice the local rate of turning of a small drop.
+- A whirl with $v\propto\frac1r$ has zero vorticity: its drops go round without turning.
+# Newton's law for a fluid
+## Total derivative [2]
+say You drift in a boat and feel the water change for two reasons: the weather changes, and you come to other places. The second part is there even when the flow is steady: at a narrow place the water is accelerated.
+- Follow one drop. In $dt$ it sees the change with time and the change with place
+= d\vec v=\frac{\partial\vec v}{\partial t}dt+dx\frac{\partial\vec v}{\partial x}+dy\frac{\partial\vec v}{\partial y}+dz\frac{\partial\vec v}{\partial z}
+- Divide by $dt$
+= \frac{D\vec v}{Dt}=\frac{\partial\vec v}{\partial t}+(\vec v\cdot\nabla)\vec v
+- Even in steady flow a drop accelerates where the pipe narrows: that is the second term.
+## Euler's equation [3]
+say Newton's second law for a small box of liquid: pressure differences and weight accelerate it. Only the change of pressure pushes; a constant pressure does nothing.
+- The pressure force on a small box: left face minus right face
+= p(x)\,dy\,dz-p(x+dx)\,dy\,dz=-\frac{\partial p}{\partial x}dV
+- Add the weight and write mass times acceleration, per volume
+= \rho\frac{D\vec v}{Dt}=-\nabla p+\rho\vec g
+- Viscosity is neglected (an "ideal" fluid).
+## Bernoulli's equation [4]
+say Energy per volume: pressure, motion, height. Where the liquid is faster, the pressure must be lower. It holds along a streamline for steady flow without friction. Combine it with continuity and most problems are solved.
+- For steady flow use the identity $(\vec v\cdot\nabla)\vec v=\nabla\frac{v^2}2-\vec v\times(\nabla\times\vec v)$ in Euler's equation, with constant $\rho$
+= \nabla\left(p+\tfrac12\rho v^2+\rho gh\right)=\rho\,\vec v\times(\nabla\times\vec v)
+- The right side is normal to $\vec v$, so along a streamline nothing changes
+= p+\tfrac12\rho v^2+\rho gh=\text{const}
+- If the flow is irrotational, the constant is the same everywhere.
+- It is energy per volume: work of the pressure, kinetic, potential. Where the flow is <b>fast, the pressure is low</b>.
+fig bernoulli | Narrow the pipe: the speed goes up and the column goes down.
+warn Bernoulli needs: steady, incompressible, no friction, along one streamline. It fails across a pump or in turbulent wakes.
+# Applications
+## Torricelli and the water jet [5,6]
+say The water comes out as fast as if it had fallen from the surface. Holes at the top have little speed, holes at the bottom little time to fly; so the middle wins.
+- Surface and hole are both at air pressure, and the surface hardly moves
+= \rho gh=\tfrac12\rho v^2\ \Rightarrow\ v=\sqrt{2gh}
+- The hole is at the depth $h$ in a tank filled to $H$. Time to fall: $\sqrt{\frac{2(H-h)}g}$
+= x=\sqrt{2gh}\sqrt{\frac{2(H-h)}g}=2\sqrt{h(H-h)}
+- Largest for $h=\frac H2$, where $x=H$. Holes at the depths $h$ and $H-h$ reach the same distance.
+## Emptying a tank [7]
+say As the level sinks, the outflow gets slower, so you must integrate. The whole time is twice what it would be at the full starting speed. A tank filled to half the height needs $\frac1{\sqrt2}$ of the time, not half.
+- The level falls as the water leaves through the small hole $a$
+= A\frac{dh}{dt}=-a\sqrt{2gh}
+- Separate and integrate from $H$ to 0
+= t=\frac A{a\sqrt{2g}}\int_0^H\frac{dh}{\sqrt h}=\frac Aa\sqrt{\frac{2H}g}
+- That is twice the time needed if the starting outflow continued.
+## Venturi meter [8]
+say A narrow place makes the liquid faster and lowers the pressure. The pressure difference thus shows the speed. All you need are Bernoulli and continuity.
+- Horizontal pipe, wide $A_1$, narrow $A_2$
+= p_1-p_2=\tfrac12\rho(v_2^2-v_1^2),\qquad v_2=v_1\frac{A_1}{A_2}
+- Solve
+= v_1=\sqrt{\frac{2(p_1-p_2)}{\rho\left[(A_1/A_2)^2-1\right]}}
+## Pitot tube [9]
+say In front of an obstacle the liquid stops, and its kinetic energy turns into pressure. The extra pressure tells the speed. Aeroplanes measure their speed like this.
+- At the open nose the fluid is stopped, at the side holes it passes at $v$
+= p_{stop}=p+\tfrac12\rho v^2\ \Rightarrow\ v=\sqrt{\frac{2\Delta p}\rho}
+- If a manometer with liquid $\rho_m$ shows $h$: $\Delta p=\rho_mgh$.
+ex Is this flow possible?
+For which $a$ is $\vec v=(ax,\ 2y,\ -5z)$ a flow of an incompressible liquid? Is it irrotational?
+- Divergence
+= a+2-5=0\ \Rightarrow\ a=3
+- Every component depends only on its own coordinate, so the curl is 0: irrotational, with $\phi=\frac32x^2+y^2-\frac52z^2$.
+ex Acceleration in steady flow
+$\vec v=(x,-y)$. Find the acceleration of a drop at $(1,2)$.
+- Only the second term
+= \vec a=(\vec v\cdot\nabla)\vec v=(x\cdot1,\ -y\cdot(-1))=(x,y)=(1,2)
+ex Venturi
+Water flows through a pipe with $A_1=2A_2$. The pressure difference is 6000 Pa. Speed in the wide part?
+- $(A_1/A_2)^2-1=3$
+= v_1=\sqrt{\frac{2\cdot6000}{1000\cdot3}}=2\text{ m/s}
+ex Force from a jet
+A jet of area $A$ and speed $v$ hits a wall at right angles and spreads along it. Force?
+- Mass per second $\rho Av$, each kilogram loses $v$
+= F=\rho Av^2
+- If the wall recedes at $u$: $\rho A(v-u)^2$.

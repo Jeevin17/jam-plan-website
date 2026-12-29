@@ -1,0 +1,646 @@
+@@ matter-waves-and-the-uncertainty-principle
+# If waves are particles, are particles waves?
+Light behaves as a wave when it spreads and as a particle when it is absorbed. In 1924 de Broglie turned the question round: perhaps electrons also have a wavelength. Three years later Davisson and Germer saw electrons diffracted by a nickel crystal, at exactly the predicted angle.
+## The wavelength [0]
+say Everything that has momentum also has a wavelength. The heavier and faster, the shorter. For a ball it is far too small to be noticed, for electrons it is the size of atoms.
+- For a photon $p=\frac h\lambda$. De Broglie: the same for <b>everything</b>
+= \lambda=\frac hp
+- Not relativistic: $p=\sqrt{2mK}$
+= \lambda=\frac h{\sqrt{2mK}}
+- In a potential $K=E-V$: the wavelength changes from place to place.
+## Electrons, thermal particles, fast particles [1,2,3]
+say Learn $\lambda=\frac{1.227}{\sqrt V}$ nm for electrons. For very fast ones use the relativistic momentum. For thermal neutrons take $K\approx\frac32k_BT$, about 0.15 nm.
+- Electron accelerated through $V$ volts, $K=eV$
+= \lambda=\frac h{\sqrt{2m_eeV}}=\frac{1.227}{\sqrt V}\text{ nm}
+- Thermal particle with $K=\frac32k_BT$
+= \lambda=\frac h{\sqrt{3mk_BT}}
+- For neutrons at 300 K this is 0.145 nm, as large as the distance of atoms: good for crystal work.
+- Relativistic, $pc=\sqrt{K^2+2Kmc^2}$
+= \lambda=\frac{hc}{\sqrt{K^2+2Kmc^2}}
+- Use this for electrons above some 50 keV.
+!! h/sqrt(2*me*q)*1e9 ~ 1.2264
+## The Davisson–Germer experiment [8]
+say Electrons shot at a crystal came back in preferred directions, like X-rays. The measured wavelength fitted de Broglie. So electrons really are waves.
+- Rows of atoms on the nickel surface, $D=0.215$ nm apart, act as a grating
+= D\sin\phi=n\lambda
+- Strong peak at 54 V and 50°
+= \lambda=0.215\sin50°=0.165\text{ nm},\qquad\text{de Broglie: }\frac{1.227}{\sqrt{54}}=0.167\text{ nm}
+!! 0.215*sin(radians(50)) ~ 0.1647
+!! 1.2264/sqrt(54) ~ 0.1669
+# Wave packets
+A pure sine wave has an exact momentum but is everywhere. To make a lump, add waves of different $k$. The ripples move with the <b>phase velocity</b> $\frac\omega k$, the lump with the <b>group velocity</b> $\frac{d\omega}{dk}$. For a free particle $E=\frac{p^2}{2m}$, so $v_g=\frac{dE}{dp}=v$: the lump moves like the particle. The phase velocity is $\frac v2$ (or $\frac{c^2}v$ relativistically) and carries nothing.
+fig wavepacket | The envelope moves with $v_g$, the ripples with $v_p$.
+## Uncertainty for position and momentum, energy and time [4,5]
+say A short packet consists of many wavelengths, so its momentum is not sharp. This is no fault of the instrument but belongs to waves. A state that lives only briefly has no sharp energy.
+- For two operators $A,B$ in a state $\psi$ put $a=\hat A-\langle A\rangle$, $b=\hat B-\langle B\rangle$. The length of the state $(a+i\lambda b)\psi$ cannot be negative for any real $\lambda$
+= \Delta A^2+\lambda^2\Delta B^2+\lambda\langle i[\hat A,\hat B]\rangle\ge0
+- A quadratic in $\lambda$ that never gets negative has no positive discriminant
+= \Delta A\,\Delta B\ge\tfrac12\left|\langle[\hat A,\hat B]\rangle\right|
+- With $[\hat x,\hat p]=i\hbar$
+= \Delta x\,\Delta p_x\ge\frac\hbar2
+- A wave train of duration $\Delta t$ has the frequency spread $\Delta\omega\ge\frac1{2\Delta t}$; times $\hbar$
+= \Delta E\,\Delta t\ge\frac\hbar2
+- Equality for the Gaussian packet only. This is a property of nature, not a fault of instruments.
+- $x$ and $p_y$ commute: both can be sharp.
+# What it is good for
+## Confinement costs energy [6]
+say Whoever is locked in a small space must move. So there is no rest in quantum mechanics. With this you can estimate the size of atoms, and see why no electron lives in the nucleus.
+- A particle in a region $L$ has $\Delta p\gtrsim\frac\hbar L$, and $p$ is at least as large as its spread
+= K\sim\frac{p^2}{2m}\sim\frac{\hbar^2}{2mL^2}
+- Electron in an atom: some eV. Electron in a nucleus: over 20 MeV, so nuclei contain no electrons.
+- Oscillator: minimise $E=\frac{\hbar^2}{8m\Delta x^2}+\frac12m\omega^2\Delta x^2$, giving $\frac12\hbar\omega$. Hydrogen: minimise $\frac{\hbar^2}{2mr^2}-\frac{ke^2}r$, giving $r=0.53$ Å and −13.6 eV.
+## Width of spectral lines [7]
+say An excited atom lives about $10^{-8}$ s, so its energy is slightly blurred. This gives every line a natural width, even without motion or collisions. A short life means a broad line.
+- A state that lives $\tau$ decays as $e^{-t/\tau}$. The spectrum of such a wave has the full width at half height $\Gamma=\frac\hbar\tau$
+= \Delta\nu=\frac\Gamma h=\frac1{2\pi\tau}
+- $\tau=10^{-8}$ s gives 16 MHz.
+!! 1/(2*pi*1e-8) ~ 1.59e7
+ex Same wavelength
+A photon and an electron both have $\lambda=0.1$ nm. Energies?
+- Photon $\frac{1240}{0.1}$, electron $\left(\frac{1.227}{0.1}\right)^2$
+= 12.4\text{ keV},\qquad150\text{ eV}
+!! (1.2264/0.1)**2 ~ 150.4
+ex Compare
+Proton and alpha particle are accelerated through the same voltage. Ratio of wavelengths?
+- $\lambda\propto\frac1{\sqrt{mq}}$
+= \frac{\lambda_p}{\lambda_\alpha}=\sqrt{4\cdot2}=2\sqrt2
+ex Slit
+Electrons of momentum $p$ pass a slit of width $a$. Spread on a screen at distance $D$?
+- First minimum $\sin\theta=\frac\lambda a=\frac h{pa}$
+= \text{width}\approx\frac{2Dh}{pa}
+- The narrower the slit, the wider the spot.
+
+@@ wave-functions-superposition-and-expectation-values
+# What ψ tells you
+A quantum particle is described by a complex function $\Psi(x,t)$. $\Psi$ itself cannot be measured. $|\Psi|^2dx$ is the <b>probability</b> of finding the particle between $x$ and $x+dx$. As with light, brightness goes with amplitude squared, and waves are added <b>before</b> squaring.
+A good $\psi$ is single-valued, continuous, has a continuous slope (unless the potential jumps to infinity) and can be normalised.
+## Normalisation [0]
+say $|\psi|^2$ tells where the particle is likely to be. Somewhere it must be, so the total is 1. A function that cannot be normalised is not allowed as a bound state.
+- The particle is somewhere
+= \int_{-\infty}^\infty|\psi|^2dx=1
+- Multiply $\psi$ by a constant to achieve that. A phase factor $e^{i\alpha}$ changes nothing that can be measured. Unit of $\psi$ in one dimension: $\text{m}^{-1/2}$.
+## Operators and the Schrödinger equation [3,1]
+say To each quantity you can measure belongs an instruction for what to do with $\psi$. Momentum: differentiate. Energy, kinetic plus potential, becomes the Schrödinger equation.
+- A wave of definite momentum and energy is $e^{i(px-Et)/\hbar}$. Differentiating brings the values down
+= -i\hbar\frac{\partial\Psi}{\partial x}=p\Psi,\qquad i\hbar\frac{\partial\Psi}{\partial t}=E\Psi
+- So let operators stand for the quantities
+= \hat x=x,\qquad\hat p=-i\hbar\frac\partial{\partial x},\qquad\hat H=\frac{\hat p^2}{2m}+V
+- Demand $E=\frac{p^2}{2m}+V$ for every wave
+= i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2}+V\Psi
+- It cannot be proved from older physics; this is how it was found. Its results prove it.
+## Stationary states [2]
+say If the potential does not change with time, there are states whose probability stands still. Only the phase turns. That is why atoms do not radiate in their ground state.
+- $V$ without time: try $\Psi=\psi(x)f(t)$ and divide by $\psi f$
+= i\hbar\frac{\dot f}f=\frac{\hat H\psi}\psi=E
+- Left only $t$, right only $x$: both constant
+= -\frac{\hbar^2}{2m}\psi''+V\psi=E\psi,\qquad\Psi=\psi\,e^{-iEt/\hbar}
+- $|\Psi|^2$ does not depend on time, hence "stationary".
+- In one dimension: where $E>V$ $\psi$ curves towards the axis and oscillates, where $E<V$ it curves away (exponentials).
+# Averages and measurements
+## Commutator [4]
+say First measuring position and then momentum is not the same as the other way round. The commutator measures the difference. If it is zero, both can be sharp at the same time.
+- Let it act on any $f$
+= [\hat x,\hat p]f=-i\hbar\left(xf'-(xf)'\right)=i\hbar f\ \Rightarrow\ [\hat x,\hat p]=i\hbar
+- With $[A,BC]=[A,B]C+B[A,C]$
+= [\hat x,\hat p^2]=2i\hbar\hat p
+- In general $[\hat x,F(\hat p)]=i\hbar F'$ and $[\hat p,G(x)]=-i\hbar G'$.
+## Expectation value [5]
+say The average of many measurements on equally prepared particles, not the result of a single one. Sandwich the operator between $\psi^*$ and $\psi$. The spread is zero only in an eigenstate.
+- Average over many equal experiments: value times probability. For $x$ that is $\int x|\psi|^2dx$; for any quantity
+= \langle A\rangle=\int\psi^*\hat A\psi\,dx
+- The operator acts on the right-hand $\psi$ only. Spread
+= \Delta A=\sqrt{\langle(A-\langle A\rangle)^2\rangle}=\sqrt{\langle A^2\rangle-\langle A\rangle^2}
+- Shortcuts: a real $\psi$ (bound state) has $\langle p\rangle=0$; $\langle p^2\rangle=\hbar^2\int|\psi'|^2dx$ needs only one derivative.
+## Superposition [6,7]
+say A state may be a mixture of several energies. Each measurement gives one of them, with probability $|c_n|^2$; never something in between. The average may well lie between them.
+- Energy states are orthogonal, $\int\psi_m^*\psi_n=\delta_{mn}$, and any start state is a mixture. Each part turns with its own phase
+= \Psi=\sum c_n\psi_ne^{-iE_nt/\hbar}
+- Multiply by $\psi_n^*$ and integrate at $t=0$
+= c_n=\int\psi_n^*\Psi(0)\,dx,\qquad\sum|c_n|^2=1
+- A measurement of the energy gives <b>one of the</b> $E_n$, with probability $|c_n|^2$; afterwards the state is $\psi_n$. Average
+= \langle H\rangle=\sum|c_n|^2E_n
+fig superpos | Mix two states and watch the probability swing.
+For two states $|\Psi|^2$ swings with $\omega=\frac{E_2-E_1}\hbar$: exactly the frequency of the light that is sent out.
+## Probability current [8,9]
+say Probability does not vanish, it flows. The current is density times speed. For a real wave function it is zero: standing waves carry nothing.
+- Differentiate $\rho=|\Psi|^2$ and use the Schrödinger equation ($V$ real, cancels)
+= \frac{\partial\rho}{\partial t}=\frac{i\hbar}{2m}(\Psi^*\Psi''-\Psi\Psi^{*\prime\prime})=-\frac{\partial J}{\partial x}
+- so
+= J=\frac\hbar{2mi}(\psi^*\psi'-\psi\psi^{*\prime}),\qquad\frac{\partial\rho}{\partial t}+\frac{\partial J}{\partial x}=0
+- Plane wave $Ae^{ikx}$: $\hat p\psi=\hbar k\psi$
+= p=\hbar k,\qquad J=\frac{\hbar k}m|A|^2
+- density times velocity. A real $\psi$ has $J=0$.
+## Ehrenfest [10]
+say The averages behave as Newton says. Classical physics is thus contained in quantum mechanics. Strictly this holds only if the force hardly changes over the size of the packet.
+- For any operator without time $\frac{d\langle A\rangle}{dt}=\frac i\hbar\langle[\hat H,\hat A]\rangle$. Use the commutators above
+= \frac{d\langle x\rangle}{dt}=\frac{\langle p\rangle}m,\qquad\frac{d\langle p\rangle}{dt}=-\left\langle\frac{dV}{dx}\right\rangle
+- Averages follow Newton. A quantity that commutes with $\hat H$ is conserved.
+ex Normalise and average
+$\psi=Ae^{-\kappa|x|}$. Find $A$, $\Delta x$ and $\langle p^2\rangle$.
+- $\frac{A^2}\kappa=1$
+= A=\sqrt\kappa,\quad\langle x^2\rangle=\frac1{2\kappa^2}\Rightarrow\Delta x=\frac1{\sqrt2\kappa},\quad\langle p^2\rangle=\hbar^2\kappa^2
+ex Measuring energy
+$\Psi=\frac1{\sqrt5}(\psi_1+2\psi_2)$ with $E_2=4E_1$. Possible results, average, spread?
+- $P=\frac15,\frac45$
+= \langle E\rangle=\tfrac{17}5E_1,\qquad\Delta E=\sqrt{\tfrac{65}5-\tfrac{289}{25}}\,E_1=1.2E_1
+!! sqrt(13-289/25) ~ 1.2
+ex Which potential?
+A stationary state is $\psi\propto e^{-ax^2}$ with $E=\frac{\hbar^2a}m$. Potential?
+- $\frac{\psi''}\psi=4a^2x^2-2a$
+= V=E+\frac{\hbar^2}{2m}\frac{\psi''}\psi=\frac{2\hbar^2a^2}mx^2
+
+@@ particle-in-a-box-one-two-and-three-dimensions
+# Why energies come in steps
+Lock a particle between two walls it can never pass. $\psi$ is zero outside, and because $\psi$ is continuous it is zero <b>at</b> the walls. So only whole numbers of half waves fit, as on a guitar string. A fixed set of wavelengths means a fixed set of momenta and so of energies. That is where quantisation comes from.
+fig box | Choose $n$. The curve is $\psi$, the shaded area is $|\psi|^2$.
+## Levels and wave functions [0]
+say Like a guitar string: only whole half waves fit between the walls. So the energy comes in steps. Even the lowest state has energy; $n=0$ would mean no particle. A smaller box means larger steps.
+- Inside $V=0$
+= \psi''=-k^2\psi,\quad k^2=\frac{2mE}{\hbar^2}\ \Rightarrow\ \psi=A\sin kx+B\cos kx
+- $\psi(0)=0$ gives $B=0$; $\psi(L)=0$ gives $kL=n\pi$ with $n=1,2,3,\dots$
+= E_n=\frac{\hbar^2k^2}{2m}=\frac{n^2\pi^2\hbar^2}{2mL^2}=\frac{n^2h^2}{8mL^2}
+- $n=0$ would mean no particle. Normalise with $\langle\sin^2\rangle=\frac12$
+= A^2\frac L2=1\ \Rightarrow\ \psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L
+- The lowest energy is not 0: uncertainty at work. Electron in 1 nm: $E_1=0.376$ eV.
+!! h**2/(8*me*1e-18)/q ~ 0.376
+## Nodes and symmetric box [6,3]
+say State $n$ has $n-1$ zeros inside. More zeros, more bending, more energy. If you put the origin in the middle, the states are alternately even and odd, and that saves integrals.
+- $\sin\frac{n\pi x}L$ vanishes inside at $x=\frac Ln,\frac{2L}n,\dots$
+= \text{nodes inside}=n-1
+- True for all bound states in one dimension: ground state none, each next state one more.
+- If the box goes from $-\frac L2$ to $\frac L2$, replace $x$ by $x+\frac L2$. Energies stay
+= \psi=\sqrt{\tfrac2L}\cos\frac{n\pi x}L\ (n\text{ odd}),\qquad\sqrt{\tfrac2L}\sin\frac{n\pi x}L\ (n\text{ even})
+- States are alternately even and odd.
+# Averages and probabilities
+## Averages [1]
+say On average the particle is in the middle and rests on average, for it runs left as often as right. But $\langle p^2\rangle$ is not zero. For large $n$ all averages come close to the classical ones.
+- Symmetric about the middle
+= \langle x\rangle=\frac L2
+- $\langle x^2\rangle=\frac2L\int_0^Lx^2\frac{1-\cos(2n\pi x/L)}2dx$; the first part is $\frac{L^2}3$, the second by parts twice
+= \langle x^2\rangle=L^2\left(\frac13-\frac1{2n^2\pi^2}\right)
+- $\psi$ real, and all energy is kinetic
+= \langle p\rangle=0,\qquad\langle p^2\rangle=2mE_n=\frac{n^2\pi^2\hbar^2}{L^2}
+- Ground state: $\Delta x\,\Delta p=\pi\hbar\sqrt{\frac1{12}-\frac1{2\pi^2}}=0.57\hbar$, a little over the limit. For large $n$, $\Delta x\to\frac L{\sqrt{12}}$, the classical value.
+!! pi*sqrt(1/12-1/(2*pi**2)) ~ 0.568
+## Probability of a part [2]
+say The probability is the area below $|\psi|^2$, not the length of the part. In the ground state the middle third holds 61 %, not 33 %. For large $n$ it approaches the length.
+- Integrate $\sin^2$ from 0 to $a$
+= P=\frac2L\int_0^a\sin^2\frac{n\pi x}Ldx=\frac aL-\frac1{2n\pi}\sin\frac{2n\pi a}L
+- Ground state, middle third: $\frac13+\frac{\sqrt3}{2\pi}=0.61$.
+!! 1/3+sqrt(3)/(2*pi) ~ 0.609
+tip Use symmetry: between two neighbouring nodes there is always $\frac1n$ of the probability.
+# More dimensions
+## Two and three dimensions [4]
+say Each direction has its own standing wave, and the energies add. So the wave function is a product. In a square box $n_x$ and $n_y$ may be exchanged, and this gives equal energies.
+- $\psi=X(x)Y(y)Z(z)$ separates the equation into three boxes; energies add, functions multiply
+= E=\frac{\pi^2\hbar^2}{2m}\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}+\frac{n_z^2}{L_z^2}\right)
+= \psi=\sqrt{\frac8V}\sin\frac{n_x\pi x}{L_x}\sin\frac{n_y\pi y}{L_y}\sin\frac{n_z\pi z}{L_z}
+- In 2D the factor is $\sqrt{\frac4{L_xL_y}}$.
+## Cube: degeneracy [5]
+say Different combinations can give the same sum of squares: these states are degenerate. Go through the sums in order: 3, 6, 9, 11, 12, 14. When filling with electrons each takes two.
+- Different triples with the same sum of squares have the same energy. $E_0=\frac{\pi^2\hbar^2}{2mL^2}$
+= E=(n_x^2+n_y^2+n_z^2)E_0
+- Count the orders: three equal numbers 1, two equal 3, all different 6
+= 3(\times1),\ 6(\times3),\ 9(\times3),\ 11(\times3),\ 12(\times1),\ 14(\times6)
+- Symmetry makes degeneracy; an unequal side removes it.
+<<6
+# Changing the box
+## Slowly: force on the wall [7]
+say If you move the wall slowly, the particle stays in its state and its energy changes. This change is the work of a force: the particle presses on the wall. It is the pressure of a quantum gas.
+- $n$ stays, the energy goes into work
+= F=-\frac{dE_n}{dL}=\frac{2E_n}L
+## Suddenly doubled [8]
+say If the wall jumps, the wave has no time to react and stays as it was. In the new box it is a mixture. The overlap with each new state gives its probability.
+- $\psi$ has no time to change. Expand the old ground state in the new functions of width $2L$
+= c_1=\int_0^L\sqrt{\tfrac2L}\sin\frac{\pi x}L\sqrt{\tfrac1L}\sin\frac{\pi x}{2L}\,dx=\frac{4\sqrt2}{3\pi}
+- Probability
+= P=|c_1|^2=\frac{32}{9\pi^2}\approx0.36
+- For the new $n=2$ (same energy as before) it is $\frac12$. The mean energy does not change.
+!! 32/(9*pi**2) ~ 0.360
+ex Light from a box
+An electron in a box falls from $n=2$ to $n=1$ and sends out 400 nm. Width?
+- $3E_1=3.1$ eV, $E_1=1.033$ eV
+= L=\sqrt{\frac{0.376}{1.033}}=0.60\text{ nm}
+!! sqrt(0.376/1.0333) ~ 0.603
+ex A given state
+$\psi=Ax(L-x)$. Mean energy compared with $E_1$?
+- $A^2=\frac{30}{L^5}$, $\langle p^2\rangle=\hbar^2A^2\int(L-2x)^2dx=\frac{10\hbar^2}{L^2}$
+= \langle E\rangle=\frac{5\hbar^2}{mL^2}=1.013E_1
+!! 10/pi**2 ~ 1.013
+ex Square box, five electrons
+Five electrons in a square box. Total energy at $T=0$ in units of $E_0$?
+- Levels 2 (one state), 5 (two states): 2 electrons and 3 electrons
+= E=2\cdot2+3\cdot5=19E_0
+
+@@ quantum-harmonic-oscillator
+# The most useful potential of all
+Near its lowest point every smooth potential looks like a parabola. So molecules, crystal lattices, and even light in a cavity are harmonic oscillators. The results are simple: <b>evenly spaced levels</b> with step $\hbar\omega$, and a lowest energy that is not zero but $\frac12\hbar\omega$. Resting at the bottom would mean exact place and exact momentum.
+fig qho | The particle can be found beyond the classical turning points (dashed).
+## Ground state [1]
+say The lowest state is a bell curve. It is the best compromise between resting (costs kinetic energy) and being spread out (costs potential energy). What remains is $\frac12\hbar\omega$.
+- Solve $-\frac{\hbar^2}{2m}\psi''+\frac12m\omega^2x^2\psi=E\psi$ by trying a bell curve $e^{-\alpha x^2/2}$
+= \psi''=(\alpha^2x^2-\alpha)\psi
+- Compare the $x^2$ terms and the constants
+= \alpha=\frac{m\omega}\hbar,\qquad E_0=\frac{\hbar^2\alpha}{2m}=\tfrac12\hbar\omega
+- Normalise with $\int e^{-\alpha x^2}dx=\sqrt{\frac\pi\alpha}$
+= \psi_0=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}
+## Ladder operators and all levels [6,7,0]
+say One operator climbs a step up, the other goes down, and below the ground state there is nothing. So the levels have equal distances. With them you find averages without a single integral.
+- Factorise the Hamiltonian almost like $u^2+v^2=(u-iv)(u+iv)$. Define
+= a=\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{ip}{m\omega}\right),\qquad a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(x-\frac{ip}{m\omega}\right)
+- $[x,p]=i\hbar$ gives
+= [a,a^\dagger]=1,\qquad H=\hbar\omega\left(a^\dagger a+\tfrac12\right)
+- Then $[H,a^\dagger]=\hbar\omega a^\dagger$: if $\psi$ has energy $E$, $a^\dagger\psi$ has $E+\hbar\omega$, and $a\psi$ has $E-\hbar\omega$. Energy cannot be negative, so the ladder has a lowest rung, $a\psi_0=0$, with $\frac12\hbar\omega$
+= E_n=\left(n+\tfrac12\right)\hbar\omega,\quad n=0,1,2,\dots
+- Lengths: $|a^\dagger\psi_n|^2=\langle aa^\dagger\rangle=n+1$
+= a|n\rangle=\sqrt n\,|n-1\rangle,\qquad a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle
+- Add the definitions
+= x=\sqrt{\frac\hbar{2m\omega}}(a+a^\dagger),\qquad p=-i\sqrt{\frac{m\hbar\omega}2}(a-a^\dagger)
+## First excited state [2]
+say Apply the step upwards to the ground state. You get an additional $x$, so a zero in the middle. In the state $n$ there are $n$ zeros, and even and odd states alternate.
+- $a^\dagger\psi_0$, with $p=-i\hbar\frac d{dx}$
+= \psi_1=\sqrt{\frac{m\omega}{2\hbar}}\left(x-\frac\hbar{m\omega}\frac d{dx}\right)\psi_0=\sqrt{\frac{2m\omega}\hbar}\,x\,\psi_0
+- so
+= \psi_1=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\sqrt{\frac{2m\omega}\hbar}\;x\,e^{-m\omega x^2/2\hbar}
+- $\psi_n$ is even for even $n$, odd for odd $n$. That kills many integrals at sight.
+# Averages without integrals
+## Mean squares and uncertainty [3,4]
+say The ground state has exactly the smallest product that uncertainty allows, $\frac\hbar2$. No other state of the oscillator reaches this. Learn $\langle x^2\rangle=\frac\hbar{m\omega}(n+\frac12)$.
+- In $(a+a^\dagger)^2$ only $aa^\dagger$ and $a^\dagger a$ lead back to the same state
+= \langle x^2\rangle=\frac\hbar{2m\omega}(n+1+n)=\frac\hbar{m\omega}\left(n+\tfrac12\right)
+- Likewise
+= \langle p^2\rangle=m\hbar\omega\left(n+\tfrac12\right)
+- $\langle x\rangle=\langle p\rangle=0$
+= \Delta x\,\Delta p=\left(n+\tfrac12\right)\hbar
+- The ground state reaches the smallest value allowed.
+## Equal shares [5]
+say As in the classical case, half kinetic, half potential, on average. In questions that ask for $\langle V\rangle$ or $\langle T\rangle$ you just halve the energy.
+- Insert
+= \langle V\rangle=\tfrac12m\omega^2\langle x^2\rangle=\tfrac12\hbar\omega\left(n+\tfrac12\right)=\frac{E_n}2=\langle T\rangle
+## Beyond the turning point [9]
+say The particle can be found where classically it has not enough energy: in the ground state with 16 %. Beyond the turning point the wave does not stop, it fades.
+- Classically the ball stops where $\frac12m\omega^2x_0^2=E_0=\frac12\hbar\omega$
+= x_0=\sqrt{\frac\hbar{m\omega}}
+- The quantum particle is found farther out in 16 % of all cases.
+!! erfc(1) ~ 0.1573
+# More dimensions
+## Three-dimensional oscillator [8]
+say Three oscillators in one: energies add. How many ways are there to share $n$ steps among three directions? That is the degeneracy: 1, 3, 6, 10.
+- Three independent oscillators, energies add, $n=n_x+n_y+n_z$
+= E=\left(n+\tfrac32\right)\hbar\omega
+- Number of ways to split $n$ into three: two dividers among $n$ dots
+= g=\frac{(n+1)(n+2)}2
+- 1, 3, 6, 10. In 2D $E=(n+1)\hbar\omega$, $g=n+1$. Different springs: $\sum\left(n_i+\frac12\right)\hbar\omega_i$.
+warn <b>Half oscillator:</b> with a wall at $x=0$ only the odd states survive, $E=\frac32,\frac72,\dots\hbar\omega$. <b>Shifted oscillator:</b> a constant force $V=\frac12m\omega^2x^2-Fx$ only moves the centre and lowers all levels by $\frac{F^2}{2m\omega^2}$.
+ex Mixture
+$\Psi=\frac1{\sqrt2}(\psi_0+\psi_1)$ at $t=0$. $\langle x\rangle$ as a function of time?
+- $\langle0|x|1\rangle=\sqrt{\frac\hbar{2m\omega}}$, relative phase $e^{-i\omega t}$
+= \langle x\rangle=\sqrt{\frac\hbar{2m\omega}}\cos\omega t
+ex Two fermions
+Two electrons (no interaction) in the oscillator. Ground energy? Two spinless fermions?
+- Electrons share $n=0$; spinless fermions need $n=0$ and 1
+= \hbar\omega,\qquad2\hbar\omega
+ex Unequal springs
+$V=\frac12m\omega^2(x^2+4y^2)$. Second and third level and their degeneracy?
+- $E=\left(n_x+\frac12\right)\hbar\omega+(2n_y+1)\hbar\omega=\left(n_x+2n_y+\frac32\right)\hbar\omega$
+= \tfrac52\hbar\omega\ (\times1),\qquad\tfrac72\hbar\omega\ (\times2)
+
+@@ step-potential-reflection-and-transmission
+# Bouncing off a cliff
+A ball with enough energy always runs up a step. A quantum particle can bounce back even with enough energy, and even from a step <b>down</b>, just as light is partly reflected where glass begins. What matters is the sudden change of wavelength.
+fig step | Slide $E/V_0$ through 1.
+## Set-up and matching [0,1]
+say On each side of the step the wave is simple. The only question is how the two halves join. The rule: no jump and no kink. A jump would mean infinite momentum, a kink infinite force. Kinks are allowed only at infinitely high walls.
+- $V=0$ for $x<0$, $V=V_0$ for $x>0$. In each region $\psi''=-k^2\psi$
+= k_1=\frac{\sqrt{2mE}}\hbar,\qquad k_2=\frac{\sqrt{2m(E-V_0)}}\hbar
+- Particles come from the left; on the right nothing comes back
+= \psi_1=Ae^{ik_1x}+Be^{-ik_1x},\qquad\psi_2=Ce^{ik_2x}
+- Integrate the Schrödinger equation over a tiny piece round the step: with a finite jump of $V$ the slope cannot jump
+= \psi\text{ and }\psi'\text{ continuous}
+- (For $V=\alpha\delta(x)$ the slope does jump, $\Delta\psi'=\frac{2m\alpha}{\hbar^2}\psi(0)$.)
+## E above the step [2,3]
+say A classical ball with enough energy always rolls on. A wave is partly reflected, even at a step <b>downwards</b>, because its wavelength changes suddenly. It is the same formula as for light going from air into glass, with $k$ instead of $n$. In $T$ the factor $\frac{k_2}{k_1}$ takes care of the different speed.
+- At $x=0$
+= A+B=C,\qquad k_1(A-B)=k_2C
+- Solve
+= \frac BA=\frac{k_1-k_2}{k_1+k_2},\qquad\frac CA=\frac{2k_1}{k_1+k_2}
+- Probability currents are $\frac{\hbar k}m|\text{amplitude}|^2$
+= R=\left|\frac BA\right|^2=\left(\frac{k_1-k_2}{k_1+k_2}\right)^2
+= T=\frac{k_2}{k_1}\left|\frac CA\right|^2=\frac{4k_1k_2}{(k_1+k_2)^2},\qquad R+T=1
+- Same formulas as for light, with $k$ in place of $n$. $R$ is the same from both sides.
+warn $T\ne\left|\frac CA\right|^2$: the speed on the right is different, so the factor $\frac{k_2}{k_1}$ is needed.
+## E below the step [4]
+say If the energy is too low, everything comes back in the end. But the wave dips a little into the wall before it turns, so it returns with a shift in phase. Nothing flows through: the current inside is zero although $\psi$ is not.
+- On the right $\psi''=+\kappa^2\psi$; the growing solution is not allowed
+= \psi_2=Ce^{-\kappa x},\qquad\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar
+- $k_2\to i\kappa$ in the formula
+= \frac BA=\frac{k_1-i\kappa}{k_1+i\kappa}\ \Rightarrow\ R=1,\qquad T=0
+- Everything is reflected, only with a phase shift. The real function $e^{-\kappa x}$ carries no current.
+## Penetration depth [5]
+say How deep does it get? The more energy is lacking, the less deep. For an electron with 1 eV too little it is about 0.2 nm, the size of an atom. If the step is infinitely high, it does not get in at all.
+- Amplitude falls to $\frac1e$ at
+= \delta=\frac1\kappa,\qquad\text{probability }e^{-2\kappa x}:\ \frac1{2\kappa}
+- Electron 1 eV below the top: $\delta=0.195$ nm.
+!! hbar/sqrt(2*me*q)*1e9 ~ 0.195
+# Through a wall
+## Tunnelling [6]
+say If the wall is thin, the wave has not faded completely at the other side, and part of the particle's chance goes on. This is tunnelling. The exponential makes it extremely sensitive: a wall twice as thick <b>squares</b> the small factor. Alpha decay and the scanning tunnelling microscope live from it.
+- Barrier of width $a$ with $E<V_0$. If $\kappa a\gg1$, treat the two faces one after the other. First face: the amplitude inside is $\frac{2k}{k+i\kappa}$. On the way it falls by $e^{-\kappa a}$. Second face: factor $\frac{2i\kappa}{k+i\kappa}$
+= T\approx\left|\frac{2k}{k+i\kappa}\cdot e^{-\kappa a}\cdot\frac{2i\kappa}{k+i\kappa}\right|^2=\frac{16k^2\kappa^2}{(k^2+\kappa^2)^2}e^{-2\kappa a}
+- With $k^2\propto E$ and $\kappa^2\propto V_0-E$
+= T\approx16\frac E{V_0}\left(1-\frac E{V_0}\right)e^{-2\kappa a}
+- The exponential decides. α decay, the tunnel diode and the scanning tunnelling microscope live on it. The energy of the particle is the same afterwards.
+ex Nine to eight
+Electrons with $E=\frac98V_0$ meet a step $V_0$. $R$?
+- $\frac{k_2}{k_1}=\sqrt{1-\frac89}=\frac13$
+= R=\left(\frac{1-\frac13}{1+\frac13}\right)^2=\frac14
+ex Step down
+Particles of energy $E$ come to a drop of depth $3E$. $R$?
+- $\frac{k_2}{k_1}=\sqrt4=2$
+= R=\frac19
+ex Scanning microscope
+Work function 4 eV. By what factor does the current fall if the tip moves away by 0.1 nm?
+- $\kappa=\frac{\sqrt{2m\cdot4\text{ eV}}}\hbar=10.2$ nm⁻¹
+= e^{-2\kappa\cdot0.1}=0.13
+!! exp(-2*sqrt(2*me*4*q)/hbar*1e-10) ~ 0.129
+
+@@ pauli-principle-and-filling-of-shells
+# No two alike
+Put electrons into an atom one by one. If all could sit in the lowest level, every atom would be tiny and there would be no chemistry. But electrons are fermions: <b>no two can be in the same state</b>. So they fill the levels from below, and the last ones decide how the atom behaves.
+fig filling | Fermions stack up, bosons all sit at the bottom.
+## Quantum numbers [0]
+say Four numbers are the address of an electron: shell, shape, direction and spin. Each limits the next one. In exams the forbidden combinations are asked for, e.g. $l=n$.
+- The Schrödinger equation of hydrogen separates in $r,\theta,\varphi$. Each coordinate gives one whole number, and each limits the next. Spin comes on top
+= n=1,2,\dots;\quad l=0,\dots,n-1;\quad m_l=-l,\dots,l;\quad m_s=\pm\tfrac12
+- $n$ energy and size, $l$ shape (s, p, d, f), $m_l$ direction, $m_s$ spin.
+## Angular momentum [5]
+say The arrow of angular momentum is always a bit longer than its largest projection. So it can never point exactly along an axis. Its direction remains partly unknown.
+- Size and one component are sharp
+= L=\sqrt{l(l+1)}\,\hbar,\qquad L_z=m_l\hbar
+- $L_z$ is always smaller than $L$: exactly along $z$ would fix all three components. Smallest angle: $\cos\theta=\frac l{\sqrt{l(l+1)}}$.
+- For spin likewise $S=\sqrt{\frac12\cdot\frac32}\hbar=\frac{\sqrt3}2\hbar$. For $n=1$, $L=0$, not $\hbar$ as in Bohr's model.
+## Capacity [1]
+say Count the addresses. Every subshell has $2l+1$ directions, each for two spins: 2, 6, 10, 14. A whole shell holds $2n^2$.
+- $2l+1$ values of $m_l$, two spins
+= \text{subshell: }2(2l+1)=2,6,10,14
+- Sum of odd numbers $1+3+\dots+(2n-1)=n^2$
+= \text{shell: }\sum_{l=0}^{n-1}2(2l+1)=2n^2
+## Order of filling [6]
+say Without other electrons only $n$ would count. But outer $s$ electrons dive close to the nucleus and are bound more strongly. So 4s is filled before 3d. When ionised, 4s goes first.
+- In hydrogen the energy depends on $n$ only. With many electrons the inner ones screen the nucleus; s electrons dive deepest and are bound best. Rule: smaller $n+l$ first, for equal $n+l$ the smaller $n$
+= 1s,2s,2p,3s,3p,4s,3d,4p,5s,\dots
+- <b>Hund:</b> within a subshell first one electron per orbital, spins parallel. Exceptions: Cr $3d^54s^1$, Cu $3d^{10}4s^1$.
+# Identical particles
+## Exchange symmetry [2]
+say Nobody can tell which electron is which. So exchanging them may change at most the sign. Nature uses both: plus for bosons, minus for fermions.
+- Identical particles cannot be told apart: exchange must not change $|\psi|^2$
+= |\psi(1,2)|^2=|\psi(2,1)|^2\ \Rightarrow\ \psi(1,2)=\pm\psi(2,1)
+- $+$ for bosons, $-$ for fermions.
+## Building the state [3]
+say With the minus sign everything vanishes if both are in the same state. That is Pauli's principle: it follows from the symmetry. Bosons, however, get an extra bonus.
+- $\psi_a(1)\psi_b(2)$ alone has no symmetry. Add or subtract the exchanged product; $\frac1{\sqrt2}$ normalises
+= \psi_\pm=\frac1{\sqrt2}\left[\psi_a(1)\psi_b(2)\pm\psi_b(1)\psi_a(2)\right]
+- For $a=b$ the minus sign gives 0: that <b>is</b> the Pauli principle. The minus state also vanishes at $x_1=x_2$: such particles avoid each other.
+## Two spins [4]
+say Two spins can be parallel in three ways or opposite in one. The total function must change its sign: if the spin part is symmetric, the space part is not. So the electrons keep apart, and this is the origin of magnetism.
+- $\uparrow\uparrow$, $\downarrow\downarrow$ and $\frac1{\sqrt2}(\uparrow\downarrow+\downarrow\uparrow)$ are symmetric: triplet, $S=1$. $\frac1{\sqrt2}(\uparrow\downarrow-\downarrow\uparrow)$ is antisymmetric: singlet, $S=0$
+= 2\times2=3+1
+- For electrons the <b>whole</b> state is antisymmetric: singlet with symmetric space part, triplet with antisymmetric space part.
+key Filling recipe: list the levels with their degeneracy $g$, capacity of each is $(2s+1)g$, fill from below, add the energies.
+ex Ten fermions
+Ten spin-½ particles in a cubic box. Ground energy in units of $E_0$?
+- Level 3 (one state): 2. Level 6 (three states): 6. Level 9: 2 left
+= E=2\cdot3+6\cdot6+2\cdot9=60E_0
+ex Spin 3/2
+Ten particles of spin $\frac32$ in a one-dimensional oscillator. Ground energy?
+- 4 per level: 4, 4, 2
+= E=\left(4\cdot\tfrac12+4\cdot\tfrac32+2\cdot\tfrac52\right)\hbar\omega=13\hbar\omega
+ex Angle
+Smallest angle between $\vec L$ and the $z$ axis for a d electron?
+- $\cos\theta=\frac2{\sqrt6}$
+= \theta=35.3°
+!! degrees(acos(2/sqrt(6))) ~ 35.26
+
+@@ the-nucleus-size-mass-and-binding-energy
+# A fly in a cathedral
+Rutherford shot α particles at gold foil. Most went straight through, a few were deflected, about one in ten thousand came back. "As if you fired a shell at tissue paper and it bounced back." Conclusion: all positive charge and nearly all mass sit in a centre 10 000 times smaller than the atom.
+* <b>Isotopes</b> same $Z$, <b>isobars</b> same $A$, <b>isotones</b> same $N$.
+* The <b>nuclear force</b> is strong, attractive, reaches only a few fm, is the same for p and n, depends on the spin, and turns repulsive below 0.5 fm.
+## Closest approach [9]
+say An alpha particle runs up the electric hill until all its speed is used up. This gives an upper limit for the size of the nucleus. Rutherford found it to be tiny, $10^{-14}$ m.
+- Head-on, at the turning point all kinetic energy has become Coulomb energy
+= K=\frac1{4\pi\varepsilon_0}\frac{2Ze^2}d\ \Rightarrow\ d=\frac{2Z\cdot1.44\text{ MeV fm}}K
+- 5 MeV on gold: 45.5 fm, an upper limit for the radius.
+!! q/(4*pi*eps0)*1e15/1e6 ~ 1.44
+!! 2*79*1.44/5 ~ 45.5
+## Radius and density [0,1]
+say Nucleons are packed like peas: the volume grows with their number, so the radius with the third root. Therefore all nuclei have the same enormous density.
+- Nucleons are packed like marbles, each with the same volume, because the force is short-ranged
+= \tfrac43\pi R^3\propto A\ \Rightarrow\ R=R_0A^{1/3},\quad R_0\approx1.2\text{ fm}
+- In the density $A$ cancels
+= \rho=\frac{Am_n}{\frac43\pi R_0^3A}=\frac{3m_n}{4\pi R_0^3}\approx2.3\times10^{17}\text{ kg/m}^3
+- The same for all nuclei. A teaspoon weighs a billion tons.
+!! 3*1.675e-27/(4*pi*(1.2e-15)**3) ~ 2.31e17
+# Mass and energy
+## Binding energy [2,3]
+say A nucleus weighs less than its parts. The missing mass is the energy that was given off when they came together. The larger it is per nucleon, the more stable: iron is at the top.
+- A nucleus is lighter than its parts. The missing mass went off as energy when it formed
+= B=\left[Zm_p+(A-Z)m_n-M_{nuc}\right]c^2
+- Tables give atomic masses. Add $Z$ electrons on both sides
+= B=\left[Zm_H+(A-Z)m_n-M_{atom}\right]c^2
+- Unit: $1u=\frac1{12}m(^{12}C)$
+= 1\,u=931.5\text{ MeV}/c^2
+fig becurve | Binding energy per nucleon, about 8 MeV, with the top near iron.
+## Q value and threshold [4,8]
+say Compare the masses before and after. If mass is missing, energy is set free. If energy is needed, a little more must be supplied, because the momentum has to be conserved.
+- Energy conservation with rest energies
+= M_ic^2+K_i=M_fc^2+K_f\ \Rightarrow\ Q=(M_i-M_f)c^2=K_f-K_i
+- or $Q=B_{after}-B_{before}$. If $Q<0$, energy must be put in. But the projectile also carries momentum, so the products cannot stand still. Only the energy in the centre-of-mass system counts, $K\frac{M_A}{M_A+m_a}$
+= K_{th}=|Q|\left(1+\frac{m_a}{M_A}\right)
+## Energy to remove a nucleon [7]
+say How strongly is the last nucleon held? The difference of two binding energies. Pairs are bound more strongly, so for even numbers it is larger.
+- Mass after minus mass before
+= S_n=\left[M(A-1,Z)+m_n-M(A,Z)\right]c^2=B(A,Z)-B(A-1,Z)
+# The liquid drop
+## Semi-empirical mass formula [5,6]
+say A nucleus is like a drop: every nucleon is held by its neighbours (volume), those at the surface less so. Protons repel each other, and an imbalance of neutrons and protons costs energy as well. Five terms explain nearly all nuclei.
+- <b>Volume:</b> each nucleon binds to its neighbours: $+a_vA$.
+- <b>Surface:</b> those outside have fewer neighbours, surface $\propto R^2$: $-a_sA^{2/3}$.
+- <b>Coulomb:</b> $\frac{Z(Z-1)}2$ pairs of protons repel at distance $\sim R$: $-a_c\frac{Z(Z-1)}{A^{1/3}}$. For a uniform sphere $a_c=\frac35\frac{e^2}{4\pi\varepsilon_0R_0}=0.72$ MeV.
+- <b>Asymmetry:</b> by Pauli's rule an excess of neutrons must go into higher levels: $-a_a\frac{(A-2Z)^2}A$.
+- <b>Pairing:</b> nucleons like to pair: $+\delta$ for even-even, 0 for odd $A$, $-\delta$ for odd-odd
+= B=a_vA-a_sA^{2/3}-a_c\frac{Z(Z-1)}{A^{1/3}}-a_a\frac{(A-2Z)^2}A\pm\delta
+- Fitted values in MeV
+= a_v\approx15.8,\quad a_s\approx18.3,\quad a_c\approx0.71,\quad a_a\approx23.2
+- Most stable isobar: $\frac{\partial M}{\partial Z}=0$ gives $Z\approx\frac A{2+0.015A^{2/3}}$.
+!! 0.6*1.44/1.2 ~ 0.72
+## Magic numbers [10]
+say Like noble gases among atoms there are especially stable nuclei. They have full shells. This was the hint that nucleons also have orbits.
+- Nuclei with certain numbers of protons or neutrons are extra stable, like noble gases
+= 2,\ 8,\ 20,\ 28,\ 50,\ 82,\ 126
+- The drop cannot explain it: nucleons move in shells, with strong spin–orbit coupling. An odd nucleon decides the spin of the nucleus; even-even nuclei have spin $0^+$.
+ex Helium
+Binding energy of ⁴He: $m_H=1.007825$, $m_n=1.008665$, $M=4.002603$ u.
+- $\Delta m=0.030377$ u
+= B=28.3\text{ MeV}=7.07\text{ MeV per nucleon}
+!! (2*1.007825+2*1.008665-4.002603)*931.5 ~ 28.3
+ex Same radius
+Which nucleus has half the radius of $^{216}$Po?
+- $A=\frac{216}8$
+= A=27\ (\text{Al})
+ex Mirror nuclei
+$^{15}$O and $^{15}$N differ in binding energy by 3.5 MeV. Coulomb coefficient?
+- Only the Coulomb term differs: $a_c\frac{8\cdot7-7\cdot6}{15^{1/3}}=5.68a_c$
+= a_c=0.62\text{ MeV}
+!! 3.5/(14/15**(1/3)) ~ 0.6166
+
+@@ radioactive-decay-laws
+# Chance with a strict law
+Nobody can say when a given nucleus will decay. It has no memory and does not age; it only has a fixed chance per second, $\lambda$. But a crowd of $10^{20}$ such gamblers follows an exact curve. Temperature, pressure and chemistry do not matter.
+fig decay | Half of what is left disappears in each half-life; the daughters build up.
+## Decay law [0]
+say Nuclei do not age. In every second each has the same chance to decay, and so in equal times always the same <b>share</b> disappears. This is the exponential law. After three half-lives an eighth is left.
+- In $dt$ the share $\lambda dt$ decays
+= dN=-\lambda N\,dt\ \Rightarrow\ N=N_0e^{-\lambda t}
+- With $e^{-\lambda t}=2^{-t/T_{1/2}}$
+= N=N_0\left(\tfrac12\right)^{t/T_{1/2}}
+## Half-life and mean life [1]
+say Half-life: when half is gone. Mean life: the average of all lives; it is longer, as some nuclei live very long. After one mean life 37 % are left.
+- $\frac{N_0}2=N_0e^{-\lambda T}$
+= T_{1/2}=\frac{\ln2}\lambda=\frac{0.693}\lambda
+- Mean life
+= \tau=\frac1{N_0}\int_0^\infty t\,\lambda N\,dt=\frac1\lambda=1.44\,T_{1/2}
+- After one $\tau$ 37 % are left, after one $T_{1/2}$ 50 %.
+## Activity [2]
+say Activity is what the counter shows: decays per second. Few nuclei with a short life can radiate as strongly as many with a long life. First calculate $N$ from mass and molar mass.
+- Decays per second
+= A=-\frac{dN}{dt}=\lambda N=A_0e^{-\lambda t}
+- 1 Bq = 1 per second; $1\text{ Ci}=3.7\times10^{10}$ Bq, the activity of 1 g of radium.
+warn The number that <b>has decayed</b> is $N_0(1-e^{-\lambda t})$. Read whether a question asks what is left or what is gone.
+# Competition, chains, production
+## Two ways to decay [3]
+say Two doors to leave: the chances add, not the times. The total half-life is shorter than each one alone. The share of each door is $\frac{\lambda_1}\lambda$.
+- Chances per second add
+= \lambda=\lambda_1+\lambda_2\ \Rightarrow\ \frac1T=\frac1{T_1}+\frac1{T_2}
+- Share of branch 1: $\frac{\lambda_1}\lambda$.
+## Parent, daughter [4,5]
+say The daughter is produced and decays at the same time. First it increases, then the decay wins. At the maximum production and decay are just equal.
+- B is made from A and decays itself
+= \frac{dN_B}{dt}=\lambda_AN_0e^{-\lambda_At}-\lambda_BN_B
+- Multiply by $e^{\lambda_Bt}$ and integrate from $N_B(0)=0$
+= N_B=\frac{\lambda_AN_0}{\lambda_B-\lambda_A}\left(e^{-\lambda_At}-e^{-\lambda_Bt}\right)
+- Most daughters when the derivative vanishes, $\lambda_Ae^{-\lambda_At}=\lambda_Be^{-\lambda_Bt}$
+= t_{max}=\frac{\ln(\lambda_B/\lambda_A)}{\lambda_B-\lambda_A}
+- At that moment both activities are equal.
+## Secular equilibrium [6]
+say If the mother lives very long, the daughters after some time decay as fast as they are produced. All have the same activity. The short-lived ones are present only in tiny amounts.
+- Very long-lived parent, $\lambda_A\ll\lambda_B$, after several half-lives of B: $e^{-\lambda_Bt}\to0$
+= \lambda_BN_B=\lambda_AN_A
+- As much arrives as leaves. In uranium ore all members of the chain have equal activity.
+## Constant production [7]
+say In a reactor nuclei are produced at a constant rate. The number approaches a limit, as with a charging capacitor. After three half-lives it has reached 88 %; waiting longer is hardly worth it.
+- A reactor makes $R$ nuclei per second
+= \frac{dN}{dt}=R-\lambda N\ \Rightarrow\ N=\frac R\lambda\left(1-e^{-\lambda t}\right)
+- After one half-life 50 % of the final activity $R$, after three 87.5 %.
+# The kinds of decay
+## Alpha [8]
+say Two bodies, so fixed energies: the light alpha particle gets nearly everything. All alphas of a transition have the same energy. That proves that there are only two partners.
+- $X\to Y+\alpha$ with $Q=(M_X-M_Y-M_\alpha)c^2$. Nucleus at rest: equal momenta, $K=\frac{p^2}{2m}$
+= \frac{K_\alpha}{K_Y}=\frac{A-4}4\ \Rightarrow\ K_\alpha=\frac{A-4}AQ
+- Sharp energies. The α tunnels out through the Coulomb wall, hence half-lives from microseconds to billions of years.
+## Beta [9]
+say The electron shares the energy with a neutrino, so it has all values up to a maximum. For $\beta^+$ two more electron masses are needed with atomic masses. If the energy is not enough, only electron capture is left.
+- $\beta^-$: $n\to p+e^-+\bar\nu$; $\beta^+$: $p\to n+e^++\nu$; electron capture: $p+e^-\to n+\nu$
+- With atomic masses: in $\beta^-$ the new electron completes the daughter atom. In $\beta^+$ the daughter has one electron too many, plus the positron: 2 extra. In capture the electron comes from the atom
+= Q_{\beta^-}=(M_X-M_Y)c^2,\quad Q_{\beta^+}=(M_X-M_Y-2m_e)c^2,\quad Q_{EC}=(M_X-M_Y)c^2
+- Three bodies share $Q$: the electrons have a continuous spectrum up to $Q$. That was the clue to the neutrino.
+## Gamma [10]
+say The nucleus gets rid of its excitation by light. Charge and mass number do not change. The recoil takes a tiny bit of energy, but enough to prevent another nucleus from absorbing it.
+- The excited nucleus drops to a lower level. Momentum $\frac{E_\gamma}c$
+= K_{recoil}=\frac{p^2}{2M}=\frac{E_\gamma^2}{2Mc^2}
+- So the photon has slightly less than the level difference. A single photon cannot connect two states of spin 0.
+ex What is left?
+A sample has 1000 decays/s, and 6 hours later 125. Half-life?
+- $\frac18=2^{-3}$
+= T_{1/2}=2\text{ h}
+ex Counting to mass
+Activity of 1 μg of $^{32}$P (14.3 days)?
+- $N=\frac{10^{-6}}{32}N_A=1.88\times10^{16}$, $\lambda=5.61\times10^{-7}$ s⁻¹
+= A=1.06\times10^{10}\text{ Bq}
+!! 1e-6/32*NA*log(2)/(14.3*86400) ~ 1.056e10
+ex Alpha energy
+$^{226}$Ra decays with $Q=4.87$ MeV. Energy of the α particle?
+- $\frac{222}{226}$
+= K_\alpha=4.78\text{ MeV}
+!! 222/226*4.87 ~ 4.784
+ex Steps of a chain
+$^{238}$U ends as $^{206}$Pb. How many α and β⁻ decays?
+- Mass: $\frac{32}4=8$. Charge: $92-16+n=82$
+= 8\,\alpha,\quad6\,\beta^-
+
+@@ uses-of-radioactivity-fission-and-fusion
+# Climbing towards iron
+Nucleons are bound most tightly near iron. A heavy nucleus can gain by splitting, light ones by joining. Both release about a million times more energy per kilogram than burning coal, because nuclear forces are a million times stronger than chemical ones.
+fig becurve | Every step towards the top of the curve sets energy free: fusion from the left, fission from the right.
+# Clocks
+## Carbon dating [0]
+say Living things take in fresh carbon all the time; after death the clock runs. The activity left tells the age. Useful up to about 50 000 years, then too little is left.
+- Cosmic rays keep making ¹⁴C, so living things have a constant activity $A_0$ (about 15 decays per minute per gram of carbon). After death nothing is added
+= A=A_0e^{-\lambda t}\ \Rightarrow\ t=\frac{T_{1/2}}{\ln2}\ln\frac{A_0}A
+- with $T_{1/2}(^{14}C)=5730$ years. Good up to about 50 000 years.
+## Dating rocks [1]
+say Rocks are much older, so take nuclei with half-lives of billions of years. Count mother and daughter: together they were the mothers at the start. If mothers decay in several ways, take the share into account.
+- $N_P$ parents left, $N_D$ stable daughters formed since the rock hardened. At the beginning $N_P+N_D$ parents
+= N_P=(N_P+N_D)e^{-\lambda t}\ \Rightarrow\ t=\frac1\lambda\ln\left(1+\frac{N_D}{N_P}\right)
+- Assumes no daughters at the start and no loss.
+# Fission
+## Splitting uranium [2]
+say Heavy nuclei are bound less strongly than those of medium size. If they split, about 0.9 MeV per nucleon is set free. This is millions of times more than in any chemical reaction.
+- A slow neutron is caught by $^{235}$U; the nucleus gets 6.5 MeV, more than the barrier of about 6 MeV, wobbles and breaks. Check $A$ and $Z$: $236=141+92+3$, $92=56+36$
+= {}^{235}U+n\to{}^{141}Ba+{}^{92}Kr+3n+\sim200\text{ MeV}
+- Estimate of the energy: from 7.6 to 8.5 MeV per nucleon
+= Q\approx235\cdot0.9\approx200\text{ MeV}
+- Most of it is kinetic energy of the fragments, driven apart by the Coulomb force.
+- $^{238}$U gets only 4.8 MeV from the neutron, since no pair is formed: it needs fast neutrons.
+- <b>Chain reaction:</b> if on average $k=1$ neutron of each fission causes another one, the reactor is steady; $k>1$ grows. The moderator slows neutrons (light nuclei take most energy per hit), control rods (Cd, B) swallow them.
+## Burning rate [5]
+say Divide the power by 200 MeV and you have the fissions per second. A gram of uranium gives about one megawatt for a day. With this number you can check your result.
+- 200 MeV $=3.2\times10^{-11}$ J per fission
+= \frac{\text{fissions}}{\text{second}}=\frac P{200\text{ MeV}}=3.1\times10^{10}\text{ per watt}
+- 1 g of $^{235}$U gives $8\times10^{10}$ J, about 1 MW for a day.
+!! 1/(200e6*q) ~ 3.12e10
+!! NA/235*200e6*q ~ 8.2e10
+# Fusion
+## Deuterium and tritium [3]
+say Light nuclei gain when they join together. But they repel each other, so enormous temperatures are needed. The neutron, being light, carries away most of the energy: 14.1 of 17.6 MeV.
+- Binding energies: 2.2 and 8.5 before, 28.3 MeV after
+= Q=28.3-2.2-8.5=17.6\text{ MeV}
+= {}^2H+{}^3H\to{}^4He+n+17.6\text{ MeV}
+- The neutron, four times lighter, gets $\frac45$ of it: 14.1 MeV.
+- The Coulomb wall is some 0.4 MeV high. Temperatures of $10^8$ K ($k_BT=9$ keV) suffice, thanks to tunnelling and the fast tail of the Maxwell curve.
+## The Sun [4]
+say In the Sun four protons become one helium in several steps. The first step is very slow, and so the Sun lasts for billions of years. Every second it loses 4 million tonnes of mass.
+- In several steps (proton–proton chain) four protons become one helium nucleus
+= 4\,{}^1H\to{}^4He+2e^++2\nu+\approx26.7\text{ MeV}
+- Mass balance with atoms: $4m_H-M_{He}=0.0287$ u; this includes the annihilation of the positrons. The Sun loses 4 million tons per second.
+!! (4*1.007825-4.002603)*931.5 ~ 26.7
+!! 3.83e26/c**2 ~ 4.26e9
+warn First check $A$ and $Z$ on both sides of a reaction, then compute $Q$ from masses or from binding energies (after − before for $B$, before − after for $M$).
+ex Old wood
+Wood shows 6 decays per minute and gram, living wood 15. Age?
+- $\ln2.5=0.916$
+= t=\frac{5730\cdot0.916}{0.693}=7570\text{ years}
+!! 5730*log(2.5)/log(2) ~ 7575
+ex Rock
+A rock has equal numbers of $^{238}$U and $^{206}$Pb atoms. Age?
+- $1+1=2$: one half-life
+= 4.5\times10^9\text{ years}
+ex Power station
+How much $^{235}$U does a reactor of 1000 MW (electric, efficiency $\frac13$) split per day?
+- 3000 MW of heat: $9.4\times10^{19}$ fissions per second
+= m=\frac{9.4\times10^{19}\cdot86400}{6.02\times10^{23}}\cdot235\text{ g}=3.2\text{ kg}
+!! 3e9/(200e6*q)*86400/NA*0.235 ~ 3.16
+ex Fusion or fission?
+Energy per nucleon: D–T fusion against fission of $^{235}$U?
+- $\frac{17.6}5=3.5$ against $\frac{200}{236}=0.85$ MeV
+= \text{fusion wins by a factor of 4}

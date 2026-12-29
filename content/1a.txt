@@ -1,0 +1,543 @@
+@@ single-variable-calculus
+# What a derivative and an integral really are
+Physics is written in rates. Velocity is the rate of change of position, current is the rate of change of charge, force is minus the rate of change of potential energy. The <b>derivative</b> is the exact meaning of "rate at one instant": take the average rate over a small interval and let the interval shrink to zero.
+The <b>integral</b> goes the other way. If you know the rate at every instant, chop the time into tiny pieces, multiply rate by duration in each piece, and add. The fundamental theorem says these two operations undo each other, which is why you can compute a sum of infinitely many pieces just by finding an antiderivative.
+fig tangent | Drag the second point toward the first. The chord turns into the tangent, and its slope into the derivative.
+## The derivative from its definition [0]
+say The derivative is the slope of the curve at one point. We take the slope between two points and push them together until only one is left. For $x^n$ everything with a spare $h$ dies, and $nx^{n-1}$ survives.
+- The average slope between $x$ and $x+h$ is rise over run
+= \frac{f(x+h)-f(x)}{h}
+- Letting $h\to0$ gives the slope at the point itself
+= f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h
+- Test it on $x^n$. The binomial theorem gives
+= \frac{(x+h)^n-x^n}{h}=nx^{n-1}+\frac{n(n-1)}2x^{n-2}h+\dots\ \to\ nx^{n-1}
+- Every term after the first still carries a factor $h$, so it vanishes. That is the whole reason the power rule works.
+## Product, quotient and chain rule [1,2]
+say A product is the area of a rectangle whose two sides both grow: each side adds its own strip, and the tiny corner is forgotten. For a function inside a function, the two stretching factors simply multiply.
+- Product: add and subtract $u(x+h)v(x)$ in the numerator
+= \frac{u(x+h)v(x+h)-u(x)v(x)}{h}=u(x+h)\frac{v(x+h)-v(x)}h+v(x)\frac{u(x+h)-u(x)}h
+- Now let $h\to0$
+= (uv)'=uv'+u'v
+- Chain: a change $\Delta x$ makes a change $\Delta u$, which makes a change $\Delta y$
+= \frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}\ \to\ \frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}
+- Quotient: write $\frac uv=u\,v^{-1}$ and use both rules, with $(v^{-1})'=-v'/v^2$
+= \left(\frac uv\right)'=\frac{u'}v-\frac{uv'}{v^2}=\frac{u'v-uv'}{v^2}
+<<3
+# Limits
+A limit asks where a function is heading, not what it equals. Forms such as $\frac00$, $\frac\infty\infty$, $0\cdot\infty$, $1^\infty$, $0^0$ and $\infty-\infty$ are <b>undecided</b>: two effects compete and you must find out which one wins.
+## The three standard limits [4]
+say Near zero, $\sin x$, $\ln(1+x)$ and $e^x-1$ all look like the straight line $x$. That is the whole content of these limits. When you see $1^\infty$ in the exam, think of the third one.
+- In a unit circle compare areas for a small angle $x$: inner triangle, sector, outer triangle
+= \tfrac12\sin x\cos x<\tfrac12x<\tfrac12\tan x
+- Divide by $\frac12\sin x$ and take reciprocals. The middle is squeezed between two things that go to 1
+= \cos x<\frac{\sin x}x<\frac1{\cos x}\ \Rightarrow\ \lim_{x\to0}\frac{\sin x}x=1
+- The number $e$ is defined so that $e^x$ is its own slope. At $x=0$ this slope is 1
+= \lim_{x\to0}\frac{e^x-1}x=\left.\frac{d}{dx}e^x\right|_0=1
+- For the last one take the logarithm and use $\ln(1+\epsilon)\approx\epsilon$
+= \ln\left(1+\frac an\right)^n=n\ln\left(1+\frac an\right)\to n\cdot\frac an=a
+- Hence
+= \lim_{n\to\infty}\left(1+\frac an\right)^n=e^a
+## L'Hôpital's rule [3]
+say If top and bottom both go to zero, their sizes no longer matter, only how fast they get there. So compare the slopes. Always check first that you really have $\frac00$ or $\frac\infty\infty$; otherwise the rule gives nonsense.
+- Suppose $f(a)=g(a)=0$. Near $a$ each function equals its tangent line
+= f(x)\approx f'(a)(x-a),\qquad g(x)\approx g'(a)(x-a)
+- The common factor cancels
+= \lim_{x\to a}\frac{f(x)}{g(x)}=\frac{f'(a)}{g'(a)}
+- If this is $\frac00$ again, repeat. For $\frac\infty\infty$ the rule holds in the same form.
+- For $1^\infty$, $0^0$ or $\infty^0$: take the logarithm first, turn it into a quotient, then exponentiate the answer.
+warn Use the rule only on $\frac00$ or $\frac\infty\infty$. On $\lim_{x\to0}\frac{\cos x}{1+x}=1$ it would give the wrong answer 0.
+# Integrals that appear everywhere
+## Integration by parts [5]
+say This is the product rule read backwards. It moves a derivative from one factor to the other. Choose as $u$ the part that gets simpler when you differentiate it (logarithms and powers), and as $dv$ the part you can integrate.
+- Integrate the product rule $(uv)'=u'v+uv'$
+= uv=\int v\,du+\int u\,dv
+- Rearrange
+= \int u\,dv=uv-\int v\,du
+- Choose as $u$ whatever gets simpler when differentiated: logarithm, then powers, then trigonometric or exponential.
+## Differentiating an integral: the Leibniz rule [6]
+say The value of an integral can change for three reasons: the upper end moves, the lower end moves, or the function itself changes. Each reason gives one term. JAM likes this for integrals with $x$ in the limits.
+- Let $I(x)=\int_{a(x)}^{b(x)}f(x,t)\,dt$. A small change $dx$ does three separate things.
+- The upper end moves by $b'dx$ and adds a strip of height $f(x,b)$; the lower end moves by $a'dx$ and removes a strip of height $f(x,a)$.
+- The integrand itself changes everywhere by $\frac{\partial f}{\partial x}dx$.
+- Add the three and divide by $dx$
+= \frac{dI}{dx}=f(x,b)\,b'-f(x,a)\,a'+\int_a^b\frac{\partial f}{\partial x}dt
+## The Gaussian integral and its relatives [7]
+say $e^{-x^2}$ has no elementary integral, but its square is a hill with circular symmetry. In polar coordinates the extra factor $r$ makes the integral easy. All the averages of Maxwell's gas and the quantum oscillator come from this one trick.
+- Call $I=\int_{-\infty}^\infty e^{-ax^2}dx$. There is no elementary antiderivative, so square it with a second variable
+= I^2=\int_{-\infty}^\infty\!\int_{-\infty}^\infty e^{-a(x^2+y^2)}dx\,dy
+- Polar coordinates supply the missing factor $r$ that makes it easy
+= I^2=\int_0^{2\pi}d\phi\int_0^\infty e^{-ar^2}r\,dr=2\pi\cdot\frac1{2a}=\frac\pi a
+- So
+= I=\sqrt{\frac\pi a}
+- Now differentiate both sides with respect to $a$. Each differentiation brings down $-x^2$
+= \int_{-\infty}^\infty x^2e^{-ax^2}dx=-\frac{d}{da}\sqrt{\frac\pi a}=\frac1{2a}\sqrt{\frac\pi a}
+- Once more
+= \int_{-\infty}^\infty x^4e^{-ax^2}dx=\frac3{4a^2}\sqrt{\frac\pi a}
+- Odd powers from 0 to $\infty$: substitute $u=ax^2$
+= \int_0^\infty xe^{-ax^2}dx=\frac1{2a},\qquad\int_0^\infty x^3e^{-ax^2}dx=\frac1{2a^2}
+## The Gamma function [8]
+say The Gamma function is a factorial that also works between the whole numbers. Whenever you meet a power times $e^{-ax}$ from 0 to $\infty$, you can write down the answer instead of integrating by parts again and again.
+- Start from $\int_0^\infty e^{-ax}dx=\frac1a$ and differentiate $n$ times with respect to $a$
+= \int_0^\infty x^ne^{-ax}dx=\frac{n!}{a^{n+1}}
+- Define $\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}dx$. Integrate by parts; the boundary term vanishes
+= \Gamma(n+1)=\left[-x^ne^{-x}\right]_0^\infty+n\int_0^\infty x^{n-1}e^{-x}dx=n\Gamma(n)
+- For a half put $x=u^2$, which leads back to the Gaussian
+= \Gamma\left(\tfrac12\right)=\int_0^\infty x^{-1/2}e^{-x}dx=2\int_0^\infty e^{-u^2}du=\sqrt\pi
+- So $\Gamma(\frac32)=\frac{\sqrt\pi}2$, $\Gamma(\frac52)=\frac{3\sqrt\pi}4$.
+## Symmetry saves half the work [9]
+say An odd function has as much area below the axis as above, so it gives zero over a symmetric interval. Look for this before you calculate: half of the frightening integrals in the exam are zero or fold in two.
+- Split the interval and put $x\to-x$ in the left half
+= \int_{-a}^af\,dx=\int_0^a\left[f(x)+f(-x)\right]dx
+- Odd: $f(-x)=-f(x)$ gives 0. Even: $f(-x)=f(x)$ gives $2\int_0^af\,dx$.
+- The same trick gives the "king" property, which solves many exam integrals
+= \int_a^bf(x)\,dx=\int_a^bf(a+b-x)\,dx
+# Maxima and minima
+At a smooth maximum or minimum the tangent is flat, so $f'=0$. The second derivative tells which: $f''<0$ bends down (maximum), $f''>0$ bends up (minimum). If $f''=0$ as well, look at the first non-zero higher derivative: an odd order means a point of inflection, an even order an extremum.
+ex A limit of the type $1^\infty$
+Find $\lim_{x\to0}(\cos x)^{1/x^2}$.
+- Take the logarithm
+= \ln L=\lim_{x\to0}\frac{\ln\cos x}{x^2}
+- Use $\cos x\approx1-\frac{x^2}2$ and $\ln(1+\epsilon)\approx\epsilon$
+= \ln L=\lim_{x\to0}\frac{-x^2/2}{x^2}=-\frac12
+- Therefore
+= L=e^{-1/2}\approx0.607
+!! cos(0.01)**1e4 ~ 0.6065
+ex An integral with the king property
+Evaluate $I=\int_0^{\pi/2}\frac{\sin^nx}{\sin^nx+\cos^nx}dx$.
+- Replace $x\to\frac\pi2-x$. Sine and cosine swap
+= I=\int_0^{\pi/2}\frac{\cos^nx}{\cos^nx+\sin^nx}dx
+- Add both forms: the integrand becomes 1
+= 2I=\frac\pi2\ \Rightarrow\ I=\frac\pi4
+ex Differentiating under limits
+Find $\frac{d}{dx}\int_x^{x^2}\ln t\,dt$ at $x=2$.
+- The integrand has no $x$, so only the two ends contribute
+= \frac{dI}{dx}=\ln(x^2)\cdot2x-\ln x=(4x-1)\ln x
+- At $x=2$
+= 7\ln2\approx4.85
+!! 7*log(2) ~ 4.85
+
+@@ partial-derivatives-and-jacobian
+# Functions of several variables
+The pressure of a gas depends on volume and temperature; a potential depends on $x$, $y$ and $z$. To ask "how fast does it change?" you must say <b>what is held fixed</b>. A partial derivative changes one variable and freezes the others. Think of standing on a hillside: $\partial f/\partial x$ is the slope felt when walking east, $\partial f/\partial y$ when walking north.
+## Total differential and chain rule [0,1]
+say Walk a small step on a hilly landscape. The height changes by (slope to the east) × (step east) plus (slope to the north) × (step north). For small steps the two changes simply add; that is the total differential.
+- Move from $(x,y)$ to $(x+dx,y+dy)$ in two legs, first along $x$ and then along $y$
+= df=\left[f(x+dx,y)-f(x,y)\right]+\left[f(x+dx,y+dy)-f(x+dx,y)\right]
+- Each leg is an ordinary one-variable change
+= df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy
+- If the point moves along a path $x(t),y(t)$, divide by $dt$
+= \frac{df}{dt}=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}
+- If $f$ also contains $t$ directly, add $\frac{\partial f}{\partial t}$.
+## The order of differentiation does not matter [2]
+say Climbing first east and then north brings you to the same height as first north and then east. So the mixed second derivatives agree. All Maxwell relations of thermodynamics are this one sentence.
+- Form the change of the change around a small rectangle with sides $h$ and $k$
+= \Delta=f(x+h,y+k)-f(x+h,y)-f(x,y+k)+f(x,y)
+- Grouping the terms one way gives $hk\,\partial_x\partial_yf$, the other way $hk\,\partial_y\partial_xf$. It is the same number $\Delta$, so
+= \frac{\partial^2f}{\partial x\partial y}=\frac{\partial^2f}{\partial y\partial x}
+- This holds when the second derivatives are continuous. All Maxwell relations of thermodynamics are this one line.
+## The cyclic rule [3]
+say Three quantities tied by one equation, like $p$, $V$, $T$. The derivatives look like fractions that should cancel to $+1$, but the answer is $-1$, because each one holds a different quantity fixed. Use it to replace a derivative you cannot measure by two that you can.
+- Let $x,y,z$ be tied by one equation. Take $z(x,y)$ and move so that $z$ stays constant
+= 0=\left(\frac{\partial z}{\partial x}\right)_ydx+\left(\frac{\partial z}{\partial y}\right)_xdy
+- Along this motion the ratio $dx/dy$ is $(\partial x/\partial y)_z$
+= \left(\frac{\partial x}{\partial y}\right)_z=-\frac{(\partial z/\partial y)_x}{(\partial z/\partial x)_y}
+- Bring everything to one side, using $(\partial z/\partial y)_x=1/(\partial y/\partial z)_x$
+= \left(\frac{\partial x}{\partial y}\right)_z\left(\frac{\partial y}{\partial z}\right)_x\left(\frac{\partial z}{\partial x}\right)_y=-1
+warn The product is $-1$, not $+1$. Partial derivatives with different fixed variables do not cancel like fractions.
+# Changing variables: the Jacobian
+In new coordinates $(u,v)$ a small rectangle $du\,dv$ is mapped onto a small slanted parallelogram in the $xy$ plane. Its area is not $du\,dv$. The factor between the two areas is the Jacobian.
+fig jacobian | The grid square on the left becomes the slanted cell on the right. Compare the areas.
+## The Jacobian as an area factor [4]
+say New coordinates cut the plane into little slanted tiles instead of squares. The Jacobian is the area of such a tile compared with $du\,dv$. Forget it and you have counted all tiles as equally big.
+- Increasing $u$ by $du$ moves the point by $(x_u,y_u)du$. Increasing $v$ by $dv$ moves it by $(x_v,y_v)dv$.
+- The area of a parallelogram is the size of the cross product of its sides
+= dA=|x_uy_v-x_vy_u|\,du\,dv
+- This combination is a determinant
+= dx\,dy=|J|\,du\,dv,\qquad J=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}
+## Going back and chaining [5]
+say Stretching by a factor and then going back must give 1. So if $J$ is hard to find in one direction, work it out in the other and turn it over. This saves minutes in the exam.
+- Map $(u,v)\to(x,y)\to(u,v)$. The total area factor must be 1, and factors of successive maps multiply
+= \frac{\partial(x,y)}{\partial(u,v)}\cdot\frac{\partial(u,v)}{\partial(x,y)}=1
+- Useful in practice: when $u,v$ are given in terms of $x,y$, compute that easy determinant and invert it.
+## Polar, cylindrical and spherical [6]
+say Far from the centre the same small angle sweeps a longer arc, so tiles grow with $r$. In a sphere there is a second effect: near the poles the circles shrink, and this gives the $\sin\theta$.
+- Polar: $x=r\cos\phi$, $y=r\sin\phi$
+= J=\begin{vmatrix}\cos\phi&-r\sin\phi\\\sin\phi&r\cos\phi\end{vmatrix}=r
+- Cylindrical adds $z$ unchanged, so $J=\rho$.
+- Spherical: the three steps $dr$, $r\,d\theta$, $r\sin\theta\,d\phi$ are at right angles, so the volume is their product
+= dV=r^2\sin\theta\,dr\,d\theta\,d\phi
+# Extrema in two variables
+## The second-derivative test [7]
+say Close to a flat point the surface is a bowl, a dome or a saddle. The sign of $f_{xx}f_{yy}-f_{xy}^2$ decides: positive means that it curves the same way in all directions (bowl or dome), negative means a saddle.
+- At a stationary point $f_x=f_y=0$. Taylor to second order
+= \Delta f=\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)
+- Complete the square
+= \Delta f=\frac{1}{2f_{xx}}\left[(f_{xx}h+f_{xy}k)^2+(f_{xx}f_{yy}-f_{xy}^2)k^2\right]
+- If $D=f_{xx}f_{yy}-f_{xy}^2>0$ the bracket is always positive, so $\Delta f$ has the sign of $f_{xx}$: minimum for $+$, maximum for $-$.
+- If $D<0$ the bracket can have either sign: saddle point. If $D=0$ the test does not decide.
+## Lagrange multipliers [8]
+say You look for the highest point of a path on a hill, not of the hill itself. There the path just touches a height line, so the two gradients point the same way. $\lambda$ says how much the best value would grow if the condition were loosened a little.
+- We want an extremum of $f$ while staying on the curve $g(x,y)=0$. For an allowed step $d\vec r$ along the curve
+= \nabla g\cdot d\vec r=0
+- At the extremum $f$ does not change to first order along the same step
+= \nabla f\cdot d\vec r=0
+- Both gradients are perpendicular to the same direction, so they are parallel
+= \nabla f=\lambda\nabla g
+- Solve this together with $g=0$. Geometrically the level curve of $f$ just touches the constraint.
+## Euler's theorem for homogeneous functions [9]
+say Homogeneous of degree $n$ means: double all variables and $f$ grows by $2^n$. Euler's theorem turns this into derivatives. It is how one gets $U=TS-pV+\mu N$ in thermodynamics.
+- Homogeneous of degree $n$ means that scaling both variables scales $f$
+= f(tx,ty)=t^nf(x,y)
+- Differentiate with respect to $t$
+= x\,f_x(tx,ty)+y\,f_y(tx,ty)=nt^{n-1}f(x,y)
+- Put $t=1$
+= x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=nf
+- Applying the operator twice gives $x^2f_{xx}+2xyf_{xy}+y^2f_{yy}=n(n-1)f$.
+ex Euler's theorem hidden in an inverse tangent
+For $u=\tan^{-1}\frac{x^3+y^3}{x-y}$ find $xu_x+yu_y$.
+- $u$ itself is not homogeneous, but $f=\tan u$ is, with degree $3-1=2$
+= xf_x+yf_y=2f
+- Insert $f_x=\sec^2u\;u_x$
+= \sec^2u\,(xu_x+yu_y)=2\tan u
+- Therefore
+= xu_x+yu_y=2\sin u\cos u=\sin2u
+ex Area with an easy inverse Jacobian
+Find the area in the first quadrant between $xy=1$, $xy=2$, $y=x$ and $y=3x$.
+- Choose $u=xy$ from 1 to 2 and $v=y/x$ from 1 to 3. Compute the easy determinant
+= \frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}y&x\\-y/x^2&1/x\end{vmatrix}=\frac{2y}x=2v
+- Invert: $dx\,dy=\frac{du\,dv}{2v}$
+= A=\int_1^2du\int_1^3\frac{dv}{2v}=\frac12\ln3\approx0.549
+!! 0.5*log(3) ~ 0.549
+ex The largest box
+A closed box has surface area 24 m². What is its largest volume?
+- Maximise $V=xyz$ with $xy+yz+zx=12$. Lagrange
+= yz=\lambda(y+z),\quad xz=\lambda(x+z),\quad xy=\lambda(x+y)
+- The equations are symmetric; dividing them in pairs gives $x=y=z$
+= 3x^2=12\ \Rightarrow\ x=2\text{ m},\quad V=8\text{ m}^3
+
+@@ perfect-and-imperfect-differentials
+# Does the path matter?
+Write a small quantity as $M(x,y)\,dx+N(x,y)\,dy$. Sometimes it is the change of a function $f(x,y)$. Then summing it along a path gives $f_{end}-f_{start}$, whatever the route. Such a differential is called <b>perfect</b> or <b>exact</b>. If no such function exists, the sum depends on the route and the differential is <b>imperfect</b>, written $\delta$ or đ.
+Thermodynamics rests on this. Internal energy, entropy and volume belong to the <b>state</b> of a gas, so $dU$, $dS$, $dV$ are perfect. Heat and work describe what happened <b>on the way</b>, so $\delta Q$ and $\delta W$ are imperfect. A gas does not "contain" heat, just as a lake does not contain rain.
+fig paths | Two routes between the same points. For the perfect differential both give the same total.
+## The test for exactness [0]
+say If $Mdx+Ndy$ is really the change of some function, then its mixed second derivatives must agree. So one quick comparison tells you whether a function exists at all. In thermodynamics this test separates state functions from heat and work.
+- If $M\,dx+N\,dy=df$, compare with $df=f_xdx+f_ydy$
+= M=\frac{\partial f}{\partial x},\qquad N=\frac{\partial f}{\partial y}
+- Differentiate $M$ by $y$ and $N$ by $x$. Both give the same mixed derivative
+= \frac{\partial M}{\partial y}=\frac{\partial^2f}{\partial y\partial x}=\frac{\partial N}{\partial x}
+- The converse also holds in a region without holes: Green's theorem turns any loop into an area integral of $N_x-M_y=0$, so all paths agree and $f$ can be defined by integrating along any of them.
+## A closed loop gives zero [1]
+say Walk any round trip in the mountains and you end at the height where you began. A perfect differential is a height. If a loop gives something else, like the work of an engine, the quantity depends on the path.
+- For a perfect differential only the end points count
+= \int_A^Bdf=f(B)-f(A)
+- On a closed loop $B=A$
+= \oint df=0
+- For an imperfect one the loop integral is usually not zero. In a heat engine $\oint\delta W$ is the useful work per cycle, the area of the loop in the $PV$ diagram.
+## How to find the function [2]
+say You know both slopes of a landscape and rebuild the height. Integrate along $x$; the "constant" may still depend on $y$, and the second slope fixes it.
+- Integrate $M$ over $x$ with $y$ frozen. The "constant" may depend on $y$
+= f(x,y)=\int M\,dx+g(y)
+- Differentiate by $y$ and demand that it equals $N$. This fixes $g'(y)$
+= \frac{\partial}{\partial y}\int M\,dx+g'(y)=N
+- Shortcut: integrate $M$ over $x$, integrate over $y$ only those terms of $N$ that contain no $x$, and add.
+# Repairing an imperfect differential
+An <b>integrating factor</b> $\mu$ is a function that makes $\mu M\,dx+\mu N\,dy$ exact. For two variables one always exists; the exam uses the cases where it depends on one variable only.
+## Integrating factor depending on $x$ only [3]
+say Some expressions are not perfect only because a common factor was cancelled. Multiplying by $\mu$ puts it back. First test whether $\frac{M_y-N_x}{N}$ contains only $x$; if it does, this formula gives $\mu$ at once.
+- Demand exactness after multiplying by $\mu(x)$
+= \mu\frac{\partial M}{\partial y}=\mu\frac{\partial N}{\partial x}+N\frac{d\mu}{dx}
+- Separate
+= \frac1\mu\frac{d\mu}{dx}=\frac1N\left(\frac{\partial M}{\partial y}-\frac{\partial N}{\partial x}\right)=p(x)
+- This works only if the right side contains no $y$. Then
+= \mu=e^{\int p\,dx}
+## Integrating factor depending on $y$ only [4]
+say The same idea with the roles exchanged. Watch the order of the subtraction: it is reversed compared with the $x$ case. That sign is the usual mistake.
+- The same condition with $\mu(y)$
+= \mu\frac{\partial M}{\partial y}+M\frac{d\mu}{dy}=\mu\frac{\partial N}{\partial x}
+- So
+= \frac1\mu\frac{d\mu}{dy}=\frac1M\left(\frac{\partial N}{\partial x}-\frac{\partial M}{\partial y}\right)=q(y),\qquad\mu=e^{\int q\,dy}
+## Why heat divided by temperature is perfect [5]
+say Heat depends on the path, but every bit of heat divided by the temperature at which it flows gives a function of the state alone. So $\frac1T$ is an integrating factor for heat, and the function it uncovers is entropy.
+- One mole of ideal gas, reversible heat
+= \delta Q=C_VdT+P\,dV=C_VdT+\frac{RT}VdV
+- Test it: $M=C_V$, $N=\frac{RT}V$
+= \frac{\partial M}{\partial V}=0\neq\frac{\partial N}{\partial T}=\frac RV
+- Not exact. Divide by $T$
+= \frac{\delta Q}T=\frac{C_V}TdT+\frac RVdV
+- Now both cross derivatives are zero, so it is the differential of a state function: the entropy
+= S=C_V\ln T+R\ln V+\text{const}
+tip Other integrating factors worth recognising: $x\,dy-y\,dx$ becomes exact after dividing by $x^2$ (giving $d(y/x)$), by $y^2$, by $xy$ or by $x^2+y^2$ (giving $d\tan^{-1}\frac yx$).
+ex Test and integrate
+Is $(2xy+3)\,dx+(x^2+4y)\,dy$ exact? If so, find $f$ and the integral from $(0,0)$ to $(1,2)$.
+- Cross derivatives
+= M_y=2x=N_x\quad\checkmark
+- Integrate $M$ over $x$, and add the $x$-free part of $N$
+= f=x^2y+3x+2y^2
+- Only the ends count
+= f(1,2)-f(0,0)=2+3+8=13
+ex Find the integrating factor
+Solve $(3xy+y^2)\,dx+(x^2+xy)\,dy=0$.
+- Not exact
+= M_y-N_x=(3x+2y)-(2x+y)=x+y
+- Divide by $N=x(x+y)$
+= p(x)=\frac{x+y}{x(x+y)}=\frac1x\ \Rightarrow\ \mu=x
+- Now $(3x^2y+xy^2)dx+(x^3+x^2y)dy=0$ is exact
+= x^3y+\tfrac12x^2y^2=C
+ex Work along two paths
+Compute $\int(y\,dx-x\,dy)$ from $(0,0)$ to $(1,1)$ along $y=x$ and along $y=x^2$.
+- On $y=x$: $dy=dx$
+= \int_0^1(x-x)\,dx=0
+- On $y=x^2$: $dy=2x\,dx$
+= \int_0^1(x^2-2x^2)\,dx=-\frac13
+- Different answers: the differential is imperfect. Indeed $M_y=1$ but $N_x=-1$.
+
+@@ taylor-expansion
+# Why physicists expand everything
+Almost no real problem can be solved exactly, but near one point every smooth function looks simple. Taylor's idea: match the value, then the slope, then the curvature, and so on. Each extra term makes the copy good over a wider range. The small-angle pendulum, the harmonic approximation of a potential, $K=\frac12mv^2$ from relativity: all are first terms of Taylor series.
+fig taylor | Add terms one at a time and watch the polynomial hug the curve over a longer stretch.
+## Where the coefficients come from [0]
+say We copy a function with a polynomial that has the same value, the same slope, the same bend and so on at one point. Every derivative fixes one coefficient. The $n!$ is there because differentiating $x^n$ $n$ times leaves $n!$ behind.
+- Assume a power series around $a$
+= f(x)=c_0+c_1(x-a)+c_2(x-a)^2+c_3(x-a)^3+\dots
+- Put $x=a$: only $c_0$ survives. Differentiate once and put $x=a$: only $c_1$ survives. After $n$ differentiations
+= f^{(n)}(a)=n(n-1)\cdots1\cdot c_n=n!\,c_n
+- Therefore
+= f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n
+- With $a=0$ it is called the Maclaurin series. The error after stopping is about the size of the first term left out.
+## Exponential, sine, cosine [1,2]
+say These three carry most of the exam. $e^x$ is its own derivative, so all coefficients are $\frac1{n!}$. Cosine takes the even terms, sine the odd ones, with alternating signs: an even and an odd function.
+- All derivatives of $e^x$ at 0 are 1
+= e^x=\sum\frac{x^n}{n!}=1+x+\frac{x^2}2+\frac{x^3}6+\dots
+- The derivatives of $\sin x$ at 0 run $0,1,0,-1$ and repeat
+= \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots
+- Differentiate term by term
+= \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots
+- Sine is odd, so it has odd powers only. Cosine is even. Use this as a check on every expansion.
+## Tangent by division [3]
+say Do not differentiate $\tan x$ five times. Divide the two known series, or multiply and compare. Building new series from old ones is nearly always faster than the definition.
+- Write $\tan x=c_1x+c_3x^3+c_5x^5$ and use $\tan x\cos x=\sin x$
+= (c_1x+c_3x^3+c_5x^5)\left(1-\frac{x^2}2+\frac{x^4}{24}\right)=x-\frac{x^3}6+\frac{x^5}{120}
+- Compare powers: $c_1=1$; $c_3-\frac12=-\frac16$ gives $c_3=\frac13$; $c_5-\frac{c_3}2+\frac1{24}=\frac1{120}$ gives $c_5=\frac2{15}$
+= \tan x=x+\frac{x^3}3+\frac{2x^5}{15}+\dots
+## Geometric, logarithm, binomial [4,5,6]
+say $\frac1{1-x}$ is the sum of all powers. Integrate it and you have the logarithm. The binomial series is the most used approximation in physics: $(1+x)^n\approx1+nx$ whenever $x$ is small.
+- Multiply $(1-x)(1+x+x^2+\dots+x^N)=1-x^{N+1}$. For $|x|<1$ the last term dies
+= \frac1{1-x}=1+x+x^2+\dots
+- Replace $x\to-x$ and integrate from 0
+= \ln(1+x)=\int_0^x\frac{dt}{1+t}=x-\frac{x^2}2+\frac{x^3}3-\dots
+- Integrating $\frac1{1+x^2}=1-x^2+x^4-\dots$ gives $\tan^{-1}x=x-\frac{x^3}3+\frac{x^5}5-\dots$
+- For $(1+x)^n$ the derivatives at 0 are $n$, $n(n-1)$, …
+= (1+x)^n=1+nx+\frac{n(n-1)}2x^2+\dots
+- Two uses you need daily
+= \sqrt{1+x}\approx1+\frac x2-\frac{x^2}8,\qquad\frac1{\sqrt{1-x}}\approx1+\frac x2+\frac{3x^2}8
+<<3
+## Two variables [7]
+say The same copying idea on a surface: value, then slopes, then curvatures. The mixed term appears twice because $xy$ and $yx$ are the same, hence the 2.
+- Move along the straight line $(a+ht,\ b+kt)$ and expand $F(t)=f(a+ht,b+kt)$ in $t$. By the chain rule each $\frac d{dt}$ acts as
+= \frac d{dt}=h\frac\partial{\partial x}+k\frac\partial{\partial y}
+- So $F'(0)=hf_x+kf_y$ and $F''(0)=h^2f_{xx}+2hkf_{xy}+k^2f_{yy}$. At $t=1$
+= f(a+h,b+k)=f+hf_x+kf_y+\tfrac12\left(h^2f_{xx}+2hkf_{xy}+k^2f_{yy}\right)+\dots
+# Does the series converge?
+## The ratio test [8]
+say A power series behaves like a geometric series when you look far enough out. If each term is smaller than the one before by a fixed factor, the sum stays finite. The radius reaches exactly to the nearest place where the function breaks down.
+- If the ratio of neighbouring terms tends to $L$, then far out the series behaves like a geometric series with ratio $L$
+= |a_{n+k}|\approx L^k|a_n|
+- A geometric series converges for $L<1$ and diverges for $L>1$. For $L=1$ the test is silent: $\sum\frac1n$ diverges but $\sum\frac1{n^2}$ converges, and both have $L=1$.
+- For a power series $\sum c_nx^n$ this gives the radius of convergence
+= R=\lim_{n\to\infty}\left|\frac{c_n}{c_{n+1}}\right|
+tip More tests: $\sum\frac1{n^p}$ converges only for $p>1$. An alternating series converges if its terms shrink steadily to 0. If the terms do not go to 0, the series diverges at once.
+ex Limit by expansion
+Find $\lim_{x\to0}\frac{\tan x-\sin x}{x^3}$.
+- Insert the series up to $x^3$
+= \frac{(x+\frac{x^3}3)-(x-\frac{x^3}6)}{x^3}=\frac13+\frac16
+- Answer
+= \frac12
+!! (tan(0.01)-sin(0.01))/1e-6 ~ 0.5
+ex Coefficient of a product
+Find the coefficient of $x^4$ in $e^x\cos x$.
+- Use the trick $\cos x=\mathrm{Re}\,e^{ix}$
+= e^x\cos x=\mathrm{Re}\,e^{(1+i)x}
+- The $x^4$ coefficient is $\mathrm{Re}\frac{(1+i)^4}{4!}$ with $(1+i)^4=-4$
+= -\frac4{24}=-\frac16
+ex Radius of convergence
+For which $x$ does $\sum\frac{(n!)^2}{(2n)!}x^n$ converge?
+- Ratio of terms
+= \frac{((n+1)!)^2}{(2n+2)!}\cdot\frac{(2n)!}{(n!)^2}=\frac{(n+1)^2}{(2n+2)(2n+1)}\to\frac14
+- So it converges for $\frac{|x|}4<1$
+= |x|<4
+ex A sum recognised as a series
+Evaluate $\sum_{n=1}^\infty\frac{n}{2^n}$.
+- Differentiate the geometric series and multiply by $x$
+= \sum nx^n=\frac{x}{(1-x)^2}
+- At $x=\frac12$
+= \frac{1/2}{1/4}=2
+!! sum(n/2**n for n in range(1,60)) ~ 2
+
+@@ fourier-series
+# Any repeating signal is a sum of pure tones
+A vector in space is fixed by its components along $\hat x,\hat y,\hat z$. A periodic function is a "vector" too, and its axes are the waves $1,\cos x,\sin x,\cos2x,\sin2x,\dots$. They are mutually perpendicular in the sense that the integral of the product of two different ones is zero. So each component is found the same way as for vectors: take the dot product with that axis.
+fig fourier | Add harmonics. Smooth curves need few terms; a jump needs many, and a small overshoot next to it (Gibbs, about 9 %) never disappears.
+## The series and its coefficients [0,1]
+say Any repeating shape is a mixture of pure waves. To find how much of one wave is inside, multiply by that wave and average: all the others cancel over a period, only the matching one is left. It works like a projection onto an axis.
+- For period $2L$ write
+= f(x)=\frac{a_0}2+\sum_{n=1}^\infty\left[a_n\cos\frac{n\pi x}L+b_n\sin\frac{n\pi x}L\right]
+- Orthogonality: with $2\cos A\cos B=\cos(A-B)+\cos(A+B)$ every wave integrates to 0 over a full period, except when $m=n$ makes $\cos(A-B)=1$
+= \int_{-L}^L\cos\frac{n\pi x}L\cos\frac{m\pi x}Ldx=L\,\delta_{nm},\qquad\int_{-L}^L\sin\cos\,dx=0
+- Multiply the series by $\cos\frac{m\pi x}L$ and integrate. One term survives
+= a_m=\frac1L\int_{-L}^Lf\cos\frac{m\pi x}Ldx
+- With the sine in the same way
+= b_m=\frac1L\int_{-L}^Lf\sin\frac{m\pi x}Ldx
+## The constant term is the mean value [2]
+say All sines and cosines average to zero, so what remains is the mean height of the curve. You can often read it off a drawing without any integral. Mind the convention: the mean is $\frac{a_0}2$, not $a_0$.
+- Integrate the series over a period: all waves vanish
+= \int_{-L}^Lf\,dx=\frac{a_0}2\cdot2L
+- Hence
+= \frac{a_0}2=\frac1{2L}\int_{-L}^Lf\,dx
+warn Some books write $a_0$ for the constant, others $\frac{a_0}2$. The constant itself is always the mean of $f$; read how the question defines the symbol.
+## Complex form [3]
+say Sine and cosine are combined into one rotating arrow $e^{ikx}$. Half the formulas disappear. Quantum mechanics always uses this form.
+- Replace $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$ and $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$ and collect
+= f=\sum_{n=-\infty}^\infty c_ne^{in\pi x/L},\qquad c_n=\frac{a_n-ib_n}2,\quad c_{-n}=c_n^*\ (f\text{ real})
+- Orthogonality of the exponentials gives directly
+= c_n=\frac1{2L}\int_{-L}^Lf\,e^{-in\pi x/L}dx
+# Symmetry: decide before you integrate
+* <b>Even</b> function: only cosines. <b>Odd</b> function: only sines.
+* Half-wave symmetry $f(x+L)=-f(x)$: only odd $n$.
+* At a jump the series converges to the middle of the jump.
+* Coefficients of a function with jumps fall like $\frac1n$; if only the slope jumps (triangle wave), like $\frac1{n^2}$.
+## Why half-wave symmetry kills even harmonics [4]
+say If the second half of the period is the first half upside down, then waves that repeat after half a period cannot take part. Those are the even harmonics. Check the symmetry first: even function means only cosines, odd means only sines.
+- Shift a harmonic by half a period
+= \cos\frac{n\pi(x+L)}L=\cos\left(\frac{n\pi x}L+n\pi\right)=(-1)^n\cos\frac{n\pi x}L
+- $f(x+L)=-f(x)$ demands that every term present changes sign, so $(-1)^n=-1$: only odd $n$ are allowed. The sine behaves the same.
+## Parseval: the energy adds up [5]
+say The energy of a wave is the sum of the energies of its harmonics; they do not disturb each other. In exams it is mostly used backwards, to find sums such as $\sum\frac1{n^2}$.
+- Square the series and integrate. All cross terms vanish by orthogonality
+= \int_{-L}^L|f|^2dx=\left(\frac{a_0}2\right)^2\cdot2L+\sum L(a_n^2+b_n^2)
+- Divide by $L$
+= \frac1L\int_{-L}^L|f|^2dx=\frac{a_0^2}2+\sum_{n=1}^\infty(a_n^2+b_n^2)
+- It is Pythagoras for functions: the power of a signal is the sum of the powers of its harmonics.
+# The three standard waves
+## Square wave [6]
+say A jump needs very many high harmonics, and they die out only like $\frac1n$. At the jump itself the series gives the middle value. Only odd harmonics appear because of the half-wave symmetry.
+- $f=+1$ on $(0,L)$, $-1$ on $(-L,0)$: odd, so only sines
+= b_n=\frac2L\int_0^L\sin\frac{n\pi x}Ldx=\frac2{n\pi}\left(1-\cos n\pi\right)
+- $1-(-1)^n$ is 2 for odd and 0 for even $n$
+= f=\frac4\pi\left[\sin\frac{\pi x}L+\frac13\sin\frac{3\pi x}L+\frac15\sin\frac{5\pi x}L+\dots\right]
+- At the middle $x=\frac L2$ this gives $1-\frac13+\frac15-\dots=\frac\pi4$.
+## Sawtooth [7]
+say Again a jump, so again $\frac1n$. The function is odd, so there are only sines. The alternating sign comes from $\cos n\pi=(-1)^n$, which you should replace at sight.
+- $f=x$ on $(-\pi,\pi)$ is odd. Integrate by parts
+= b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=\frac2\pi\left[-\frac{x\cos nx}n\right]_0^\pi=\frac{2(-1)^{n+1}}n
+- So
+= x=2\left[\sin x-\frac{\sin2x}2+\frac{\sin3x}3-\dots\right]
+## Parabola [8]
+say No jump here, only a corner, so the harmonics die faster, like $\frac1{n^2}$. The smoother the curve, the fewer harmonics you need. Putting in one clever $x$ gives famous sums for free.
+- $f=x^2$ is even. Mean value
+= \frac{a_0}2=\frac1\pi\int_0^\pi x^2dx=\frac{\pi^2}3
+- By parts twice
+= a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac{4(-1)^n}{n^2}
+- So
+= x^2=\frac{\pi^2}3+4\sum_{n=1}^\infty\frac{(-1)^n}{n^2}\cos nx
+- Put $x=\pi$: $\pi^2=\frac{\pi^2}3+4\sum\frac1{n^2}$
+= \sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6
+ex Read off coefficients without integrating
+Find the Fourier series of $\sin^3x$ and of $\cos^2x$.
+- A power of sine or cosine is already a finite Fourier series
+= \sin^3x=\frac{3\sin x-\sin3x}4,\qquad\cos^2x=\frac12+\frac12\cos2x
+ex A sum from Parseval
+Use the sawtooth to find $\sum\frac1{n^2}$ again.
+- Left side
+= \frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}3
+- Right side
+= \sum b_n^2=4\sum\frac1{n^2}
+- Equal, so $\sum\frac1{n^2}=\frac{\pi^2}6\approx1.645$.
+!! pi**2/6 ~ 1.645
+ex Half-wave rectified sine
+$f=\sin x$ for $0<x<\pi$ and 0 for $\pi<x<2\pi$. Find the constant term and $b_1$.
+- The mean value
+= \frac{a_0}2=\frac1{2\pi}\int_0^\pi\sin x\,dx=\frac1\pi
+- First sine coefficient
+= b_1=\frac1\pi\int_0^\pi\sin^2x\,dx=\frac12
+- This is the d.c. output of a half-wave rectifier: $V_{dc}=V_m/\pi$.
+
+@@ vector-algebra
+# Vectors and their products
+A vector is more than "a number with a direction". Its components must change in the right way when the axes are turned, and it must add by the parallelogram rule. Current fails this test: 3 A and 4 A meeting at any angle always give 7 A.
+There are two ways to multiply. The <b>dot product</b> asks how far two vectors point the same way (work $=\vec F\cdot\vec d$). The <b>cross product</b> asks how much area they span and which way that area faces (torque $=\vec r\times\vec F$).
+fig vectors | Turn the vectors. The dot product changes sign at 90°, the cross product is largest there.
+## The dot product in components [0]
+say The dot product asks: how much of one vector lies along the other? It is the product of lengths when they are parallel and zero when they are at right angles. Work is the typical case: only the force along the path counts.
+- Define $\vec A\cdot\vec B=AB\cos\theta$. The unit vectors give $\hat i\cdot\hat i=1$, $\hat i\cdot\hat j=0$, …
+- Multiply out $(A_x\hat i+A_y\hat j+A_z\hat k)\cdot(B_x\hat i+\dots)$; nine terms, six vanish
+= \vec A\cdot\vec B=A_xB_x+A_yB_y+A_zB_z
+- Both forms together give the angle: $\cos\theta=\frac{\vec A\cdot\vec B}{AB}$. The size of a sum follows
+= |\vec A+\vec B|^2=A^2+B^2+2AB\cos\theta
+## Projection [2]
+say Think of the shadow of $\vec A$ on the line of $\vec B$. What the shadow does not contain is the part at right angles. Every problem with "component along" or "component normal to" is this one line.
+- Drop a perpendicular from the tip of $\vec A$ onto the line of $\vec B$. The shadow has length $A\cos\theta$
+= A_\parallel=A\cos\theta=\frac{\vec A\cdot\vec B}B
+- As a vector, and the part left over:
+= \vec A_\parallel=(\vec A\cdot\hat B)\hat B,\qquad\vec A_\perp=\vec A-(\vec A\cdot\hat B)\hat B
+## The cross product in components [1]
+say The cross product gives the area of the parallelogram and points out of its plane. It is largest at right angles and zero for parallel vectors. Exchange the order and it turns round; torque and magnetic force both live from this.
+- $\vec A\times\vec B$ has the size $AB\sin\theta$ (base times height of the parallelogram) and is normal to both, by the right-hand rule. So
+= \hat i\times\hat j=\hat k,\quad\hat j\times\hat k=\hat i,\quad\hat k\times\hat i=\hat j,\quad\hat i\times\hat i=0
+- Multiply out and keep the order
+= \vec A\times\vec B=(A_yB_z-A_zB_y)\hat i+(A_zB_x-A_xB_z)\hat j+(A_xB_y-A_yB_x)\hat k
+- This is the expansion of the determinant with rows $(\hat i,\hat j,\hat k)$, $\vec A$, $\vec B$. Swapping two rows changes the sign: $\vec B\times\vec A=-\vec A\times\vec B$.
+## Lagrange identity [5]
+say This is just $\sin^2+\cos^2=1$ multiplied by the squared lengths. If two of the three quantities are given, you have the third without looking for the angle.
+- Add the squares of both products
+= A^2B^2\sin^2\theta+A^2B^2\cos^2\theta=A^2B^2
+- That is
+= |\vec A\times\vec B|^2+(\vec A\cdot\vec B)^2=A^2B^2
+# Products of three vectors
+## Scalar triple product = volume [3]
+say Base area times height gives the volume of the slanted box. If the volume is zero, the three vectors lie in one plane. That is the quickest test for coplanarity.
+- $\vec B\times\vec C$ has the size of the base area and points along the height. The dot product with $\vec A$ multiplies by the height
+= \vec A\cdot(\vec B\times\vec C)=\begin{vmatrix}A_x&A_y&A_z\\B_x&B_y&B_z\\C_x&C_y&C_z\end{vmatrix}=\pm\text{volume of the box}
+- A cyclic change swaps rows twice, so the value stays
+= \vec A\cdot(\vec B\times\vec C)=\vec B\cdot(\vec C\times\vec A)=\vec C\cdot(\vec A\times\vec B)
+- Zero means the three vectors lie in one plane. A tetrahedron has $\frac16$ of the box volume.
+## BAC − CAB [4]
+say The result must lie in the plane of $\vec B$ and $\vec C$, so it is a mixture of these two. The rhyme "BAC minus CAB" gives the mixture. The brackets matter: move them and the answer changes.
+- $\vec B\times\vec C$ is normal to the plane of $\vec B$ and $\vec C$. The product $\vec A\times(\vec B\times\vec C)$ is normal to that, so it lies back in the plane
+= \vec A\times(\vec B\times\vec C)=\beta\vec B+\gamma\vec C
+- Choose axes with $\vec B=B\hat i$ and $\vec C=C_x\hat i+C_y\hat j$. Then $\vec B\times\vec C=BC_y\hat k$ and
+= \vec A\times BC_y\hat k=BC_y(A_y\hat i-A_x\hat j)
+- Compare with $\vec B(\vec A\cdot\vec C)-\vec C(\vec A\cdot\vec B)$
+= B\hat i(A_xC_x+A_yC_y)-(C_x\hat i+C_y\hat j)A_xB=BC_y(A_y\hat i-A_x\hat j)
+- Equal, and since both sides are vectors the result holds in any axes
+= \vec A\times(\vec B\times\vec C)=\vec B(\vec A\cdot\vec C)-\vec C(\vec A\cdot\vec B)
+# Geometry with vectors
+## Normal and plane [6,7]
+say The coefficients in $ax+by+cz=d$ are nothing but the components of the normal vector. The distance from the origin is the projection of any point of the plane on this normal.
+- The cross product is normal to both factors. Divide by its size
+= \hat n=\pm\frac{\vec A\times\vec B}{|\vec A\times\vec B|}
+- If $\vec r_0$ is a point of a plane, every other point differs from it by a vector inside the plane, normal to $\hat n$
+= \hat n\cdot(\vec r-\vec r_0)=0
+- For $ax+by+cz=d$ the normal is $(a,b,c)$ and the distance from the origin is
+= p=\frac{|d|}{\sqrt{a^2+b^2+c^2}}
+## Turning the axes
+say The arrow stays where it is; only the axes turn below it. So the length stays the same while the components change. Turning the axes by $+\theta$ looks like turning the vector by $-\theta$: check which of the two the question means.
+- Turn the axes anticlockwise by $\theta$. The new $x$ axis is $\hat x'=\hat x\cos\theta+\hat y\sin\theta$, so
+= A_x'=\vec A\cdot\hat x'=A_x\cos\theta+A_y\sin\theta,\qquad A_y'=-A_x\sin\theta+A_y\cos\theta
+- The length $A_x'^2+A_y'^2$ is unchanged. Turning the <b>vector</b> instead of the axes flips the sign of $\theta$.
+- A unit vector has direction cosines with $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$.
+tip Polar vectors ($\vec r,\vec p,\vec E$) flip under a mirror through the origin. Axial vectors ($\vec L,\vec\tau,\vec B$, any cross product of two polar vectors) do not.
+ex Area of a triangle and its plane
+Find the area of the triangle $P(1,0,0)$, $Q(0,1,0)$, $R(0,0,2)$ and the distance of its plane from the origin.
+- Two sides: $\vec{PQ}=(-1,1,0)$, $\vec{PR}=(-1,0,2)$
+= \vec{PQ}\times\vec{PR}=(2,2,1),\quad\text{size }3
+- Half the parallelogram
+= \text{area}=\frac32
+- Plane $2x+2y+z=2$
+= p=\frac2{\sqrt{4+4+1}}=\frac23
+ex Coplanar vectors
+For which $a$ are $(1,2,3)$, $(2,a,1)$ and $(1,1,1)$ in one plane?
+- Set the determinant to zero
+= 1(a-1)-2(2-1)+3(2-a)=0
+- Solve
+= 3-2a=0\ \Rightarrow\ a=\frac32
