@@ -229,6 +229,26 @@ say The chance to be hit is the same for each step, no matter how far it has alr
 - In a short step $dx$ the chance of a hit is $\frac{dx}\lambda$
 = dN=-N\frac{dx}\lambda\ \Rightarrow\ P(x)=\frac N{N_0}=e^{-x/\lambda}
 - 37 % get farther than $\lambda$, 1 % farther than $4.6\lambda$. The mean of this distribution is again $\lambda$.
+# What the molecules carry with them
+## Viscosity: carrying momentum [3]
+say Two layers of gas slide past each other. Molecules from the fast layer jump into the slow one and pull it along, those from the slow layer hold the fast one back. That is friction without any glue. Twice the pressure means twice as many carriers, but each comes only half as far: the pressure cancels.
+- The gas flows along $x$ with a speed $u(y)$. A molecule brings the momentum $mu$ from the place of its last collision, about one $\lambda$ away
+- Roughly $\frac16n\bar v$ molecules cross each square metre per second in each direction. Down minus up
+= \frac FA=\frac16n\bar v\,m\left[u(y+\lambda)-u(y-\lambda)\right]=\frac13nm\bar v\lambda\,\frac{du}{dy}
+- Compare with $\frac FA=\eta\frac{du}{dy}$ and insert $\lambda=\frac1{\sqrt2\,\pi d^2n}$
+= \eta=\frac13nm\bar v\lambda=\frac{m\bar v}{3\sqrt2\,\pi d^2}
+- $n$ has cancelled: at a fixed temperature $\eta$ does <b>not</b> depend on the pressure. It grows as $\sqrt T$, because $\bar v$ does. Liquids do the opposite: they get thinner when hot.
+warn This holds as long as $\lambda$ is much smaller than the vessel. In a very good vacuum the molecules fly from wall to wall, and the friction does fall with the pressure.
+## Heat conduction and diffusion [4]
+say The same picture, only the load is different. For heat each molecule carries energy, for diffusion it carries itself. So all three quantities contain $\frac13\bar v\lambda$.
+- Put the energy $c\,T$ in place of $mu$, where $c$ is the heat capacity of one molecule ($\frac32k_B$ for one atom)
+= K=\frac13n\bar v\lambda\,c
+- Put the number of marked molecules in place of $nmu$
+= D=\frac13\bar v\lambda
+- Compare the three, with the density $\rho=nm$
+= D=\frac\eta\rho,\qquad\frac K\eta=\frac cm
+- $K$ is independent of the pressure as well, but $D\propto\frac1p$ at a fixed temperature: in a thin gas a smell spreads faster.
+- The factor $\frac13$ comes from a rough count. Exact theory changes the numbers, but not how they depend on $T$, $p$, $m$ and $d$.
 ex Air
 $d=0.36$ nm, $p=10^5$ Pa, $T=300$ K, $\bar v=470$ m/s. Mean free path and collision rate?
 - Insert
@@ -243,6 +263,16 @@ ex Survivors
 After which distance have half of the molecules collided?
 - $e^{-x/\lambda}=\frac12$
 = x=0.69\lambda
+ex Friction in nitrogen
+$m=4.65\times10^{-26}$ kg, $d=0.37$ nm, $\bar v=476$ m/s at 300 K. Estimate the viscosity.
+- Insert
+= \eta=\frac{4.65\times10^{-26}\cdot476}{3\sqrt2\,\pi(0.37\times10^{-9})^2}=1.2\times10^{-5}\text{ Pa s}
+- Measured: $1.8\times10^{-5}$ Pa s. Good for such a simple picture.
+!! 4.65e-26*476/(3*sqrt(2)*pi*(0.37e-9)**2) ~ 1.213e-5
+ex Half the pressure
+The pressure of a gas is halved at a fixed temperature. What happens to $\lambda$, $\eta$, $K$ and $D$?
+- $n$ is halved, $\bar v$ stays
+= \lambda\to2\lambda,\qquad\eta\to\eta,\qquad K\to K,\qquad D\to2D
 
 @@ real-gases-van-der-waals
 # Two faults of the ideal gas

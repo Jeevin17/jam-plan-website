@@ -604,6 +604,23 @@ say The ratio of $E$ and $H$ is fixed, 377 Ω. It works like the resistance of s
 - $H=\frac B{\mu_0}=\frac E{\mu_0c}$
 = Z_0=\frac EH=\mu_0c=\sqrt{\frac{\mu_0}{\varepsilon_0}}\approx377\ \Omega
 !! sqrt(mu0/eps0) ~ 376.7
+# Light meets metal
+## Waves in a conductor [9]
+say In a metal the field drives a current, the current makes heat, and the wave pays for it. It gets weaker with every step. In the formula the wave number gets an imaginary part: the real part is the wave, the imaginary part is the fading.
+- With $\vec J=\sigma\vec E$ in Ampère–Maxwell, the same steps as for the wave equation
+= \nabla^2\vec E=\mu\sigma\frac{\partial\vec E}{\partial t}+\mu\varepsilon\frac{\partial^2\vec E}{\partial t^2}
+- Insert $e^{i(kz-\omega t)}$
+= k^2=\mu\varepsilon\omega^2+i\mu\sigma\omega,\qquad k=k_r+ik_i
+- So the wave is
+= E=E_0\,e^{-k_iz}\cos(k_rz-\omega t)
+- After the <b>skin depth</b> the field has dropped to $\frac1e$. The wavelength inside comes from the real part
+= \delta=\frac1{k_i},\qquad\lambda=\frac{2\pi}{k_r}
+- The intensity goes with $E^2$, so it falls as $e^{-2z/\delta}$.
+## Good conductor [10]
+say In a good metal the current is far larger than the displacement current. Then the field has dropped to about a third after only a sixth of a wavelength. High frequencies stay in a thin skin: this is why a tin box keeps radio waves out, and why thick wires do not help at high frequency.
+- $\sigma\gg\varepsilon\omega$ leaves $k^2=i\mu\sigma\omega$. With $\sqrt i=\frac{1+i}{\sqrt2}$
+= k_r=k_i=\sqrt{\frac{\mu\sigma\omega}2}\ \Rightarrow\ \delta=\sqrt{\frac2{\mu\sigma\omega}}
+- Four times the frequency, half the depth. Since $k$ has the phase 45°, $\vec B=\frac{\vec k\times\vec E}\omega$ lags 45° behind $\vec E$.
 ex Find B
 $\vec E=E_0\hat x\cos(kz+\omega t)$. Magnetic field?
 - Runs to $-z$, so $\hat k=-\hat z$ and $-\hat z\times\hat x=-\hat y$
@@ -616,6 +633,17 @@ Sunlight has 1.36 kW/m². Peak electric field, and force on a 1 m² mirror?
 = F=\frac{2I}c=9\ \mu\text{N}
 !! sqrt(2*mu0*c*1360) ~ 1012
 !! 2*1360/c ~ 9.07e-6
+ex Copper
+$\sigma=5.8\times10^7$ Ω⁻¹m⁻¹. Skin depth at 50 Hz and at 1 GHz?
+- $\omega=2\pi f$
+= \delta(50\text{ Hz})=9.3\text{ mm},\qquad\delta(1\text{ GHz})=2.1\ \mu\text{m}
+!! sqrt(2/(mu0*5.8e7*2*pi*50))*1000 ~ 9.346
+!! sqrt(2/(mu0*5.8e7*2*pi*1e9))*1e6 ~ 2.09
+ex Read it from k
+Inside a material $k=(300+400i)$ m⁻¹. Skin depth, wavelength, and the depth at which the intensity is $\frac1e$?
+- Imaginary part, real part, and half the skin depth
+= \delta=\frac1{400}\text{ m}=2.5\text{ mm},\qquad\lambda=\frac{2\pi}{300}\text{ m}=21\text{ mm},\qquad\frac\delta2=1.25\text{ mm}
+!! 2*pi/300*1000 ~ 20.94
 
 @@ reflection-and-transmission-at-normal-incidence
 # Light at a border

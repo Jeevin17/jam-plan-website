@@ -1,178 +1,111 @@
-# JAM Plan: a study plan that follows your exam date
+# JAM Plan
 
-The plan is made new every day from the days left until the exam, your hours, and what you have finished. It holds the same course as JAM Physics (`jam-study-website`): 107 lessons with derivations, 1918 questions with solutions (1062 of them from past exams), the 12 real JAM papers 2015 to 2026 as full length mocks, quizzes, formula sheets and progress.
+A study plan for IIT JAM Physics that doesn't fall apart when you miss a day.
 
-**First thing to do:** open **My plan**, then **Make it my plan**. Everybody sets up their own: with sync each account has its own plan, without sync each browser.
+**Try it: <https://jeevin17.github.io/jam-plan-website/>**
 
-## What each person can change
+You tell it when your exam is and how much time you have. It works out what to do today, and tomorrow it does that again based on what you really finished. Skipped a day? Nothing to fix, the work just spreads over the days that are left.
 
-On the page **Change my plan** (`#/plan/my`). A row of bars at the top shows at once what a change does.
+If you only want the lessons and questions without a plan, there's a sister site: [JAM Physics](https://jeevin17.github.io/jam-study-website/) ([repo](https://github.com/Jeevin17/jam-study-website)). One account works on both.
 
-- **Starting point:** full days, next to college, next to a job, second attempt, last weeks. It fills in the rest, and can be undone.
-- **Starting day, exam day and goal.** Before a starting day in the future nothing is planned.
-- **Week:** hours and starting time of each weekday. **Find more hours:** 30 minutes or 1 hour more each day, longer weekends, no free days, as many as everything needs, or hours that grow every week. One more hour only for today is on the first page. **Special dates** with no time or other hours.
-- **Units and lessons:** the order, how well each unit is known (new, met before, known well, left out), single lessons first or left out.
-- **Study:** one unit or two side by side, all or only past exam questions, time for a lesson, speed with questions.
-- **Day:** length of the revision, study time without a break, length of a break.
-- **Tests:** size of the daily, weekly and chapter tests, last day of the week.
-- **Revision and mocks:** days kept free, rhythm of the lessons, number of mocks, up to three mocks on one day, how many weak units to repair after a mock, mocks while still learning, mock weekday.
-- **Own tasks** with minutes and weekdays. **Saved plans** to switch between.
+## What's in it
 
-The choices, their standard values and the page are in `js/custom.js`.
+- 107 lessons with full derivations and figures you can play with
+- 1918 questions with solutions, 1062 of them from past exams (JAM, but also GATE, JEST, TIFR and others)
+- all 12 JAM papers from 2015 to 2026 as timed mocks, plus full length tests with random questions
+- formula sheets, your mistakes, and statistics that show where you lose marks
+- works offline and on the phone once you've opened it
 
-## How the plan is calculated
+## Getting started
 
-These are the standard values.
+Open **My plan → Make it my plan** and pick the starting point closest to your life: full days, next to college, next to a job, second attempt, or last weeks. Then change whatever doesn't fit. The bars at the top show right away what each change does.
 
-- About one day in five is kept for revision, full mocks and weak units. The questions of the papers planned as mocks stay out of the daily work until then. The last day is only light revision.
-- Every study day ends with a test, every week with a weekly test, and every finished unit with a chapter test. On a mock day the mock is the test. Their questions come only from the real papers.
-- Besides the 12 real papers there is a full length test under **Quiz**: the pattern of the exam with random questions, from past exams only or from all questions.
-- After a mock the plan compares the units by their marks. The weakest come back on the same day and on the repair days between the mocks. `#/revise` shows all units, and `#/revise/<unit>` has the weakest lessons, 12 questions, and a way to put the unit into the plan.
-- The other days share all lessons and questions that are not done. A lesson counts 50 minutes, a question 4 or 6.
-- A missed day needs no action: its work is spread over the days that are left.
-- If the time is too short, the topics with the most marks in the past questions of this course stay in and the rest waits. The page says what is left out and how many hours would be enough.
-- Learnt lessons come back after 2, 7, 18 and 40 days, weak ones sooner, forgotten ones the next day.
-- Today's list is fixed at midnight, so it does not change while you work.
+You can change nearly everything: hours for each weekday, days off, the order of the units, what you already know, how many days you keep for revision, how many mocks you want on one day. Not enough time? **Find more hours** has a few ideas.
 
-The rules are in `planCompute` at the top of `js/plan.js`.
+## How it plans
 
-## Put it online for free
+- About a fifth of the days is kept for revision and mocks, unless you want it differently.
+- Every day ends with a short test, every week with a longer one, and every finished unit with a chapter test. Those only use past exam questions.
+- After a mock it looks at which units cost you the most marks and brings those back first.
+- Papers it has reserved for a mock stay out of your daily work, so you see them fresh.
+- Learnt lessons come back after 2, 7, 18 and 40 days. Shaky ones come back sooner.
+- If there's too little time, it keeps the topics that brought the most marks in past papers and tells you what it left out.
 
-Choose one way. All of them are free for a site like this. The files in the folder are the finished website.
+The maths behind it is in `planCompute` at the top of `js/plan.js`. The choices and their defaults are in `js/custom.js`.
 
-| Way | Account | Good for |
-|---|---|---|
-| 1. Netlify Drop | needed to keep it | fastest, no git |
-| 2. GitHub Pages, in the browser | yes | a lasting address, no git |
-| 3. GitHub Pages, with git | yes | easy updates later |
-| 4. Cloudflare Pages | yes | fast everywhere |
-| 5. Vercel Drop | needed to keep it | another way without git |
+## Run it yourself
 
-### 1. Netlify Drop (about 2 minutes)
-
-1. Open <https://app.netlify.com/drop>.
-2. Drag the whole folder `jam-plan-website` onto the page.
-3. You get an address at once. **Sign up and claim the site**, or it is deleted after a short time.
-4. In the site settings you can change the name, for example to `my-jam-plan.netlify.app`.
-
-To update: open the site in Netlify, then **Deploys**, and drag the new folder there.
-
-### 2. GitHub Pages, in the browser
-
-1. Make an account on <https://github.com>, then **New repository**. Name: `jam-plan`. Choose **Public**. Create it.
-2. Click **uploading an existing file**.
-3. Open the folder `jam-plan-website`, select **everything inside it** (not the folder itself) and drag it onto the page. GitHub takes up to 100 files at a time, and `img/papers` alone has more: upload the folder `img` in parts, or use way 3.
-4. Click **Commit changes**.
-5. Open **Settings**, then **Pages**. Source: **Deploy from a branch**. Branch: **main**, folder **/ (root)**. **Save**.
-6. Wait one or two minutes. The address is `https://YOUR-NAME.github.io/jam-plan/`.
-
-The file `.nojekyll` is hidden, so your file manager may not show it. The site also works without it.
-
-### 3. GitHub Pages, with git
-
-Make the empty public repository `jam-plan` on GitHub first. Then:
+There's nothing to install:
 
 ```
-cd ~/Documents/jam-plan-website
-git init -b main
-git add .
-git commit -m "First version"
-git remote add origin https://github.com/YOUR-NAME/jam-plan.git
-git push -u origin main
-```
-
-GitHub asks for a login. Your password does not work there: use a personal access token, or run `gh auth login` first if you have the GitHub program `gh`. Then do step 5 of way 2.
-
-To update later:
-
-```
-git add .
-git commit -m "Update"
-git push
-```
-
-### 4. Cloudflare Pages
-
-1. Make an account on <https://dash.cloudflare.com>.
-2. Open **Workers & Pages**, **Create application**, then the Pages way **Drag and drop your files**.
-3. Name it `jam-plan` and drag the folder `jam-plan-website` in. Deploy.
-4. The address is `https://jam-plan.pages.dev`, or a similar one if the name is taken.
-
-### 5. Vercel Drop
-
-1. Open <https://vercel.com/drop> and drag the folder `jam-plan-website` in.
-2. Sign in to keep the site. Without an account it runs out.
-
-Buttons on these websites change now and then. If one has another name, look for "Pages", "Deploy" or "Drag and drop".
-
-### If something does not work
-
-- **404 on GitHub:** wait two minutes. Then check that `index.html` is at the top of the repository and not inside a folder.
-- **"Open it through a server":** you double-clicked `index.html`. Use the web address, or the local way below.
-- **Old version after an update:** close the page and open it twice. The first time loads the new files in the background.
-
-## On the phone
-
-Open the address once with internet. Android (Chrome): menu ⋮, **Install app** or **Add to Home screen**. iPhone (Safari): Share, **Add to Home Screen**. After that it also works without internet.
-
-## Only on this computer
-
-```
-cd ~/Documents/jam-plan-website
+git clone https://github.com/Jeevin17/jam-plan-website.git
+cd jam-plan-website
 python3 -m http.server 8001
 ```
 
-Then open <http://localhost:8001>. Always use the same number: your answers belong to that address.
+Then open <http://localhost:8001>. For your own copy online, fork the repo and switch on **Settings → Pages** for the `master` branch.
+
+On a phone, open the site and choose **Add to Home screen**. It then behaves like an app.
 
 ## Sync between devices
 
-Already set up in `js/config.js`, with the same Supabase project as JAM Physics: **sign in with the same email and password on both websites** and the answers, learnt lessons and tests are shared. The steps below are only needed for a new project.
+Sign in with the same email on your phone and laptop, and your plan, answers and test results follow you. Without an account everything stays in your browser.
 
-Everybody gets an account, and the progress is the same on phone and computer. The website stays where it is (for example GitHub Pages); only the progress is stored in a free Supabase project.
+<details>
+<summary>Setting it up from scratch</summary>
 
-1. Make an account on <https://supabase.com> and create a **new project**. Keep the database password for yourself.
-2. Open **SQL Editor**, new query, paste everything from `tools/supabase.sql`, **Run**. It should say that it succeeded.
-3. Open **Authentication**, then the sign-in providers, then **Email**. Switch **Confirm email** off and save. (The free mail service of Supabase does not send to your friends, so they could never confirm.)
-4. Open **Connect** (or **Settings**, **API Keys**). Copy the **project URL** and the **publishable key** (`sb_publishable_…`) into `js/config.js`, between the quotes.
-5. Run `python3 tools/build.py`, then upload the website again.
-6. On the website: **Settings and backup**, type email and password, **Create account**. On your other devices: **Sign in**.
-7. When all friends have an account, switch off new sign-ups in the Authentication settings.
+1. Create a free project on [Supabase](https://supabase.com).
+2. Open **SQL Editor**, paste in everything from `tools/supabase.sql` and run it.
+3. Under **Authentication → Email**, switch **Confirm email** off. The free mail service won't deliver to your friends, so they'd never get in.
+4. Copy the project URL and the publishable key (`sb_publishable_…`) into `js/config.js`.
+5. Run `python3 tools/build.py` and push.
+6. Create your account on the site under **Settings and backup**, then sign in with it on your other devices.
 
-**Never** put the secret key (`sb_secret_…` or `service_role`) or the database password into the website. The publishable key may be public: the rules in `supabase.sql` let each person reach only their own row.
+The publishable key is fine to have in public. Every person can only reach their own row. The secret key (`sb_secret_…` or `service_role`) and the database password must **never** end up in this repo.
 
-- **You can see the progress and email addresses of your friends** in Supabase. Tell them.
-- **Forgotten password:** in the SQL Editor run this with their email and a new password, then let them change it in the settings:
+Good to know if you run this for friends:
+
+- You can see their email addresses and progress in Supabase, so tell them.
+- If somebody forgets their password, run this in the SQL Editor and let them change it afterwards:
   `update auth.users set encrypted_password = extensions.crypt('NEW-PASSWORD', extensions.gen_salt('bf')) where email = 'THEIR-EMAIL';`
-- **Paused project:** Supabase pauses a free project after about a week with little use. Open it in Supabase and restore it. Nothing is lost on the devices; they sync again afterwards.
+- Supabase pauses free projects after about a quiet week. Open the project and restore it. Nothing gets lost, the devices just sync again.
 
-## Change a lesson
+</details>
 
-The lessons are plain text in `content/` (`1a.txt` and `1b.txt` are unit 1, and so on). Edit the text, then run:
+## Changing a lesson
+
+The lessons are plain text files in `content/`: `1a.txt` and `1b.txt` are unit 1, and so on. A derivation looks like this:
+
+```
+## Mean free path [0]
+say The idea in plain words.
+- A step
+= \lambda=\frac1{\sqrt2\,\pi d^2n}
+!! 1/sqrt(2) ~ 0.707
+```
+
+The `!!` line is a number check that readers don't see. When you're done, run
 
 ```
 python3 tools/build.py
 ```
 
-A derivation starts with `## Title`. The line `say …` below it is the explanation in plain words, then come the steps (`- words`, `= maths`).
+You need Python and Node for that. The build complains if a formula has no derivation, if a number is off, or if the maths doesn't render. Run it after touching `css/` or `js/` as well, otherwise people keep the old version from their offline copy. Don't edit the lessons in `data/`, they get overwritten.
 
-It needs Python and Node. It checks every formula, writes the files in `data/` and gives the offline copy a new version. Run it after changes in `css/` or `js/` too. Do not edit the lessons in `data/` by hand: the next run replaces them.
-
-## Keep both websites the same
-
-`css/app.css`, `js/` (without the files named below), `content/`, `data/`, `img/`, `tools/` and `vendor/` are the same files as in `jam-study-website`. Change them there, then copy them here:
+Both sites share the lessons, questions and most of the code. After a change here, copy it over:
 
 ```
-cd ~/Documents/jam-plan-website
-cp ../jam-study-website/css/app.css css/
-for f in ../jam-study-website/js/*.js; do case $f in */app.js|*/attempts.js) ;; *) cp "$f" js/ ;; esac; done
-cp -r ../jam-study-website/content ../jam-study-website/data ../jam-study-website/img ../jam-study-website/tools ../jam-study-website/vendor .
+cd ../jam-study-website
+cp ../jam-plan-website/css/app.css css/
+for f in ../jam-plan-website/js/*.js; do case $f in */plan.js|*/custom.js) ;; *) cp "$f" js/ ;; esac; done
+cp -r ../jam-plan-website/{content,data,img,tools,vendor} .
 python3 tools/build.py
 ```
 
-Only here, or different here, so do not copy over them: `js/plan.js`, `js/custom.js`, `js/options.js`, `js/app.js`, `js/attempts.js`, `css/plan.css`, `index.html`, `manifest.webmanifest`, `icons/`, `README.md`.
+Only `js/plan.js`, `js/custom.js`, `css/plan.css`, `index.html`, `manifest.webmanifest`, `icons/` and this README are different.
 
-## Your answers
+## If something looks wrong
 
-They are kept in your browser and stay there when you update the website. Without sync they are on no server, and another phone or another address starts empty. To move them without sync: **Settings and backup**, **Save my progress to a file**, and load that file on the other device. Clearing the browser data deletes them, so save a file every week.
-
-Do not upload the scanned slides of your teachers. They are not in this folder.
+- **Still the old version?** Close the page and open it twice. The first visit fetches the new files in the background.
+- **Progress gone?** Without an account, your answers live in that one browser. Clearing the browser data deletes them, so either sign in or save a file now and then under **Settings and backup**.
+- **Something in a lesson is wrong or confusing?** Open an [issue](https://github.com/Jeevin17/jam-plan-website/issues) and say which lesson.

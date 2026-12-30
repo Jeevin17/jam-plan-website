@@ -342,6 +342,23 @@ say How deep does it get? The more energy is lacking, the less deep. For an elec
 = \delta=\frac1\kappa,\qquad\text{probability }e^{-2\kappa x}:\ \frac1{2\kappa}
 - Electron 1 eV below the top: $\delta=0.195$ nm.
 !! hbar/sqrt(2*me*q)*1e9 ~ 0.195
+# A wall that ends again
+## Tunnelling through a barrier [6]
+say Inside the wall the wave dies away, but if the wall ends before it is quite gone, the rest runs on behind it. So a particle can appear on the other side without ever having had the energy to climb over. This is how α particles leave a nucleus.
+- $V=V_0$ only for $0<x<W$, and $E<V_0$. Inside, both $e^{\kappa x}$ and $e^{-\kappa x}$ are allowed now, because the wall is not endless. Behind it only $Fe^{ikx}$
+- $\psi$ and $\psi'$ are continuous at $x=0$ and at $x=W$: four equations. Without the two inner amplitudes
+= \frac AF=e^{ikW}\left[\cosh\kappa W+i\,\frac{\kappa^2-k^2}{2k\kappa}\sinh\kappa W\right]
+- The speed is the same on both sides, so $T=\left|\frac FA\right|^2$. Use $\cosh^2=1+\sinh^2$, $k^2\propto E$ and $\kappa^2\propto V_0-E$
+= \frac1T=1+\frac{V_0^2\sinh^2\kappa W}{4E(V_0-E)}
+- Thick wall, $\kappa W\gg1$: $\sinh\kappa W\approx\frac12e^{\kappa W}$
+= T\approx16\,\frac E{V_0}\left(1-\frac E{V_0}\right)e^{-2\kappa W},\qquad\kappa=\frac{\sqrt{2m(V_0-E)}}\hbar
+- The width stands in the exponent itself, the height only under a root. So $T$ reacts more strongly to $W$ than to $V_0$. What does not get through comes back: $R=1-T$.
+## Above the barrier [7]
+say Even with enough energy a part is reflected, at the front edge and at the back edge. The two reflected waves can cancel each other, as in a thin film. Then everything passes.
+- $E>V_0$: replace $\kappa$ by $ik_2$, so $\sinh^2\kappa W\to-\sin^2k_2W$
+= \frac1T=1+\frac{V_0^2\sin^2k_2W}{4E(E-V_0)}
+- $T=1$ only if the sine is zero: a whole number of half wavelengths fits into the barrier
+= k_2W=n\pi
 ex Nine to eight
 Electrons with $E=\frac98V_0$ meet a step $V_0$. $R$?
 - $\frac{k_2}{k_1}=\sqrt{1-\frac89}=\frac13$
@@ -350,6 +367,16 @@ ex Step down
 Particles of energy $E$ come to a drop of depth $3E$. $R$?
 - $\frac{k_2}{k_1}=\sqrt4=2$
 = R=\frac19
+ex Twice as thick
+An electron has 1 eV too little for a wall ($\kappa=5.12\times10^9$ m⁻¹). By which factor does $T$ fall when the wall grows from 0.5 nm to 1.0 nm?
+- Only the exponential changes
+= e^{-2\kappa\,\Delta W}=e^{-5.12}=0.006
+!! exp(-2*sqrt(2*me*q)/hbar*0.5e-9) ~ 0.00597
+ex How many get through?
+$E=1$ eV, $V_0=2$ eV, $W=0.5$ nm. Estimate $T$ for electrons.
+- $16\cdot\frac12\cdot\frac12=4$
+= T\approx4\,e^{-5.12}=0.024
+!! 4*exp(-2*sqrt(2*me*q)/hbar*0.5e-9) ~ 0.0239
 
 @@ pauli-principle-and-filling-of-shells
 # No two alike

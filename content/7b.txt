@@ -380,6 +380,35 @@ say Good amplifiers amplify only the difference of the inputs, not what both hav
 - A disturbance equal at both inputs should have no effect. In reality, with $V_d=V_+-V_-$, $V_c=\frac{V_++V_-}2$
 = V_o=A_dV_d+A_cV_c,\qquad CMRR=\left|\frac{A_d}{A_c}\right|
 - Often in dB, $20\log_{10}$; 100 dB is usual.
+# Together with other parts
+## Low-pass filter [9]
+say A capacitor lets fast signals through to ground, so only slow ones reach the amplifier. For direct current it is as if it were not there. Read such a circuit in two steps: first the gain without the capacitor, then the frequency at which $R$ and $C$ begin to matter.
+- $R$ from the input to +, $C$ from + to ground: a voltage divider
+= V_+=\frac{V_i}{1+i\omega RC}
+- Then the non-inverting amplifier
+= \left|\frac{V_o}{V_i}\right|=\frac{1+\frac{R_f}{R_1}}{\sqrt{1+(\omega RC)^2}}
+- At the cut-off frequency $\omega RC=1$ the gain has dropped to $\frac1{\sqrt2}$ (−3 dB)
+= f_c=\frac1{2\pi RC}
+- In an inverting amplifier the capacitor lies parallel to $R_f$. Then $f_c=\frac1{2\pi R_fC}$, and the gain for direct current is $-\frac{R_f}{R_1}$.
+## Diode in the feedback [10]
+say A diode alone swallows about 0.7 V. If it stands inside the loop, the op-amp simply gives 0.7 V more, and the loss does not show. So even small signals are rectified. When the diode blocks, the loop is open and the output is no longer held.
+- Signal at +, a diode from the op-amp output to the load $R_L$, and the − input at the load. For $V_i>0$ the diode conducts and closes the loop
+= V_o=V_-=V_i
+- The op-amp output itself stands at $V_i+V_D$. For $V_i<0$ the diode blocks, and no current flows through $R_L$
+= V_o=0
+- So first ask: which diode conducts? Then use the golden rules only if the loop is closed.
+## Zener diode at the input [11]
+say The Zener gives a fixed voltage, but it can deliver little current and only one value. The op-amp takes no current from it, multiplies the voltage, and delivers the current itself.
+- The Zener holds the + input at $V_Z$. Non-inverting amplifier
+= V_o=\left(1+\frac{R_f}{R_1}\right)V_Z
+- $V_o$ does not depend on the supply as long as the Zener stays in breakdown and $V_o$ stays below the supply.
+## Transistor in the loop [12]
+say The op-amp drives the base with whatever voltage it needs, 0.7 V more than the emitter, so that the emitter sits exactly at the input voltage. You do not need $V_{BE}$ at all.
+- Op-amp output at the base, − input at the emitter, $R_E$ from the emitter to ground
+= V_E=V_i\ \Rightarrow\ I_E=\frac{V_i}{R_E}
+- With the current gain $\beta$
+= I_B=\frac{I_E}{\beta+1},\qquad I_C=\frac\beta{\beta+1}I_E
+- The collector current does not depend on the load in the collector: a source of constant current.
 ex Superposition
 $V_1=1$ V through 10 kΩ to −, $R_f=30$ kΩ, $V_+=2$ V. Output?
 - $-3\cdot1+4\cdot2$
@@ -392,6 +421,20 @@ ex Feedback through a T of resistors
 Inverting circuit, $R_1=1$ MΩ. Feedback: 1 MΩ from − to a node, 1 kΩ from the node to ground, and 1 MΩ from the node to the output. Gain?
 - Current $I=\frac{V_i}{R_1}$ gives the node $-V_i$. Out of the node: $I+\frac{V_i}{1\text{ k}\Omega}$ flows through the last 1 MΩ
 = V_o=-V_i\left(1+1+1000\right)\approx-1000V_i
+ex Filter
+$R=1.6$ kΩ and $C=0.1$ µF at the + input, $R_f=9$ kΩ, $R_1=1$ kΩ. Gain for direct current, cut-off frequency, and gain there?
+- Two steps
+= A_0=1+9=10,\qquad f_c=\frac1{2\pi RC}=1.0\text{ kHz},\qquad A(f_c)=\frac{10}{\sqrt2}=7.1
+!! 1/(2*pi*1600*0.1e-6) ~ 995
+ex Stable 12 V
+A 5.1 V Zener is at the + input, $R_f=10$ kΩ. Which $R_1$ gives 12 V?
+- $1+\frac{R_f}{R_1}=\frac{12}{5.1}=2.35$
+= R_1=\frac{10\text{ k}\Omega}{1.35}=7.4\text{ k}\Omega
+!! 10/(12/5.1-1) ~ 7.39
+ex Current source
+2 V at the + input, the emitter goes to ground through 1 kΩ, $\beta=99$. Emitter and base current?
+- $V_E=2$ V
+= I_E=2\text{ mA},\qquad I_B=\frac2{100}\text{ mA}=20\ \mu\text{A}
 
 @@ number-systems-and-binary-arithmetic
 # Counting with two fingers

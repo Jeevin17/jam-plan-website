@@ -215,3 +215,4 @@ details.more{margin:28px 0;border-block:1px solid var(--line)}details.more>summa
 .xbar>h1{letter-spacing:-.02em;line-height:1.25}
 .crumb,.chart summary{min-height:36px}.chart summary{display:list-item;line-height:36px;cursor:pointer}details.fc{padding:0}details.fc summary{padding:14px 0}details.fc p{margin:0 0 16px}
 .qnav .btn{padding-inline:.8rem;white-space:nowrap}@media(max-width:699px){.xm .qnav .btn{white-space:normal}}
+.kinds{margin:0 0 24px;flex-wrap:wrap}

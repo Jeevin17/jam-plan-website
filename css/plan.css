@@ -58,7 +58,6 @@ ol.cal .cur{outline:3px solid var(--ink);outline-offset:2px}ol.cal .old{color:va
 /* more hours */
 .wd7 .st{min-height:44px;border:0;border-radius:10px;background:var(--soft);font-size:1.3rem;font-weight:700;line-height:1}.wd7 .st:hover{background:var(--soft2)}
 #s3 h3{margin:36px 0 14px}#boost .btn{min-height:46px;padding:.4rem 1.1rem}#nofit,#derr{margin:12px 0 0;color:var(--bad);font-weight:600}#nofit:empty,#derr:empty{display:none}#s3 fieldset{margin:32px 0 0}.upto{display:flex;gap:12px;align-items:center;margin-top:14px;font-weight:600}.my .upto select{width:auto}
-.kinds{margin:0 0 24px;flex-wrap:wrap}
 .wku{list-style:none;margin:16px 0 0;padding:0}.wku li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 190px auto;gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 @media(max-width:700px){.wku li{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}.wku .bar{grid-column:1/-1;grid-row:2}.wku .num{grid-column:1/-1;grid-row:3}}
 .psync{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:12px 0 0;color:var(--ink2)}.psync[hidden]{display:none}.psync .lnk,.psync a{min-height:44px;display:inline-flex;align-items:center}
