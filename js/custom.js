@@ -15,9 +15,11 @@ window.PlanCustom = (() => {
     lvl: {},          /* unit: 0 new, 1 met before, 2 known well, 3 left out */
     skip: {}, first: {}, /* single lessons: left out, or before everything else */
     two: false, qs: 'all', less: 50, speed: 'exam',
-    warm: -1, mix: -1, quiz: -1, /* minutes, minutes, days between two; -1 = the plan decides */
-    run: 110, gap: 'normal', rev: .2,
-    mocks: -1, early: 0, mday: 0, monly: false,
+    warm: -1, mix: -1, /* minutes for old mistakes and for the test of the day; -1 = the plan decides */
+    wday: 0, wq: 15, uq: 30, /* tests: last day of the week, questions in the weekly and in the chapter test */
+    run: 110, gap: 'normal', rev: -1, /* share of the days; -1 = the plan decides */
+    mocks: -1, per: -1, /* mocks on one mock day */ wu: 2, /* weak units to repair after a mock */ focus: [], /* an hour for one unit: [{u: unit, k: day}] */
+    early: 0, mday: 0, monly: false,
     tasks: [],        /* own tasks: [{t: name, min, days: [weekdays]}] */
     saved: []         /* own plans: [{n: name, v: {choices}}] */
   };
@@ -31,7 +33,7 @@ window.PlanCustom = (() => {
     ['Second attempt', 'I have seen all of it before', {lvl: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(u => [u, 1])), rev: .33, mocks: 8, early: 14, gap: 'wide', two: true}],
     ['Last weeks', 'Only what brings marks', {lvl: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(u => [u, 2])), qs: 'py', rev: .33, less: 50, speed: 'fast', gap: 'tight'}]
   ];
-  const LOOK = Object.keys(NEW).filter(k => k !== 'saved'), PART = [...LOOK.filter(k => k !== 'start'), 'h0', 'brk', 'hpd', 'free']; /* what belongs to a saved plan: not the starting day, the exam day and the goal */
+  const LOOK = Object.keys(NEW).filter(k => k !== 'saved' && k !== 'focus'), PART = [...LOOK.filter(k => k !== 'start'), 'h0', 'brk', 'hpd', 'free']; /* what belongs to a saved plan: not the starting day, the exam day and the goal */
 
   function store(a) {
     const own = k => { const t = a.ticks['my:' + k]; return t && t[0] !== null && t[0] !== undefined ? t[0] : undefined; };
@@ -64,8 +66,13 @@ window.PlanCustom = (() => {
       box.innerHTML = `<div class="rh ${kind}"><b role="status">${head}</b><p>${text}</p></div><dl>${sum.map(([n, t]) => `<div><dt>${t}</dt><dd class="num">${n}</dd></div>`).join('')}</dl>
       <div class="bars" role="img" aria-label="${plural(R.studyDays, 'study day')}, ${plural(R.revDays, 'day')} of revision, ${plural(R.papers, 'full mock')} until the exam">${R.days.map(d => `<i class="k-${d.kind}" title="${P.date(d.k, {weekday: 'short', day: 'numeric', month: 'short'})}: ${esc(P.title(d))}${d.h ? ', ' + d.h + ' h' : ''}" style="height:${d.h ? Math.max(8, 100 * d.h / top) : 3}%;${paint(d)}"></i>`).join('')}</div><div class="ends"><span>Today</span><span>Exam, ${P.date(c.exam, {day: 'numeric', month: 'long'})}</span></div>`;
     }
+    /* what each choice of revision means in days, and whether the wished mocks have room */
+    function counts() {
+      $$('[name="rev"]').forEach(i => { const n = P.calc({rev: +i.value}).revDays; $('small', i.parentNode).textContent = n ? plural(n, 'day') : ''; });
+      const R = P.calc(), n = (R.papers || 0) - (R.earlyMocks || 0); $('#fewm').textContent = R.left > 0 && c.mocks > n ? `Only ${n} of ${c.mocks} fit into these revision days. Keep more days for revision, or allow more mocks on one day.` : '';
+    }
     /* keep a change and show what it does to the plan */
-    function put(o) { own.write(o); c = own.read(); road(); const m = $('#mymsg'); if (m) m.textContent = 'Saved.'; const n = $('#fresh'); if (n) n.disabled = !own.mine(); }
+    function put(o) { own.write(o); c = own.read(); road(); counts(); const m = $('#mymsg'); if (m) m.textContent = 'Saved.'; const n = $('#fresh'); if (n) n.disabled = !own.mine(); }
     /* many changes at once, with a way back */
     function fill(o, text, place = 's1') { undo = {place, o: Object.fromEntries(Object.keys(o).map(k => [k, own.raw(k)])), text}; own.write(o); c = own.read(); const y = scrollY; draw(); scrollTo(0, y); const b = $('#undo'); if (b) b.focus({preventScroll: true}); }
 
@@ -139,9 +146,9 @@ window.PlanCustom = (() => {
     }
     function draw() {
       const D7 = MON.map(d => [d, DAYS[d]]), mins = (l, auto) => [[-1, auto], ...l.map(m => [m, m ? m + ' min' : 'None'])];
-      show(`<div class="my">${crumbs([['#/plan', 'My plan'], ['', 'Change my plan']])}<h1>Change my plan</h1><p class="lead">Every change is saved at once, and the bars show what it does: one bar for each day until the exam, as high as its hours, in the colour of its unit.</p>
+      show(`<div class="my">${crumbs([['#/plan', 'My plan'], ['', 'Change my plan']])}<h1>Change my plan</h1><p class="lead">Every change is saved at once, and the bars show what it does: one bar for each day until the exam, as high as its hours, in the colour of its unit.</p><p class="psync" id="psync"></p>
       <section id="road" aria-label="Your plan until the exam"></section>
-      <div class="cols"><nav class="jump" aria-label="Parts of this page">${[['s1', 'Starting point'], ['s2', 'Dates and goal'], ['s3', 'My week'], ['s4', 'Special dates'], ['s5', 'Units and lessons'], ['s6', 'How I study'], ['s7', 'A study day'], ['s8', 'Revision and mocks'], ['s9', 'My own tasks'], ['s10', 'Saved plans']].map(([i, t]) => `<button data-to="${i}">${t}</button>`).join('')}</nav><div class="parts">
+      <div class="cols"><nav class="jump" aria-label="Parts of this page">${[['s1', 'Starting point'], ['s2', 'Dates and goal'], ['s3', 'My week'], ['s4', 'Special dates'], ['s5', 'Units and lessons'], ['s6', 'How I study'], ['s7', 'A study day'], ['s11', 'Tests'], ['s8', 'Revision and mocks'], ['s9', 'My own tasks'], ['s10', 'Saved plans']].map(([i, t]) => `<button data-to="${i}">${t}</button>`).join('')}</nav><div class="parts">
       <section id="s1"><h2>Starting point</h2><p>Choose the one closest to your life, then change what does not fit.</p><div class="pre">${PRESETS.map(([n, t], i) => `<button data-p="${i}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>${undoBox('s1')}</section>
       <section id="s2"><h2>Dates and goal</h2><p>Start later, and the work is shared among the days after the starting day. With a day in the past, the calendar shows your days since then.</p><div class="trio"><label>Starting day<input type="date" id="sd" value="${esc(c.start || a.today())}"></label><label>Day of the exam<input type="date" id="ex" value="${esc(c.exam)}"></label><label>Goal in marks, of 100<input type="number" id="gl" min="20" max="100" value="${+c.goal}"></label></div><p id="derr" role="alert"></p></section>
       <section id="s3"><div class="sech"><h2>My week</h2><span class="num" id="wsum"></span></div><p>Pull each day to the hours you really have. Use + and − for steps of 30 minutes. Zero is a free day. The time below is when you start.</p><div id="week"></div><p id="late" role="status"></p>
@@ -156,30 +163,34 @@ window.PlanCustom = (() => {
         ${field('Speed with questions', 'With 1 mark and with 2 marks, solution included.', pick('speed', [['fast', '3 and 5 min'], ['exam', '4 and 6 min'], ['slow', '6 and 9 min']], c.speed))}</section>
       <section id="s7"><h2>A study day</h2>
         ${field('Old mistakes and revision, at the start', '', pick('warm', mins([15, 30, 45, 60, 90], 'Fits the day'), c.warm))}
-        ${field('Mixed questions, at the end', '', pick('mix', mins([0, 15, 30, 45, 60], 'Fits the day'), c.mix))}
-        ${field('Small quiz against the clock', 'It takes the place of the mixed questions.', pick('quiz', [[-1, 'On long days'], [0, 'Never'], [7, 'Every 7 days'], [5, 'Every 5 days'], [3, 'Every 3 days']], c.quiz))}
         ${field('Study without a break for about', '', pick('run', [[50, '50 min'], [80, '80 min'], [110, '2 hours'], [170, '3 hours']], c.run))}
         ${field('Length of a break', '', pick('brk', [10, 15, 30, 45, 60, 90].map(m => [m, m + ' min']), c.brk))}</section>
+      <section id="s11"><h2>Tests</h2><p>Every question in these tests comes from a real exam paper.</p>
+        ${field('Test at the end of each day', '', pick('mix', [[-1, 'Fits the day'], ...[5, 10, 15, 20].map(q => [q * 3, q + ' questions'])], c.mix === 0 ? 15 : c.mix))}
+        ${field('Weekly test', 'It takes the place of the daily test. On short days it is shorter.', pick('wq', [15, 20, 30].map(q => [q, q + ' questions']), c.wq) + `<label class="upto">My week ends on ${sel('wday', D7, c.wday)}</label>`)}
+        ${field('Chapter test, when a unit is finished', 'With little time in the plan it is shorter.', pick('uq', [15, 30, 45].map(q => [q, q + ' questions']), c.uq))}</section>
       <section id="s8"><h2>Revision and mocks</h2>
-        ${field('Days kept for revision before the exam', '', pick('rev', [[.1, 'One in ten'], [.2, 'One in five'], [.33, 'One in three'], [.5, 'Half']], c.rev))}
+        ${field('Days kept for revision before the exam', 'If the plan decides, time to spare becomes revision. Any other choice is kept exactly.', pick('rev', [[-1, 'The plan decides', '…'], [.1, 'One in ten', '…'], [.2, 'One in five', '…'], [.33, 'One in three', '…'], [.5, 'Half', '…']], c.rev))}
         ${field('Learnt lessons come back after', 'Weak ones sooner, forgotten ones the next day.', pick('gap', [['tight', '1, 4, 10, 25 days'], ['normal', '2, 7, 18, 40 days'], ['wide', '3, 10, 25, 60 days']], c.gap))}
-        ${field('Full mocks in the revision days', 'Each needs a day with at least 3 hours. Real JAM papers, the newest one last.', pick('mocks', [[-1, 'Fits the time'], ...[0, 2, 4, 6, 8, 10, 12].map(m => [m, m || 'None'])], c.mocks))}
+        ${field('Full mocks in the revision days', 'All together. Real JAM papers, the newest one last.', pick('mocks', [[-1, 'Fits the time'], ...[0, 2, 4, 6, 8, 10, 12].map(m => [m, m || 'None'])], c.mocks))}<p id="fewm" role="status"></p>
+        ${field('Mocks on one mock day', 'Two need a day with 7 hours, three need 10. Shorter days get fewer.', pick('per', [[-1, 'Fits the day'], [1, 'One'], [2, 'Two'], [3, 'Three']], c.per))}
+        ${field('After a mock, revise', 'The units that lost the most marks, on the same day and on the repair days between the mocks.', pick('wu', [[1, 'The weakest unit'], [2, 'The two weakest'], [3, 'The three weakest']], c.wu))}
         ${field('Full mocks while still learning', '', pick('early', [[0, 'None'], [7, 'Every week'], [14, 'Every 2 weeks'], [28, 'Every 4 weeks']], c.early))}
         <div class="trio"><label>Mock day${sel('mday', D7, c.mday)}</label><label class="chk"><input type="checkbox" id="monly"${c.monly ? ' checked' : ''}><span>Use only this weekday, also in the revision days</span></label></div></section>
       <section id="s9"><h2>My own tasks</h2><p>Something you do regularly, such as a coaching test or your own notes. It gets a place in the day, and the plan counts its time.</p><ul class="own" id="taskl"></ul><form id="taskf"><div class="trio"><label>Task<input id="t1" maxlength="60" required placeholder="Coaching test"></label><label>Minutes<input type="number" id="t2" min="5" max="300" step="5" value="30" required></label></div><fieldset><legend>On</legend><div class="pick">${MON.map(d => `<label><input type="checkbox" name="td" value="${d}" checked><span>${DAYS[d].slice(0, 3)}</span></label>`).join('')}</div></fieldset><button class="btn">Add this task</button><p id="terr" role="alert"></p></form></section>
       <section id="s10"><h2>Saved plans</h2><p>Keep these choices under a name, for example one plan for college weeks and one for the holidays. Your answers and learnt lessons are the same in all of them.</p><ul class="own">${c.saved.map((s, i) => `<li><b>${esc(s.n)}</b><span><button class="lnk" data-use="${i}">Use</button><button class="lnk" data-del="${i}" aria-label="Delete ${esc(s.n)}">Delete</button></span></li>`).join('')}</ul><form class="trio" id="savef"><label>Name<input id="n1" maxlength="40" required placeholder="College weeks"></label><button class="btn">Save this plan</button></form></section>
       <div class="end"><a class="btn pri" href="#/plan">See my plan</a><button class="btn" id="fresh"${own.mine() ? '' : ' disabled'}>Back to the standard plan</button><span id="mymsg" class="mut" role="status"></span></div></div></div></div>`, 'Change my plan');
-      road(); drawWeek(); drawBoost(); drawOff(); drawTasks(); drawUnits();
+      a.planSync(); road(); counts(); drawWeek(); drawBoost(); drawOff(); drawTasks(); drawUnits();
       const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
       $$('[data-to]').forEach(b => b.onclick = () => { const y = $('#' + b.dataset.to).getBoundingClientRect().top + scrollY - $('#road').offsetHeight - 90; scrollTo({top: y, behavior: calm ? 'auto' : 'smooth'}); });
       $$('[data-p]').forEach(b => b.onclick = () => { const [n, , v] = PRESETS[b.dataset.p]; fill({...clone(v), hday: null}, `“${n}” is filled in.`); });
       if ($('#undo')) $('#undo').onclick = () => { const o = undo.o; undo = null; own.write(o); c = own.read(); const y = scrollY; draw(); scrollTo(0, y); $('[data-p]').focus({preventScroll: true}); };
       const dates = (id, k, base) => { $(id).onchange = e => { const v = e.target.value || base(), o = {start: c.start, exam: c.exam, [k]: v}, bad = o.start && o.start >= o.exam; $('#derr').textContent = bad ? 'The starting day must be before the exam. The last change was not saved.' : ''; if (bad) { e.target.value = c[k] || a.today(); return; } e.target.value = v; put({[k]: k === 'start' && v === a.today() && !c.start ? null : v}); drawBoost(); late(); }; }; dates('#sd', 'start', a.today); dates('#ex', 'exam', () => c.exam); $('#gl').onchange = e => { e.target.value = clamp(+e.target.value || 60, 20, 100); put({goal: +e.target.value}); };
       const kinds = {two: v => v === 'true', qs: String, speed: String, gap: String};
-      for (const k of ['two', 'qs', 'less', 'speed', 'warm', 'mix', 'quiz', 'run', 'brk', 'rev', 'gap', 'mocks', 'early']) $$(`[name="${k}"]`).forEach(i => i.onchange = () => { put({[k]: (kinds[k] || Number)(i.value)}); late(); });
+      for (const k of ['two', 'qs', 'less', 'speed', 'warm', 'mix', 'wq', 'uq', 'per', 'wu', 'run', 'brk', 'rev', 'gap', 'mocks', 'early']) $$(`[name="${k}"]`).forEach(i => i.onchange = () => { put({[k]: (kinds[k] || Number)(i.value)}); late(); });
       const grow = () => { const by = +$('[name="grow"]:checked').value; $('.upto').hidden = !by; put({grow: by ? {by, top: +$('#gtop').value, from: c.grow ? c.grow.from : a.today()} : null}); late(); drawBoost(); };
       $$('[name="grow"]').forEach(i => i.onchange = grow); $('#gtop').onchange = grow;
-      $('#mday').onchange = e => put({mday: +e.target.value}); $('#monly').onchange = e => put({monly: e.target.checked});
+      $('#wday').onchange = e => put({wday: +e.target.value}); $('#mday').onchange = e => put({mday: +e.target.value}); $('#monly').onchange = e => put({monly: e.target.checked});
       $('#o1').onchange = e => { $('#o2').min = e.target.value; if ($('#o2').value < e.target.value) $('#o2').value = e.target.value; };
       $('#offf').onsubmit = e => { e.preventDefault(); const f = $('#o1').value, t = $('#o2').value || f; put({off: [...c.off.filter(r => r[1] >= a.today() && !(r[0] === f && r[1] === t)), [f, t < f ? f : t, +$('#o3').value]].sort((x, y) => x[0] < y[0] ? -1 : 1)}); e.target.reset(); drawOff(); $('#o1').focus(); };
       $('#taskf').onsubmit = e => { e.preventDefault(); const days = $$('[name="td"]:checked').map(i => +i.value), t = $('#t1').value.trim(); $('#terr').textContent = !t ? 'Give the task a name.' : days.length ? '' : 'Choose at least one day.'; if (!days.length || !t) return; put({tasks: [...c.tasks, {t, min: clamp(+$('#t2').value, 5, 300), days}]}); e.target.reset(); drawTasks(); $('#t1').focus(); };

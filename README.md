@@ -1,6 +1,6 @@
 # JAM Plan: a study plan that follows your exam date
 
-The plan is made new every day from the days left until the exam, your hours, and what you have finished. It holds the same course as JAM Physics (`jam-study-website`): 107 lessons with derivations, 1918 questions with solutions, the 12 real JAM papers 2015 to 2026 as full length mocks, quizzes, formula sheets and progress.
+The plan is made new every day from the days left until the exam, your hours, and what you have finished. It holds the same course as JAM Physics (`jam-study-website`): 107 lessons with derivations, 1918 questions with solutions (1062 of them from past exams), the 12 real JAM papers 2015 to 2026 as full length mocks, quizzes, formula sheets and progress.
 
 **First thing to do:** open **My plan**, then **Make it my plan**. Everybody sets up their own: with sync each account has its own plan, without sync each browser.
 
@@ -13,8 +13,9 @@ On the page **Change my plan** (`#/plan/my`). A row of bars at the top shows at 
 - **Week:** hours and starting time of each weekday. **Find more hours:** 30 minutes or 1 hour more each day, longer weekends, no free days, as many as everything needs, or hours that grow every week. One more hour only for today is on the first page. **Special dates** with no time or other hours.
 - **Units and lessons:** the order, how well each unit is known (new, met before, known well, left out), single lessons first or left out.
 - **Study:** one unit or two side by side, all or only past exam questions, time for a lesson, speed with questions.
-- **Day:** length of the revision and of the mixed questions, how often a quiz, study time without a break, length of a break.
-- **Revision and mocks:** days kept free, rhythm of the lessons, number of mocks, mocks while still learning, mock weekday.
+- **Day:** length of the revision, study time without a break, length of a break.
+- **Tests:** size of the daily, weekly and chapter tests, last day of the week.
+- **Revision and mocks:** days kept free, rhythm of the lessons, number of mocks, up to three mocks on one day, how many weak units to repair after a mock, mocks while still learning, mock weekday.
 - **Own tasks** with minutes and weekdays. **Saved plans** to switch between.
 
 The choices, their standard values and the page are in `js/custom.js`.
@@ -23,7 +24,10 @@ The choices, their standard values and the page are in `js/custom.js`.
 
 These are the standard values.
 
-- About one day in five is kept for revision, full mocks and weak topics. The questions of the papers planned as mocks stay out of the daily work until then. The last day is only light revision.
+- About one day in five is kept for revision, full mocks and weak units. The questions of the papers planned as mocks stay out of the daily work until then. The last day is only light revision.
+- Every study day ends with a test, every week with a weekly test, and every finished unit with a chapter test. On a mock day the mock is the test. Their questions come only from the real papers.
+- Besides the 12 real papers there is a full length test under **Quiz**: the pattern of the exam with random questions, from past exams only or from all questions.
+- After a mock the plan compares the units by their marks. The weakest come back on the same day and on the repair days between the mocks. `#/revise` shows all units, and `#/revise/<unit>` has the weakest lessons, 12 questions, and a way to put the unit into the plan.
 - The other days share all lessons and questions that are not done. A lesson counts 50 minutes, a question 4 or 6.
 - A missed day needs no action: its work is spread over the days that are left.
 - If the time is too short, the topics with the most marks in the past questions of this course stay in and the rest waits. The page says what is left out and how many hours would be enough.
@@ -155,17 +159,17 @@ It needs Python and Node. It checks every formula, writes the files in `data/` a
 
 ## Keep both websites the same
 
-`css/app.css`, `js/` (without `js/plan.js` and `js/custom.js`), `content/`, `data/`, `img/`, `tools/` and `vendor/` are the same files as in `jam-study-website`. Change them there, then copy them here:
+`css/app.css`, `js/` (without the files named below), `content/`, `data/`, `img/`, `tools/` and `vendor/` are the same files as in `jam-study-website`. Change them there, then copy them here:
 
 ```
 cd ~/Documents/jam-plan-website
 cp ../jam-study-website/css/app.css css/
-cp ../jam-study-website/js/*.js js/
+for f in ../jam-study-website/js/*.js; do case $f in */app.js|*/attempts.js) ;; *) cp "$f" js/ ;; esac; done
 cp -r ../jam-study-website/content ../jam-study-website/data ../jam-study-website/img ../jam-study-website/tools ../jam-study-website/vendor .
 python3 tools/build.py
 ```
 
-Only here: `js/plan.js`, `js/custom.js`, `css/plan.css`, `index.html`, `manifest.webmanifest`, `icons/`, `README.md`.
+Only here, or different here, so do not copy over them: `js/plan.js`, `js/custom.js`, `js/options.js`, `js/app.js`, `js/attempts.js`, `css/plan.css`, `index.html`, `manifest.webmanifest`, `icons/`, `README.md`.
 
 ## Your answers
 

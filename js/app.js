@@ -42,7 +42,7 @@ function mergeIn(j) {
 }
 async function clearAll() {
   if (db) await new Promise(ok => { try { const t = db.transaction(['answers', 'rest'], 'readwrite'); t.objectStore('answers').clear(); t.objectStore('rest').clear(); t.oncomplete = t.onerror = t.onabort = ok; } catch (e) { ok(); } }); inDb.clear();
-  log = []; done = {}; off = {}; tests = []; rv = {}; ticks = {}; X = null; S = null; prefs = {...PREFS}; set = {theme: set.theme, nat: set.nat}; noted(); for (const k of ['x', 'recent', 'hours', 'setup']) localStorage.removeItem(PF + k); try { sessionStorage.removeItem(PF + 's'); } catch (e) {}
+  log = []; done = {}; off = {}; tests = []; rv = {}; ticks = {}; X = null; S = null; prefs = {...PREFS}; set = {theme: set.theme, nat: set.nat}; noted(); orders = {}; for (const k of ['x', 'recent', 'hours', 'setup', 'ord']) localStorage.removeItem(PF + k); try { sessionStorage.removeItem(PF + 's'); } catch (e) {}
   save(PF + 'log', log); save(PF + 'done', done); save(PF + 'off', off); save(PF + 'tests', tests); save(PF + 'rv', rv); save(PF + 'ticks', ticks); save(PF + 'set', set);
 }
 /* a second tab may add answers at the same time */
@@ -167,7 +167,7 @@ function analytics(box, ids, topics, color) {
   box.append(el(`<div><h3 style="margin-top:26px">Topics, weakest first</h3>${topicTable([...tried, ...l.filter(x => !x[1].n)])}</div>`));
 }
 function pUnit(id) {
-  const i = IX.findIndex(u => u.id === id); if (i < 0) return pLearn(); const u = IX[i], ids = u.topics.flatMap(t => t.q.map(q => q[0])); show(`<div style="${uv(i)}"><header class="poster">${ART(i)}<div>${crumbs([['#/learn', 'Lessons'], ['', u.title]])}<h1>${u.title}</h1><p>${u.topics.length} lessons, ${ids.length} questions, ${pct(u)} % ready</p><div class="row"><button class="btn pri" id="mx">Mixed test of this unit</button><button class="btn" id="py">Past exam questions</button>${wrong().some(q => QI[q].u === i) ? `<a class="btn" href="#/mistakes/${u.id}">Only my wrong ones (${wrong().filter(q => QI[q].u === i).length})</a>` : ''}<a class="btn" href="#/formulas/${u.id}">Formulas</a></div></div></header><h2>Lessons</h2><ul class="list two">${u.topics.map((t, k) => { const s = stat(t.q.map(q => q[0])); return `<li><a href="#/t/${u.id}/${t.id}"><i class="num">${k + 1}</i><b>${t.title}</b><span class="sm mut num">${done[t.id] ? '<span class="tick">✓ learnt</span> · ' : ''}${s.seen.size} of ${t.q.length}</span></a></li>`; }).join('')}</ul><section id="an"><h2>Your results in this unit</h2></section></div>`, u.title);
+  const i = IX.findIndex(u => u.id === id); if (i < 0) return pLearn(); const u = IX[i], ids = u.topics.flatMap(t => t.q.map(q => q[0])); show(`<div style="${uv(i)}"><header class="poster">${ART(i)}<div>${crumbs([['#/learn', 'Lessons'], ['', u.title]])}<h1>${u.title}</h1><p>${u.topics.length} lessons, ${ids.length} questions, ${pct(u)} % ready</p><div class="row"><a class="btn pri" href="#/practice/quiz/chapter/${u.id}">Chapter test</a><button class="btn" id="mx">12 mixed questions</button><button class="btn" id="py">Past exam questions</button>${wrong().some(q => QI[q].u === i) ? `<a class="btn" href="#/mistakes/${u.id}">Only my wrong ones (${wrong().filter(q => QI[q].u === i).length})</a>` : ''}<a class="btn" href="#/formulas/${u.id}">Formulas</a></div></div></header><h2>Lessons</h2><ul class="list two">${u.topics.map((t, k) => { const s = stat(t.q.map(q => q[0])); return `<li><a href="#/t/${u.id}/${t.id}"><i class="num">${k + 1}</i><b>${t.title}</b><span class="sm mut num">${done[t.id] ? '<span class="tick">✓ learnt</span> · ' : ''}${s.seen.size} of ${t.q.length}</span></a></li>`; }).join('')}</ul><section id="an"><h2>Your results in this unit</h2></section></div>`, u.title);
   $('#mx').onclick = () => start(u.title + ': 12 mixed', pick(ids, 12), '#/u/' + id); $('#py').onclick = () => start(u.title + ': past exam questions', u.topics.flatMap(t => t.q.filter(q => q[3]).map(q => q[0])), '#/u/' + id); analytics($('#an'), ids, u.topics.map(t => [t, i]), col(i));
 }
 async function pTopic(uid, tid, tab = 'learn', at) {
@@ -215,7 +215,7 @@ function pickPlan(ids, cells) {
   return Object.entries(cells).flatMap(([c, n]) => { const r = rank(ids.filter(i => cellOf(i) === c), n, Math.min(n, old)), l = r.ids.slice(0, n); old -= l.filter(i => r.old.has(i)).length; return shuffle(l); });
 }
 /* the last choices on the setup pages; "timed" also counts for sets started from other pages */
-const PREFS = {timed: false, n: 20, kind: '', size: 'small', quizTimed: true};
+const PREFS = {timed: false, n: 20, kind: '', size: 'small', quizTimed: true, quizFrom: 'pyq', fullFrom: 'pyq', fresh: false, testN: 15};
 let prefs = {...PREFS, ...load(PF + 'setup', {})};
 const savePrefs = x => { prefs = {...prefs, ...x}; save(PF + 'setup', prefs); };
 const timedBox = (k = 'timed') => `<label class="chk"><input type="checkbox" data-timed${prefs[k] ? ' checked' : ''}><span>Show the target time <span class="mut num">(${mmss(34)} of ${mmss(108)}; off: only ${mmss(34)})</span></span></label>`;
@@ -225,13 +225,16 @@ const targetSwitch = on => `<button class="btn cal" type="button" id="tg" aria-p
 const wireTarget = flip => { const b = $('#tg'); if (b) b.onclick = () => { const on = flip(); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Hide target time' : 'Show target time'; }; };
 const targetOf = m => m * Setup.SECONDS_PER_MARK;
 /* The only place where an answer enters the log. Returns what the pages need to show it. */
-function record(q, sel, {at = Date.now(), sec, source, mode, timed}) {
-  const [ok, got] = judge(q, sel), target = timed ? targetOf(q.m) : 0, a = Attempts.make({id: q.id, at, marks: got, sec, sel, ok, source, mode, target});
+function record(q, sel, {at = Date.now(), sec, source, mode, timed, order}) {
+  const [ok, got] = judge(q, sel), target = timed ? targetOf(q.m) : 0, a = Attempts.make({id: q.id, at, marks: got, sec, sel, ok, source, mode, target, order});
   log.push(a); last[q.id] = a; return {ok, got, sec, sel, target};
 }
 /* Practice session S: {title, ids, back, i: position, t: {id: seconds}, r: {id: result}, source, mode, timed}.
    After a quiz the same object holds the results. Then the answers can only be looked at. */
 let S = null, tick = 0;
+/* the order of the options in the session or quiz s; made when the question is shown there for the first time, different from the last time */
+let orders = load(PF + 'ord', {});
+function orderOf(s, q) { s.o ||= {}; if (!s.o[q.id]) { s.o[q.id] = orders[q.id] = Options.next(q, orders[q.id] || (last[q.id] ? Options.plain(q) : '')); try { localStorage.setItem(PF + 'ord', JSON.stringify(orders)); } catch (e) {} } return s.o[q.id]; }
 function start(title, ids, back, i = 0, {source = 'practice_quiz', timed = prefs.timed} = {}) {
   if (!ids.length) return alert('There are no questions in this selection yet.');
   if (ids.length <= 100) remember(ids);
@@ -241,9 +244,9 @@ function start(title, ids, back, i = 0, {source = 'practice_quiz', timed = prefs
 const keep = () => { try { sessionStorage.setItem(PF + 's', JSON.stringify(S)); } catch (e) {} };
 const srcName = q => q.practice ? 'Practice' : q.src;
 const typeName = {mcq: 'One right answer', msq: 'One or more right', nat: 'Numerical'};
-function optHtml(q, sel, res, typed) {
+function optHtml(q, sel, res, typed, order) {
   if (q.kind === 'nat' && typed) return `<div class="typed"><input inputmode="text" autocomplete="off" aria-label="Your number" placeholder="Your number" value="${sel ? esc(sel[0]) : ''}" ${res ? 'disabled' : ''}></div>${res ? `<p>Right: <b>${q.lo === q.hi && !q.alt ? T(q.o[q.ok[0]]) : `${T(q.o[q.ok[0]])} (accepted ${[[q.lo, q.hi], ...(q.alt || [])].map(r => r[0] === r[1] ? r[0] : r.join(' to ')).join(' or ')})`}</b></p>` : ''}`;
-  return `<fieldset class="opts ${res ? 'done' : ''}"><legend class="skip">Options</legend>${q.o.map((o, i) => { const on = sel && sel.includes(i), ok = q.ok.includes(i); return `<label class="${res ? (ok ? 'ok' : on ? 'no' : '') : ''}"><input type="${q.kind === 'msq' ? 'checkbox' : 'radio'}" name="o" value="${i}" ${on ? 'checked' : ''} ${res ? 'disabled' : ''}><i>${'ABCD'[i]}</i><span>${T(o)}</span><em>${res ? (ok ? (on ? '✓ right' : 'right answer') : on ? '✗ yours' : '') : ''}</em></label>`; }).join('')}</fieldset>`;
+  return `<fieldset class="opts ${res ? 'done' : ''}"><legend class="skip">Options</legend>${[...order].map(x => { const i = +x, o = q.o[i], on = sel && sel.includes(i), ok = q.ok.includes(i); return `<label class="${res ? (ok ? 'ok' : on ? 'no' : '') : ''}"><input type="${q.kind === 'msq' ? 'checkbox' : 'radio'}" name="o" value="${i}" ${on ? 'checked' : ''} ${res ? 'disabled' : ''}><i>${Options.letter(q, i, order)}</i><span>${T(o)}</span><em>${res ? (ok ? (on ? '✓ right' : 'right answer') : on ? '✗ yours' : '') : ''}</em></label>`; }).join('')}</fieldset>`;
 }
 const read = (r, q, typed) => { if (q.kind === 'nat' && typed) { const v = $('.typed input', r).value.trim().replace('−', '-').replace(',', '.'); return v === '' || isNaN(+v) ? null : [v]; } const s = $$('.opts input:checked', r).map(x => +x.value); return s.length ? s : null; };
 function judge(q, sel) {
@@ -255,11 +258,11 @@ function judge(q, sel) {
 }
 const qBody = q => `<div class="qt">${q.q.map(x => `<p>${T(x)}</p>`).join('')}</div>${q.img ? `<figure class="fig qfig qimg"><img src="${q.img}" alt="Figure of the question"></figure>` : ''}${QF[q.tag] ? '<figure class="fig qfig"><div class="figbox" data-q></div></figure>' : ''}`;
 const mountQ = (r, q) => { const b = $('[data-q]', r); if (b) { FIGS['q:' + q.tag] = QF[q.tag]; mountFigure(b, 'q:' + q.tag); } };
-function solution(q, open = true) {
-  const m = QI[q.id], t = units[m.u].topics[m.t], figs = [...new Map(t.lesson.filter(x => x.t === 'fig').map(x => [x.n, x])).values()], base = `#/t/${IX[m.u].id}/${t.id}`, own = q.see && FIGS[q.see];
+function solution(q, order, open = true) {
+  const m = QI[q.id], t = units[m.u].topics[m.t], figs = [...new Map(t.lesson.filter(x => x.t === 'fig').map(x => [x.n, x])).values()], base = `#/t/${IX[m.u].id}/${t.id}`, own = q.see && FIGS[q.see], relabel = Options.relabel(q, order), text = q.s.map(([a, b]) => [relabel(a), relabel(b, true)]);
   if (own && !figs.some(f => f.n === q.see)) figs.unshift({n: q.see, x: ''});
   const box = el(`<div><div class="row"><button class="btn" data-s aria-expanded="false">Show solution</button>${figs.length ? '<button class="btn" data-f aria-expanded="false">See it move</button>' : ''}<a class="btn" href="${base}">Read the lesson</a></div><div class="s1"></div><div class="s2"></div></div>`);
-  $('[data-s]', box).onclick = e => { const b = $('.s1', box), o = !b.innerHTML; b.innerHTML = o ? `<div class="sol"><h3>Solution</h3>${steps(q.s)}</div>` : ''; e.currentTarget.textContent = o ? 'Hide solution' : 'Show solution'; e.currentTarget.setAttribute('aria-expanded', o); };
+  $('[data-s]', box).onclick = e => { const b = $('.s1', box), o = !b.innerHTML; b.innerHTML = o ? `<div class="sol"><h3>Solution</h3>${steps(text)}</div>` : ''; e.currentTarget.textContent = o ? 'Hide solution' : 'Show solution'; e.currentTarget.setAttribute('aria-expanded', o); };
   if (open) $('[data-s]', box).click();
   const fb = $('[data-f]', box); if (fb) fb.onclick = () => { const b = $('.s2', box); if (b.innerHTML) { b.innerHTML = ''; fb.textContent = 'See it move'; fb.setAttribute('aria-expanded', false); return; } fb.textContent = 'Hide the figure'; fb.setAttribute('aria-expanded', true); const sh = n => { const f = figs.find(x => x.n === n); b.innerHTML = (figs.length > 1 ? `<div class="seg" style="margin-bottom:0">${figs.map((x, i) => `<button data-n="${x.n}" aria-pressed="${x.n === n}">Figure ${i + 1}</button>`).join('')}</div>` : '') + figure(n, f.x); mount(b); $$('[data-n]', b).forEach(x => x.onclick = () => sh(x.dataset.n)); }; sh(own ? q.see : figs[0].n); };
   return box;
@@ -268,22 +271,22 @@ async function pSolve() {
   if (!loadS()) return location.hash = '#/practice';
   document.body.classList.add('focus'); if (S.i >= S.ids.length) return pEnd();
   const id = S.ids[S.i], q = await getQ(id); if (!q) { S.ids.splice(S.i, 1); return S.ids.length ? pSolve() : location.hash = '#/practice'; }
-  const m = QI[id], res = S.r[id], review = S.mode === 'quiz', shown = !!res || review, typed = q.kind === 'nat' && (review ? !res : set.nat === 'type') || (res && typeof (res.sel || [])[0] === 'string'), tar = targetOf(q.m);
+  const m = QI[id], res = S.r[id], review = S.mode === 'quiz', shown = !!res || review, typed = q.kind === 'nat' && (review ? !res : set.nat === 'type') || (res && typeof (res.sel || [])[0] === 'string'), tar = targetOf(q.m), order = orderOf(S, q); keep();
   show(`<div class="q ${q.kind}" style="--u:${col(m.u)}"><h1 class="skip">Question ${S.i + 1} of ${S.ids.length}</h1><div class="row" style="justify-content:space-between"><a class="crumb" href="${S.back}" style="margin:0">← ${esc(S.title)}</a><span class="sm mut num">${S.i + 1} of ${S.ids.length}</span></div><div class="strip" role="group" aria-label="Questions">${S.ids.map((x, i) => `<button data-i="${i}" class="${S.r[x] ? Attempts.grade(S.r[x]) : ''}" ${i === S.i ? 'aria-current="true"' : ''} aria-label="Question ${i + 1}">${i + 1}</button>`).join('')}</div>
-  <div class="qh"><span class="tag ${q.pyq ? 'py' : ''}">${srcName(q)}</span><span class="tag">${typeName[q.kind]}</span><span class="tag">${q.m} mark${q.m > 1 ? 's' : ''}${q.kind === 'mcq' ? `, wrong −${q.m === 1 ? '⅓' : '⅔'}` : ''}</span><div class="tools"><button class="btn cal" id="cal">Calculator</button>${review && !res ? '' : `${targetSwitch(S.timed)}<span class="clock" role="timer"><span id="ck">0:00</span><small id="of"${S.timed ? '' : ' hidden'}>of ${mmss(tar)}</small></span>`}</div></div>${qBody(q)}<form id="f">${optHtml(q, res && res.sel, shown, typed)}</form><div id="after"></div><div class="qnav"><button class="btn" id="pv" ${S.i ? '' : 'disabled'}>Back</button><button class="btn pri" id="go">${shown ? (S.i < S.ids.length - 1 ? 'Next' : 'To the result') : 'Submit'}</button>${review ? '<a class="btn" href="#/result">Result</a>' : res ? '<button class="btn" id="re">Try again</button>' : '<button class="btn" id="sk">Skip</button>'}</div></div>`, 'Question ' + (S.i + 1));
+  <div class="qh"><span class="tag ${q.pyq ? 'py' : ''}">${srcName(q)}</span><span class="tag">${typeName[q.kind]}</span><span class="tag">${q.m} mark${q.m > 1 ? 's' : ''}${q.kind === 'mcq' ? `, wrong −${q.m === 1 ? '⅓' : '⅔'}` : ''}</span><div class="tools"><button class="btn cal" id="cal">Calculator</button>${review && !res ? '' : `${targetSwitch(S.timed)}<span class="clock" role="timer"><span id="ck">0:00</span><small id="of"${S.timed ? '' : ' hidden'}>of ${mmss(tar)}</small></span>`}</div></div>${qBody(q)}<form id="f">${optHtml(q, res && res.sel, shown, typed, order)}</form><div id="after"></div><div class="qnav"><button class="btn" id="pv" ${S.i ? '' : 'disabled'}>Back</button><button class="btn pri" id="go">${shown ? (S.i < S.ids.length - 1 ? 'Next' : 'To the result') : 'Submit'}</button>${review ? '<a class="btn" href="#/result">Result</a>' : res ? '<button class="btn" id="re">Try again</button>' : '<button class="btn" id="sk">Skip</button>'}</div></div>`, 'Question ' + (S.i + 1));
   mountQ(main, q); const cur = $('.strip [aria-current]'); cur && (cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.clientWidth / 2);
   /* the clock always runs; the target is only shown in timed mode */
   const here = $('.q'), ck = $('#ck'), clock = $('.clock'), up = () => { if (!ck) return; const s = res ? res.sec : S.t[id] || 0; ck.textContent = mmss(s); clock.classList.toggle('late', S.timed && s > tar); }; up(); wireTarget(() => { S.timed = !S.timed; keep(); if (!review) savePrefs({timed: S.timed}); $('#of').hidden = !S.timed; up(); return S.timed; }); clearInterval(tick); $('#cal').onclick = Calc.toggle;
   if (!shown) { let a = performance.now(); tick = setInterval(() => { if (!here.isConnected) return clearInterval(tick); const n = performance.now(); if (!document.hidden) S.t[id] = (S.t[id] || 0) + Math.min(2, (n - a) / 1000); a = n; up(); }, 500); }
-  const go = i => { S.i = i; keep(); pSolve(); scrollTo(0, 0); }; $$('.strip button').forEach(b => b.onclick = () => go(+b.dataset.i)); $('#pv').onclick = () => go(S.i - 1); if ($('#sk')) $('#sk').onclick = () => go(S.i + 1); if ($('#re')) $('#re').onclick = () => { delete S.r[id]; S.t[id] = 0; go(S.i); };
-  const sub = () => { if (shown) return go(S.i + 1); const sel = read(main, q, typed); if (!sel) { $('#after').innerHTML = `<p role="alert"><b>${typed ? 'Type a number first.' : 'Choose an answer first.'}</b></p>`; return; } S.r[id] = record(q, sel, {sec: Math.round(S.t[id] || 0), source: S.source || 'practice_quiz', mode: 'practice', timed: S.timed}); save(PF + 'log', log); if (log.length % 25 === 1 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); keep(); const y = scrollY; pSolve().then(() => { scrollTo(0, y); const v = $('.verdict'); v && v.scrollIntoView({block: 'center', behavior: 'smooth'}); }); };
+  const go = i => { S.i = i; keep(); pSolve(); scrollTo(0, 0); }; $$('.strip button').forEach(b => b.onclick = () => go(+b.dataset.i)); $('#pv').onclick = () => go(S.i - 1); if ($('#sk')) $('#sk').onclick = () => go(S.i + 1); if ($('#re')) $('#re').onclick = () => { delete S.r[id]; delete S.o[id]; S.t[id] = 0; go(S.i); };
+  const sub = () => { if (shown) return go(S.i + 1); const sel = read(main, q, typed); if (!sel) { $('#after').innerHTML = `<p role="alert"><b>${typed ? 'Type a number first.' : 'Choose an answer first.'}</b></p>`; return; } S.r[id] = record(q, sel, {sec: Math.round(S.t[id] || 0), source: S.source || 'practice_quiz', mode: 'practice', timed: S.timed, order}); save(PF + 'log', log); if (log.length % 25 === 1 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); keep(); const y = scrollY; pSolve().then(() => { scrollTo(0, y); const v = $('.verdict'); v && v.scrollIntoView({block: 'center', behavior: 'smooth'}); }); };
   $('#go').onclick = sub; $('#f').onsubmit = e => { e.preventDefault(); sub(); };
-  if (review && !res) { const A = $('#after'); A.innerHTML = `<div class="verdict n" role="status"><b class="big">You left this question out</b><p>The right answer is <b>${q.ok.map(i => q.kind === 'nat' ? T(q.o[i]) : `${'ABCD'[i]}) ${T(q.o[i])}`).join(' and ')}</b>.</p></div>`; A.append(solution(q)); }
+  if (review && !res) { const A = $('#after'); A.innerHTML = `<div class="verdict n" role="status"><b class="big">You left this question out</b><p>The right answer is <b>${q.ok.map(i => q.kind === 'nat' ? T(q.o[i]) : `${Options.letter(q, i, order)}) ${T(q.o[i])}`).join(' and ')}</b>.</p></div>`; A.append(solution(q, order)); }
   if (res) {
-    const A = $('#after'), g = Attempts.grade(res), opt = i => typed ? T(q.o[i]) : `${'ABCD'[i]}) ${T(q.o[i])}`, an = q.ok.map(opt).join(' and '), mine = typed ? esc(res.sel[0]) : (res.sel || []).map(i => 'ABCD'[i]).join(', '), third = q.m === 1 ? '⅓ mark' : '⅔ mark';
-    A.innerHTML = `<div class="verdict ${g}" role="status"><b class="big">${res.ok ? `Correct${g === 'y' ? ', but over the target time' : res.target ? ' and in time' : ''}. You get ${q.m} mark${q.m > 1 ? 's' : ''}.` : 'Wrong answer'}</b><p>The right answer is <b>${an}</b>${res.ok ? '' : `. You chose ${mine}.`}</p>${res.ok ? '' : `<p>${q.kind === 'mcq' ? `In the exam this costs you ${third}: JAM takes off marks for a wrong answer of this type.` : 'In the exam this gives 0 marks. JAM takes nothing off for this type.'} You will be asked this question again tomorrow.</p>`}<p>You took ${mmss(res.sec)} minutes.${res.target ? ` The target is ${mmss(res.target)}.` : ''}</p>${q.mta ? '<p><b>The IIT gave the marks for this question to everybody,</b> because the question or its options were faulty. So every answer counts as right here. The solution shows what the physics says.</p>' : ''}${past(id)}</div>`; A.append(solution(q)); }
+    const A = $('#after'), g = Attempts.grade(res), opt = i => typed ? T(q.o[i]) : `${Options.letter(q, i, order)}) ${T(q.o[i])}`, an = [...q.ok].sort((x, y) => order.indexOf(x) - order.indexOf(y)).map(opt).join(' and '), mine = typed ? esc(res.sel[0]) : (res.sel || []).map(i => Options.letter(q, i, order)).sort().join(', '), third = q.m === 1 ? '⅓ mark' : '⅔ mark';
+    A.innerHTML = `<div class="verdict ${g}" role="status"><b class="big">${res.ok ? `Correct${g === 'y' ? ', but over the target time' : res.target ? ' and in time' : ''}. You get ${q.m} mark${q.m > 1 ? 's' : ''}.` : 'Wrong answer'}</b><p>The right answer is <b>${an}</b>${res.ok ? '' : `. You chose ${mine}.`}</p>${res.ok ? '' : `<p>${q.kind === 'mcq' ? `In the exam this costs you ${third}: JAM takes off marks for a wrong answer of this type.` : 'In the exam this gives 0 marks. JAM takes nothing off for this type.'} You will be asked this question again tomorrow.</p>`}<p>You took ${mmss(res.sec)} minutes.${res.target ? ` The target is ${mmss(res.target)}.` : ''}</p>${q.mta ? '<p><b>The IIT gave the marks for this question to everybody,</b> because the question or its options were faulty. So every answer counts as right here. The solution shows what the physics says.</p>' : ''}${past(id)}</div>`; A.append(solution(q, order)); }
 }
-addEventListener('keydown', e => { if (location.hash !== '#/solve' || /text|number/.test(document.activeElement.type || '') || e.ctrlKey || e.metaKey || e.altKey) return; const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase()); if (k >= 0 && e.key.length === 1) { const i = $$('.opts input')[k]; if (i && !i.disabled) i.click(); } else if (e.key === 'Enter' && !/BUTTON|A|SUMMARY|INPUT/.test(document.activeElement.tagName)) { const g = $('#go'); g && g.click(); } });
+addEventListener('keydown', e => { if (location.hash !== '#/solve' || /text|number/.test(document.activeElement.type || '') || e.ctrlKey || e.metaKey || e.altKey) return; const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : $$('.opts i').findIndex(x => x.textContent.toLowerCase() === e.key.toLowerCase()); if (k >= 0 && e.key.length === 1) { const i = $$('.opts input')[k]; if (i && !i.disabled) i.click(); } else if (e.key === 'Enter' && !/BUTTON|A|SUMMARY|INPUT/.test(document.activeElement.tagName)) { const g = $('#go'); g && g.click(); } });
 const loadS = () => { if (!S) try { S = JSON.parse(sessionStorage.getItem(PF + 's')); } catch (e) {} return S; };
 /* how many answers were right in time, right but too slow, and wrong */
 const gyr = list => { const c = Attempts.tally(list); return `<ul class="gyr" aria-label="Against the target time">${[['g', 'right, within the target time'], ['y', 'right, over the target time'], ['b', 'wrong']].map(([k, t]) => `<li class="${k}"><b class="num">${c[k]}</b><span>${t}</span></li>`).join('')}</ul>`; };
@@ -300,7 +303,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 /* ---------- result of a practice session or a quiz ---------- */
 async function pEnd() {
   const quiz = S.mode === 'quiz', r = S.r, answered = S.ids.filter(i => r[i]), list = answered.map(i => r[i]), bad = answered.filter(i => !r[i].ok), qs = await Promise.all(S.ids.map(getQ));
-  const sum = (l, f) => l.reduce((a, x) => a + f(x), 0), got = sum(list, x => x.got), ok = sum(list, x => x.ok), max = sum(S.ids, i => QI[i].m), lost = -sum(list, x => Math.min(0, x.got)), sec = sum(list, x => x.sec), back = quiz ? '#/practice/quiz' : S.back, share = Math.round(answered.length ? 100 * ok / answered.length : 0);
+  const sum = (l, f) => l.reduce((a, x) => a + f(x), 0), got = sum(list, x => x.got), ok = sum(list, x => x.ok), max = sum(S.ids, i => QI[i].m), lost = -sum(list, x => Math.min(0, x.got)), sec = sum(list, x => x.sec), back = quiz ? S.home || '#/practice/quiz' : S.back, share = Math.round(answered.length ? 100 * ok / answered.length : 0);
   const units = IX.map((u, i) => { const l = S.ids.filter(q => QI[q].u === i), m = sum(l, q => QI[q].m), g = sum(l, q => r[q] ? r[q].got : 0); return {u, i, m, g, pc: m ? Math.max(0, 100 * g / m) : 0}; }).filter(x => x.m);
   const sections = SECTIONS.map(([k, name]) => { const l = S.ids.filter(q => QI[q].k === k), a = l.filter(q => r[q]); return {name, n: l.length, a: a.length, ok: a.filter(q => r[q].ok).length, g: sum(a, q => r[q].got), m: sum(l, q => QI[q].m)}; }).filter(x => x.n);
   const row = (q, k) => { const x = r[S.ids[k]]; return `<li><a href="#" data-i="${k}"><i class="num">${k + 1}</i><span class="clip">${T(clean(q.q[0]))}</span><span class="sm num"><span class="res ${x ? Attempts.grade(x) : ''}">${x ? Attempts.label(x) : 'left out'}</span>${x ? ` · ${mmss(x.sec)}${x.target ? ' of ' + mmss(x.target) : ''}` : ''}</span></a></li>`; };
@@ -310,7 +313,7 @@ async function pEnd() {
   ${S.timed && list.length ? gyr(list) : ''}
   <div class="row"><button class="btn pri" id="bk">Look through the answers</button>${bad.length ? `<button class="btn" id="ag">Practise the ${bad.length} wrong one${bad.length > 1 ? 's' : ''}</button>` : ''}<a class="btn" href="#/history/quiz">History</a><a class="btn" href="${back}">Done</a></div>
   ${quiz ? `<h2>By section</h2><div class="tw"><table><tr><th>Section</th><th>Questions</th><th>Answered</th><th>Right</th><th>Marks</th></tr>${sections.map(x => `<tr class="num"><td>${x.name}</td><td>${x.n}</td><td>${x.a}</td><td>${x.ok}</td><td>${f1(x.g)} / ${x.m}</td></tr>`).join('')}</table></div>` : ''}
-  ${quiz && units.length > 1 ? `<h2>By unit</h2><div class="tt">${units.map(x => `<a href="#/u/${x.u.id}" style="--u:${col(x.i)}"><span>${x.u.title}</span><span class="bar"><i style="width:${x.pc}%"></i></span><b>${Math.round(x.pc)} %</b><span class="st num">${f1(x.g)} / ${x.m}</span></a>`).join('')}</div>` : ''}
+  ${quiz && units.length > 1 ? `<h2>By unit</h2>${plan ? '<p class="mut">The weakest unit is at the top. Tap a unit to revise it.</p>' : ''}<div class="tt">${(plan ? [...units].sort((a, b) => a.pc - b.pc) : units).map(x => `<a href="#/${plan ? 'revise' : 'u'}/${x.u.id}" style="--u:${col(x.i)}"><span>${x.u.title}</span><span class="bar"><i style="width:${x.pc}%"></i></span><b>${Math.round(x.pc)} %</b><span class="st num">${f1(x.g)} / ${x.m}</span></a>`).join('')}</div>` : ''}
   <h2>Question by question</h2><ul class="list qs">${qs.map((q, k) => q ? row(q, k) : '').join('')}</ul></div>`, 'Result');
   const look = i => { S.i = i; keep(); if (location.hash === '#/solve') { pSolve(); scrollTo(0, 0); } else location.hash = '#/solve'; };
   if (bad.length) $('#ag').onclick = () => start('Wrong ones from: ' + S.title, bad, back, 0, {source: S.source, timed: S.timed});
@@ -319,7 +322,7 @@ async function pEnd() {
 function pResult() { if (!loadS() || S.mode !== 'quiz') return location.replace('#/practice/quiz'); S.i = S.ids.length; keep(); return pEnd(); }
 /* ---------- the page Practice / Quiz: two tabs with different settings ---------- */
 const radios = (name, list, on, cls = '') => `<div class="pick ${cls}">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${String(v) === String(on) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
-const unitPicker = () => `<fieldset><legend>Unit</legend><div class="pick un"><label><input type="radio" name="u" value="-1" checked><span>All units</span></label>${IX.map((u, i) => `<label style="${uv(i)}"><input type="radio" name="u" value="${i}"><span>${u.title}</span></label>`).join('')}</div></fieldset><fieldset id="tw" hidden><legend><label for="tp">Topic</label></legend><select id="tp" name="t"></select></fieldset>`;
+const unitPicker = (one = -1) => `<fieldset><legend>${one < 0 ? 'Unit' : 'Chapter'}</legend><div class="pick un">${one < 0 ? '<label><input type="radio" name="u" value="-1" checked><span>All units</span></label>' : ''}${IX.map((u, i) => `<label style="${uv(i)}"><input type="radio" name="u" value="${i}"${i === one ? ' checked' : ''}><span>${u.title}</span></label>`).join('')}</div></fieldset><fieldset id="tw" hidden><legend><label for="tp">Topic</label></legend><select id="tp" name="t"></select></fieldset>`;
 /* fills the list of topics when another unit is chosen, and tells which questions fit */
 function scope(f) {
   const F = f.elements, topics = () => { const u = F.u.value; $('#tw').hidden = u < 0; F.t.innerHTML = '<option value="">All topics</option>' + (u < 0 ? '' : IX[u].topics.map((t, i) => `<option value="${i}">${t.title}</option>`).join('')); }; topics();
@@ -328,12 +331,15 @@ function scope(f) {
 /* the head of the three pages Practice, Quiz and Full length mock */
 const modeHead = (on, title, text) => `<header class="ph"><nav class="seg sw" aria-label="Practice, quiz or mock">${[['#/practice', 'Practice'], ['#/practice/quiz', 'Quiz'], ['#/mock', 'Full length mock']].map(([a, n], i) => `<a href="${a}"${i === on ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div><h1>${title}</h1><p style="margin-top:12px">${text}</p></div><div class="row">${X ? `<a class="btn pri" href="#/quiz">Go on with your ${X.mock ? 'exam' : 'quiz'}</a>` : ''}${on === 0 && !X && openSet() ? `<a class="btn pri" href="#/solve">Go on with your last set (${plural(S.ids.filter(i => !S.r[i]).length, 'question')} left)</a>` : ''}<a class="btn" href="#/history/quiz">History</a></div></header>`;
 const openSet = () => loadS() && S.mode === 'practice' && S.ids.length > 1 && Object.keys(S.r).length > 0 && S.ids.some(i => !S.r[i]) && (S.i < S.ids.length || (S.i = S.ids.findIndex(i => !S.r[i]), keep(), true));
-function pPractice(tab, preset) {
+function pPractice(tab, preset, unitId, topicId) {
   /* links from the first versions */
   if (tab === 'short' || tab === 'full') return location.replace('#/practice/quiz/' + (tab === 'full' ? 'full' : 'small'));
   const quiz = tab === 'quiz';
   show(`${modeHead(quiz ? 1 : 0, quiz ? 'Quiz' : 'Practice', quiz ? 'Like the real exam: sections, a clock, a question palette. No answers until you submit.' : 'One question at a time. Submit it and see the solution at once.')}<div id="pq"></div>`, quiz ? 'Quiz' : 'Practice');
-  return quiz ? quizSetup($('#pq'), preset) : practiceSetup($('#pq'));
+  if (!quiz) return practiceSetup($('#pq'));
+  const kind = ['chapter', 'weekly', 'full'].includes(preset) ? preset : 'custom', box = $('#pq');
+  box.innerHTML = `<nav class="seg kinds" aria-label="Kind of quiz">${[['custom', '#/practice/quiz', 'Custom'], ['chapter', '#/practice/quiz/chapter', 'Chapter test'], ['weekly', '#/practice/quiz/weekly', 'Weekly test'], ['full', '#/practice/quiz/full', 'Full length test'], ['mock', '#/mock', 'Mock: real papers']].map(([k, a, n]) => `<a href="${a}"${k === kind ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div></div>`;
+  return kind === 'chapter' ? chapterSetup(box.lastChild, unitId, topicId) : kind === 'weekly' ? weeklySetup(box.lastChild) : kind === 'full' ? fullSetup(box.lastChild) : quizSetup(box.lastChild, preset);
 }
 const NUMBERS = [10, 20, 30, 40, 60];
 function practiceSetup(box) {
@@ -361,22 +367,71 @@ let draft = null; /* the quiz that is being prepared: {size, name, n, marks, min
 const hours = m => m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
 function quizSetup(box, preset) {
   const size0 = Setup.SIZES[preset] ? preset : Setup.SIZES[prefs.size] ? prefs.size : 'small';
-  box.innerHTML = `<section class="sec" style="margin-top:0"><h2>Choose your quiz</h2><form id="own">
+  box.innerHTML = `<section class="sec" style="margin-top:0"><h2>Your own quiz</h2><form id="own">
   <fieldset><legend>Size</legend><div class="pick sizes" id="sz"></div></fieldset>
   ${unitPicker()}
+  <fieldset><legend>Questions from</legend>${radios('from', [['pyq', 'Past exam papers only'], ['all', 'All questions']], prefs.quizFrom)}</fieldset>
   <fieldset><legend>Timer</legend>${timedBox('quizTimed')}<p class="sm mut">Off: the clock only counts up, there is no time limit and no target.</p></fieldset>
   <div class="row"><button class="btn pri" id="gs">Read the instructions</button><span class="mut num" id="ct" role="status"></span></div></form></section>
   ${tests.length ? `<section class="sec"><h2>Results over the whole syllabus</h2><div class="tw"><table><tr><th>Day</th><th>Size</th><th>Marks</th><th>Share</th><th>Right</th><th>Time</th></tr>${tests.slice().reverse().map(t => `<tr class="num"><td>${dayName(key(t.d))}</td><td>${t.paper ? `<a href="#/mock">Mock: JAM ${+t.paper}</a>` : t.size && Setup.SIZES[t.size] ? Setup.SIZES[t.size].name : t.full ? 'Full length' : 'Small'}</td><td>${f1(t.got)} / ${t.max}</td><td>${Math.round(Math.max(0, 100 * t.got / t.max))} %</td><td>${t.ok} of ${t.n}</td><td>${mmss(t.sec)}</td></tr>`).join('')}</table></div></section>` : ''}`;
-  const f = $('#own'), F = f.elements, where = scope(f); let size = size0;
-  const plans = () => { const have = count(where.ids()); return Object.fromEntries(Object.keys(Setup.SIZES).map(k => [k, Setup.quiz(have, k)])); };
+  const f = $('#own'), F = f.elements, where = scope(f), ids = () => F.from.value === 'pyq' ? pastOf(where.ids()) : where.ids(); let size = size0;
+  const plans = () => { const have = count(ids()); return Object.fromEntries(Object.keys(Setup.SIZES).map(k => [k, Setup.quiz(have, k)])); };
   const update = () => {
     const P = plans(); if (!P[size]) size = 'small';
     $('#sz').innerHTML = Object.entries(Setup.SIZES).map(([k, z]) => { const p = P[k]; return `<label><input type="radio" name="size" value="${k}"${k === size ? ' checked' : ''}${p ? '' : ' disabled'}><span><b>${z.name}</b><small>${p ? `${plural(p.n, 'question')}, ${plural(p.marks, 'mark')}${prefs.quizTimed ? `<br>${hours(p.minutes)}` : ''}` : 'Too few questions here'}</small></span></label>`; }).join('');
     $('#gs').disabled = !P[size]; $('#ct').textContent = P[size] ? '' : 'There are no questions in this topic yet.';
   };
-  f.addEventListener('change', e => { const t = e.target; if (t.name === 'size') { size = t.value; return; } if (t.name === 'u') where.topics(); if ('timed' in t.dataset) savePrefs({quizTimed: t.checked}); update(); }); update();
-  f.onsubmit = e => { e.preventDefault(); const p = plans()[size]; if (!p) return; savePrefs({size}); draft = {...p, ids: where.ids(), scope: where.name() || 'All units', whole: F.u.value < 0, timed: prefs.quizTimed}; location.hash = '#/instructions'; };
+  f.addEventListener('change', e => { const t = e.target; if (t.name === 'size') { size = t.value; return; } if (t.name === 'u') where.topics(); if ('timed' in t.dataset) savePrefs({quizTimed: t.checked}); if (t.name === 'from') savePrefs({quizFrom: t.value}); update(); }); update();
+  f.onsubmit = e => { e.preventDefault(); const p = plans()[size]; if (!p) return; savePrefs({size}); draft = {...p, ids: ids(), scope: where.name() || 'All units', whole: F.u.value < 0, timed: prefs.quizTimed}; location.hash = '#/instructions'; };
 }
+/* ---------- chapter, weekly and daily tests: only questions of the real papers ---------- */
+/* all past exam questions, for tests that somebody chooses. The few for which the IIT gave marks to everybody cannot be drawn */
+const pastOf = ids => ids.filter(i => QI[i].p && !QI[i].x);
+/* for the tests of the plan: the questions of papers that it keeps for a mock are left out */
+const fromPapers = ids => { const keep = plan ? plan.hold() : null; return ids.filter(i => QI[i].p && !QI[i].x && !(keep && keep.has(i))); };
+const topicIds = l => l.flatMap(t => TP[t] ? IX[TP[t].u].topics[TP[t].t].q.map(q => q[0]) : []);
+/* n questions from the first list; if it has too few, all of them and the rest from the next lists */
+function paperTest(lists, n, every) {
+  let ids = [];
+  for (const l of lists) {
+    const s = new Set(ids), more = [...new Set(every ? pastOf(l) : fromPapers(l))].filter(i => !s.has(i)); if (ids.length + more.length < n) { ids = [...ids, ...more]; continue; }
+    if (ids.length) { ids = [...ids, ...pick(more, n - ids.length)]; break; }
+    const have = count(more); return {ids: more, cells: Setup.plan(have, n, Setup.suggest(have, n))};
+  }
+  return {ids, cells: count(ids)};
+}
+/* opens the instructions of a test. kind: chapter, week or day; ref: unit or day it belongs to */
+function openTest({kind, ref, title, scope, lists, n, back, home, every}) {
+  const t = paperTest(lists, n, every), k = Setup.sum(t.cells), marks = Object.entries(t.cells).reduce((a, [c, x]) => a + x * +c.slice(3), 0); if (!k) return alert('There are no past exam questions for this yet.');
+  draft = {...t, kind, ref, title, name: title, scope, n: k, marks, minutes: Math.ceil(marks * Setup.SECONDS_PER_MARK / 60), back, home, size: 'test', whole: false, timed: true}; location.hash = '#/instructions';
+}
+/* lessons learnt or practised in the last seven days */
+const weekTopics = () => { const from = dayNo(today()) - 6, on = t => dayNo(key(t)) >= from, s = new Set(Object.keys(done).filter(t => TP[t] && on(done[t]))); for (const a of log) if (QI[a[0]] && on(a[1])) s.add(IX[QI[a[0]].u].topics[QI[a[0]].t].id); return [...s]; };
+const testLog = () => Object.entries(ticks).filter(([k, v]) => k.startsWith('test:') && v[0] && v[0].k).map(([, v]) => ({...v[0], at: v[1]})).sort((a, b) => b.at - a.at);
+const unitsWith = l => [...new Set(l.filter(t => TP[t]).map(t => TP[t].u))].flatMap(u => IX[u].topics.flatMap(t => t.q.map(q => q[0])));
+const testTable = (title, l) => l.length ? `<section class="sec"><h2>${title}</h2><div class="tw"><table><tr><th>Day</th><th>Test</th><th>Marks</th><th>Share</th><th>Right</th><th>Time</th></tr>${l.map(t => `<tr class="num"><td>${dayName(key(t.at))}</td><td>${esc(t.t)}</td><td>${f1(+t.got)} / ${+t.max}</td><td>${Math.round(Math.max(0, 100 * t.got / t.max))} %</td><td>${+t.ok} of ${+t.n}</td><td>${mmss(+t.sec)}</td></tr>`).join('')}</table></div></section>` : '';
+const TEST_N = [10, 15, 30, 45];
+async function chapterSetup(box, unitId, topicId) {
+  if (plan) await plan.ready(); const u0 = Math.max(0, IX.findIndex(u => u.id === unitId));
+  box.innerHTML = `<section class="sec" style="margin-top:0"><h2>Test one chapter</h2><p class="mut">Every question comes from a real exam paper.</p><form id="own">${unitPicker(u0)}<fieldset><legend>Number of questions</legend>${radios('n', TEST_N.map(x => [x, x]), prefs.testN)}</fieldset><div class="row"><button class="btn pri" id="gs">Read the instructions</button><span class="mut num" id="ct" role="status"></span></div></form></section>${testTable('Your chapter tests', testLog().filter(t => t.k === 'chapter'))}`;
+  const f = $('#own'), F = f.elements, where = scope(f); $('#tw legend label').textContent = 'Lesson'; const whole = () => { F.t.options[0].textContent = 'The whole chapter'; }; whole(); if (topicId && TP[topicId] && TP[topicId].u === u0) F.t.value = TP[topicId].t;
+  const n = () => Math.min(+F.n.value, pastOf(where.ids()).length), update = () => { const k = n(); $('#gs').disabled = !k; $('#ct').textContent = !k ? 'This lesson has no past exam questions. Take the whole chapter.' : k < +F.n.value ? `Only ${plural(k, 'past exam question')} here, so the test has ${k}.` : `${plural(pastOf(where.ids()).length, 'past exam question')} to draw from`; };
+  f.onchange = e => { if (e.target.name === 'u') { where.topics(); whole(); } if (e.target.name === 'n') savePrefs({testN: +F.n.value}); update(); }; update();
+  f.onsubmit = e => { e.preventDefault(); const u = IX[F.u.value], one = F.t.value !== ''; openTest({kind: 'chapter', ref: one ? u.topics[F.t.value].id : u.id, title: 'Chapter test: ' + where.name(), scope: one ? `${u.title}, one lesson` : 'The whole chapter', lists: [where.ids()], n: n(), every: true, back: '#/practice/quiz/chapter/' + u.id, home: '#/practice/quiz/chapter/' + u.id}); };
+}
+async function weeklySetup(box) {
+  if (plan) await plan.ready(); const l = weekTopics();
+  box.innerHTML = `<section class="sec" style="margin-top:0"><h2>Test your last seven days</h2><p class="mut">Every question comes from a real exam paper.</p>${l.length ? `<p>You worked on ${plural(l.length, 'lesson')}: ${l.slice(0, 12).map(t => `<a href="#/t/${IX[TP[t].u].id}/${t}">${TP[t].title}</a>`).join(', ')}${l.length > 12 ? ` and ${l.length - 12} more` : ''}.</p>` : '<p>You have not worked on a lesson in the last seven days, so the test covers the whole syllabus.</p>'}<form id="own"><fieldset><legend>Number of questions</legend>${radios('n', TEST_N.map(x => [x, x]), prefs.testN)}</fieldset><div class="row"><button class="btn pri" id="gs">Read the instructions</button></div></form></section>${testTable('Your weekly tests', testLog().filter(t => t.k === 'week'))}`;
+  const f = $('#own'); f.onsubmit = e => { e.preventDefault(); const n = +f.elements.n.value; savePrefs({testN: n}); openWeek(n, '#/practice/quiz/weekly'); };
+}
+/* a new paper every time: the pattern of the exam, with random questions of the whole syllabus. The real papers are on the page #/mock */
+async function fullSetup(box) {
+  if (plan) await plan.ready(); const keep = plan ? plan.hold() : new Set(), fresh = prefs.fresh && keep.size, open = i => !fresh || !keep.has(i), from = {pyq: pastOf(Object.keys(QI)).filter(open), all: POOL().filter(open)}, P = {pyq: Setup.quiz(count(from.pyq), 'full'), all: Setup.quiz(count(from.all), 'full')}, home = '#/practice/quiz/full';
+  box.innerHTML = `<section class="sec" style="margin-top:0"><h2>Full length test with random questions</h2><p class="mut">Built like the exam: 60 questions, 100 marks, 3 hours, all units. You get a new set each time. To sit a paper exactly as it was, take a <a href="#/mock">mock</a>.</p><form id="own"><fieldset><legend>Questions from</legend><div class="pick sizes">${[['pyq', 'Past exam questions', 'Mixed from all years'], ['all', 'All questions', 'Past exams and practice']].map(([k, t, s]) => `<label><input type="radio" name="ff" value="${k}"${k === (P[prefs.fullFrom] ? prefs.fullFrom : 'all') ? ' checked' : ''}${P[k] ? '' : ' disabled'}><span><b>${t}</b><small>${s}<br>${P[k] ? `${from[k].length} questions` : 'Too few questions left'}</small></span></label>`).join('')}</div></fieldset>${keep.size ? `<label class="chk"><input type="checkbox" id="fr"${fresh ? ' checked' : ''}><span>Leave out the papers my plan keeps for mocks (${keep.size} questions)</span></label>` : ''}<div class="row"><button class="btn pri" id="gs">Read the instructions</button></div></form></section>${testTable('Your full length tests', testLog().filter(t => t.k === 'full'))}`;
+  const f = $('#own'); if ($('#fr')) $('#fr').onchange = e => { savePrefs({fresh: e.target.checked, fullFrom: f.elements.ff.value}); fullSetup(box).then(() => $('#fr').focus()); };
+  f.onsubmit = e => { e.preventDefault(); const k = f.elements.ff.value; if (!P[k]) return; savePrefs({fullFrom: k}); const title = 'Full length test: ' + (k === 'pyq' ? 'past exam questions' : 'all questions'); draft = {...P[k], ids: from[k], kind: 'full', ref: k, title, name: 'Full length test', scope: 'All units', back: home, home, whole: false, timed: true}; location.hash = '#/instructions'; };
+}
+const openWeek = (n, back) => { const l = weekTopics(); openTest({kind: 'week', ref: today(), title: 'Weekly test', scope: l.length ? 'What you did in the last seven days' : 'The whole syllabus', lists: [topicIds(l), unitsWith(l), Object.keys(QI)], n, back, home: back}); };
 /* ---------- full length mocks: the real papers ---------- */
 async function pMock() {
   if (!PAPERS) await script('data/papers.js');
@@ -393,7 +448,7 @@ const third = m => m === 1 ? '⅓' : '⅔';
 const lockRules = () => `<h2>Exam conditions</h2><ol><li>The paper opens in <b>full screen</b>. The rest of the site is closed until you submit.</li><li>Leaving full screen, opening another tab or another window is an exit. You get <b>${Lock.LIMIT} warnings</b>, then the next exit <b>submits your paper</b>.</li><li>Copying, the right mouse button and the keyboard are switched off. Numbers are entered with the keypad on the screen.</li><li>The time for each question is measured, but you see it only in the result.</li></ol>`;
 function instructions(x) {
   const have = SECTIONS.map(s => [s, [1, 2].map(m => [m, x.cells[s[0] + m] || 0]).filter(c => c[1])]).filter(s => s[1].length);
-  return `<h2>General</h2><ol><li>The ${x.mock ? 'paper' : 'quiz'} has <b>${plural(x.n, 'question')}</b> for <b>${plural(x.marks, 'mark')}</b>${x.timed ? ` and lasts <b>${hours(x.minutes)}</b>` : ', without a time limit'}.</li>
+  return `<h2>General</h2><ol><li>The ${x.mock ? 'paper' : x.kind ? 'test' : 'quiz'} has <b>${plural(x.n, 'question')}</b> for <b>${plural(x.marks, 'mark')}</b>${x.timed ? ` and lasts <b>${hours(x.minutes)}</b>` : ', without a time limit'}.</li>
   <li>${x.timed ? 'The clock at the top shows the time left. At zero the quiz is <b>submitted by itself</b>. It keeps running when you close the page.' : 'The clock at the top counts up. You end the quiz yourself.'}</li><li>Answers, marks and solutions appear only after you press <b>Submit</b>.</li><li>An on-screen <b>scientific calculator</b> is at the top. In the exam you may not bring your own. Take paper for rough work.</li></ol>${x.mock ? lockRules() : ''}
   <h2>Marks</h2><div class="tw"><table><tr><th>Section</th><th>Questions</th><th>Right answer</th><th>Wrong answer</th></tr>${have.map(([[k, name, long, what], c]) => `<tr><td><b>${name}</b><br><span class="sm">${long}: ${what}</span></td><td>${c.map(([m, n]) => `${n} with ${plural(m, 'mark')}`).join('<br>')}</td><td>${c.map(([m]) => '+' + m).join('<br>')}</td><td>${k === 'mcq' ? c.map(([m]) => '−' + third(m)).join('<br>') : '0'}</td></tr>`).join('')}</table></div><p>In Section B there are no part marks: you need all right options and no wrong one. A question without an answer gives 0.</p>
   <h2>Answering</h2><ol><li><b>Save & Next</b> saves your answer and opens the next question. <b>An answer that is not saved does not count.</b></li><li><b>Mark for Review & Next</b> saves it too and marks the question, so that you find it again.</li><li><b>Clear Response</b> removes your answer.</li><li>Numbers are typed with the keypad on the screen.</li><li>With the question palette you can jump to any question. Jumping does <b>not</b> save the answer of the question you leave.</li></ol>
@@ -401,11 +456,11 @@ function instructions(x) {
 }
 function pInstructions() {
   if (!draft) return location.replace('#/practice/quiz'); document.body.classList.add('focus'); const x = draft;
-  show(`<div class="q rules"><a class="crumb" href="${x.mock ? '#/mock' : '#/practice/quiz'}">← ${x.mock ? 'All mocks' : 'Change the quiz'}</a><h1>Instructions</h1><p class="mut">${x.mock ? `${x.name}: ${x.scope}` : `${x.name} quiz, ${x.scope}`}. Please read this first.</p>${instructions(x)}<label class="chk agree"><input type="checkbox" id="ok"><span>I have read and understood the instructions.</span></label><div class="row"><button class="btn pri" id="gs" disabled>I am ready to begin</button></div></div>`, 'Instructions');
+  show(`<div class="q rules"><a class="crumb" href="${x.mock ? '#/mock' : x.back || '#/practice/quiz'}">← ${x.mock ? 'All mocks' : x.kind ? 'Back' : 'Change the quiz'}</a><h1>Instructions</h1><p class="mut">${x.mock ? `${x.name}: ${x.scope}` : x.kind ? `${x.title}. ${x.scope}` : `${x.name} quiz, ${x.scope}`}. Please read this first.</p>${instructions(x)}<label class="chk agree"><input type="checkbox" id="ok"><span>I have read and understood the instructions.</span></label><div class="row"><button class="btn pri" id="gs" disabled>I am ready to begin</button></div></div>`, 'Instructions');
   $('#ok').onchange = e => { $('#gs').disabled = !e.target.checked; };
   $('#gs').onclick = async () => {
-    const rows = [[x.mock ? 'Paper' : 'Size', x.name], [x.mock ? 'Questions from' : 'Syllabus', x.scope], ['Questions', `${x.n}: ${Setup.kindsOf(x.cells).map(([k, n]) => `${n} ${k.toUpperCase()}`).join(', ')}`], ['Marks', x.marks], ['Time limit', x.timed ? hours(x.minutes) : 'none'], x.mock ? ['Conditions', `full screen, ${Lock.LIMIT} warnings`] : ['Target time per question', x.timed ? 'shown' : 'not shown']];
-    const go = await ask({title: 'Is everything right?', html: `<table>${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>${X ? '<p class="res b">Another quiz is still running. It will be thrown away.</p>' : ''}<p>${x.timed ? 'The clock starts as soon as you begin.' : 'You can take as long as you like.'}</p>`, yes: x.mock ? 'Start the exam' : 'Start the quiz', no: 'Go back'});
+    const rows = [[x.mock ? 'Paper' : x.kind ? 'Test' : 'Size', x.name], [x.mock ? 'Questions from' : 'Syllabus', x.scope], ['Questions', `${x.n}: ${Setup.kindsOf(x.cells).map(([k, n]) => `${n} ${k.toUpperCase()}`).join(', ')}`], ['Marks', x.marks], ['Time limit', x.timed ? hours(x.minutes) : 'none'], x.mock ? ['Conditions', `full screen, ${Lock.LIMIT} warnings`] : ['Target time per question', x.timed ? 'shown' : 'not shown']];
+    const go = await ask({title: 'Is everything right?', html: `<table>${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>${X ? '<p class="res b">Another quiz is still running. It will be thrown away.</p>' : ''}<p>${x.timed ? 'The clock starts as soon as you begin.' : 'You can take as long as you like.'}</p>`, yes: x.mock ? 'Start the exam' : x.kind ? 'Start the test' : 'Start the quiz', no: 'Go back'});
     if (!go) return; if (x.mock) await Lock.enter(); startQuiz(x);
   };
 }
@@ -415,7 +470,7 @@ let X = load(PF + 'x', null), handing = false;
 if (X && !X.seen) { const full = X.full || X.paper === 'full', whole = X.paper !== null; X = {...X, title: X.title || (full ? 'Full length' : 'Small'), timed: X.timed !== false, size: full ? 'full' : 'small', whole, start: X.start || X.end - (full ? 180 : 45) * 6e4, seen: Object.fromEntries(Object.keys(X.t).map(i => [i, 1]))}; }
 function startQuiz(x) {
   const order = SECTIONS.map(s => s[0]), ids = x.mock ? x.ids : pickPlan(x.ids, x.cells).sort((a, b) => order.indexOf(QI[a].k) - order.indexOf(QI[b].k) || QI[a].m - QI[b].m), now = Date.now();
-  X = {...(x.mock ? {mock: x.mock, exits: 0} : {}), title: x.mock ? `${x.name}: ${x.scope}` : `${x.name} quiz${x.whole ? '' : ': ' + x.scope}`, ids, i: 0, a: {}, t: {}, mark: {}, seen: {}, timed: x.timed, size: x.size, whole: x.whole, start: now, end: x.timed ? now + x.minutes * 6e4 : null};
+  X = {...(x.mock ? {mock: x.mock, exits: 0} : {}), ...(x.kind ? {kind: x.kind, ref: x.ref, home: x.home} : {}), title: x.kind ? x.title : x.mock ? `${x.name}: ${x.scope}` : `${x.name} quiz${x.whole ? '' : ': ' + x.scope}`, ids, i: 0, a: {}, t: {}, mark: {}, seen: {}, timed: x.timed, size: x.size, whole: x.whole, start: now, end: x.timed ? now + x.minutes * 6e4 : null};
   draft = null; save(PF + 'x', X); remember(ids); location.replace('#/quiz');
 }
 const stateOf = id => X.a[id] ? (X.mark[id] ? 'both' : 'on') : X.mark[id] ? 'an' : X.seen[id] ? 'no' : 'non';
@@ -425,13 +480,13 @@ async function pQuiz() {
   if (!X) return location.replace('#/practice/quiz');
   document.body.classList.add('focus', 'exam-on'); const id = X.ids[X.i], q = await getQ(id); if (!X) return;
   if (!q) { X.ids.splice(X.i, 1); X.i = Math.max(0, Math.min(X.i, X.ids.length - 1)); if (!X.ids.length) { X = null; localStorage.removeItem(PF + 'x'); } return pQuiz(); }
-  X.seen[id] = 1; save(PF + 'x', X);
   if (X.mock) Lock.on({count: () => { X.exits = (X.exits || 0) + 1; save(PF + 'x', X); return X.exits; }, left: () => hand()});
   /* numbers are typed, as in the exam; only an answer from an older version may be an option */
-  const saved = X.a[id], typed = q.kind === 'nat' && !(saved && typeof saved[0] === 'number'), tar = targetOf(q.m), n = X.ids.length, parts = SECTIONS.map(([k, name, long]) => ({k, name, long, at: X.ids.map((x, i) => i).filter(i => QI[X.ids[i]] && QI[X.ids[i]].k === k)})).filter(p => p.at.length), part = parts.find(p => p.k === q.kind) || parts[0], c = states(X.ids);
+  const saved = X.a[id], typed = q.kind === 'nat' && !(saved && typeof saved[0] === 'number'), tar = targetOf(q.m), order = orderOf(X, q), n = X.ids.length, parts = SECTIONS.map(([k, name, long]) => ({k, name, long, at: X.ids.map((x, i) => i).filter(i => QI[X.ids[i]] && QI[X.ids[i]].k === k)})).filter(p => p.at.length), part = parts.find(p => p.k === q.kind) || parts[0], c = states(X.ids);
+  X.seen[id] = 1; save(PF + 'x', X);
   show(`<div class="xbar"><h1>${esc(X.title)}</h1><button class="btn" id="cal">Calculator</button><button class="btn" id="inf">Instructions</button><span class="clock" role="timer"><small>${X.end ? 'Time left' : 'Time'}</small><span id="ck"></span></span></div>
   <nav class="seg xsec" aria-label="Sections">${parts.map(p => `<button data-i="${p.at[0]}"${p === part ? ' aria-current="true"' : ''}>${p.name}: ${p.k.toUpperCase()}</button>`).join('')}</nav>
-  <div class="xm"><div class="q ${q.kind}"><div class="qh"><b>Question ${X.i + 1}</b><span class="tag">${part.long}</span><span class="tag">Marks +${q.m}, ${q.kind === 'mcq' ? '−' + third(q.m) : '0'}</span><span class="tag num" id="ct"${X.mock ? ' hidden' : ''}></span>${X.mock ? '' : targetSwitch(X.timed)}</div>${qBody(q)}<form id="f">${optHtml(q, saved, false, typed)}${typed ? keypad : ''}</form><p class="sm mut" id="un" role="status"></p>
+  <div class="xm"><div class="q ${q.kind}"><div class="qh"><b>Question ${X.i + 1}</b><span class="tag">${part.long}</span><span class="tag">Marks +${q.m}, ${q.kind === 'mcq' ? '−' + third(q.m) : '0'}</span><span class="tag num" id="ct"${X.mock ? ' hidden' : ''}></span>${X.mock ? '' : targetSwitch(X.timed)}</div>${qBody(q)}<form id="f">${optHtml(q, saved, false, typed, order)}${typed ? keypad : ''}</form><p class="sm mut" id="un" role="status"></p>
   <div class="qnav"><button class="btn pri" id="nx">Save & Next</button><button class="btn" id="mk">Mark for Review & Next</button><button class="btn" id="cl">Clear Response</button><button class="btn" id="pv" ${X.i ? '' : 'disabled'}>Previous</button></div></div>
   <aside class="xp"><ul class="legend">${Object.entries(mark).map(([k, [t]]) => `<li><i class="pb ${k}">${c[k]}</i><span>${t}</span></li>`).join('')}</ul>${parts.map(p => `<b class="xh">${p.name}</b><div class="pal">${p.at.map(i => `<button class="pb ${stateOf(X.ids[i])}" data-i="${i}"${i === X.i ? ' aria-current="true"' : ''} aria-label="Question ${i + 1}, ${mark[stateOf(X.ids[i])][0].toLowerCase()}">${i + 1}</button>`).join('')}</div>`).join('')}<button class="btn pri" id="hd">Submit</button></aside></div>`, 'Quiz');
   mountQ(main, q); if (X.mock && typed) { const i = $('.typed input'); i.readOnly = true; i.inputMode = 'none'; }
@@ -446,7 +501,7 @@ async function pQuiz() {
   $('#inf').onclick = () => { const l = X.ids.filter(i => QI[i]); ask({title: 'Instructions', html: `<div class="rules">${instructions({n: l.length, marks: l.reduce((a, i) => a + QI[i].m, 0), minutes: X.end ? Math.round((X.end - X.start) / 6e4) : 0, timed: !!X.end, cells: count(l), mock: X.mock})}</div>`, yes: 'Back to the quiz', no: 'Close'}); };
   $('#hd').onclick = async () => {
     const rows = parts.map(p => [p.name, p.at.length, states(p.at.map(i => X.ids[i]))]);
-    const yes = await ask({title: X.mock ? 'Submit the paper?' : 'Submit the quiz?', html: `<div class="tw"><table><tr><th></th><th>Questions</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Not visited</th></tr>${rows.map(([t, k, s]) => `<tr class="num"><td>${t}</td><td>${k}</td><td>${s.on + s.both}</td><td>${s.no}</td><td>${s.an + s.both}</td><td>${s.non}</td></tr>`).join('')}</table></div>${same(read(main, q, typed), X.a[id]) ? '' : '<p class="res b">The answer on the screen is not saved, so it will not count.</p>'}<p>After this you cannot change anything.</p>`, yes: 'Submit', no: X.mock ? 'Go on with the exam' : 'Go on with the quiz'});
+    const yes = await ask({title: X.mock ? 'Submit the paper?' : X.kind ? 'Submit the test?' : 'Submit the quiz?', html: `<div class="tw"><table><tr><th></th><th>Questions</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Not visited</th></tr>${rows.map(([t, k, s]) => `<tr class="num"><td>${t}</td><td>${k}</td><td>${s.on + s.both}</td><td>${s.no}</td><td>${s.an + s.both}</td><td>${s.non}</td></tr>`).join('')}</table></div>${same(read(main, q, typed), X.a[id]) ? '' : '<p class="res b">The answer on the screen is not saved, so it will not count.</p>'}<p>After this you cannot change anything.</p>`, yes: 'Submit', no: X.mock ? 'Go on with the exam' : 'Go on with the quiz'});
     if (yes) hand();
   };
   clearInterval(tick); let a = performance.now(); const here = $('.xm'), ck = $('#ck'), ct = $('#ct');
@@ -461,11 +516,13 @@ async function hand() {
   clearInterval(tick); if (!X || handing) return; handing = true;
   try {
     const x = X, qs = (await Promise.all(x.ids.map(getQ))).filter(Boolean), at = Date.now(), r = {};
-    for (const q of qs) if (x.a[q.id]) r[q.id] = record(q, x.a[q.id], {at, sec: Math.round(x.t[q.id] || 0), source: 'practice_quiz', mode: 'quiz', timed: x.timed});
+    for (const q of qs) if (x.a[q.id]) r[q.id] = record(q, x.a[q.id], {at, sec: Math.round(x.t[q.id] || 0), source: 'practice_quiz', mode: 'quiz', timed: x.timed, order: (x.o || {})[q.id]});
     X = null; Lock.off(); localStorage.removeItem(PF + 'x'); save(PF + 'log', log); $$('dialog.ask').forEach(d => d.remove());
+    /* chapter, weekly and daily tests are kept in the ticks: synced, and never overwritten because the time is in the name */
+    if (x.kind) { const l = Object.values(r); ticks['test:' + at] = [{k: x.kind, r: x.ref, t: x.title, got: +l.reduce((a, y) => a + y.got, 0).toFixed(3), max: qs.reduce((a, q) => a + q.m, 0), ok: l.filter(y => y.ok).length, n: qs.length, sec: Math.round((x.end ? Math.min(x.end, at) - x.start : at - x.start) / 1000)}, at]; save(PF + 'ticks', ticks); }
     /* only quizzes over the whole syllabus go into the list of results; every quiz is in the history */
     if (x.whole) { const l = Object.values(r), used = x.end ? Math.min(x.end - x.start, at - x.start) / 1000 : Object.values(x.t).reduce((a, b) => a + b, 0); tests.push({d: at, full: x.size === 'full', size: x.size, ...(x.mock ? {paper: x.mock, exits: x.exits || 0} : {}), got: l.reduce((a, y) => a + y.got, 0), max: qs.reduce((a, q) => a + q.m, 0), ok: l.filter(y => y.ok).length, n: l.length, sec: used}); save(PF + 'tests', tests); }
-    S = {title: x.title, ids: qs.map(q => q.id), back: '#/result', ...(x.mock ? {mock: x.mock, exits: x.exits || 0} : {}), i: 0, t: {}, r, source: 'practice_quiz', mode: 'quiz', timed: x.timed}; keep(); location.replace('#/result');
+    S = {title: x.title, ids: qs.map(q => q.id), back: '#/result', ...(x.mock ? {mock: x.mock, exits: x.exits || 0} : {}), i: 0, t: {}, r, o: x.o || {}, home: x.home, source: 'practice_quiz', mode: 'quiz', timed: x.timed}; keep(); location.replace('#/result');
   } finally { handing = false; }
 }
 /* ---------- other pages ---------- */
@@ -482,7 +539,14 @@ async function pForm(uid) {
 }
 /* ---------- sync: the box in the settings and the line in the footer ---------- */
 const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+/* the line on the pages of the plan: is this plan kept in an account? */
+function planSync() {
+  const b = $('#psync'); if (!b) return; const i = sync.info(); b.hidden = !sync.on; if (!sync.on) return;
+  b.innerHTML = i.user ? `<span>${i.state === 'busy' ? 'Saving your plan to your account…' : i.error ? esc(i.error) : i.own?.at ? `Your plan is saved in your account, ${esc(i.user.email)}. Last sync: ${ago(i.own.at)}.` : 'Your plan will be saved in your account.'}</span>${i.state === 'busy' ? '' : '<button class="lnk" id="psn">Sync now</button>'}` : `<span>${i.error ? esc(i.error) : 'This plan is only on this device.'}</span><a href="#/settings">Sign in to have it on all your devices</a>`;
+  if ($('#psn')) $('#psn').onclick = () => sync.run();
+}
 function syncBox() {
+  planSync();
   const i = sync.info(), own = i.own, line = i.state === 'busy' ? 'Syncing…' : i.error ? i.error : own?.at ? 'Synced ' + ago(own.at) + '.' : 'Not synced yet.', f = $('#foot p'), b = $('#sync');
   if (f) f.innerHTML = sync.on && i.user ? `${esc(i.user.email)}: ${esc(line)}` : sync.on ? `Your progress is kept only on this device. <a href="#/settings">Sign in to sync it</a>.` : 'Your progress is kept only on this device. Save a copy in Settings.';
   if (!b) return; const mode = sync.secret ? 'secret' : !sync.on ? 'off' : i.pending ? 'mixed' : i.user ? 'in' : 'out';
@@ -513,7 +577,7 @@ const sourceName = x => !x.source ? 'Earlier version' : Attempts.SOURCES[x.sourc
 function answerText(x, q) {
   /* old entries do not say if "2" was typed or was the third option: take the option unless that contradicts the result */
   const typed = x.typed ?? (!/^[0-3]+$/.test(x.answer) || (!!q && q.kind === 'nat' && q.ok.includes(+x.answer) !== !!x.ok));
-  return typed ? esc(x.answer) : [...x.answer].map(i => 'ABCD'[i] || '').join(', ');
+  return typed ? esc(x.answer) : [...x.answer].map(i => q && q.o[i] !== undefined ? Options.letter(q, +i, x.order) : 'ABCD'[i] || '').sort().join(', ');
 }
 function weekTable(list) {
   const wk = {}; for (const x of list) { const m = QI[x.id]; if (!m) continue; const n = dayNo(key(x.at)), k = n - (n + 3) % 7, w = wk[k] ||= {n: 0, ok: 0, got: 0, max: 0, sec: 0, d: new Set()}; w.n++; w.ok += x.ok; w.got += x.marks; w.max += m.m; w.sec += Math.min(x.sec, 1200); w.d.add(n); }
@@ -594,7 +658,7 @@ async function pSearch(q0) {
   if (i.value) i.oninput();
 }
 /* ---------- the plan, only on the website that loads js/plan.js ---------- */
-const plan = window.makePlan ? makePlan({$, $$, show, esc, start, pick, due, stat, wrong, mount, shelf, crumbs, uv, f1, streak, days, key, today, dayNo, ART, fit,
+const plan = window.makePlan ? makePlan({planSync, openTest, openWeek, topicIds, unitsWith, testLog, $, $$, show, esc, start, pick, due, stat, wrong, mount, shelf, crumbs, uv, f1, streak, days, key, today, dayNo, ART, fit,
   get IX() { return IX; }, get QI() { return QI; }, get TP() { return TP; }, get log() { return log; }, get last() { return last; }, get done() { return done; }, get tests() { return tests; }, get rv() { return rv; }, get ticks() { return ticks; }, get set() { return set; },
   saveSet: () => save(PF + 'set', set), tick(k, v) { ticks[k] = [v ? 1 : 0, Date.now()]; save(PF + 'ticks', ticks); }, revise(t, ok) { (rv[t] ||= []).push([Date.now(), ok ? 1 : 0]); save(PF + 'rv', rv); },
   learnt(t, v) { if (v) done[t] = Date.now(); else { delete done[t]; off[t] = Date.now(); save(PF + 'off', off); } save(PF + 'done', done); frame(); }}) : null;
@@ -602,7 +666,7 @@ if (plan) { ICON.plan = '<path d="M5 4h14v16H5zM8 9l2 2 4-4M8 16h7"/>'; ICON.gui
 /* ---------- router ---------- */
 /* addresses of the first version, also used by js/plan.js and old bookmarks */
 const MOVED = {test: '#/practice/quiz', exam: '#/quiz'};
-async function route() { clearInterval(tick); shut(); document.body.classList.remove('focus'); const h = (location.hash || '#/').slice(2).split('/'); if (MOVED[h[0]]) return location.replace(MOVED[h[0]]); if (X && X.mock && h[0] !== 'quiz') return location.replace('#/quiz'); document.body.classList.remove('exam-on'); if (h[0] !== 'solve' && h[0] !== 'quiz') Calc.hide(); const P = {'': plan ? plan.home : pToday, ...(plan ? {plan: plan.page, day: plan.day, guide: plan.guide} : {}), learn: pLearn, u: pUnit, t: pTopic, practice: pPractice, solve: pSolve, instructions: pInstructions, quiz: pQuiz, mock: pMock, result: pResult, stats: pStats, history: pHistory, mistakes: pMistakes,  formulas: pForm, settings: pSet, search: pSearch}; frame(); try { await (P[h[0]] || pToday)(...h.slice(1)); } catch (e) { console.error(e); show(`<h1>This page could not be loaded</h1><p>Check the connection once, then try again.</p><button class="btn pri" onclick="location.reload()">Reload</button>`); } if (h[0] !== 'search') main.focus({preventScroll: true}); if (!(h[0] === 't' && h[4])) scrollTo(0, 0); }
+async function route() { clearInterval(tick); shut(); document.body.classList.remove('focus'); const h = (location.hash || '#/').slice(2).split('/'); if (MOVED[h[0]]) return location.replace(MOVED[h[0]]); if (X && X.mock && h[0] !== 'quiz') return location.replace('#/quiz'); document.body.classList.remove('exam-on'); if (h[0] !== 'solve' && h[0] !== 'quiz') Calc.hide(); const P = {'': plan ? plan.home : pToday, ...(plan ? {plan: plan.page, day: plan.day, guide: plan.guide, revise: plan.revise} : {}), learn: pLearn, u: pUnit, t: pTopic, practice: pPractice, solve: pSolve, instructions: pInstructions, quiz: pQuiz, mock: pMock, result: pResult, stats: pStats, history: pHistory, mistakes: pMistakes,  formulas: pForm, settings: pSet, search: pSearch}; frame(); try { await (P[h[0]] || pToday)(...h.slice(1)); } catch (e) { console.error(e); show(`<h1>This page could not be loaded</h1><p>Check the connection once, then try again.</p><button class="btn pri" onclick="location.reload()">Reload</button>`); } if (h[0] !== 'search') main.focus({preventScroll: true}); if (!(h[0] === 't' && h[4])) scrollTo(0, 0); }
 (async () => {
   if (location.protocol.startsWith('http')) document.head.append(el('<link rel="manifest" href="manifest.webmanifest">'));
   try { await script('data/index.js'); } catch (e) { return show('<h1>Could not load the course</h1><p>The folder <code>data</code> must lie next to <code>index.html</code>. If you are online, check the connection and reload.</p>'); }
