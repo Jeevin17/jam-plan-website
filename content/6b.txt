@@ -342,14 +342,6 @@ say How deep does it get? The more energy is lacking, the less deep. For an elec
 = \delta=\frac1\kappa,\qquad\text{probability }e^{-2\kappa x}:\ \frac1{2\kappa}
 - Electron 1 eV below the top: $\delta=0.195$ nm.
 !! hbar/sqrt(2*me*q)*1e9 ~ 0.195
-# Through a wall
-## Tunnelling [6]
-say If the wall is thin, the wave has not faded completely at the other side, and part of the particle's chance goes on. This is tunnelling. The exponential makes it extremely sensitive: a wall twice as thick <b>squares</b> the small factor. Alpha decay and the scanning tunnelling microscope live from it.
-- Barrier of width $a$ with $E<V_0$. If $\kappa a\gg1$, treat the two faces one after the other. First face: the amplitude inside is $\frac{2k}{k+i\kappa}$. On the way it falls by $e^{-\kappa a}$. Second face: factor $\frac{2i\kappa}{k+i\kappa}$
-= T\approx\left|\frac{2k}{k+i\kappa}\cdot e^{-\kappa a}\cdot\frac{2i\kappa}{k+i\kappa}\right|^2=\frac{16k^2\kappa^2}{(k^2+\kappa^2)^2}e^{-2\kappa a}
-- With $k^2\propto E$ and $\kappa^2\propto V_0-E$
-= T\approx16\frac E{V_0}\left(1-\frac E{V_0}\right)e^{-2\kappa a}
-- The exponential decides. α decay, the tunnel diode and the scanning tunnelling microscope live on it. The energy of the particle is the same afterwards.
 ex Nine to eight
 Electrons with $E=\frac98V_0$ meet a step $V_0$. $R$?
 - $\frac{k_2}{k_1}=\sqrt{1-\frac89}=\frac13$
@@ -358,11 +350,6 @@ ex Step down
 Particles of energy $E$ come to a drop of depth $3E$. $R$?
 - $\frac{k_2}{k_1}=\sqrt4=2$
 = R=\frac19
-ex Scanning microscope
-Work function 4 eV. By what factor does the current fall if the tip moves away by 0.1 nm?
-- $\kappa=\frac{\sqrt{2m\cdot4\text{ eV}}}\hbar=10.2$ nm⁻¹
-= e^{-2\kappa\cdot0.1}=0.13
-!! exp(-2*sqrt(2*me*4*q)/hbar*1e-10) ~ 0.129
 
 @@ pauli-principle-and-filling-of-shells
 # No two alike
@@ -579,9 +566,8 @@ $^{238}$U ends as $^{206}$Pb. How many α and β⁻ decays?
 = 8\,\alpha,\quad6\,\beta^-
 
 @@ uses-of-radioactivity-fission-and-fusion
-# Climbing towards iron
-Nucleons are bound most tightly near iron. A heavy nucleus can gain by splitting, light ones by joining. Both release about a million times more energy per kilogram than burning coal, because nuclear forces are a million times stronger than chemical ones.
-fig becurve | Every step towards the top of the curve sets energy free: fusion from the left, fission from the right.
+# A clock, a spy and a beam
+Radioactive nuclei are useful for three reasons. They decay at a rate that nothing can change: a <b>clock</b>. They behave chemically like their stable brothers but can be heard through the skin: a <b>spy</b>. And their rays pass through matter and destroy cells: a <b>beam</b>.
 # Clocks
 ## Carbon dating [0]
 say Living things take in fresh carbon all the time; after death the clock runs. The activity left tells the age. Useful up to about 50 000 years, then too little is left.
@@ -593,54 +579,46 @@ say Rocks are much older, so take nuclei with half-lives of billions of years. C
 - $N_P$ parents left, $N_D$ stable daughters formed since the rock hardened. At the beginning $N_P+N_D$ parents
 = N_P=(N_P+N_D)e^{-\lambda t}\ \Rightarrow\ t=\frac1\lambda\ln\left(1+\frac{N_D}{N_P}\right)
 - Assumes no daughters at the start and no loss.
-# Fission
-## Splitting uranium [2]
-say Heavy nuclei are bound less strongly than those of medium size. If they split, about 0.9 MeV per nucleon is set free. This is millions of times more than in any chemical reaction.
-- A slow neutron is caught by $^{235}$U; the nucleus gets 6.5 MeV, more than the barrier of about 6 MeV, wobbles and breaks. Check $A$ and $Z$: $236=141+92+3$, $92=56+36$
-= {}^{235}U+n\to{}^{141}Ba+{}^{92}Kr+3n+\sim200\text{ MeV}
-- Estimate of the energy: from 7.6 to 8.5 MeV per nucleon
-= Q\approx235\cdot0.9\approx200\text{ MeV}
-- Most of it is kinetic energy of the fragments, driven apart by the Coulomb force.
-- $^{238}$U gets only 4.8 MeV from the neutron, since no pair is formed: it needs fast neutrons.
-- <b>Chain reaction:</b> if on average $k=1$ neutron of each fission causes another one, the reactor is steady; $k>1$ grows. The moderator slows neutrons (light nuclei take most energy per hit), control rods (Cd, B) swallow them.
-## Burning rate [5]
-say Divide the power by 200 MeV and you have the fissions per second. A gram of uranium gives about one megawatt for a day. With this number you can check your result.
-- 200 MeV $=3.2\times10^{-11}$ J per fission
-= \frac{\text{fissions}}{\text{second}}=\frac P{200\text{ MeV}}=3.1\times10^{10}\text{ per watt}
-- 1 g of $^{235}$U gives $8\times10^{10}$ J, about 1 MW for a day.
-!! 1/(200e6*q) ~ 3.12e10
-!! NA/235*200e6*q ~ 8.2e10
-# Fusion
-## Deuterium and tritium [3]
-say Light nuclei gain when they join together. But they repel each other, so enormous temperatures are needed. The neutron, being light, carries away most of the energy: 14.1 of 17.6 MeV.
-- Binding energies: 2.2 and 8.5 before, 28.3 MeV after
-= Q=28.3-2.2-8.5=17.6\text{ MeV}
-= {}^2H+{}^3H\to{}^4He+n+17.6\text{ MeV}
-- The neutron, four times lighter, gets $\frac45$ of it: 14.1 MeV.
-- The Coulomb wall is some 0.4 MeV high. Temperatures of $10^8$ K ($k_BT=9$ keV) suffice, thanks to tunnelling and the fast tail of the Maxwell curve.
-## The Sun [4]
-say In the Sun four protons become one helium in several steps. The first step is very slow, and so the Sun lasts for billions of years. Every second it loses 4 million tonnes of mass.
-- In several steps (proton–proton chain) four protons become one helium nucleus
-= 4\,{}^1H\to{}^4He+2e^++2\nu+\approx26.7\text{ MeV}
-- Mass balance with atoms: $4m_H-M_{He}=0.0287$ u; this includes the annihilation of the positrons. The Sun loses 4 million tons per second.
-!! (4*1.007825-4.002603)*931.5 ~ 26.7
-!! 3.83e26/c**2 ~ 4.26e9
-warn First check $A$ and $Z$ on both sides of a reaction, then compute $Q$ from masses or from binding energies (after − before for $B$, before − after for $M$).
+# Tracers
+## Measuring a volume [2]
+say You cannot pour out a patient's blood to measure it. So add a little of a radioactive substance, wait until it is mixed, and take a small sample. The weaker the sample, the larger the volume.
+- Activity $A_0$ goes in and spreads evenly over the unknown volume $V$. A sample shows the activity per volume
+= a=\frac{A_0}V\ \Rightarrow\ V=\frac{A_0}a
+- If the mixing takes a time that is not short against the half-life, use what is left of the activity
+= V=\frac{A_0e^{-\lambda t}}a
+- The same trick finds leaks in buried pipes, wear in engines, and the way of phosphorus ($^{32}$P) in plants.
+## How long it stays in the body [3]
+say Two things remove the activity: the nuclei decay, and the body throws the substance out. Both happen at the same time, so their rates add. The effective half-life is therefore shorter than each of the two.
+- Chance of loss per second from both causes
+= \frac{dN}{dt}=-(\lambda_{phys}+\lambda_{biol})N
+- With $\lambda=\frac{\ln2}T$
+= \frac1{T_{eff}}=\frac1{T_{phys}}+\frac1{T_{biol}}
+- $^{99m}$Tc (6 h, only γ) is used for pictures, $^{131}$I (8 days) goes to the thyroid gland.
+# Rays at work
+## Thickness gauge and shielding [4]
+say Each layer of matter takes away the same fraction of the γ rays. So the count behind a sheet tells its thickness, without touching it. The same law tells you how much lead you need.
+- In a thin layer the fraction $\mu\,dx$ is lost
+= dI=-\mu I\,dx\ \Rightarrow\ I=I_0e^{-\mu x}
+- Half is left after
+= x_{1/2}=\frac{\ln2}\mu
+- <b>Medicine:</b> $^{60}$Co γ rays (1.17 and 1.33 MeV) kill tumour cells, which divide fast and repair themselves badly. <b>Industry:</b> pictures of welds, sterile instruments, longer life of food. <b>At home:</b> α rays of $^{241}$Am make the air in a smoke detector conduct; smoke stops the current.
 ex Old wood
 Wood shows 6 decays per minute and gram, living wood 15. Age?
 - $\ln2.5=0.916$
 = t=\frac{5730\cdot0.916}{0.693}=7570\text{ years}
 !! 5730*log(2.5)/log(2) ~ 7575
+ex Blood volume
+A tracer with 12 000 decays per second is injected. After mixing (no noticeable decay) 1 cm³ of blood shows 2.4 per second. Volume of the blood?
+- Divide
+= V=\frac{12000}{2.4}=5000\text{ cm}^3=5\text{ litres}
+!! 12000/2.4 ~ 5000
+ex Iodine
+$^{131}$I has a half-life of 8 days; the body removes half of it in 24 days. When is the activity down to a quarter?
+- Rates add
+= \frac1{T_{eff}}=\frac18+\frac1{24}=\frac16\ \Rightarrow\ T_{eff}=6\text{ days}
+- A quarter is two half-lives: 12 days.
+!! 1/(1/8+1/24) ~ 6
 ex Rock
 A rock has equal numbers of $^{238}$U and $^{206}$Pb atoms. Age?
 - $1+1=2$: one half-life
 = 4.5\times10^9\text{ years}
-ex Power station
-How much $^{235}$U does a reactor of 1000 MW (electric, efficiency $\frac13$) split per day?
-- 3000 MW of heat: $9.4\times10^{19}$ fissions per second
-= m=\frac{9.4\times10^{19}\cdot86400}{6.02\times10^{23}}\cdot235\text{ g}=3.2\text{ kg}
-!! 3e9/(200e6*q)*86400/NA*0.235 ~ 3.16
-ex Fusion or fission?
-Energy per nucleon: D–T fusion against fission of $^{235}$U?
-- $\frac{17.6}5=3.5$ against $\frac{200}{236}=0.85$ MeV
-= \text{fusion wins by a factor of 4}

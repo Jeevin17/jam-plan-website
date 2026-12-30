@@ -1,0 +1,511 @@
+# 1 1.3 B 3e29f099
+The function $e^{\cos x}$ is Taylor expanded about $x=0$. The coefficient of $x^2$ is
+A) $-\frac12$
+B) $-\frac e2$
+C) $\frac e2$
+D) Zero
+# 2 1.11 A 8ec42b86
+Let $M$ be a $2\times2$ matrix. Its trace is 6 and its determinant has value 8. Its eigenvalues are
+A) 2 and 4
+B) 3 and 3
+C) 2 and 6
+D) −2 and −3
+- Sum and product of the eigenvalues
+= \lambda_1+\lambda_2=6,\qquad\lambda_1\lambda_2=8
+- They solve
+= \lambda^2-6\lambda+8=0\ \Rightarrow\ \lambda=2,\ 4
+# 3 2.5 D e26e6ab0
+A planet is in a highly eccentric orbit about a star. The distance of its closest approach is 300 times smaller than its farthest distance from the star. If the corresponding speeds are $v_c$ and $v_f$, then $\frac{v_c}{v_f}$ is
+A) $\frac1{300}$
+B) $\frac1{\sqrt{300}}$
+C) $\sqrt{300}$
+D) 300
+# 4 2.12 A c8f47987
+An object of density $\rho$ is floating in a liquid with 75% of its volume submerged. The density of the liquid is
+A) $\frac43\rho$
+B) $\frac32\rho$
+C) $\frac85\rho$
+D) $2\rho$
+# 5 3.12 A 6cc5d98b
+An experiment with a Michelson interferometer is performed in vacuum using a laser of wavelength 610 nm. One of the beams of the interferometer passes through a small glass cavity 1.3 cm long. After the cavity is completely filled with a medium of refractive index $n$, 472 dark fringes are counted to move past a reference line. Given that the speed of light is $3\times10^8$ m/s, the value of $n$ is
+A) 1.01
+B) 1.04
+C) 1.06
+D) 1.10
+# 6 7.3 B bc856172
+For a semiconductor material, the conventional flat band energy diagram is shown in the figure. The variables Y, X, respectively, are
+A) Energy, Momentum
+B) Energy, Distance
+C) Distance, Energy
+D) Momentum, Energy
+# 7 7.11 A 0a2a64d9
+For the given circuit, $V_D$ is the threshold voltage of the diode. The graph that best depicts the variation of $V_o$ with $V_i$ is
+graphs
+- The + input is grounded, so the − input is at 0 V too (virtual ground).
+- $V_i<0$: the current runs from the output to the input. The op-amp output goes positive, the right diode conducts and the feedback resistor closes the loop
+= V_o=-\frac{1\,\text k\Omega}{1\,\text k\Omega}V_i=-V_i>0
+- The diode is inside the loop, so its threshold $V_D$ does not show. The op-amp makes up for it.
+- $V_i>0$: the op-amp output goes negative, the left diode conducts and the right one blocks. No current flows through the feedback resistor
+= V_o=0
+- That is figure (A).
+# 8 3.15 D
+Arrange the following telescopes, where $D$ is the telescope diameter and $\lambda$ is the wavelength, in order of decreasing resolving power:
+I. $D=100$ m, $\lambda=21$ cm<br>II. $D=2$ m, $\lambda=500$ nm<br>III. $D=1$ m, $\lambda=100$ nm<br>IV. $D=2$ m, $\lambda=10$ mm
+A) III, II, IV, I
+B) II, III, I, IV
+C) IV, III, II, I
+D) III, II, I, IV
+- Resolving power of a telescope
+= \frac D{1.22\lambda}\propto\frac D\lambda
+- The four values of $D/\lambda$
+= \text I:\ 476,\quad\text{II}:\ 4\times10^6,\quad\text{III}:\ 10^7,\quad\text{IV}:\ 200
+- Largest first: III, II, I, IV.
+# 9 7.0 C 38b5be68
+Metallic lithium has bcc crystal structure. Each unit cell is a cube of side $a$. The number of atoms per unit volume is
+A) $\frac1{a^3}$
+B) $\frac2{\sqrt2a^3}$
+C) $\frac2{a^3}$
+D) $\frac4{a^3}$
+- Atoms in one bcc cell: eight corners and the centre
+= 8\times\tfrac18+1=2
+- Divide by the volume of the cell
+= n=\frac2{a^3}
+# 10 2.9 C b5154d66
+The moment of inertia of a solid sphere (radius $R$ and mass $M$) about the axis which is at a distance of $\frac R2$ from the center is
+A) $\frac3{20}MR^2$
+B) $\frac12MR^2$
+C) $\frac{13}{20}MR^2$
+D) $\frac9{10}MR^2$
+- Parallel axis theorem with $d=\frac R2$
+= I=\tfrac25MR^2+M\left(\tfrac R2\right)^2
+- Add
+= I=\left(\tfrac8{20}+\tfrac5{20}\right)MR^2=\tfrac{13}{20}MR^2
+# 11 1.1 A
+Let $(x,y)$ denote the coordinates in a rectangular Cartesian coordinate system $C$. Let $(x',y')$ denote the coordinates in another coordinate system $C'$, defined by $x'=2x+3y$, $y'=-3x+4y$. The area element in $C'$, is
+A) $\frac1{17}dx'dy'$
+B) $12\,dx'dy'$
+C) $dx'dy'$
+D) $x'dx'dy'$
+- Jacobian of the new coordinates
+= \frac{\partial(x',y')}{\partial(x,y)}=\begin{vmatrix}2&3\\-3&4\end{vmatrix}=8+9=17
+- So $dx'dy'=17\,dx\,dy$, and the area is
+= dA=dx\,dy=\tfrac1{17}dx'dy'
+# 12 6.1 A a073c241
+Three events, $E_1(ct=0,x=0)$, $E_2(ct=0,x=L)$ and $E_3(ct=0,x=-L)$ occur, as observed in an inertial frame $S$. Frame $S'$ is moving with a speed $v$ along the positive $x$-direction with respect to $S$. In $S'$, let $t_1',t_2',t_3'$ be the respective times at which $E_1,E_2$, and $E_3$ occurred. Then,
+A) $t_2'<t_1'<t_3'$
+B) $t_1'=t_2'=t_3'$
+C) $t_3'<t_1'<t_2'$
+D) $t_3'<t_2'<t_1'$
+- Lorentz transformation of the time with $t=0$
+= t'=\gamma\left(t-\frac{vx}{c^2}\right)=-\frac{\gamma vx}{c^2}
+- So
+= t_1'=0,\qquad t_2'=-\frac{\gamma vL}{c^2},\qquad t_3'=+\frac{\gamma vL}{c^2}
+- The event in front ($x=L$) comes first.
+# 13 1.9 A
+The solution $y(x)$ of the differential equation $y\frac{dy}{dx}+3x=0,\ y(1)=0$, is described by
+A) an ellipse
+B) a circle
+C) a parabola
+D) a straight line
+- Separate and integrate
+= y\,dy=-3x\,dx\ \Rightarrow\ \tfrac12y^2=-\tfrac32x^2+C
+- $y(1)=0$ gives $C=\frac32$
+= x^2+\frac{y^2}3=1
+- Two squares with different weights: an ellipse.
+# 14 3.10 A
+In the figure, point A is the object and point B is the image formed by the lens. Let $l_1,l_2$ and $l_3$ denote the optical path lengths of the three rays 1, 2 and 3, respectively. Identify the correct statement.
+A) $l_1=l_2=l_3$
+B) $l_1>l_2<l_3$
+C) $l_1=l_3<l_2$
+D) $l_1=l_3>l_2$
+- Fermat: light takes a path whose optical length does not change for small shifts of the path.
+- All rays from A meet in B. So each of them must have the same optical length; otherwise only the shortest would be a light path
+= l_1=l_2=l_3
+- In pictures: the middle ray is shorter but has more glass on its way.
+# 15 2.2 A
+A particle, initially at the origin in an inertial frame $S$, has a constant velocity $V\hat i$. Frame $S'$ is rotating about the $z$-axis with angular velocity $\omega$ (anticlockwise). The coordinate axes of $S'$ coincide with those of $S$ at $t=0$. The velocity of the particle $(V_x',V_y')$ in the $S'$ frame, at $t=\frac\pi{2\omega}$ is
+A) $\left(-\frac{V\pi}2,-V\right)$
+B) $(-V,-V)$
+C) $\left(\frac{V\pi}2,-V\right)$
+D) $\left(\frac{3V\pi}2,-V\right)$
+- Position $x=Vt$ seen from the turning axes
+= x'=Vt\cos\omega t,\qquad y'=-Vt\sin\omega t
+- Differentiate
+= V_x'=V\cos\omega t-V\omega t\sin\omega t,\qquad V_y'=-V\sin\omega t-V\omega t\cos\omega t
+- At $\omega t=\frac\pi2$
+= V_x'=-\frac{V\pi}2,\qquad V_y'=-V
+# 16 7.14 D 71b39f79
+For the given circuit, the output Y is
+A) 0
+B) 1
+C) $A$
+D) $\bar A$
+- An XNOR gate gives 1 when both inputs are equal. The first gate has A and 0
+= Y_1=\bar A
+- The second has A and $\bar A$, which are never equal
+= Y_2=0
+- The third has A and 0 again
+= Y=\bar A
+# 17 4.0 A
+The total charge contained within the cube (see figure), in which the electric field is given by $\vec E=K(4x^2\,\hat i+3y\,\hat j)$, where $\epsilon_0$ is the permittivity of free space, is
+A) $7K\epsilon_0$
+B) $5K\epsilon_0$
+C) $3K\epsilon_0$
+D) Zero
+- Gauss: the charge follows from the flux through the unit cube. On the faces $x=0$ and $y=0$ the normal field is zero.
+- Face $x=1$: $E_x=4K$. Face $y=1$: $E_y=3K$. Each has the area 1
+= \Phi=4K+3K=7K
+- Charge
+= Q=\epsilon_0\Phi=7K\epsilon_0
+# 18 4.1 A 67cdef72
+Four charges are placed very close to each other, as shown. The separation between the two charges on the $y$-axis is $a$. The separation between the two charges on the $x$-axis is also $a$. The leading order (non-vanishing) form of the electrostatic potential, at point $P$, at a distance $r$ from the origin ($r\gg a$), is
+A) $\frac1{4\pi\epsilon_0}\frac{qa}{2r^2}(\sqrt3-1)$
+B) $\frac1{4\pi\epsilon_0}\frac{2qa}{r^2}$
+C) $\frac1{4\pi\epsilon_0}\frac{qa}{r^2}(\sqrt5-1)$
+D) $\frac1{4\pi\epsilon_0}\frac{qa}{r^2}(1-\sqrt3)$
+# 19 6.17 A
+At $t=0$, $N_0$ number of a radioactive nuclei $A$ start decaying into $B$ with a decay constant $\lambda_a$. The daughter nuclei $B$ decay into nuclei $C$ with a decay constant $\lambda_b$. Then, the number of nuclei $B$ at small time $t$ (to the leading order) is
+A) $\lambda_aN_0t$
+B) $(\lambda_a-\lambda_b)N_0t$
+C) $(\lambda_a+\lambda_b)N_0t$
+D) $\lambda_bN_0t$
+- Rate of $B$
+= \frac{dN_B}{dt}=\lambda_aN_A-\lambda_bN_B
+- At the start $N_A=N_0$ and $N_B=0$, so the second part does not count yet
+= N_B\approx\lambda_aN_0t
+# 20 4.8 A
+The electric field of an electromagnetic wave has the form $\vec E=E_0\cos(\omega t-kz)\,\hat i$. At $t=0$, a test particle of charge $q$ is at $z=0$, and has velocity $\vec v=0.5c\,\hat k$, where $c$ is the speed of light. The total instantaneous force on the particle is
+A) $\frac{qE_0}2\hat i$
+B) $\frac{qE_0}{\sqrt2}(\hat i+\hat j)$
+C) $\frac{qE_0}2(\hat i-\hat k)$
+D) Zero
+- The wave runs along $+z$, so
+= \vec B=\frac1c\hat k\times\vec E=\frac{E_0}c\hat j
+- Magnetic part with $\hat k\times\hat j=-\hat i$
+= \vec v\times\vec B=0.5c\,\frac{E_0}c(\hat k\times\hat j)=-0.5E_0\hat i
+- Total
+= \vec F=q(E_0-0.5E_0)\hat i=\frac{qE_0}2\hat i
+# 21 5.0 A da7415d2
+The rms velocity of molecules of oxygen gas is given by $v$ at some temperature $T$. The molecules of another gas have the same rms velocity at temperature $\frac T{16}$. The second gas is
+A) Hydrogen
+B) Helium
+C) Nitrogen
+D) Neon
+# 22 5.5 B 4bc3386b
+A system undergoes a thermodynamic transformation from state $S_1$ to state $S_2$ via two different paths 1 and 2. The heat absorbed and work done along path 1 are 50 J and 30 J, respectively. If the heat absorbed along path 2 is 30 J, the work done along path 2 is
+A) Zero
+B) 10 J
+C) 20 J
+D) 30 J
+# 23 3.11 A 45c06c50
+The condition for maxima in the interference of two waves $Ae^{i\left(\frac{k_0}2(\sqrt3x+y)-\omega t\right)}$ and $Ae^{i\left(\frac{k_0}{\sqrt2}(x+y)-\omega t\right)}$ is given in terms of the wavelength $\lambda$ and $m$, an integer, by
+A) $(\sqrt3-\sqrt2)x+(1-\sqrt2)y=2m\lambda$
+B) $(\sqrt3+\sqrt2)x+(1-\sqrt2)y=2m\lambda$
+C) $(\sqrt3-\sqrt2)x-(1-\sqrt2)y=m\lambda$
+D) $(\sqrt3-\sqrt2)x+(1-\sqrt2)y=(2m+1)\lambda$
+# 24 7.5 A bc004046
+A semiconductor pn junction at thermal equilibrium has the space charge density $\rho(x)$ profile as shown in the figure. The figure that best depicts the variation of the electric field $E$ with $x$ is ($W$ denotes the width of the depletion layer)
+graphs
+- Gauss in one dimension, with $\rho=bx$
+= \frac{dE}{dx}=\frac\rho\epsilon=\frac{bx}\epsilon
+- Integrate. Outside the layer the field is zero, so $E\left(-\frac W2\right)=0$
+= E(x)=\frac b{2\epsilon}\left(x^2-\frac{W^2}4\right)
+- A round, negative bowl: zero at both edges and deepest in the middle, where $\rho=0$. That is figure (A). The pointed shape (B) belongs to constant charge on both sides.
+# 25 2.8 A 9fe2e4a8
+A mass $m$ is connected to a massless spring of spring constant $k$, which is fixed to a wall. Another mass $2m$, having kinetic energy $E$, collides collinearly with the mass $m$ completely inelastically (see figure). The entire set up is placed on a frictionless floor. The maximum compression of the spring is
+A) $\sqrt{\frac43\frac Ek}$
+B) $\sqrt{\frac E{3k}}$
+C) $\sqrt{\frac E{5k}}$
+D) $\sqrt{\frac E{7k}}$
+# 26 3.17 A e0315c43
+A linearly polarized light falls on a quarter wave plate and the emerging light is found to be elliptically polarized. The angle between the fast axis of the quarter wave plate and the plane of polarization of the incident light, can be
+A) 30°
+B) 45°
+C) 90°
+D) 180°
+# 27 4.9 A cc8b57b3
+The expression for the magnetic field that induces the electric field $\vec E=K(yz\,\hat i+3z\,\hat j+4y\,\hat k)\cos(\omega t)$ is
+A) $-\frac K\omega(\hat i+y\hat j-z\hat k)\sin(\omega t)$
+B) $-\frac K\omega(\hat i+y\hat j+z\hat k)\sin(\omega t)$
+C) $-\frac K\omega(\hat i-y\hat j+z\hat k)\sin(\omega t)$
+D) $-\frac K\omega(\hat i+y\hat j+z\hat k)\sin(\omega t)$
+# 28 1.4 B
+In the Fourier series expansion of two functions $f_1(t)=4t^2+3$ and $f_2(t)=6t^3+7t$ in the interval $-\frac T2$ to $+\frac T2$, the Fourier coefficients $a_n$ and $b_n$ ($a_n$ and $b_n$ are coefficients of $\cos(n\omega t)$ and $\sin(n\omega t)$, respectively) satisfy
+A) $a_n=0$ and $b_n\neq0$ for $f_1(t)$; $a_n\neq0$ and $b_n=0$ for $f_2(t)$
+B) $a_n\neq0$ and $b_n=0$ for $f_1(t)$; $a_n=0$ and $b_n\neq0$ for $f_2(t)$
+C) $a_n\neq0$ and $b_n\neq0$ for $f_1(t)$; $a_n=0$ and $b_n\neq0$ for $f_2(t)$
+D) $a_n=0$ and $b_n\neq0$ for $f_1(t)$; $a_n\neq0$ and $b_n\neq0$ for $f_2(t)$
+- $f_1$ has only even powers of $t$
+= f_1(-t)=f_1(t)
+- An even function needs only cosines: $a_n\neq0$, $b_n=0$.
+- $f_2$ has only odd powers
+= f_2(-t)=-f_2(t)
+- An odd function needs only sines: $a_n=0$, $b_n\neq0$.
+# 29 2.9 B 361934f7
+A thin circular disc lying in the $xy$-plane has a surface mass density $\sigma$, given by $\sigma(r)=\sigma_0\left(1-\frac{r^2}{R^2}\right)$ if $r\le R$ and 0 if $r>R$, where $r$ is the distance from its center. Its moment of inertia about the $z$-axis, passing through its center is
+A) $\frac{\sigma_0R^4}4$
+B) $\frac{\pi\sigma_0R^4}6$
+C) $\sigma_0R^4$
+D) $2\pi\sigma_0R^4$
+- Rings of radius $r$ have the mass $\sigma\,2\pi r\,dr$
+= I=\int_0^Rr^2\,\sigma_0\left(1-\frac{r^2}{R^2}\right)2\pi r\,dr
+- Integrate
+= I=2\pi\sigma_0\left(\frac{R^4}4-\frac{R^4}6\right)=\frac{\pi\sigma_0R^4}6
+- With the mass $M=\frac{\pi\sigma_0R^2}2$ this is $I=\frac13MR^2$.
+# 30 2.1 B 80d61fb1
+The radial component of acceleration in plane polar coordinates is given by
+A) $\frac{d^2r}{dt^2}$
+B) $\frac{d^2r}{dt^2}-r\left(\frac{d\theta}{dt}\right)^2$
+C) $\frac{d^2r}{dt^2}+r\left(\frac{d\theta}{dt}\right)^2$
+D) $2\frac{dr}{dt}\frac{d\theta}{dt}+r\frac{d^2\theta}{dt^2}$
+# 31 5.5 A
+A gaseous system, enclosed in an adiabatic container, is in equilibrium at pressure $P_1$ and volume $V_1$. Work is done on the system in a quasi-static manner due to which the pressure and volume change to $P_2$ and $V_2$, respectively, in the final equilibrium state. At every instant, the pressure and volume obey the condition $PV^\gamma=C$, where $\gamma=\frac{C_P}{C_V}$ and $C$ is a constant. If the work done is zero, then identify the correct statement(s).
+A) $P_2V_2=P_1V_1$
+B) $P_2V_2=\gamma P_1V_1$
+C) $P_2V_2=(\gamma+1)P_1V_1$
+D) $P_2V_2=(\gamma-1)P_1V_1$
+- Work along an adiabatic path
+= W=\int_{V_1}^{V_2}CV^{-\gamma}dV=\frac{P_1V_1-P_2V_2}{\gamma-1}
+- Zero work means
+= P_2V_2=P_1V_1
+# 32 5.5 AB 2433f51b
+An isolated ideal gas is kept at a pressure $P_1$ and volume $V_1$. The gas undergoes free expansion and attains a pressure $P_2$ and volume $V_2$. Identify the correct statement(s). $\left(\gamma=\frac{C_P}{C_V}\right)$
+A) This is an adiabatic process
+B) $P_1V_1=P_2V_2$
+C) $P_1V_1^\gamma=P_2V_2^\gamma$
+D) This is an isobaric process
+# 33 3.16 D
+A beam of light traveling horizontally consists of an unpolarized component with intensity $I_0$ and a polarized component with intensity $I_p$. The plane of polarization is oriented at an angle $\theta$ with respect to the vertical. The figure shows the total intensity $I_{total}$ after the light passes through a polarizer as a function of the angle $\alpha$, that the axis of the polarizer makes with respect to the vertical. Identify the correct statement(s).
+A) $\theta=125°$
+B) $I_p=5$ W/m²
+C) $I_0=17.5$ W/m²
+D) $I_0=10$ W/m²; $I_p=20$ W/m²
+- Half of the unpolarised light always passes. The polarised part follows Malus
+= I=\frac{I_0}2+I_p\cos^2(\alpha-\theta)
+- Lowest value in the plot: 5 at 125°
+= \frac{I_0}2=5\ \Rightarrow\ I_0=10\ \text{W/m}^2
+- Highest value: 25 at 35°
+= \frac{I_0}2+I_p=25\ \Rightarrow\ I_p=20\ \text{W/m}^2
+- The maximum is where $\alpha=\theta$, so $\theta=35°$. 125° is the minimum: (A) is false.
+# 34 3.2 A
+Consider the following differential equation that describes the oscillations of a physical system: $\alpha\frac{d^2y}{dt^2}+\beta\frac{dy}{dt}+\gamma y=0$
+If $\alpha$ and $\beta$ are held fixed, and $\gamma$ is increased, then,
+A) the frequency of oscillations increases
+B) the oscillations decay faster
+C) the frequency of oscillations decreases
+D) the oscillations decay slower
+- Solution of the damped oscillator
+= y=Ae^{-\frac\beta{2\alpha}t}\cos(\omega t+\varphi),\qquad\omega=\sqrt{\frac\gamma\alpha-\frac{\beta^2}{4\alpha^2}}
+- A larger $\gamma$ (stiffer spring) makes $\omega$ larger: (A).
+- The decay $\frac\beta{2\alpha}$ does not contain $\gamma$: it stays the same.
+# 35 7.11 ABD
+For the given circuit, identify the correct statement(s).
+A) $I_o=1$ mA
+B) $V_o=3$ V
+C) If $R_L$ is doubled, $I_o$ will change to 0.5 mA
+D) If $R_L$ is doubled, $V_o$ will change to 6 V
+- Lower part: let $V$ be the voltage at the + input. The upper divider sets the − input to half of the output
+= V=\frac{V_o}2\ \Rightarrow\ V_o=2V
+- Currents into the + node through the two 1 kΩ resistors (in mA)
+= I_o=\frac{1-V}1+\frac{V_o-V}1=1-V+V=1\ \text{mA}
+- $R_L$ does not appear: the circuit is a current source. With 1.5 kΩ
+= V=1.5\ \text V,\qquad V_o=3\ \text V
+- With 3 kΩ: still 1 mA, $V=3$ V and $V_o=6$ V. (A), (B) and (D) are right.
+# 36 5.6 ACD 56f96b07
+A Carnot engine operates between two temperatures, $T_L=100$ K and $T_H=150$ K. Each cycle of the engine lasts for 0.5 seconds during which the power delivered is 500 J/second. Let $Q_H$ be the corresponding heat absorbed by the engine and $Q_L$ be the heat lost. Identify the correct statement(s).
+A) $Q_H=750$ J
+B) $\frac{Q_H}{Q_L}\le\frac23$
+C) The change in entropy of the engine and the hot bath in a cycle is 5 J/K
+D) The change in entropy of the engine in 0.5 seconds is zero
+- Work per cycle and efficiency
+= W=500\times0.5=250\ \text J,\qquad\eta=1-\frac{100}{150}=\frac13
+- Heat
+= Q_H=\frac W\eta=750\ \text J,\qquad Q_L=500\ \text J
+- (B) is false
+= \frac{Q_H}{Q_L}=\frac{T_H}{T_L}=\frac32
+- After a cycle the engine is back in its first state: $\Delta S=0$, so (D) is true. The hot bath changes by the size
+= \frac{Q_H}{T_H}=\frac{750}{150}=5\ \text{J/K}
+- The bath gives heat away, so strictly this change is $-5$ J/K. The official key counts (C) as correct.
+# 37 2.3 AC
+A time independent conservative force $\vec F$ has the form, $\vec F=3y\,\hat i+f(x,y)\,\hat j$. Its magnitude at $x=y=0$ is 8. The allowed form(s) of $f(x,y)$ is(are)
+A) $3x+8$
+B) $2x+8(y-1)^2$
+C) $3x+8e^{-y^2}$
+D) $2x+8\cos y$
+- Conservative in two dimensions
+= \frac{\partial F_y}{\partial x}=\frac{\partial F_x}{\partial y}\ \Rightarrow\ \frac{\partial f}{\partial x}=3
+- So $f=3x+g(y)$. This leaves (A) and (C).
+- At the origin the force is $|f(0,0)|$
+= \text{(A)}\ 8,\qquad\text{(C)}\ 8e^0=8
+- Both fit.
+# 38 3.10 BCD aafa9b16
+The figure shows the cross-section of a hollow cylindrical tank, 2.2 m in diameter, which is half filled with water (refractive index of 1.33). The space above the water is filled with a gas of unknown refractive index. A small laser moves along the bottom surface and aims a light beam towards the center (see figure). When the laser moves a distance of $S=1.09$ m or beyond from the lowest point in the water, no light enters the gas. Identify the correct statement(s) (speed of light is $3\times10^8$ m/s).
+A) The refractive index of the gas is 1.05
+B) The time taken for the light beam to travel from the laser to the rim of the tank when $S<1.09$ m is 8.9 ns
+C) The time taken for the light beam to travel from the laser to the rim of the tank when $S>1.09$ m is 9.7 ns
+D) The critical angle for the water-gas interface is 56.77°
+- The angle of incidence at the centre is the angle of the arc. With $R=1.1$ m
+= \theta_c=\frac SR=\frac{1.09}{1.1}=0.991\ \text{rad}=56.77°
+- Index of the gas
+= n_g=1.33\sin56.77°=1.11
+- Below the critical angle the light goes 1.1 m through water and 1.1 m through gas
+= t=\frac{1.1(1.33+1.11)}{3\times10^8}=8.95\ \text{ns}
+- Beyond it the light is reflected and stays in the water for 2.2 m
+= t=\frac{2.2\times1.33}{3\times10^8}=9.75\ \text{ns}
+- (B), (C) and (D) are right (the paper cuts the times off after one decimal).
+!! 1.09/1.1*180/pi ~ 56.77
+!! 1.1*(1.33+1.33*sin(1.09/1.1))/.3 ~ 8.956
+# 39 6.16 ABCD
+Identify the correct statement(s) regarding nuclei
+A) The uncertainty in the momentum of a proton in a nucleus is roughly $10^5$ times the uncertainty in the momentum of the electron in the ground state of Hydrogen atom
+B) The volume of a nucleus grows linearly with the number of nucleons in it
+C) The energy of $\gamma$ rays due to de-excitation of a nucleus can be of the order of MeV
+D) $^{56}$Fe is the most stable nucleus
+- Uncertainty: an atom has the size $10^{-10}$ m, a nucleus $10^{-15}$ m
+= \Delta p\sim\frac\hbar{\Delta x}\ \Rightarrow\ \frac{\Delta p_{nuc}}{\Delta p_{atom}}\sim10^5
+- Volume
+= R=R_0A^{1/3}\ \Rightarrow\ V=\tfrac43\pi R_0^3A\propto A
+- Nuclear levels lie keV to MeV apart, so $\gamma$ rays of MeV are normal.
+- The binding energy per nucleon is highest near iron, about 8.8 MeV. In exams $^{56}$Fe counts as the most stable nucleus. ($^{62}$Ni is higher by a tiny amount.)
+- All four are correct.
+# 40 6.12 ABC
+A particle of mass $m$ is in an infinite square well potential of length $L$. It is in a superposed state of the first two energy eigenstates, as given by $\psi(x)=\frac1{\sqrt3}\psi_{n=1}(x)+\sqrt{\frac23}\psi_{n=2}(x)$. Identify the correct statement(s). $h$ is Planck's constant.
+A) $\langle p\rangle=0$
+B) $\Delta p=\frac{\sqrt3h}{2L}$
+C) $\langle E\rangle=\frac{3h^2}{8mL^2}$
+D) $\Delta x=0$
+- $\psi(x)$ is real, so the mean momentum is zero: (A) is true.
+- Mean energy with $E_n=\frac{n^2h^2}{8mL^2}$
+= \langle E\rangle=\left(\tfrac13\cdot1+\tfrac23\cdot4\right)\frac{h^2}{8mL^2}=\frac{3h^2}{8mL^2}
+- Inside the well all energy is kinetic
+= \Delta p=\sqrt{\langle p^2\rangle}=\sqrt{2m\langle E\rangle}=\frac{\sqrt3h}{2L}
+- $\Delta x=0$ would mean a particle at one point. That is not possible here: (D) is false.
+# 41 1.12 -8
+One of the roots of the equation, $z^6-3z^4-16=0$ is given by $z_1=2$. The value of the product of the other five roots is ______.
+- For a polynomial of even degree the product of all roots is the constant term
+= z_1z_2\cdots z_6=-16
+- Divide by the known root
+= \frac{-16}2=-8
+# 42 7.6 30 08ece449
+The following Zener diode voltage regulator circuit is used to obtain 20 V regulated output at load resistance $R_L$ from a 35 V dc power supply. Zener diodes are rated at 5 W and 10 V. The value of the resistance $R$ is ______ Ω.
+# 43 4.9 2.83
+A small conducting square loop of side $l$ is placed inside a concentric large conducting square loop of side $L$ ($L\gg l$). The value of mutual inductance of the system is expressed as $\frac{n\mu_0l^2}{\pi L}$. The value of $n$ is ______ (Round off to two decimal places).
+- Field of one side of the large loop at the centre, at the distance $\frac L2$ with both end angles 45°
+= B_1=\frac{\mu_0I}{4\pi(L/2)}(\sin45°+\sin45°)=\frac{\mu_0I}{\sqrt2\,\pi L}
+- Four sides
+= B=\frac{4\mu_0I}{\sqrt2\,\pi L}=\frac{2\sqrt2\,\mu_0I}{\pi L}
+- The small loop sees this field everywhere
+= M=\frac{Bl^2}I=2\sqrt2\,\frac{\mu_0l^2}{\pi L}\ \Rightarrow\ n=2.83
+!! 2*sqrt(2) ~ 2.828
+# 44 5.3 0.5 52cd1a9a
+Consider $N_1$ number of ideal gas particles enclosed in a volume $V_1$. If the volume is changed to $V_2$ and the number of particles is reduced by half, the mean free path becomes four times of its initial value. The ratio $\frac{V_1}{V_2}$ is ______ (Round off to one decimal place).
+# 45 6.4 1.67
+A particle is moving with a velocity $0.8c\,\hat j$ ($c$ is the speed of light) in an inertial frame $S_1$. Frame $S_2$ is moving with a velocity $0.8c\,\hat i$ with respect to $S_1$. Let $E_1$ and $E_2$ be the respective energies of the particle in the two frames. Then, $\frac{E_2}{E_1}$ is ______ (Round off to two decimal places).
+- The energy transforms like the time
+= E_2=\gamma(E_1-Vp_x)
+- The particle moves along $y$, so $p_x=0$
+= \frac{E_2}{E_1}=\gamma=\frac1{\sqrt{1-0.64}}=1.67
+# 46 7.4 16 c4381419
+At some temperature $T$, two metals A and B, have Fermi energies $\epsilon_A$ and $\epsilon_B$, respectively. The free electron density of A is 64 times that of B. The ratio $\frac{\epsilon_A}{\epsilon_B}$ is ______.
+- Fermi energy of free electrons
+= \epsilon_F=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3}\propto n^{2/3}
+- Ratio
+= 64^{2/3}=4^2=16
+# 47 7.0 0.02 f24ca478
+A crystal has monoclinic structure, with lattice parameters, $a=5.14$ Å, $b=5.20$ Å, $c=5.30$ Å and angle $\beta=99°$. It undergoes a phase transition to tetragonal structure with lattice parameters, $a=5.09$ Å and $c=5.27$ Å. The fractional change in the volume $\left|\frac{\Delta V}V\right|$ of the crystal due to this transition is ______ (Round off to two decimal places).
+# 48 3.10 1.75
+A laser beam shines along a block of transparent material of length 2.5 m. Part of the beam goes to the detector D₁ while the other part travels through the block and then hits the detector D₂. The time delay between the arrivals of the two light beams is inferred to be 6.25 ns. The speed of light $c=3\times10^8$ m/s. The refractive index of the block is ______ (Round off to two decimal places).
+- In the block the light is slower by the factor $n$
+= \Delta t=\frac{(n-1)L}c
+- Solve
+= n=1+\frac{c\,\Delta t}L=1+\frac{3\times10^8\times6.25\times10^{-9}}{2.5}=1.75
+!! 1+.3*6.25/2.5 ~ 1.75
+# 49 6.5 0.063
+An ideal blackbody at temperature $T$, emits radiation of energy density $u$. The corresponding value for a material at temperature $\frac T2$ is $\frac u{256}$. Its emissivity is ______ (Round off to three decimal places).
+- Stefan–Boltzmann with the emissivity $e$
+= u'=e\,a\left(\frac T2\right)^4=\frac e{16}u
+- Set equal to $\frac u{256}$
+= e=\frac{16}{256}=0.0625\approx0.063
+# 50 2.3 2.513
+A particle with positive charge $10^{-3}$ C and mass 0.2 kg is thrown upwards from the ground at an angle 45° with the horizontal with a speed of 5 m/s. The projectile moves through a horizontal electric field of 10 V/m, which is in the same direction as the horizontal component of the initial velocity of the particle. The acceleration due to gravity is 10 m/s². The range is ______ m. (Round off to three decimal places).
+- Time in the air depends only on the vertical motion
+= t=\frac{2v\sin45°}g=\frac{2\times3.536}{10}=0.7071\ \text s
+- The field speeds the particle up sideways
+= a=\frac{qE}m=\frac{10^{-3}\times10}{0.2}=0.05\ \text{m/s}^2
+- Range
+= x=3.536\times0.7071+\tfrac12\times0.05\times0.5=2.5+0.0125=2.5125\approx2.513\ \text m
+!! 2.5+.0125 ~ 2.5125
+# 51 3.10 15.95 c08d5f5a
+Consider a hemispherical glass lens (refractive index is 1.5) having radius of curvature $R=12$ cm for the curved surface. An incoming ray, parallel to the optical axis, is incident on the curved surface at a height $h=1$ cm above the optical axis, as shown in the figure. The distance $d$ (from the flat surface of the lens) at which the ray crosses the optical axis is ______ cm (Round off to two decimal places).
+- First surface, for rays near the axis
+= \frac{1.5}{v}=\frac{1.5-1}{12}\ \Rightarrow\ v=36\ \text{cm}
+- The flat side is 12 cm further on, so the rays aim at a point 24 cm behind it. The flat side bends them more
+= d=\frac{24}{1.5}=16\ \text{cm}
+- Exact for $h=1$ cm: angle of incidence and refraction
+= \sin i=\tfrac1{12}\ (4.780°),\qquad\sin r=\tfrac1{18}\ (3.185°)
+- In the glass the ray goes down by $i-r=1.595°$. It reaches the flat side at the height
+= y=1-11.958\tan1.595°=0.667\ \text{cm}
+- It leaves with $\sin\theta=1.5\sin1.595°=0.0418$
+= d=\frac{0.667}{0.0418}=15.95\ \text{cm}
+!! (1-12*cos(asin(1/12))*tan(asin(1/12)-asin(1/18)))/tan(asin(1.5*sin(asin(1/12)-asin(1/18)))) ~ 15.95
+# 52 6.15 60
+Twenty non-interacting spin ½ particles are trapped in a three-dimensional simple harmonic oscillator potential of frequency $\omega$. The ground state energy of the system, in units of $\hbar\omega$, is ______.
+- Levels and how many space states they have
+= E_N=\left(N+\tfrac32\right)\hbar\omega,\qquad g_N=\tfrac12(N+1)(N+2)=1,3,6,\dots
+- Pauli: two particles (spin up and down) per space state. Places
+= 2,\ 6,\ 12\ \Rightarrow\ \text{together }20
+- All three levels are exactly full
+= E=2\times1.5+6\times2.5+12\times3.5=3+15+42=60
+# 53 3.12 470.59 2813c5cc
+A thin film of alcohol is spread over a surface. When light from a tunable source is incident normally, the intensity of reflected light at the detector is maximum for $\lambda=640$ nm and minimum for $\lambda=512$ nm. Taking the refractive index of alcohol to be 1.36 for both the given wavelengths, the minimum thickness of the film would be ______ nm (Round off to two decimal places).
+# 54 7.13 4 4b576985
+For the Boolean expression $Y=ABC+\bar A\bar BC+\bar AB\bar C+A\bar B\bar C$, the number of combinations for which the output $Y=1$ is ______.
+# 55 4.10 18.9
+An RC circuit is connected to two dc power supplies, as shown in the figure. With switch S open, the capacitor is fully charged. S is then closed at time $t=0$. The voltage across the capacitor at $t=2.4$ milliseconds is ______ V (Round off to one decimal place).
+- Take the left wire as 0 V. Before: no current flows, so the capacitor has the full 20 V.
+- After a long time with S closed, the right side of the capacitor is fed by $+20$ V through 4 kΩ and by $-10$ V through 6 kΩ
+= V_\infty=\frac{\frac{20}4-\frac{10}6}{\frac14+\frac16}=8\ \text V
+- The capacitor sees both resistors in parallel
+= \tau=\frac{4\times6}{4+6}\,\text k\Omega\times10\ \mu\text F=2.4\,\text k\Omega\times10\ \mu\text F=24\ \text{ms}
+- At $t=2.4$ ms
+= V=8+(20-8)e^{-0.1}=18.9\ \text V
+!! 8+12*exp(-.1) ~ 18.86
+# 56 4.7 3
+A current $I$ is uniformly distributed across a long straight nonmagnetic wire ($\mu_r=1$) of circular cross-section with radius $a$. Two points $P$ and $Q$ are at distances $\frac a3$ and $9a$, respectively, from the axis of the wire. The ratio of the magnetic fields at points $P$ and $Q$ is ______.
+- Inside the wire (Ampère) only the inner part of the current counts
+= B_P=\frac{\mu_0Ir}{2\pi a^2}=\frac{\mu_0I}{2\pi a}\cdot\frac13
+- Outside
+= B_Q=\frac{\mu_0I}{2\pi r}=\frac{\mu_0I}{2\pi a}\cdot\frac19
+- Ratio
+= \frac{B_P}{B_Q}=3
+# 57 2.8 1 c5a70022
+A particle $A$ of mass $m$ is moving with a velocity $v\hat i$, and collides elastically with a particle $B$, of mass $2m$. $B$ is initially at rest. After collision, $A$ moves with a velocity $v_A\hat j$. If $v_B$ is the final speed of $B$, then $v_A^2=kv_B^2$. The value of $k$ is ______.
+# 58 7.2 5 148d710f
+In an X-ray diffraction experiment with Cu crystals having lattice parameter 3.61 Å, X-rays of wavelength of 0.090 nm are incident on the family of planes {1 1 0}. The highest order present in the diffraction pattern is ______.
+- Distance of the planes
+= d_{110}=\frac{3.61}{\sqrt2}=2.55\ \text Å
+- Bragg with the largest possible $\sin\theta=1$
+= n\le\frac{2d}\lambda=\frac{5.11}{0.90}=5.67
+- The highest whole number is 5, which is the official answer.
+- To know: copper is FCC, where only planes with all-even or all-odd indices reflect. Of the orders $n=1\dots5$ of (110) only (220) and (440), so $n=2$ and $n=4$, really appear. The official key does not use this.
+!! 2*3.61/sqrt(2)/.9 ~ 5.67
+# 59 4.11 0.038 583c5b1f
+A parallel plate capacitor having plate area of 50 cm² and separation of 0.1 mm is completely filled with a dielectric (dielectric constant $K=10$). The capacitor is connected to a 10 kΩ resistance and an alternating voltage $v=10\sin(100\pi t)$, as shown in the figure. The switch S is initially open and then closed at $t=0$. The ratio of the displacement current in the capacitor, to the current in the resistance, at time $t=\frac2\pi$ seconds is ______ (Round off to three decimal places).
+- Both parts see the same voltage
+= i_d=C\frac{dv}{dt}=C\omega V_0\cos\omega t,\qquad i_R=\frac{V_0}R\sin\omega t
+- Ratio
+= \frac{i_d}{i_R}=\omega RC\cot\omega t
+- Capacitance
+= C=\frac{K\epsilon_0A}d=\frac{10\times8.85\times10^{-12}\times50\times10^{-4}}{10^{-4}}=4.43\ \text{nF}\ \Rightarrow\ \omega RC=0.0139
+- The angle is $\omega t=100\pi\cdot\frac2\pi=200$. The official answer takes this as 200 degrees
+= 0.0139\times\cot200°=0.038
+- Careful: the 200 are in fact radians. Then $\cot200=-0.56$ and the ratio is $-0.008$. The official key (0.036 to 0.040) has this slip, and we count what the key counts.
+!! 100*pi*1e4*4.427e-9/tan(200*pi/180) ~ .0382
+# 60 6.9 0.7
+The wavelength of characteristic K<sub>α</sub> X-ray photons from Mo (atomic number 42) is ______ Å. (Round off to one decimal place).
+(speed of light is $3\times10^8$ m/s; Rydberg constant $R=1.09\times10^7$/m)
+- Moseley for K<sub>α</sub> ($n=2\to1$, screening 1)
+= \frac1\lambda=R(Z-1)^2\left(1-\tfrac14\right)=\tfrac34R\,(41)^2
+- Numbers
+= \lambda=\frac4{3\times1.09\times10^7\times1681}=7.3\times10^{-11}\ \text m=0.7\ \text Å
+!! 4/(3*1.09e7*1681) ~ 7.277e-11

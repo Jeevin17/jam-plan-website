@@ -116,7 +116,7 @@ say Count distances from the focal points and the lens formula becomes a simple 
 = x_Ox_I=f^2
 - The distance from object to real image is $D=2f+x_O+x_I$. With a fixed product the sum is least when both are equal, $x_O=x_I=f$
 = D_{min}=4f
-## Flat surfaces: apparent depth and slab [9]
+## Flat surfaces: apparent depth and slab [6]
 say Rays leaving the water bend away from the normal, so the eye places the coin higher than it is. Everything looks $n$ times less deep. A slab shifts the image by a fixed amount, wherever it stands.
 - $R=\infty$: $\frac{n_2}v=\frac{n_1}u$. From water ($n$) to air
 = d'=\frac dn
@@ -127,36 +127,8 @@ say If the object moves a little, the image moves $m^2$ times as much. So near t
 - Differentiate $\frac1v+\frac1u=\frac1f$ by time
 = v_I=-m^2v_O\ \text{(mirror, along the axis)},\qquad v_I=+m^2v_O\ \text{(lens)}
 - Across the axis simply $m\,v_O$. A short rod along the axis is magnified by $m^2$.
-# Systems of lenses
-## Matrices [11]
-say A ray near the axis is only a height and an angle. Each lens and each gap is a 2×2 matrix, and a whole instrument is their product. The first element the light meets stands on the right.
-- Describe a ray by height $y$ and angle $\theta$. In a gap of length $d$ the angle stays and the height grows
-= \begin{pmatrix}y'\\\theta'\end{pmatrix}=\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}y\\\theta\end{pmatrix}
-- A thin lens keeps the height and bends the ray towards the axis by $\frac yf$
-= \begin{pmatrix}y'\\\theta'\end{pmatrix}=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}\begin{pmatrix}y\\\theta\end{pmatrix}
-- Multiply the matrices from right to left. The lower left element of the product is $-\frac1F$.
-## Two lenses at a distance [6]
-say In contact the powers simply add. With a gap the ray has moved closer to the axis when it reaches the second lens, so that lens bends it less. This is the correction term with $d$.
-- Lens 1, gap, lens 2
-= \begin{pmatrix}1&0\\-\frac1{f_2}&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-\frac1{f_1}&1\end{pmatrix}
-- Lower left element
-= -\frac1F=-\frac1{f_2}-\frac1{f_1}+\frac d{f_1f_2}\ \Rightarrow\ \frac1F=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}
-- A lens cut across into two plano-convex halves: each has $2f$. Cut along the axis: each half keeps $f$ with half the light.
-## Thick lens [7]
-say Between the two surfaces the ray also changes its height a little. For a full glass ball you obtain $f=\frac{nR}{2(n-1)}$ from the centre. If the lens is thin, the extra term vanishes.
-- Same product with the two surfaces of powers $P_1=\frac{n-1}{R_1}$, $P_2=-\frac{n-1}{R_2}$ and the reduced gap $\frac tn$
-= \frac1f=P_1+P_2-\frac tnP_1P_2
-- Insert
-= \frac1f=(n-1)\left[\frac1{R_1}-\frac1{R_2}+\frac{(n-1)t}{nR_1R_2}\right]
-## Achromatic doublet [8]
-say Glass bends blue more than red, so a single lens has coloured edges. A strong lens and a weaker opposite one of another glass cancel this error but keep part of the power.
-- Differentiate the lens maker's formula with respect to $n$
-= d\left(\frac1f\right)=\frac{dn}{n-1}\cdot\frac1f=\frac\omega f
-- $\omega=\frac{n_b-n_r}{n-1}$ is the dispersive power. For two lenses in contact the total spread must vanish
-= \frac{\omega_1}{f_1}+\frac{\omega_2}{f_2}=0
-- So one lens converges, the other diverges, made of different glass. (Two lenses of the <b>same</b> glass can do it at the distance $d=\frac{f_1+f_2}2$.)
 # Prism
-## Minimum deviation [10]
+## Minimum deviation [7]
 say When the ray passes the prism symmetrically, it is bent least. There it hardly changes when you turn the prism, and so it is easy to measure. A thin prism bends every ray by the same $(n-1)A$.
 - Geometry: $r_1+r_2=A$ and $\delta=i+e-A$. The path can be reversed, so $\delta$ is the same for $(i,e)$ and $(e,i)$. A single minimum must therefore have $i=e$
 = r=\frac A2,\qquad i=\frac{A+\delta_m}2
@@ -175,11 +147,6 @@ Parallel light falls on a glass ball ($n=1.5$, radius $R$). Where is it focused?
 - First surface: $\frac{1.5}{v_1}=\frac{0.5}R$, $v_1=3R$. The second surface is $2R$ away, so $u_2=+R$, radius $-R$
 = \frac1v-\frac{1.5}R=\frac{1-1.5}{-R}\ \Rightarrow\ v=\frac R2
 - Half a radius behind the ball.
-ex Silvered lens
-A plano-convex lens ($f=40$ cm) is silvered on the flat side. What does it act like?
-- Light passes the lens twice and is reflected by a plane mirror
-= \frac1{F}=\frac2{f}\ \Rightarrow\ F=20\text{ cm}
-- It behaves like a concave mirror with focal length 20 cm.
 
 @@ interference-of-two-beams
 # Light plus light can be darkness
@@ -549,18 +516,6 @@ say At one angle the reflected and the refracted ray are at right angles. The ch
 - Snell
 = n_1\sin\theta_B=n_2\sin(90^\circ-\theta_B)=n_2\cos\theta_B\ \Rightarrow\ \tan\theta_B=\frac{n_2}{n_1}
 - The reflected light is then fully polarised <b>perpendicular</b> to the plane of incidence. From the other side the angle is $90^\circ-\theta_B$.
-## Slanted light: Fresnel's formulas
-say The same boundary conditions as at normal incidence, but the two directions of $\vec E$ must be treated apart. For $\theta=0$ both give the known result except for the sign convention. Near 90° everything is reflected, as you see on a road in low sun.
-- The parts of $\vec E$ and $\vec B$ along the surface must be continuous, and $B=\frac{nE}c$. Take $\vec E$ at right angles to the plane of incidence first
-= E_i+E_r=E_t,\qquad n_1(E_i-E_r)\cos\theta_i=n_2E_t\cos\theta_t
-- Eliminate $E_t$
-= r_\perp=\frac{n_1\cos\theta_i-n_2\cos\theta_t}{n_1\cos\theta_i+n_2\cos\theta_t}
-- With $\vec E$ in the plane, the cosines change places
-= (E_i-E_r)\cos\theta_i=E_t\cos\theta_t,\qquad n_1(E_i+E_r)=n_2E_t
-- Eliminate $E_t$ again
-= r_\parallel=\frac{n_2\cos\theta_i-n_1\cos\theta_t}{n_2\cos\theta_i+n_1\cos\theta_t}
-- $r_\parallel=0$ exactly at Brewster's angle. There the in-plane part passes both faces of a parallel slab <b>without any loss</b>, while the other part is weakened at each face.
-!! sqrt(3)*cos(pi/3) ~ cos(pi/6)
 ## Degree of polarisation [5]
 say Real light is a mixture of polarised and natural light. Turn a filter: the natural part stays constant, the polarised part goes up and down. From maximum and minimum you get the share.
 - Partly polarised light = unpolarised part $I_u$ + linear part $I_p$. A turning polariser shows

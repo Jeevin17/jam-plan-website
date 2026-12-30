@@ -229,29 +229,6 @@ say The chance to be hit is the same for each step, no matter how far it has alr
 - In a short step $dx$ the chance of a hit is $\frac{dx}\lambda$
 = dN=-N\frac{dx}\lambda\ \Rightarrow\ P(x)=\frac N{N_0}=e^{-x/\lambda}
 - 37 % get farther than $\lambda$, 1 % farther than $4.6\lambda$. The mean of this distribution is again $\lambda$.
-# Three kinds of transport, one derivation
-Suppose a quantity $q$ per molecule changes with height $z$. A molecule arriving at a plane brings the value of the place of its last collision, about $\lambda$ away. About $\frac16n\bar v$ molecules per area and second cross in each direction.
-## Viscosity [3]
-say Molecules change over between fast and slow layers and carry their momentum along: that is friction. The surprise: it does not depend on pressure. More carriers, but each comes from less far away.
-- $q=mu$, momentum of a gas flowing at $u(z)$. Net transfer
-= \frac FA=\tfrac16n\bar v\cdot2\lambda\frac{d(mu)}{dz}=\tfrac13nm\bar v\lambda\frac{du}{dz}
-- Compare with $\frac FA=\eta\frac{du}{dz}$
-= \eta=\tfrac13nm\bar v\lambda
-- Insert $\lambda\propto\frac1n$: the density drops out
-= \eta=\frac{m\bar v}{3\sqrt2\pi d^2}\propto\sqrt T
-- Surprising but true: the viscosity does not depend on pressure, and gases get <b>more</b> viscous when hot (liquids less).
-## Heat conduction [4]
-say The same picture, but now energy is carried instead of momentum. Light gases such as hydrogen and helium conduct best, because their molecules are the fastest. That is why helium feels cold on the skin.
-- $q=c_VT$, energy per molecule
-= K=\tfrac13n\bar v\lambda\,c_V
-- Also independent of pressure, until $\lambda$ reaches the size of the vessel: then a vacuum flask starts to work. Ratio: $\frac K\eta=\frac{c_V}m$.
-## Diffusion [5]
-say Now the molecules themselves are carried. At low pressure they get far between hits, so diffusion is faster. All three transports are the same formula with a different load.
-- $q$ is the number itself: $n$ changes with $z$
-= D=\tfrac13\bar v\lambda
-- With $\bar v\propto\sqrt T$ and $\lambda\propto\frac Tp$
-= D\propto\frac{T^{3/2}}p
-- Distance reached in time $t$ grows like $\sqrt{Dt}$, as in every random walk.
 ex Air
 $d=0.36$ nm, $p=10^5$ Pa, $T=300$ K, $\bar v=470$ m/s. Mean free path and collision rate?
 - Insert
@@ -259,9 +236,9 @@ $d=0.36$ nm, $p=10^5$ Pa, $T=300$ K, $\bar v=470$ m/s. Mean free path and collis
 !! kB*300/(sqrt(2)*pi*(0.36e-9)**2*1e5) ~ 72e-9
 !! 470/72e-9 ~ 6.5e9
 ex Scaling
-Pressure and absolute temperature of a gas are both doubled. What happens to $\lambda$, $\eta$ and $D$?
+Pressure and absolute temperature of a gas are both doubled. What happens to $\lambda$ and to the collision rate?
 - $n=\frac p{k_BT}$ is unchanged
-= \lambda\to\lambda,\qquad\eta\to\sqrt2\,\eta,\qquad D\to\sqrt2\,D
+= \lambda\to\lambda,\qquad\nu=\frac{\bar v}\lambda\to\sqrt2\,\nu
 ex Survivors
 After which distance have half of the molecules collided?
 - $e^{-x/\lambda}=\frac12$
@@ -364,6 +341,17 @@ say An energy account: heat in goes into the molecules or does work outside. $U$
 - Signs here: heat <b>into</b> the gas +, work done <b>by</b> the gas +. $U$ depends only on the state; $Q$ and $W$ depend on the path.
 warn For an ideal gas $dU=\nu C_VdT$ holds in <b>every</b> process, not only at constant volume, because $U$ depends on $T$ alone.
 fig pvprocesses | Four expansions from one point. The area below each curve is the work.
+## Quasi-static, reversible and irreversible [11]
+say How you move the piston matters. Very slowly, the gas is in equilibrium at each moment and you can draw its path in the diagram. Let the piston jump and there is no path, only a start and an end. The slow way gives the most work.
+- <b>Quasi-static:</b> so slow that pressure and temperature are the same everywhere in the gas at each moment. Only then does the gas have <b>one</b> $p$, and the outside pressure is practically equal to it
+= W=\int p\,dV
+- <b>Reversible:</b> quasi-static <b>and</b> without friction or heat flowing over a finite temperature difference. A tiny change of the outside pressure turns it round, and nothing is left behind in gas or surroundings.
+- <b>Irreversible:</b> all real processes: free expansion, friction, mixing, heat from hot to cold. The gas pushes against the outside pressure, and this is what counts
+= W_{irr}=p_{ext}(V_2-V_1)
+- In an expansion $p\ge p_{ext}$ at each moment, therefore
+= W_{rev}=\int p\,dV\ge p_{ext}\,\Delta V=W_{irr}
+- A slow leak or a slow slide with friction is quasi-static but <b>not</b> reversible. $\Delta U$ is the same for both ways, since $U$ knows only the start and the end.
+!! log(2) ~ 0.6931
 ## Constant volume and pressure, Mayer's relation [5,1]
 say The same heating by one degree costs more at constant pressure, as the gas also pushes the piston. The difference is exactly $R$ per mole. $dU=C_VdT$ holds for every process of an ideal gas, not only at constant volume.
 - $V$ constant: no work

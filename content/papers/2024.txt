@@ -1,0 +1,499 @@
+# 3 1.11 A c627d2ee
+Which of the following matrices is Hermitian as well as unitary?
+A) $\begin{pmatrix}0&-i\\i&0\end{pmatrix}$
+B) $\begin{pmatrix}0&i\\i&0\end{pmatrix}$
+C) $\begin{pmatrix}1&-i\\i&1\end{pmatrix}$
+D) $\begin{pmatrix}0&1+i\\1-i&0\end{pmatrix}$
+# 4 1.6 A
+The divergence of a 3-dimensional vector $\frac{\hat r}{r^3}$ ($\hat r$ is the unit radial vector) is:
+A) $-\frac1{r^4}$
+B) Zero
+C) $\frac1{r^3}$
+D) $-\frac3{r^4}$
+- Only a radial part: use the divergence in spherical coordinates
+= \nabla\cdot\vec F=\frac1{r^2}\frac{d}{dr}\left(r^2F_r\right),\quad F_r=\frac1{r^3}
+- Put it in
+= \frac1{r^2}\frac d{dr}\left(\frac1r\right)=\frac1{r^2}\left(-\frac1{r^2}\right)=-\frac1{r^4}
+- Zero would be right only for $\hat r/r^2$.
+# 5 6.16 A 797c60d8
+The magnitudes of spin magnetic moments of electron, proton and neutron are $\mu_e$, $\mu_p$ and $\mu_n$, respectively. Then,
+A) $\mu_e>\mu_p>\mu_n$
+B) $\mu_e=\mu_p>\mu_n$
+C) $\mu_e<\mu_p<\mu_n$
+D) $\mu_e<\mu_p=\mu_n$
+# 6 6.14 C
+A particle moving along the $x$-axis approaches $x=0$ from $x=-\infty$ with a total energy $E$. It is subjected to a potential $V(x)$. For time $t\to\infty$, the probability density $P(x)$ of the particle is schematically shown in the figure.
+The correct option for the potential $V(x)$ is:
+graphs
+- Left of $x=0$ the density oscillates: the incoming wave and a reflected wave interfere there. So something at $x=0$ reflects a part.
+= P(x)=|e^{ikx}+r\,e^{-ikx}|^2
+- Right of $x=0$ the density is constant and does not fall off, up to infinity. That is one single travelling wave.
+= P(x)=|t\,e^{ik'x}|^2=|t|^2
+- A travelling wave needs $E>V$. This rules out (A) and (B), where the density would decay behind $x=0$.
+- In (D) the potential ends at $x=a$. There a second reflection would make $P$ oscillate between 0 and $a$. Only the endless step with $E>V_0$ in (C) fits.
+# 7 4.14 C 21f6f662
+A plane electromagnetic wave is incident on an interface AB separating two media (refractive indices $n_1=1.5$ and $n_2=2.0$) at Brewster angle $\theta_B$, as schematically shown in the figure. The angle $\alpha$ (in degrees) between the reflected wave and the refracted wave is:
+A) 120
+B) 116
+C) 90
+D) 74
+# 8 4.13 A 1bced82f
+If the electric field of an electromagnetic wave is given by $\vec E=(4\hat x+3\hat y)e^{i(\omega t+ax-600y)}$, then the value of $a$ is: (all values are in the SI units)
+A) 450
+B) −450
+C) 800
+D) −800
+# 9 4.1 A
+A vector field is expressed in the cylindrical coordinate system $(s,\phi,z)$ as $\vec F=\frac As\hat s+\frac Bs\hat z$.
+If this field represents an electrostatic field, then the possible values of $A$ and $B$, respectively, are:
+A) 1 and 0
+B) 0 and 1
+C) −1 and 1
+D) 1 and −1
+- An electrostatic field has no curl. With $F_\phi=0$ and no dependence on $\phi$ or $z$, one part is left
+= (\nabla\times\vec F)_\phi=\frac{\partial F_s}{\partial z}-\frac{\partial F_z}{\partial s}=0+\frac B{s^2}
+- It must vanish everywhere
+= B=0,\quad A\text{ is free}
+- Only "1 and 0" has $B=0$. This is the field of a long line charge.
+# 10 2.0 A
+Which of the following types of motion may be represented by the trajectory, $y(x)=ax^2+bx+c$?
+(Here $a$, $b$, and $c$ are constants; $x$, $y$ are the position coordinates)
+A) Projectile motion in a uniform gravitational field
+B) Simple harmonic motion
+C) Uniform circular motion
+D) Motion on an inclined plane in a uniform gravitational field
+- Projectile: constant velocity along $x$, constant acceleration along $y$
+= x=x_0+u_xt,\quad y=y_0+u_yt-\tfrac12gt^2
+- Remove $t=(x-x_0)/u_x$: the result has $x^2$, $x$ and a constant
+= y=y_0+\frac{u_y}{u_x}(x-x_0)-\frac g{2u_x^2}(x-x_0)^2
+- Simple harmonic motion stays on a line, uniform circular motion gives $x^2+y^2=R^2$, and sliding down an incline is a straight line. So only the projectile fits.
+# 11 7.1 A 37d17247
+A crystal plane of a lattice intercepts the principal axes $\vec a_1$, $\vec a_2$ and $\vec a_3$ at $3a_1$, $4a_2$, and $2a_3$, respectively. The Miller indices of the plane are:
+A) (436)
+B) (342)
+C) (634)
+D) (243)
+# 12 7.0 B 64220b34
+The number of atoms in the <i>basis</i> of a primitive cell of hexagonal closed packed structure is:
+A) 1
+B) 2
+C) 3
+D) 4
+# 13 7.14 A 25384c9c
+Consider the logic circuit in the figure. The output Y is LOW when:
+A) A is HIGH and B is LOW
+B) A is LOW and B is HIGH
+C) Both A and B are LOW
+D) Both A and B are HIGH
+# 14 1.8 A
+The value of the line integral for the vector $\vec v=2\hat x+yz^2\hat y+(3y+z^2)\hat z$ along the closed path OABO (as shown in the figure) is:
+(Path AB is the arc of a circle of unit radius)
+A) $\frac14(3\pi-1)$
+B) $3\pi-\frac14$
+C) $\frac{3\pi}4-1$
+D) $3\pi-1$
+- Closed path in the $yz$ plane: use Stokes. O → A → B → O runs from $y$ to $z$, so the normal is $+\hat x$
+= \oint\vec v\cdot d\vec l=\int(\nabla\times\vec v)_x\,dy\,dz
+- The $x$ part of the curl
+= (\nabla\times\vec v)_x=\frac{\partial(3y+z^2)}{\partial y}-\frac{\partial(yz^2)}{\partial z}=3-2yz
+- Integrate over the quarter circle (area $\pi/4$), with $y=r\cos\theta$, $z=r\sin\theta$
+= 3\cdot\frac\pi4-2\int_0^1r^3dr\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta=\frac{3\pi}4-2\cdot\frac14\cdot\frac12
+- Result
+= \frac{3\pi}4-\frac14=\frac14(3\pi-1)
+# 15 1.8 B 161a018f
+In the $x$-$y$ plane, a vector is given by $\vec F(x,y)=\frac{-y\hat x+x\hat y}{x^2+y^2}$.
+The magnitude of the flux of $\vec\nabla\times\vec F$, through a circular loop of radius 2, centered at the origin, is:
+A) $\pi$
+B) $2\pi$
+C) $4\pi$
+D) 0
+# 16 1.12 B
+The roots of the polynomial, $f(z)=z^4-8z^3+27z^2-38z+26$, are $z_1,z_2,z_3$ & $z_4$, where $z$ is a complex variable. Which of the following statements is correct?
+A) $\frac{z_1+z_2+z_3+z_4}{z_1z_2z_3z_4}=-\frac4{19}$
+B) $\frac{z_1+z_2+z_3+z_4}{z_1z_2z_3z_4}=\frac4{13}$
+C) $\frac{z_1z_2z_3z_4}{z_1+z_2+z_3+z_4}=-\frac{26}{27}$
+D) $\frac{z_1z_2z_3z_4}{z_1+z_2+z_3+z_4}=\frac{13}{19}$
+- Write the polynomial with its roots and compare coefficients
+= (z-z_1)(z-z_2)(z-z_3)(z-z_4)=z^4-\Big(\sum z_i\Big)z^3+\dots+z_1z_2z_3z_4
+- Read off
+= \sum z_i=8,\quad z_1z_2z_3z_4=26
+- Divide
+= \frac8{26}=\frac4{13}
+# 17 6.5 A
+The ultraviolet catastrophe in the classical (Rayleigh-Jeans) theory of cavity radiation is attributed to the assumption that
+A) the standing waves of all allowed frequencies in the cavity have the same average energy
+B) the density of the standing waves in the cavity is independent of the shape and size of the cavity
+C) the allowed frequencies of the standing waves inside the cavity have no upper limit
+D) the number of allowed frequencies for the standing waves in a frequency range $\nu$ to $(\nu+d\nu)$ is proportional to $\nu^2$
+- Rayleigh and Jeans: number of modes times mean energy
+= u(\nu)\,d\nu=\frac{8\pi\nu^2}{c^3}\,d\nu\cdot k_BT\ \to\ \infty
+- Planck kept the same count of modes, with its $\nu^2$, no upper limit and no dependence on the shape. So (B), (C) and (D) are correct physics, not the error.
+- He changed only the mean energy of a mode, which now falls at high frequency
+= \bar E=\frac{h\nu}{e^{h\nu/k_BT}-1}\neq k_BT
+- So the wrong assumption was the same average energy for every frequency.
+# 18 6.4 A c25fae00
+Given that the rest mass of electron is $0.511\,\text{MeV}/c^2$, the speed (in units of $c$) of an electron with kinetic energy 5.11 MeV is closest to:
+A) 0.996
+B) 0.993
+C) 0.990
+D) 0.998
+- Lorentz factor from the kinetic energy
+= K=(\gamma-1)mc^2\ \Rightarrow\ \gamma=1+\frac{5.11}{0.511}=11
+- Speed
+= \frac vc=\sqrt{1-\frac1{\gamma^2}}=\sqrt{1-\frac1{121}}=0.9959
+!! sqrt(1-1/121) ~ 0.9959
+# 19 6.12 C
+A one-dimensional infinite square-well potential is given by: $V(x)=0$ for $-\frac a2<x<+\frac a2$, and $V(x)=\infty$ elsewhere.
+Let $E_e(x)$ and $\psi_e(x)$ be the ground state energy and the corresponding wave function, respectively, if an electron (e) is trapped in that well. Similarly, let $E_\mu(x)$ and $\psi_\mu(x)$ be the corresponding quantities, if a muon ($\mu$) is trapped in the well. Choose the correct option:
+graphs
+- Ground state energy of the well
+= E_1=\frac{\pi^2\hbar^2}{2ma^2}\propto\frac1m
+- The muon is about 207 times heavier than the electron, so its level lies lower
+= E_\mu<E_e
+- The wave function of the ground state does not contain the mass. It has no zero inside the well
+= \psi_e=\psi_\mu=\sqrt{\frac2a}\cos\frac{\pi x}a
+- $E_\mu$ below $E_e$ and one single hump: figure (C). Figure (D) shows the first excited state.
+# 20 3.12 A d8946851
+In a Newton's rings experiment (using light of free space wavelength 580 nm), there is an air gap of height $d$ between the glass plate and a plano-convex lens (see figure). The central fringe is observed to be bright.
+The least possible value of $d$ (in nm) is:
+A) 145
+B) 290
+C) 580
+D) 72.5
+# 21 3.17 A 7127cf1c
+Linearly polarized light (free space wavelength $\lambda_0=600$ nm) is incident normally on a retarding plate ($n_e-n_o=0.05$ at $\lambda_0=600$ nm). The emergent light is observed to be linearly polarized, irrespective of the angle between the direction of polarization and the optic axis of the plate. The minimum thickness (in µm) of the plate is:
+A) 6
+B) 3
+C) 2
+D) 1
+# 22 4.13 A
+A 15.7 mW laser beam has a diameter of 4 mm. If the amplitude of the associated magnetic field is expressed as $\frac A{\sqrt{\varepsilon_0c^3}}$, the value of $A$ is:
+($\varepsilon_0$ is the free space permittivity and $c$ is the speed of light)
+A) 50
+B) 35.4
+C) 100
+D) 70.8
+- Intensity = power over area, radius 2 mm
+= I=\frac{15.7\times10^{-3}}{\pi(2\times10^{-3})^2}=1250\ \text{W/m}^2
+- Intensity with the magnetic amplitude, $\frac1{\mu_0}=\varepsilon_0c^2$
+= I=\frac{cB_0^2}{2\mu_0}=\frac12\varepsilon_0c^3B_0^2
+- Solve for $B_0$
+= B_0=\frac{\sqrt{2I}}{\sqrt{\varepsilon_0c^3}}\ \Rightarrow\ A=\sqrt{2\times1250}=50
+!! sqrt(2*15.7e-3/(pi*4e-6)) ~ 50
+# 23 4.12 C 25d0bd92
+The plane $z=0$ separates two linear dielectric media with relative permittivities $\varepsilon_{r1}=4$ and $\varepsilon_{r2}=3$, respectively. There is no free charge at the interface. If the electric field in the medium 1 is $\vec E_1=3\hat x+2\hat y+4\hat z$, then the displacement vector $\vec D_2$ in medium 2 is:
+($\varepsilon_0$ is the permittivity of free space)
+A) $(3\hat x+4\hat y+6\hat z)\varepsilon_0$
+B) $(3\hat x+6\hat y+8\hat z)\varepsilon_0$
+C) $(9\hat x+6\hat y+16\hat z)\varepsilon_0$
+D) $(4\hat x+2\hat y+3\hat z)\varepsilon_0$
+# 24 2.12 D e47b6731
+A tank, placed on the ground, is filled with water up to a height $h$. A small hole is made at a height $h_1$ such that $h_1<h$. The water jet emerging from the hole strikes the ground at a horizontal distance $D$, as shown schematically in the figure. Which of the following statements is correct?
+($g$ is the acceleration due to gravity)
+A) Velocity at $h_1$ is $\sqrt{2gh_1}$
+B) $D=2(h-h_1)$
+C) $D$ will be maximum when $h_1=\frac23h$
+D) The maximum value of $D$ is $h$
+# 25 2.12 A
+An incompressible fluid is flowing through a vertical pipe (height $h$ and cross-sectional area $A_o$). A thin mesh, having $n$ circular holes of area $A_h$, is fixed at the bottom end of the pipe. The speed of the fluid entering the top-end of the pipe is $v_o$. The volume flow rate from an individual hole of the mesh is given by:
+($g$ is the acceleration due to gravity)
+A) $\frac{A_o}n\sqrt{v_o^2+2gh}$
+B) $\frac{A_o}n\sqrt{v_o^2+gh}$
+C) $n(A_o-A_h)\sqrt{v_o^2+2gh}$
+D) $n(A_o-A_h)\sqrt{v_o^2+gh}$
+- The exam lets the fluid fall freely from the top to the mesh, with the same pressure at both ends (Bernoulli)
+= \tfrac12\rho v^2=\tfrac12\rho v_o^2+\rho gh\ \Rightarrow\ v=\sqrt{v_o^2+2gh}
+- The flow that arrives over the whole area $A_o$ is shared by $n$ equal holes
+= Q_{\text{hole}}=\frac{A_ov}n=\frac{A_o}n\sqrt{v_o^2+2gh}
+- The units alone rule out nothing here, but (C) and (D) grow with $n$: more holes would give more flow per hole, which is absurd.
+- Careful: in a pipe that is completely full, continuity gives simply $A_ov_o/n$. That is not among the options, so the free-fall picture is meant.
+# 26 2.8 B a95b77b0
+A ball is dropped from a height $h$ to the ground. If the coefficient of restitution is $e$, the time required for the ball to stop bouncing is proportional to:
+A) $\frac{2+e}{1-e}$
+B) $\frac{1+e}{1-e}$
+C) $\frac{1-e}{1+e}$
+D) $\frac{2-e}{1+e}$
+# 27 5.3 A 516f317f
+A cylinder-piston system contains $N$ atoms of an ideal gas. If $t_{avg}$ is the average time between successive collisions of a given atom with other atoms. If the temperature $T$ of the gas is increased isobarically, then $t_{avg}$ is proportional to:
+A) $\sqrt T$
+B) $\frac1{\sqrt T}$
+C) $T$
+D) $\frac1T$
+# 28 5.2 C ecac7ba8
+A gas consists of particles, each having three translational and three rotational degrees of freedom. The ratio of specific heats, $C_p/C_v$, is:
+($C_p$ and $C_v$ are the specific heats at constant pressure and constant volume, respectively)
+A) 5/3
+B) 7/5
+C) 4/3
+D) 3/2
+# 29 3.7 C
+If two traveling waves, given by $y_1=A_0\sin(kx-\omega t)$ and $y_2=A_0\sin(\alpha kx-\beta\omega t)$ are superposed, which of the following statements is correct?
+A) For $\alpha=\beta=1$, the resultant wave is a standing wave
+B) For $\alpha=\beta=-1$, the resultant wave is a standing wave
+C) For $\alpha=\beta=2$, the carrier frequency of the resultant wave is $\frac32\omega$
+D) For $\alpha=\beta=2$, the carrier frequency of the resultant wave is $3\omega$
+- Add the two sines
+= y=2A_0\cos\!\left(\frac{(\alpha-1)kx-(\beta-1)\omega t}2\right)\sin\!\left(\frac{(\alpha+1)kx-(\beta+1)\omega t}2\right)
+- $\alpha=\beta=1$: twice the same wave, it still travels. $\alpha=\beta=-1$: $y_2=\sin(-(kx-\omega t))=-y_1$, the sum is zero. No standing wave: that needs opposite directions.
+- $\alpha=\beta=2$: the fast factor is the carrier
+= \omega_c=\frac{(\beta+1)\omega}2=\frac32\omega
+# 30 3.7 A
+Suppose that there is a dispersive medium whose refractive index depends on the wavelength as given by $n(\lambda)=n_0+\frac a{\lambda^2}-\frac b{\lambda^4}$. The value of $\lambda$ at which the group and phase velocities would be the same, is:
+A) $\sqrt{\frac{2b}a}$
+B) $\sqrt{\frac b{2a}}$
+C) $\sqrt{\frac{3b}a}$
+D) $\sqrt{\frac b{3a}}$
+- Group velocity against wavelength
+= v_g=v_p-\lambda\frac{dv_p}{d\lambda},\quad v_p=\frac cn
+- They are equal when $v_p$ does not change with $\lambda$
+= \frac{dn}{d\lambda}=0
+- Differentiate
+= -\frac{2a}{\lambda^3}+\frac{4b}{\lambda^5}=0\ \Rightarrow\ \lambda^2=\frac{2b}a
+# 31 7.3 ABC e36c7f7b
+A pure Si crystal can be converted to an $n$-type crystal by doping with
+A) P
+B) As
+C) Sb
+D) In
+# 32 7.11 AB 1ae4f419
+In the OP-AMP circuit of the figure, $v_{in}$ and $v_{out}$ represent the input and output signals, respectively. Choose the correct statement(s):
+A) $v_{out}$ is out-of-phase with $v_{in}$
+B) Gain is unity when $R_1=R_2$
+C) $v_{out}$ is in-phase with $v_{in}$
+D) $v_{out}$ is zero
+- First op-amp: the signal is at the + input, feedback $R_2$, and $R_1$ to ground
+= v_1=\left(1+\frac{R_2}{R_1}\right)v_{in}
+- Second op-amp: the two equal $R_3$ halve the signal at its + input
+= v_+=\frac{v_{in}}2
+- Output of the second stage: $v_1$ through $R_2$ with feedback $R_1$, plus $v_+$ with the non-inverting gain
+= v_{out}=-\frac{R_1}{R_2}v_1+\left(1+\frac{R_1}{R_2}\right)\frac{v_{in}}2
+- Put in $v_1$
+= v_{out}=-\left(1+\frac{R_1}{R_2}\right)v_{in}+\frac12\left(1+\frac{R_1}{R_2}\right)v_{in}=-\frac12\left(1+\frac{R_1}{R_2}\right)v_{in}
+- The minus sign means out of phase. For $R_1=R_2$ the gain is $-1$, so its size is unity.
+# 33 3.2 CD
+A spring-mass system (spring constant 80 N/m and damping coefficient 40 N-s/m), initially at rest, is lying along the y-axis in the horizontal plane. One end of the spring is fixed and the mass (5 kg) is attached at its other end. The mass is pulled along the y-axis by 0.5 m from its equilibrium position and then released. Choose the correct statement(s).
+(Ignore mass of the spring)
+A) Motion will be under damped
+B) Trajectory of the mass will be $y(t)=\frac12(1+t)e^{-4t}$
+C) Motion will be critically damped
+D) Trajectory of the mass will be $y(t)=\frac12(1+4t)e^{-4t}$
+- Compare the damping rate with the free frequency
+= \gamma=\frac b{2m}=\frac{40}{10}=4\ \text{s}^{-1},\quad\omega_0=\sqrt{\frac{80}5}=4\ \text{s}^{-1}
+- Equal: critical damping
+= y=(A+Bt)e^{-4t}
+- Start values $y(0)=0.5$ and $\dot y(0)=0$
+= A=\tfrac12,\quad B-4A=0\ \Rightarrow\ B=2
+- Result
+= y=\left(\tfrac12+2t\right)e^{-4t}=\tfrac12(1+4t)e^{-4t}
+# 34 6.7 AB
+Consider two different Compton scattering experiments, in which X-rays and $\gamma$-rays of wavelength ($\lambda$) 1.024 Å and 0.049 Å, respectively, are scattered from stationary free electrons. The scattered wavelength ($\lambda'$) is measured as a function of the scattering angle ($\theta$). If Compton shift is $\Delta\lambda=\lambda'-\lambda$, then which of the following statement(s) is/are true:
+($h=6.63\times10^{-34}$ J.s, $m_e=9.11\times10^{-31}$ kg, $c=3\times10^8$ m/s)
+A) For $\gamma$-rays, $\lambda'_{max}\approx0.098$ Å
+B) For X-rays, $(\Delta\lambda)_{max}$ is observed at $\theta=180°$
+C) For X-rays, $(\Delta\lambda)_{max}\approx1.049$ Å
+D) For $\gamma$-rays, at $\theta=90°$, $\lambda'\approx0.049$ Å
+- The shift does not depend on the incoming wavelength
+= \Delta\lambda=\frac h{m_ec}(1-\cos\theta),\quad\frac h{m_ec}=0.0243\ \text{Å}
+- It is largest for $\theta=180°$: (B) is true
+= \Delta\lambda_{max}=2\times0.0243=0.0485\ \text{Å}
+- $\gamma$-rays: (A) is true. X-rays: the shift is 0.0485 Å, not 1.049 Å
+= \lambda'_{max}=0.049+0.0485=0.0975\approx0.098\ \text{Å}
+- $\gamma$-rays at 90°: $\lambda'=0.049+0.0243=0.073$ Å, so (D) is false.
+!! 0.049+2*6.63e-34/(9.11e-31*3e8)*1e10 ~ 0.0975
+# 35 2.5 BC f9a8ca7a
+A particle of mass $m$, having an energy $E$ and angular momentum $L$, is in a parabolic trajectory around a planet of mass $M$. If the distance of the closest approach to the planet is $r_m$, which of the following statement(s) is(are) true?
+(G is the Gravitational constant)
+A) $E>0$
+B) $E=0$
+C) $L=\sqrt{2GMm^2r_m}$
+D) $L=\sqrt{2GM^2mr_m}$
+- A parabola is the border between bound ($E<0$) and unbound ($E>0$) orbits
+= E=0
+- At the closest point the velocity is normal to the radius
+= \tfrac12mv^2=\frac{GMm}{r_m}\ \Rightarrow\ v=\sqrt{\frac{2GM}{r_m}}
+- Angular momentum
+= L=mvr_m=\sqrt{2GMm^2r_m}
+# 36 6.1 AD
+The inertial frame $S'$ is moving away from the inertial frame $S$ with a speed $v=0.6c$ along the negative $x$-direction (see figure). The origins $O'$ and $O$ of the frames coincide at $t=t'=0$. As observed in the frame $S'$, two events occur simultaneously at two points on the $x'$-axis with a separation of $\Delta x'=5$ m. If $\Delta t$ and $\Delta x$ are the magnitudes of the time interval and the space interval, respectively, between the events in $S$, then which of the following statements is(are) correct?
+($c=3\times10^8$ m/s)
+A) $\Delta t=12.5$ ns
+B) $\Delta t=4.2$ ns
+C) $\Delta x=10.6$ m
+D) $\Delta x=6.25$ m
+- Lorentz factor
+= \gamma=\frac1{\sqrt{1-0.36}}=1.25
+- Transform with $\Delta t'=0$
+= \Delta x=\gamma(\Delta x'+v\Delta t')=1.25\times5=6.25\ \text{m}
+- Time interval (its size does not depend on the direction of $v$)
+= |\Delta t|=\gamma\frac{v\Delta x'}{c^2}=1.25\times\frac{0.6\times5}{3\times10^8}=12.5\ \text{ns}
+# 37 4.11 BD b37336df
+For the LCR AC-circuit (resonance frequency $\omega_0$) shown in the figure, choose the correct statement(s).
+A) $\omega_0$ depends on the values of $L$, $C$, and $R$
+B) At $\omega=\omega_0$, voltage $V_R$ and current $I$ are in-phase
+C) The amplitude of $V_R$ at $\omega=\omega_0/2$ is independent of $R$
+D) The amplitude of $V_R$ at $\omega=\omega_0$ is independent of $L$ and $C$
+# 38 5.6 ABC
+The $P$-$V$ diagram of an engine is shown in the figure. The temperatures at points 1, 2, 3 and 4 are $T_1$, $T_2$, $T_3$ and $T_4$, respectively. 1→2 and 3→4 are adiabatic processes, and 2→3 and 4→1 are isochoric processes. Identify the correct statement(s).
+[$\gamma$ is the ratio of specific heats $C_p$ (at constant $P$) and $C_v$ (at constant $V$)]
+A) $T_1T_3=T_2T_4$
+B) The efficiency of the engine is $1-\left(\frac{P_1}{P_2}\right)^{\frac{\gamma-1}\gamma}$
+C) The change in entropy for the entire cycle is zero
+D) $T_1T_2=T_3T_4$
+- The text says "isochoric", but the figure shows 2→3 and 4→1 at constant pressure. The question contradicts itself, so everybody got the marks. Here is the solution for the figure.
+- Both adiabats run between the same pressures
+= \frac{T_2}{T_1}=\frac{T_3}{T_4}=\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}\gamma}\ \Rightarrow\ T_1T_3=T_2T_4
+- Heat goes in at $P_2$ and out at $P_1$
+= \eta=1-\frac{C_p(T_4-T_1)}{C_p(T_3-T_2)}=1-\frac{T_1}{T_2}=1-\left(\frac{P_1}{P_2}\right)^{\frac{\gamma-1}\gamma}
+- Entropy is a state function, so over a full cycle the gas has $\Delta S=0$. (D) contradicts (A).
+# 39 3.9 AB
+A whistle S of sound frequency $f$ is oscillating with angular frequency $\omega$ along the $x$-axis. Its instantaneous position and the velocity are given by $x(t)=a\sin(\omega t)$ and $v(t)=v_0\cos(\omega t)$, respectively. An observer P is located on the $y$-axis at a distance $L$ from the origin (see figure). Let $v_{PS}(t)$ be the component of $v(t)$ along the line joining the source and the observer. Choose the correct option(s):
+(Here $a$ and $v_0$ are constants)
+A) $v_{PS}(t)=\frac12\frac{av_0}{\sqrt{a^2\sin^2\omega t+L^2}}\sin(2\omega t)$
+B) The observed frequency will be $f$ when the source is at $x=0$ and $x=\pm a$
+C) The observed frequency will be $f$ when the source is at position $x=\pm\frac a2$
+D) $v_{PS}(t)=\frac12\frac{av_0}{\sqrt{a^2+L^2}}\sin(2\omega t)$
+- The part along PS is $v$ times the cosine of the angle between the $x$-axis and PS
+= v_{PS}=v\,\frac x{\sqrt{x^2+L^2}}
+- Put in $x$ and $v$, and use $\sin\omega t\cos\omega t=\frac12\sin2\omega t$
+= v_{PS}=\frac{av_0\sin\omega t\cos\omega t}{\sqrt{a^2\sin^2\omega t+L^2}}=\frac12\frac{av_0\sin2\omega t}{\sqrt{a^2\sin^2\omega t+L^2}}
+- There is no Doppler shift when this part is zero
+= \sin2\omega t=0\ \Rightarrow\ x=0\ \text{or}\ x=\pm a
+- At $x=\pm a/2$ the source moves and the part is not zero, so (C) is false.
+# 40 5.5 BC 4a02dda0
+One mole of an ideal monoatomic gas, initially at temperature $T_o$ is expanded from an initial volume $V_o$ to $2.5V_o$. Which of the following statements is(are) correct?
+($R$ is the ideal gas constant)
+A) When the process is isothermal, the work done is $RT_o\ln2$
+B) When the process is isothermal, the change in internal energy is zero
+C) When the process is isobaric, the work done is $\frac32RT_o$
+D) When the process is isobaric, the change in internal energy is $\frac92RT_o$
+- Isothermal: the internal energy depends only on $T$, so $\Delta U=0$. The work is
+= W=RT_o\ln\frac{2.5V_o}{V_o}=RT_o\ln2.5
+- Isobaric: the temperature grows with the volume to $2.5T_o$
+= W=P\Delta V=R\Delta T=\tfrac32RT_o
+- Internal energy, monatomic
+= \Delta U=\tfrac32R\cdot\tfrac32T_o=\tfrac94RT_o
+- So (B) and (C) are right.
+# 41 7.5 1.6 bc0f5a85
+Consider a $p$-$n$ junction diode which has $10^{23}$ acceptor-atoms/m³ in the $p$-side and $10^{22}$ donor-atoms/m³ in the $n$-side. If the depletion width in the $p$-side is 0.16 µm, then the value of depletion width in the $n$-side will be ______ µm. (Rounded off to one decimal place)
+# 42 1.1 -4 33964d04
+The co-ordinate system $(x,y,z)$ is transformed to the system $(u,v,w)$, as given by: $u=2x+3y-z$, $v=x-4y+z$, $w=x+y$.
+The Jacobian of the above transformation is ______.
+- Jacobian of the new variables with respect to the old ones
+= J=\frac{\partial(u,v,w)}{\partial(x,y,z)}=\begin{vmatrix}2&3&-1\\1&-4&1\\1&1&0\end{vmatrix}
+- Expand along the first row
+= J=2(0-1)-3(0-1)-1(1+4)=-2+3-5=-4
+- Some books mean the inverse, $-\frac14$, or only the size, 4, by "the Jacobian". As the question does not say which, everybody got the mark.
+# 43 1.5 4.3
+Two sides of a triangle OAB are given by: $\overrightarrow{OA}=\hat x+2\hat y+\hat z$ and $\overrightarrow{OB}=2\hat x-\hat y+3\hat z$.
+The area of the triangle is ______. (Rounded off to one decimal place)
+- Half the size of the cross product
+= \overrightarrow{OA}\times\overrightarrow{OB}=\begin{vmatrix}\hat x&\hat y&\hat z\\1&2&1\\2&-1&3\end{vmatrix}=7\hat x-\hat y-5\hat z
+- Its size
+= \sqrt{49+1+25}=\sqrt{75}=8.66
+- Area
+= \tfrac12\times8.66=4.33\approx4.3
+!! sqrt(75)/2 ~ 4.33
+# 44 2.6 87
+A particle of mass 1 kg, initially at rest, starts sliding down from the top of a frictionless inclined plane of angle $\pi/6$ (as schematically shown in the figure). The magnitude of the torque on the particle about the point O after a time 2 seconds is ______ N-m. (Rounded off to nearest integer)
+(Take $g=10$ m/s²)
+- Way along the plane after 2 s
+= s=\tfrac12g\sin30°\,t^2=\tfrac12\times5\times4=10\ \text{m}
+- Horizontal distance from O, which is straight below the top
+= x=s\cos30°=8.66\ \text{m}
+- Torque of the weight about O
+= \tau=mgx=1\times10\times8.66=86.6\approx87\ \text{N m}
+- The question means the torque of gravity. The normal force also has a torque about O, but that needs the height $h$, which is not given.
+!! 100*cos(pi/6) ~ 86.6
+# 45 2.9 0.38 39568dd4
+The moment of inertia of a solid hemisphere (mass $M$ and radius $R$) about the axis passing through the hemisphere and parallel to its flat surface is $\frac25MR^2$. The distance of the axis from the center of mass of the hemisphere (in units of $R$) is ______. (Rounded off to two decimal places)
+# 46 3.12 0.11 ab76cece
+A collimated light beam of intensity $I_0$ is incident normally on an air-dielectric (refractive index 2.0) interface. The intensity of the reflected light is ______ $I_0$. (Rounded off to two decimal places)
+# 47 4.5 8.00 42907b9a
+A charge of −9 C is placed at the center of a concentric spherical shell made of a linear dielectric material (relative permittivity 9) and having inner and outer radii of 0.1 m and 0.2 m, respectively. The total charge induced on its inner surface is ______ C. (Rounded off to two decimal place)
+# 48 7.6 6.2 258d885d
+A Zener diode (rating 10 V, 2 W) and a normal diode (turn-on voltage 0.7 V) are connected in a circuit as shown in the figure. The voltage drop $V_L$ across the 2 kΩ resistance is ______ V. (Rounded off to one decimal place)
+# 49 7.4 5.56
+The Fermi energy of a system is 5.5 eV. At 500 K, the energy of a level for which the probability of occupancy is 0.2, is ______ eV. (Rounded off to two decimal places)
+(Boltzmann constant $k_B=8.62\times10^{-5}$ eV/K)
+- Fermi function
+= f=\frac1{e^{(E-E_F)/k_BT}+1}=0.2\ \Rightarrow\ e^{(E-E_F)/k_BT}=4
+- Take the logarithm
+= E=E_F+k_BT\ln4=5.5+0.0431\times1.386
+- Result
+= E=5.56\ \text{eV}
+!! 5.5+8.62e-5*500*log(4) ~ 5.56
+# 50 5.7 0.47 bdb51040
+One mole of an ideal monoatomic gas is heated in a closed container, first from 273 K to 303 K, and then from 303 K to 373 K. The net change in the entropy is ______ $R$. (Rounded off to two decimal places)
+($R$ is the ideal gas constant)
+# 51 7.2 1.32 ed597d63
+For a simple cubic crystal, the smallest inter-planar spacing $d$ that can be determined from its second order of diffraction using monochromatic X-rays of wavelength 1.32 Å is ______ Å. (Round off to two decimal places)
+# 52 7.7 1.12 0bc6b846
+A transistor ($\beta=100$, $V_{BE}=0.7$ V) is connected as shown in the figure. The current $I_C$ will be ______ mA. (Rounded off to two decimal places)
+# 53 1.3 -0.033 aa9aafae
+In the Taylor expansion of function, $F(x)=e^x\sin x$, around $x=0$, the coefficient of $x^5$ is ______. (Rounded off to three decimal places)
+# 54 6.16 0.4
+A stationary nitrogen ($^{14}_7N$) nucleus is bombarded with $\alpha$-particle ($^4_2He$) and the following nuclear reaction takes place:
+$^4_2He+{}^{14}_7N\to{}^{17}_8O+{}^1_1H$, with the masses 4.003 u, 14.003 u, 16.999 u and 1.008 u (in this order).
+If the kinetic energies of $^4_2He$ and $^1_1H$ are 5.314 MeV and 4.012 MeV, respectively, then the kinetic energy of $^{17}_8O$ is ______ MeV. (Rounded off to one decimal place)
+(Masses are given in units of u = 931.5 MeV/c²)
+- Energy from the mass difference
+= Q=(4.003+14.003-16.999-1.008)\times931.5=-0.001\times931.5=-0.93\ \text{MeV}
+- Energy balance: the nitrogen is at rest
+= K_\alpha+Q=K_O+K_H
+- Solve
+= K_O=5.314-0.932-4.012=0.37\approx0.4\ \text{MeV}
+!! 5.314-0.9315-4.012 ~ 0.3705
+# 55 2.5 -200 0a8fce5c
+A satellite of mass 10 kg, in a circular orbit around a planet, is having a speed $v=200$ m/s. The total energy of the satellite is ______ kJ. (Rounded off to nearest integer)
+# 56 3.15 246
+When a system of multiple long narrow slits (width 2 µm and period 4 µm) is illuminated with a laser of wavelength 600 nm. There are 40 minima between the two consecutive principal maxima observed in its diffraction pattern. Then maximum resolving power of the system is ______.
+- Between two principal maxima there are $N-1$ minima
+= N-1=40\ \Rightarrow\ N=41
+- Highest order from $\sin\theta\le1$
+= m\le\frac d\lambda=\frac{4}{0.6}=6.67\ \Rightarrow\ m=6
+- Resolving power
+= R=mN=6\times41=246
+- Careful: here $d=2a$, so the even orders fall on zeros of the single slit and the 6th order has no light. The official key does not look at this and takes $m=6$.
+# 57 3.10 3.75
+Consider a thick biconvex lens (thickness $t=4$ cm and refractive index $n=1.5$) whose magnitudes of the radii of curvature $R_1$ and $R_2$, of the first and second surfaces are 30 cm and 20 cm, respectively. Surface 2 is silvered to act as a mirror. A point object is placed at point A on the axis (OA = 60 cm) as shown in the figure. If its image is formed at point Q, the distance $d$ between O and Q is ______ cm. (Rounded off to two decimal places)
+- Refraction at surface 1, object at 60 cm
+= \frac{1.5}v+\frac1{60}=\frac{1.5-1}{30}=\frac1{60}\ \Rightarrow\ v=\infty
+- Inside the glass the rays run parallel to the axis. The silvered surface 2 is a concave mirror, so they go to its focus P
+= f=\frac{R_2}2=10\ \text{cm from surface 2}\ \Rightarrow\ OP=10-4=6\ \text{cm}
+- Before they reach P they leave the glass at surface 1. P is a virtual object 6 cm behind the surface; seen by this light the surface makes the rays converge more
+= \frac1d=\frac{1.5}6+\frac{1.5-1}{30}=0.25+0.0167=0.2667
+- Distance
+= d=\frac1{0.2667}=3.75\ \text{cm}
+!! 1/(1.5/6+0.5/30) ~ 3.75
+# 58 6.2 2993
+An unstable particle created at a point P moves with a constant speed of $0.998c$ until it decays at a point Q. If the lifetime of the particle in its rest frame is 632 ns, the distance between points P and Q is ______ m. (Rounded off to the nearest integer)
+($c=3\times10^8$ m/s)
+- Lorentz factor
+= \gamma=\frac1{\sqrt{1-0.998^2}}=15.82
+- The lifetime in the laboratory is longer
+= t=\gamma\tau=15.82\times632\ \text{ns}=1.0\times10^{-5}\ \text{s}
+- Distance
+= d=0.998c\,\gamma\tau=0.998\times3\times10^8\times15.82\times632\times10^{-9}=2993\ \text{m}
+!! .998*3e8*632e-9/sqrt(1-.998**2) ~ 2993
+# 59 4.1 0
+Two positive charges $Q$ and $2Q$ are kept at points A and B, separated by a distance $2d$, as shown in the figure. MCL is a semicircle of radius $2d$ centered at the origin O. If $Q=2$ C and $d=10$ cm, the value of the line integral $\int_M^L\vec E\cdot d\vec l$ (where $\vec E$ represents electric field) along the path MCL will be ______ V.
+- The integral does not depend on the path, only on the two ends
+= \int_M^L\vec E\cdot d\vec l=V(M)-V(L)
+- L and M are mirror points on the $y$-axis, with the same distances to A and to B
+= r_A=r_B=\sqrt{d^2+4d^2}=\sqrt5\,d
+- So the potentials are equal
+= V(M)=V(L)=\frac{3Q}{4\pi\varepsilon_0\sqrt5\,d}\ \Rightarrow\ \int=0
+# 60 4.9 1.75 61e7ecea
+A time dependent magnetic field inside a long solenoid of radius 0.05 m is given by $\vec B(t)=B_0\sin\omega t\,\hat z$. If $\omega=100$ rad/s and $B_0=0.98$ Weber/m², then the amplitude of the induced electric field at a distance of 0.07 m from the axis of the solenoid is ______ V/m. (Rounded off to two decimal places)
+# 1 7.0 C 9e49aef3
+The total number of Na and Cl ions per unit cell of the NaCl crystal is:
+A) 2
+B) 4
+C) 8
+D) 16
+# 2 7.12 C fd247f12
+The sum of three binary numbers, 10110.10, 11010.01, and 10101.11, in decimal system is:
+A) 70.75
+B) 70.25
+C) 70.50
+D) 69.50

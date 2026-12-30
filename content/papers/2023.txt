@@ -1,0 +1,520 @@
+# 1 7.1 C 67a8d05e
+For a cubic unit cell, the dashed arrow in which of the following figures represents the direction [220]?
+graphs
+- The numbers are the steps along $x$, $y$, $z$. Shorten them first
+= [220]\to[110]
+- So go one edge along $x$ and one along $y$, and nothing along $z$. The arrow lies in the base and runs along its diagonal.
+- That is figure (C). (A), (B) and (D) all go upwards.
+# 2 1.6 D
+Which of the following fields has non-zero curl?
+A) $x\hat i+y\hat j+z\hat k$
+B) $(y+z)\hat i+(x+z)\hat j+(x+y)\hat k$
+C) $y^2\hat i+(2xy+z^2)\hat j+2yz\hat k$
+D) $xy\hat i+2yz\hat j+3xz\hat k$
+- A field that is the gradient of something has no curl. The first three are gradients
+= \nabla\tfrac12(x^2+y^2+z^2),\quad\nabla(xy+yz+zx),\quad\nabla(xy^2+yz^2)
+- For (D)
+= \nabla\times\vec F=(0-2y)\hat i+(0-3z)\hat j+(0-x)\hat k\neq0
+# 3 5.3 A
+Which of the following statements about the viscosity of a dilute ideal gas is correct?
+A) It is independent of pressure at fixed temperature
+B) It increases with increasing pressure at fixed temperature
+C) It is independent of temperature
+D) It decreases with increasing temperature
+- Molecules carry momentum over one mean free path $\lambda$
+= \eta\approx\tfrac13nm\bar v\lambda,\qquad\lambda=\frac1{\sqrt2\,\pi d^2n}
+- The number density $n$ cancels
+= \eta\approx\frac{m\bar v}{3\sqrt2\,\pi d^2}\propto\sqrt T
+- Pressure at fixed $T$ only changes $n$, so $\eta$ does not depend on it. With temperature it grows.
+# 4 1.0 B ae998136
+The plot of the function $f(x)=||x|-1|$ is
+graphs
+- An absolute value is never negative. (A) and (D) go below the axis and are out.
+- Three points decide
+= f(0)=|0-1|=1,\quad f(\pm1)=0,\quad f(\pm2)=1
+- Figure (B) has the peak 1 at the middle and zeros at $\pm1$. (C) has no zeros.
+# 5 5.11 A
+A system has $N$ spins, where each spin is capable of existing in 4 possible states. The difference in entropy of disordered states (where all possible spin configurations are equally probable) and ordered states is
+A) $2(N-1)k_B\ln2$
+B) $(N-1)k_B\ln2$
+C) $4k_B\ln N$
+D) $Nk_B\ln2$
+- Disordered: every spin has 4 choices
+= \Omega_1=4^N
+- Ordered: all spins are in the same state, and there are 4 such states
+= \Omega_2=4
+- Difference
+= \Delta S=k_B\ln\frac{4^N}4=(N-1)k_B\ln4=2(N-1)k_B\ln2
+# 6 5.12 A
+Temperature ($T$) dependence of the total specific heat ($C_V$) for a two dimensional metallic solid at low temperatures is
+graphs
+- The free electrons give a part linear in $T$ in every dimension
+= C_{el}=\gamma T
+- The lattice waves (Debye) give $T^d$ in $d$ dimensions, here
+= C_{lat}=bT^2
+- Sum, divided by $T$
+= \frac{C_V}T=\gamma+bT
+- A straight line against $T$ that starts above zero: figure (A). (B) is the case of three dimensions, against $T^2$.
+# 7 7.6 A
+For the circuit in the figure, choose the correct waveform corresponding to the output signal ($V_{\text{out}}$). Given $V_{\text{in}}=5\sin(200\pi t)$ V, forward bias voltage of the diodes ($D$ and $Z$) = 0.7 V and reverse Zener voltage = 3 V.
+graphs
+- Positive half: two parts can hold the output. The branch with $D$ needs
+= 3+0.7=3.7\ \text V
+- The Zener breaks down earlier, in reverse at 3 V. So the output is cut at
+= V_{out}^{max}=+3\ \text V
+- Negative half: the Zener conducts like a normal diode
+= V_{out}^{min}=-0.7\ \text V
+- The wave runs between $+3$ V and $-0.7$ V with flat tops: figure (A).
+# 8 6.12 B
+If the ground state energy of a particle in an infinite potential well of width $L_1$ is equal to the energy of the second excited state in another infinite potential well of width $L_2$, then the ratio $\frac{L_1}{L_2}$ is equal to
+A) 1
+B) 1/3
+C) $1/\sqrt3$
+D) 1/9
+- Levels of the well. The second excited state is $n=3$
+= E_n=\frac{n^2h^2}{8mL^2}
+- Set them equal
+= \frac1{L_1^2}=\frac9{L_2^2}\ \Rightarrow\ \frac{L_1}{L_2}=\frac13
+# 9 7.11 A bbe9fda8
+In the given circuit, with an ideal op-amp for what value of $\frac{R_1}{R_2}$ the output of the amplifier $V_{\text{out}}=V_2-V_1$?
+A) 1
+B) 1/2
+C) 2
+D) 3/2
+- $V_1$ sees an inverting amplifier with gain $-1$. The voltage at the + input sees the gain $1+\frac RR=2$
+= V_{out}=2V_+-V_1
+- The + input sits at a divider
+= V_+=\frac{R_2}{R_1+R_2}V_2
+- We need $2V_+=V_2$
+= \frac{2R_2}{R_1+R_2}=1\ \Rightarrow\ \frac{R_1}{R_2}=1
+# 10 2.1 C f02de7e3
+A projectile of mass $m$ is moving in the vertical $x$-$y$ plane with the origin on the ground and $y$-axis pointing vertically up. Taking the gravitational potential energy to be zero on the ground, the total energy of the particle written in planar polar coordinates $(r,\theta)$ is (here $g$ is the acceleration due to gravity)
+A) $\frac m2\dot r^2+mgr\sin\theta$
+B) $\frac m2(\dot r^2+r^2\dot\theta^2)+mgr\cos\theta$
+C) $\frac m2(\dot r^2+r^2\dot\theta^2)+mgr\sin\theta$
+D) $\frac m2(\dot r^2+r^2\dot\theta^2)-mgr\cos\theta$
+# 11 4.9 C
+A small bar magnet is dropped through different hollow copper tubes with same length and inner diameter but with different outer diameter. The variation in the time ($t$) taken for the magnet to reach the bottom of the tube depends on its wall thickness ($d$) as
+graphs
+- The falling magnet drives eddy currents in the wall. They brake it (Lenz).
+- More wall means less resistance and more current, so more braking. The magnet falls slower and $t$ grows with $d$.
+- But the field of the small magnet gets weak quickly with distance. Copper far outside adds almost nothing
+= B\propto\frac1{r^3}
+- So $t$ rises first and then levels off: figure (C).
+# 12 7.14 B 4e7368a9
+Two digital inputs $A$ and $B$ are given to the circuit in the figure. For $A=1,B=0$, the values of $X$ and $Y$ are:
+A) $X=0,Y=0$
+B) $X=1,Y=0$
+C) $X=0,Y=1$
+D) $X=1,Y=1$
+# 13 1.1 C
+The Jacobian matrix for transforming from $(x,y)$ to another orthogonal coordinates system $(u,v)$ as shown in the figure is
+A) $\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$
+B) $\frac1{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix}$
+C) $\frac1{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}$
+D) $\frac1{\sqrt2}\begin{bmatrix}1&-1\\1&-1\end{bmatrix}$
+- Read the unit vectors from the figure: $u$ points 45° below $x$, $v$ points 45° above $x$
+= u=\frac{x-y}{\sqrt2},\qquad v=\frac{x+y}{\sqrt2}
+- Jacobian matrix
+= J=\begin{bmatrix}\partial u/\partial x&\partial u/\partial y\\\partial v/\partial x&\partial v/\partial y\end{bmatrix}=\frac1{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}
+- Check: its determinant is 1, as it must be for a turn of the axes.
+# 14 3.10 B 2a0e9dae
+A rotating disc is held in front of a plane mirror in two different orientations which are (i) angular momentum parallel to the mirror and (ii) angular momentum perpendicular to the mirror. Which of the following schematic figures correctly describes the angular momentum (solid arrow) and its mirror image (shown by dashed arrows) in the two orientations?
+graphs
+- Do not mirror the arrow. Mirror the rotating disc and then use the right-hand rule again.
+- (i) $\vec L$ parallel to the mirror: the disc is seen edge-on, front and back are swapped and the image turns the other way. $\vec L$ is reversed.
+- (ii) $\vec L$ perpendicular to the mirror: the disc faces the mirror and the image turns the same way in space. $\vec L$ keeps its direction.
+- Opposite arrows in (i), same arrows in (ii): figure (B).
+# 15 1.11 B c22a8055
+Inverse of the matrix $\begin{bmatrix}1&1&0\\2&3&0\\1&0&1\end{bmatrix}$ is
+A) $\begin{bmatrix}1&-2&1\\-1&3&0\\0&0&1\end{bmatrix}$
+B) $\begin{bmatrix}3&-1&0\\-2&1&0\\-3&1&1\end{bmatrix}$
+C) $\begin{bmatrix}-1&-1&0\\2&3&0\\1&0&1\end{bmatrix}$
+D) $\begin{bmatrix}3&-2&-3\\-2&1&1\\0&0&1\end{bmatrix}$
+# 16 4.12 D
+Suppose the divergence of magnetic field $\vec B$ is nonzero and is given as $\vec\nabla\cdot\vec B=\mu_0\rho_m$, where $\mu_0$ is the permeability of vacuum and $\rho_m$ is the magnetic charge density. If the corresponding magnetic current density is $\vec j_m$, then the curl $\vec\nabla\times\vec E$ of the electric field $\vec E$ is
+A) $\vec j_m-\frac{\partial\vec B}{\partial t}$
+B) $\mu_0\vec j_m-\frac{\partial\vec B}{\partial t}$
+C) $-\vec j_m-\frac{\partial\vec B}{\partial t}$
+D) $-\mu_0\vec j_m-\frac{\partial\vec B}{\partial t}$
+- Try $\nabla\times\vec E=\vec X-\frac{\partial\vec B}{\partial t}$. The divergence of a curl is always zero
+= 0=\nabla\cdot\vec X-\frac\partial{\partial t}(\nabla\cdot\vec B)=\nabla\cdot\vec X-\mu_0\frac{\partial\rho_m}{\partial t}
+- Magnetic charge is conserved
+= \frac{\partial\rho_m}{\partial t}=-\nabla\cdot\vec j_m
+- So
+= \nabla\cdot\vec X=-\mu_0\nabla\cdot\vec j_m\ \Rightarrow\ \vec X=-\mu_0\vec j_m
+# 17 5.9 C ae302f01
+For a thermodynamic system, the coefficient of volume expansion $\beta=\frac1V\left(\frac{\partial V}{\partial T}\right)_P$ and compressibility $\kappa=-\frac1V\left(\frac{\partial V}{\partial P}\right)_T$, where $V$, $T$, and $P$ are respectively the volume, temperature, and pressure. Considering that $\frac{dV}V$ is a perfect differential, we get
+A) $\left(\frac{\partial\beta}{\partial P}\right)_T=\left(\frac{\partial\kappa}{\partial T}\right)_P$
+B) $\left(\frac{\partial\beta}{\partial T}\right)_P=-\left(\frac{\partial\kappa}{\partial P}\right)_T$
+C) $\left(\frac{\partial\beta}{\partial P}\right)_T=-\left(\frac{\partial\kappa}{\partial T}\right)_P$
+D) $\left(\frac{\partial\beta}{\partial T}\right)_P=\left(\frac{\partial\kappa}{\partial P}\right)_T$
+# 18 3.17 B 8a8244b6
+A linearly polarized light of wavelength 590 nm is incident normally on the surface of a 20 µm thick quartz film. The plane of polarization makes an angle 30° with the optic axis. Refractive indices of ordinary and extraordinary waves differ by 0.0091, resulting in a phase difference of $f\pi$ between them after transmission. The value of $f$ (rounded off to two decimal places) and the state of polarization of the transmitted light is
+A) 0.62 and linear
+B) 0.62 and elliptical
+C) −0.38 and elliptical
+D) 0.5 and circular
+# 19 3.7 B
+The phase velocity $v_p$ of transverse waves on a one-dimensional crystal of atomic separation $d$ is related to the wavevector $k$ as $v_p=C\frac{\sin(kd/2)}{(kd/2)}$.
+The group velocity of these waves is
+A) $C\left[\cos(kd/2)-\frac{\sin(kd/2)}{(kd/2)}\right]$
+B) $C\cos(kd/2)$
+C) $C\left[\cos(kd/2)+\frac{\sin(kd/2)}{(kd/2)}\right]$
+D) $C\frac{\sin(kd/2)}{(kd/2)}$
+- First the frequency
+= \omega=v_pk=\frac{2C}d\sin\frac{kd}2
+- Group velocity
+= v_g=\frac{d\omega}{dk}=\frac{2C}d\cdot\frac d2\cos\frac{kd}2=C\cos\frac{kd}2
+# 20 4.12 A
+In a dielectric medium of relative permittivity 5, the amplitudes of the displacement current and conduction current are equal for an applied sinusoidal voltage of frequency $f=1$ MHz. The value of conductivity (in $\Omega^{-1}\text m^{-1}$) of the medium at this frequency is
+A) $2.78\times10^{-4}$
+B) $2.44\times10^{-4}$
+C) $2.78\times10^{-3}$
+D) $2.44\times10^{-3}$
+- Amplitudes of the two current densities
+= J_c=\sigma E_0,\qquad J_d=\omega\epsilon_0\epsilon_rE_0
+- Equal
+= \sigma=2\pi f\epsilon_0\epsilon_r=2\pi\times10^6\times5\times8.85\times10^{-12}=2.78\times10^{-4}
+!! 2*pi*1e6*5*8.85e-12 ~ 2.78e-4
+# 21 1.8 A d90147c1
+For a given vector $\vec F=-y\hat i+z\hat j+x^2\hat k$, the surface integral $\int_S(\vec\nabla\times\vec F)\cdot\hat r\,dS$ over the surface $S$ of a hemisphere of radius $R$ with the centre of the base at the origin is
+A) $\pi R^2$
+B) $\frac{2\pi R^2}3$
+C) $-\pi R^2$
+D) $-\frac{2\pi R^2}3$
+# 22 7.7 A 06693e96
+In the circuit shown, assuming the current gain $\beta=100$ and $V_{BE}=0.7$ V, what will be the collector voltage $V_C$ in V?
+Given: $V_{CC}=15$ V, $R_1=100$ kΩ, $R_2=50$ kΩ, $R_C=4.7$ kΩ, and $R_E=3.3$ kΩ
+A) 8.9
+B) 5.1
+C) 4.3
+D) 3.2
+- Quick way, without the base current: the divider gives
+= V_B=15\times\frac{50}{150}=5\ \text V,\qquad V_E=5-0.7=4.3\ \text V
+- Current and collector voltage
+= I_C\approx\frac{4.3}{3.3}=1.30\ \text{mA},\qquad V_C=15-1.30\times4.7=8.9\ \text V
+- With the base current ($R_{th}=33.3$ kΩ, $\beta=100$) one finds
+= I_C=\frac{100\times4.3}{33.3+101\times3.3}=1.17\ \text{mA},\qquad V_C=9.5\ \text V
+- The exact value is not among the options. That is why everybody got the marks for this question.
+!! 15-4.3/3.3*4.7 ~ 8.88
+# 23 3.0 B e3fdcb0e
+A uniform stick of length $l$ and mass $m$ pivoted at its top end is oscillating with an angular frequency $\omega_r$. Assuming small oscillations, the ratio $\omega_r/\omega_s$, where $\omega_s$ is the angular frequency of a simple pendulum of the same length, will be
+A) $\sqrt3$
+B) $\sqrt{\frac32}$
+C) $\sqrt2$
+D) $\frac1{\sqrt3}$
+# 24 3.12 C 996c3189
+An oil film in air of thickness 255 nm is illuminated by white light at normal incidence. As a consequence of interference, which colour will be predominantly visible in the reflected light?
+Given the refractive index of oil = 1.47
+A) Red (~650 nm)
+B) Blue (~450 nm)
+C) Green (~500 nm)
+D) Yellow (~560 nm)
+# 25 2.12 B 0a26546f
+Water from a tank is flowing down through a hole at its bottom with velocity 5 m/s. If this water falls on a flat surface kept below the hole at a distance of 0.1 m and spreads horizontally, the pressure (in kN/m²) exerted on the flat surface is closest to
+Given: acceleration due to gravity = 9.8 m/s² and density of water = 1000 kg/m³
+A) 13.5
+B) 27.0
+C) 17.6
+D) 6.8
+# 26 4.12 C d907e722
+At the planar interface of two dielectrics, which of the following statements related to the electric field ($\vec E$), electric displacement ($\vec D$) and polarization ($\vec P$) is true?
+A) Normal component of both $\vec D$ and $\vec P$ are continuous
+B) Normal component of both $\vec D$ and $\vec E$ are discontinuous
+C) Normal component of $\vec D$ is continuous and that of $\vec P$ is discontinuous
+D) Normal component of both $\vec E$ and $\vec P$ are continuous
+# 27 5.11 B 8913b6f9
+Consider a system of large number of particles that can be in three energy states with energies 0 meV, 1 meV, and 2 meV. At temperature $T=300$ K, the mean energy of the system (in meV) is closest to
+Given: Boltzmann constant $k_B=0.086$ meV/K
+A) 0.12
+B) 0.97
+C) 1.32
+D) 1.82
+# 28 5.1 A 0d236f59
+For the Maxwell-Boltzmann speed distribution, the ratio of the root-mean-square speed ($v_{\text{rms}}$) and the most probable speed ($v_{\text{max}}$) is
+Given: Maxwell-Boltzmann speed distribution function for a collection of particles of mass $m$ is $f(v)=\left(\frac m{2\pi k_BT}\right)^{3/2}4\pi v^2\exp\left(-\frac{mv^2}{2k_BT}\right)$, where $v$ is the speed and $k_BT$ is the thermal energy.
+A) $\sqrt{\frac32}$
+B) $\sqrt{\frac23}$
+C) $\frac32$
+D) $\frac23$
+# 29 7.4 A
+In an extrinsic p-type semiconductor, which of the following schematic diagram depicts the variation of the Fermi energy level ($E_F$) with temperature ($T$)?
+graphs
+- Low temperature: the holes come from the acceptors, whose level is just above $E_V$. So $E_F$ starts close to $E_V$.
+- High temperature: pairs made by heat outnumber the dopants. The material becomes intrinsic and $E_F$ moves to the middle of the gap
+= E_F\to\frac{E_C+E_V}2
+- Near $E_V$ first, then up to the middle: figure (A). Figure (D) is the n-type case.
+# 30 5.12 A
+A container is occupied by a fixed number of non-interacting particles. If they are obeying Fermi-Dirac, Bose-Einstein, and Maxwell-Boltzmann statistics, the pressure in the container is $P_{FD},P_{BE}$ and $P_{MB}$, respectively. Then
+A) $P_{FD}>P_{MB}>P_{BE}$
+B) $P_{FD}>P_{MB}=P_{BE}$
+C) $P_{FD}>P_{BE}>P_{MB}$
+D) $P_{FD}=P_{MB}=P_{BE}$
+- Fermions may not share a state. They are pushed into higher states, which acts like a repulsion.
+- Bosons like to share a state. This acts like an attraction.
+- First correction to the ideal gas, with the thermal wavelength $\lambda$ and $g$ spin states
+= P=nk_BT\left(1\pm\frac{n\lambda^3}{2^{5/2}g}+\dots\right)
+- Plus for fermions, minus for bosons, nothing for the classical gas: $P_{FD}>P_{MB}>P_{BE}$.
+# 31 6.5 AC
+The spectral energy density $u_T(\lambda)$ vs wavelength ($\lambda$) curve of a black body shows a peak at $\lambda=\lambda_{\text{max}}$. If the temperature of the black body is doubled, then
+A) the maximum of $u_T(\lambda)$ shifts to $\lambda_{\text{max}}/2$
+B) the maximum of $u_T(\lambda)$ shifts to $2\lambda_{\text{max}}$
+C) the area under the curve becomes 16 times the original area
+D) the area under the curve becomes 8 times the original area
+- Wien
+= \lambda_{max}T=b\ \Rightarrow\ \lambda_{max}\to\frac{\lambda_{max}}2
+- The area is the total energy density (Stefan–Boltzmann)
+= \int u_T\,d\lambda=aT^4\ \Rightarrow\ 2^4=16\ \text{times}
+# 32 1.4 ABC
+A periodic function $f(x)=x^2$ for $-\pi<x<\pi$ is expanded in a Fourier series. Which of the following statement(s) is/are correct?
+A) Coefficients of all the sine terms are zero
+B) The first term in the series is $\frac{\pi^2}3$
+C) The second term in the series is $-4\cos x$
+D) Coefficients of all the cosine terms are zero
+- $x^2$ is even, so there are only cosines: (A) is true, (D) is false.
+- Constant term = mean value
+= \frac1\pi\int_0^\pi x^2\,dx=\frac{\pi^2}3
+- Cosine terms, by parts twice
+= a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac{4(-1)^n}{n^2}
+- For $n=1$ this is $-4$, so the second term is $-4\cos x$.
+# 33 6.13 AC
+The state of a harmonic oscillator is given as $\Psi=\frac1{\sqrt3}\psi_0-\frac1{\sqrt6}\psi_1+\frac1{\sqrt2}\psi_2$, where $\psi_0,\psi_1$ and $\psi_2$ are the normalized wave functions of ground, first excited, and second excited states, respectively. Which of the following statement(s) is/are true?
+A) A measurement of the energy of the system yields $E=\frac12\hbar\omega$ with non-zero probability
+B) A measurement of the energy of the system yields $E=\frac53\hbar\omega$ with non-zero probability
+C) Expectation value of the energy of the system $\langle E\rangle=\frac53\hbar\omega$
+D) Expectation value of the energy of the system $\langle E\rangle=\frac76\hbar\omega$
+- A measurement gives one of the levels $\frac12,\frac32,\frac52\,\hbar\omega$, with the probabilities
+= P_0=\tfrac13,\quad P_1=\tfrac16,\quad P_2=\tfrac12
+- (A) is true with $P_0=\frac13$. $\frac53\hbar\omega$ is not a level, so (B) is false.
+- Mean value
+= \langle E\rangle=\left(\tfrac13\cdot\tfrac12+\tfrac16\cdot\tfrac32+\tfrac12\cdot\tfrac52\right)\hbar\omega=\tfrac53\hbar\omega
+!! 1/6+1/4+5/4 ~ 1.6667
+# 34 2.9 AC 5c8f85e9
+A rod of mass $M$, length $L$ and non-uniform mass per unit length $\lambda(x)=\frac{3Mx^2}{L^3}$, is held horizontally by a pivot, as shown in the figure, and is free to move in the plane of the figure. For this rod, which of the following statements are true?
+A) Moment of inertia of the rod about an axis passing through the pivot is $\frac35ML^2$
+B) Moment of inertia of the rod about an axis passing through the pivot is $\frac13ML^2$
+C) Torque on the rod about the pivot is $\frac34MgL$
+D) If the rod is released, the point at a distance $\frac{2L}3$ from the pivot will fall with acceleration $g$
+- Moment of inertia
+= I=\int_0^Lx^2\,\frac{3Mx^2}{L^3}\,dx=\tfrac35ML^2
+- Torque of the weight
+= \tau=\int_0^Lgx\,\frac{3Mx^2}{L^3}\,dx=\tfrac34MgL
+- Angular acceleration, then the point at $\frac{2L}3$
+= \alpha=\frac\tau I=\frac{5g}{4L},\qquad a=\frac{2L}3\alpha=\frac{5g}6\neq g
+- (A) and (C) are true.
+# 35 5.10 BC
+Which of the following schematic plots correctly represent(s) a first order phase transition occurring at temperature $T=T_c$? Here $g$, $s$, $v$ are specific Gibbs free energy, entropy and volume, respectively.
+graphs
+- At $T_c$ both phases are in equilibrium, so $g$ is the same for both. It is continuous and only has a kink. In (A) it jumps: wrong.
+- First derivatives of $g$ jump
+= s=-\left(\frac{\partial g}{\partial T}\right)_P,\qquad v=\left(\frac{\partial g}{\partial P}\right)_T
+- So (B) and (C) are right.
+- $s>0$ means that $g$ always falls with $T$. In (D) it rises after $T_c$: wrong.
+# 36 2.8 ABC 1ca1d47c
+A particle ($p_1$) of mass $m$ moving with speed $v$ collides with a stationary identical particle ($p_2$). The particles bounce off each other elastically with $p_1$ getting deflected by an angle $\theta=30°$ from its original direction. Then, which of the following statement(s) is/are true after the collision?
+A) Speed of $p_1$ is $\frac{\sqrt3}2v$
+B) Kinetic energy of $p_2$ is 25% of the total energy
+C) Angle between the directions of motion of the two particles is 90°
+D) The kinetic energy of the centre of mass of $p_1$ and $p_2$ decreases
+- Equal masses, elastic, one at rest: momentum and energy give
+= \vec v=\vec v_1+\vec v_2,\quad v^2=v_1^2+v_2^2\ \Rightarrow\ \vec v_1\perp\vec v_2
+- So the three velocities form a right triangle with $v$ as the long side
+= v_1=v\cos30°=\tfrac{\sqrt3}2v,\qquad v_2=v\sin30°=\tfrac v2
+- Energy share of $p_2$
+= \frac{v_2^2}{v^2}=\tfrac14=25\,\%
+- No outer force acts, so the centre of mass keeps its velocity and its kinetic energy. (D) is false.
+# 37 3.4 ABD
+A wave travelling along the $x$-axis with $y$ representing its displacement is described by ($v$ is the speed of the wave)
+A) $\frac{\partial y}{\partial x}+\frac1v\frac{\partial y}{\partial t}=0$
+B) $\frac{\partial y}{\partial x}-\frac1v\frac{\partial y}{\partial t}=0$
+C) $\frac{\partial^2y}{\partial x^2}+\frac1{v^2}\frac{\partial^2y}{\partial t^2}=0$
+D) $\frac{\partial^2y}{\partial x^2}-\frac1{v^2}\frac{\partial^2y}{\partial t^2}=0$
+- A wave to the right is $y=f(x-vt)$
+= \frac{\partial y}{\partial x}=f',\quad\frac{\partial y}{\partial t}=-vf'\ \Rightarrow\ \text{(A)}
+- A wave to the left is $y=f(x+vt)$
+= \frac{\partial y}{\partial t}=+vf'\ \Rightarrow\ \text{(B)}
+- Differentiate once more. The sign of $v$ drops out, so both directions obey (D). (C) has the wrong sign.
+- (D) covers waves both ways, (A) and (B) one way each. The official key accepts "A, B, D" and also "D" alone.
+# 38 3.15 BCD
+An objective lens with half angular aperture $\alpha$ is illuminated with light of wavelength $\lambda$. The refractive index of the medium between the sample and the objective is $n$. The lateral resolving power of the optical system can be increased by
+A) decreasing both $\lambda$ and $\alpha$
+B) decreasing $\lambda$ and increasing $\alpha$
+C) increasing both $\alpha$ and $n$
+D) decreasing $\lambda$ and increasing $n$
+- Smallest distance a microscope can separate (Abbe)
+= d_{min}=\frac{0.61\lambda}{n\sin\alpha}
+- Resolving power
+= \frac1{d_{min}}\propto\frac{n\sin\alpha}\lambda
+- It grows with larger $n$, larger $\alpha$ and smaller $\lambda$: (B), (C) and (D). In (A) the smaller $\alpha$ works against it.
+# 39 4.11 AC c947a1b2
+Which of the following statement(s) is/are true for a LC circuit with $L=25$ mH and $C=4$ µF?
+A) Resonance frequency is close to 503 Hz
+B) The impedance at 1 kHz is 15 Ω
+C) At a frequency of 200 Hz, the voltage lags the current in the circuit
+D) At a frequency of 700 Hz, the voltage lags the current in the circuit
+- Resonance
+= f_0=\frac1{2\pi\sqrt{LC}}=\frac1{2\pi\sqrt{10^{-7}}}=503\ \text{Hz}
+- Series circuit at 1 kHz
+= Z=\left|\omega L-\frac1{\omega C}\right|=157-40=117\ \Omega\neq15\ \Omega
+- Below resonance (200 Hz) the capacitor wins, so the voltage lags the current: (C) is true. Above it (700 Hz) the coil wins and the voltage leads.
+- In a parallel LC circuit it is the other way round. The question does not say which one, so the official key also accepts "A, D".
+!! 1/(2*pi*sqrt(1e-7)) ~ 503.3
+!! 2*pi*1000*.025-1/(2*pi*1000*4e-6) ~ 117.3
+# 40 2.4 ABC 7e95a63d
+For a particle moving in a general central force field, which of the following statement(s) is/are true?
+A) The angular momentum is a constant of motion
+B) Kepler's second law is valid
+C) The motion is confined to a plane
+D) Kepler's third law is valid
+- A central force has no torque
+= \vec\tau=\vec r\times f(r)\hat r=0\ \Rightarrow\ \vec L=\text{const}
+- $\vec L$ keeps its direction, and $\vec r\perp\vec L$. The motion stays in one plane.
+- $L$ keeps its size: equal areas in equal times, which is Kepler's second law
+= \frac{dA}{dt}=\frac L{2m}
+- The third law $T^2\propto a^3$ needs a force $\propto1/r^2$. It is not general.
+# 41 7.0 3.62 61dd326f
+The lattice constant (in Å) of copper, which has FCC structure, is ______ (rounded off to two decimal places).
+Given: density of copper is 8.91 g cm⁻³ and its atomic mass is 63.55 g mol⁻¹; Avogadro's number = $6.023\times10^{23}$ mol⁻¹
+# 42 7.5 0.43 8277e3e3
+Two silicon diodes are connected to a battery and two resistors (upper one 10 Ω, lower one 5 Ω) as shown in the figure. The + terminal of the battery is on the left. The current through the battery is ______ A (rounded off to two decimal places).
+Given: The forward voltage drop across each diode = 0.7 V
+# 43 1.3 0.010 dc6b7d81
+The absolute error in the value of $\sin\theta$ if approximated up to two terms in the Taylor's series for $\theta=60°$ is ______ (rounded off to three decimal places).
+# 44 2.2 1.10
+A single pendulum hanging vertically in an elevator has a time period $T_0$ when the elevator is stationary. If the elevator moves upward with an acceleration of $a=0.2g$, the time period of oscillations is $T_1$. Here $g$ is the acceleration due to gravity. The ratio $\frac{T_0}{T_1}$ is ______ (rounded off to two decimal places).
+- In the elevator the pendulum feels
+= g'=g+a=1.2g
+- Period $T=2\pi\sqrt{l/g}$, so
+= \frac{T_0}{T_1}=\sqrt{\frac{g'}g}=\sqrt{1.2}=1.10
+!! sqrt(1.2) ~ 1.095
+# 45 6.2 0.87
+A spacecraft has speed $v_s=fc$ with respect to the earth, where $c$ is the speed of light in vacuum. An observer in the spacecraft measures the time of one complete rotation of the earth to be 48 hours. The value of $f$ is ______ (rounded off to two decimal places).
+- On the earth one rotation takes 24 hours. The spacecraft sees this moving clock run slow
+= \gamma=\frac{48}{24}=2
+- Speed
+= f=\sqrt{1-\frac1{\gamma^2}}=\frac{\sqrt3}2=0.87
+!! sqrt(3)/2 ~ .866
+# 46 2.1 2.79 cb2a6ecc
+The sum of the $x$-components of unit vectors $\dot{\hat r}$ and $\dot{\hat\theta}$ for a particle moving with angular speed 2 rad s⁻¹ at angle $\theta=215°$ is ______ (rounded off to two decimal places).
+- Derivatives of the unit vectors
+= \dot{\hat r}=\dot\theta\,\hat\theta,\qquad\dot{\hat\theta}=-\dot\theta\,\hat r
+- Their $x$ parts, with $\hat\theta_x=-\sin\theta$ and $\hat r_x=\cos\theta$
+= -\dot\theta(\sin\theta+\cos\theta)
+- At 215° both are negative
+= -2(-0.574-0.819)=2.79
+!! 2*.573576+2*.819152 ~ 2.785
+# 47 3.2 0.625
+Consider a spring mass system with mass 0.5 kg and spring constant $k=2$ N m⁻¹ in a viscous medium with drag coefficient $b=3$ kg s⁻¹. The additional mass required so that the motion becomes critically damped is ______ kg (rounded off to three decimal places).
+- Critical damping
+= b^2=4mk\ \Rightarrow\ m=\frac{b^2}{4k}=\frac98=1.125\ \text{kg}
+- Already there: 0.5 kg
+= \Delta m=1.125-0.5=0.625\ \text{kg}
+# 48 1.6 0.44
+Unit vector normal to the equipotential surface of $V(x,y,z)=4x^2+y^2+z$ at $(1,2,1)$ is given by $(a\hat i+b\hat j+c\hat k)$. The value of $|b|$ is ______ (rounded off to two decimal places).
+- The gradient is normal to the surface
+= \nabla V=(8x,\,2y,\,1)=(8,4,1)
+- Its length is $\sqrt{64+16+1}=9$
+= |b|=\frac49=0.44
+# 49 3.4 1.96
+A rectangular pulse of width 0.5 cm is travelling to the right on a taut string (shown by full line in the figure) that has mass per unit length $\mu_1$. The string is attached to another taut string (shown by dashed line) of mass per unit length $\mu_2$. If the tension in both the strings is the same, and the transmitted pulse has width 0.7 cm, the ratio $\mu_1/\mu_2$ is ______ (rounded off to two decimal places).
+- The pulse takes the same time to pass the joint on both sides. So the width goes with the speed
+= \frac{w_2}{w_1}=\frac{v_2}{v_1}
+- Speed on a string $v=\sqrt{T/\mu}$, with the same $T$
+= \frac{v_2}{v_1}=\sqrt{\frac{\mu_1}{\mu_2}}=\frac{0.7}{0.5}=1.4
+- So
+= \frac{\mu_1}{\mu_2}=1.4^2=1.96
+# 50 6.16 4.8
+An $\alpha$ particle with energy of 3 MeV is moving towards a nucleus of ⁵⁰Sn. Its minimum distance of approach to the nucleus is $f\times10^{-14}$ m. The value of $f$ is ______ (rounded off to one decimal place).
+- 50 is the charge number of tin. Head-on, all kinetic energy turns into potential energy
+= K=\frac{(2e)(50e)}{4\pi\epsilon_0d}
+- With $\frac{e^2}{4\pi\epsilon_0}=1.44$ MeV fm
+= d=\frac{100\times1.44}3=48\ \text{fm}=4.8\times10^{-14}\ \text m
+!! 100*1.44/3 ~ 48
+# 51 6.10 0.14
+In a X-Ray tube operating at 20 kV, the ratio of the de-Broglie wavelength of the incident electrons to the shortest wavelength of the generated X-rays is ______ (rounded off to two decimal places).
+Given: e/m ratio for an electron = $1.76\times10^{11}$ C kg⁻¹ and the speed of light in vacuum is $3\times10^8$ m s⁻¹
+- Electron and shortest X-ray
+= \lambda_e=\frac h{\sqrt{2meV}},\qquad\lambda_{min}=\frac{hc}{eV}
+- Ratio: $h$ cancels
+= \frac{\lambda_e}{\lambda_{min}}=\frac1c\sqrt{\frac{eV}{2m}}=\frac1{3\times10^8}\sqrt{\frac{1.76\times10^{11}\times2\times10^4}2}=0.14
+!! sqrt(1.76e11*2e4/2)/3e8 ~ .1398
+# 52 6.6 2.49
+A point source emitting photons of 2 eV energy and 1 W of power is kept at a distance of 1 m from a small piece of a photoelectric material of area $10^{-4}$ m². If the efficiency of generation of photoelectrons is 10%, then the number of photoelectrons generated are $f\times10^{12}$ per second. The value of $f$ is ______ (rounded off to two decimal places).
+Given: 1 eV = $1.6\times10^{-19}$ J
+- Photons sent out per second
+= N=\frac1{2\times1.6\times10^{-19}}=3.125\times10^{18}
+- They spread over a sphere of 1 m. The piece catches
+= N\,\frac{10^{-4}}{4\pi}=2.49\times10^{13}
+- One in ten frees an electron
+= 2.49\times10^{12}\ \Rightarrow\ f=2.49
+!! 1/3.2e-19*1e-4/(4*pi)*.1 ~ 2.487e12
+# 53 6.17 0.73
+Consider the $\alpha$-decay $^{232}_{90}\text{Th}\to{}^{228}_{88}\text{Ra}$. In an experiment with one gram of $^{232}_{90}\text{Th}$, the average count rate (integrated over the entire volume) measured by the $\alpha$-detector is 3000 counts s⁻¹. If the half life of $^{232}_{90}\text{Th}$ is given as $4.4\times10^{17}$ s, then the efficiency of the $\alpha$-detector is ______ (rounded off to two decimal places).
+Given: Avogadro's number = $6.023\times10^{23}$ mol⁻¹
+- Nuclei in one gram
+= N=\frac{6.023\times10^{23}}{232}=2.60\times10^{21}
+- Decays per second
+= A=\frac{\ln2}{T_{1/2}}N=\frac{0.693}{4.4\times10^{17}}\times2.60\times10^{21}=4090
+- Efficiency
+= \frac{3000}{4090}=0.73
+!! 3000/(log(2)/4.4e17*6.023e23/232) ~ .7336
+# 54 6.10 2.4
+In the Thomson model of hydrogen atom, the nuclear charge is distributed uniformly over a sphere of radius $R$. The average potential energy of an electron confined within this atom can be taken as $V=-\frac{e^2}{4\pi\epsilon_0R}$. Taking the uncertainty in position to be the radius of the atom, the minimum value of $R$ for which an electron will be confined within the atom is estimated to be $f\times10^{-11}$ m. The value of $f$ is ______ (rounded off to one decimal place).
+Given: The uncertainty product of momentum and position is $\hbar=1\times10^{-34}$ J s, $e=1.6\times10^{-19}$ C, and $\frac1{4\pi\epsilon_0}=9\times10^9$ N m² C⁻²
+- The electron has at least the momentum $p=\hbar/R$
+= K=\frac{\hbar^2}{2mR^2}
+- It stays inside as long as the total energy is not positive. Limit
+= \frac{\hbar^2}{2mR^2}=\frac{e^2}{4\pi\epsilon_0R}\ \Rightarrow\ R=\frac{\hbar^2}{2m}\cdot\frac{4\pi\epsilon_0}{e^2}
+- Numbers, with $m=9.1\times10^{-31}$ kg
+= R=\frac{10^{-68}}{2\times9.1\times10^{-31}\times9\times10^9\times2.56\times10^{-38}}=2.4\times10^{-11}\ \text m
+!! 1e-68/(2*9.1e-31*9e9*2.56e-38) ~ 2.385e-11
+# 55 1.11 7.75
+The sum of the eigenvalues $\lambda_1$ and $\lambda_2$ of matrix $B=I+A+A^2$, where $A=\begin{bmatrix}2&1\\-0.5&0.5\end{bmatrix}$ is ______ (rounded off to two decimal places).
+- The sum of the eigenvalues is the trace
+= \text{tr}B=\text{tr}I+\text{tr}A+\text{tr}A^2
+- For $A^2$ use trace and determinant of $A$: $\text{tr}A=2.5$, $\det A=1+0.5=1.5$
+= \text{tr}A^2=(\text{tr}A)^2-2\det A=6.25-3=3.25
+- Together
+= 2+2.5+3.25=7.75
+# 56 5.3 0.89
+A container of volume $V$ has helium gas in it with $N$ number of He atoms. The mean free path of these atoms is $\lambda_{\text{He}}$. Another container has argon gas with the same number of Ar atoms in volume $2V$ with their mean free path being $\lambda_{\text{Ar}}$. Taking the radius of Ar atoms to be 1.5 times the radius of He atoms, the ratio $\lambda_{\text{Ar}}/\lambda_{\text{He}}$ is ______ (rounded off to two decimal places).
+- Mean free path
+= \lambda=\frac V{\sqrt2\,\pi d^2N}
+- Twice the volume, 1.5 times the size
+= \frac{\lambda_{Ar}}{\lambda_{He}}=\frac2{1.5^2}=0.89
+!! 2/2.25 ~ .889
+# 57 6.3 0.93
+Three frames $F_0,F_1$ and $F_2$ are in relative motion. The frame $F_0$ is at rest, $F_1$ is moving with velocity $v_1\hat i$ with respect to $F_0$ and $F_2$ is moving with velocity $v_2\hat i$ with respect to $F_1$. A particle is moving with velocity $v_3\hat i$ with respect to $F_2$. If $v_1=v_2=v_3=c/2$, where $c$ is the speed of light, the speed of the particle with respect to $F_0$ is $fc$. The value of $f$ is ______ (rounded off to two decimal places).
+- Velocity of the particle in $F_1$
+= u_1=\frac{0.5+0.5}{1+0.25}c=0.8c
+- Once more, into $F_0$
+= u_0=\frac{0.8+0.5}{1+0.4}c=\frac{13}{14}c=0.93c
+!! 13/14 ~ .9286
+# 58 6.4 1.62
+A fission device explodes into two pieces of rest masses $m$ and $0.5m$ with no loss of energy into any other form. These masses move apart respectively with speeds $\frac c{\sqrt{13}}$ and $\frac c2$, with respect to the stationary frame. If the rest mass of the device is $fm$ then $f$ is ______ (rounded off to two decimal places).
+- The two factors
+= \gamma_1=\frac1{\sqrt{1-\frac1{13}}}=1.041,\qquad\gamma_2=\frac1{\sqrt{1-\frac14}}=1.155
+- Energy is conserved, and the device was at rest
+= fmc^2=\gamma_1mc^2+\gamma_2(0.5m)c^2
+- So
+= f=1.041+0.577=1.62
+!! 1/sqrt(1-1/13)+.5/sqrt(.75) ~ 1.618
+# 59 4.13 0.031
+A conducting wire AB of length 1 m has resistance of 1.6 Ω. It is connected to a voltage source of 0.5 V with negligible resistance as shown in the figure. The corresponding electric and magnetic fields give Poynting vectors $\vec S(\vec r)$ all around the wire. Surface integral $\int\vec S\cdot d\vec a$ is calculated over a virtual sphere of diameter 0.2 m with its centre on the wire, as shown. The value of the integral is ______ W (rounded off to three decimal places).
+- Poynting's theorem for steady fields: the energy that flows through the sphere is the heat made by the wire inside it.
+- Heat of the whole wire
+= P=\frac{V^2}R=\frac{0.25}{1.6}=0.156\ \text W
+- Inside the sphere are 0.2 m of 1 m
+= 0.2\times0.156=0.031\ \text W
+- The flow goes inwards. With $d\vec a$ pointing outwards the integral would have a minus sign; the official answer is the size.
+!! .25/1.6*.2 ~ .03125
+# 60 4.3 1.67
+A metallic sphere of radius $R$ is held at electrostatic potential $V$. It is enclosed in a concentric thin metallic shell of radius $2R$ at potential $2V$. If the potential at the distance $\frac32R$ from the centre of the sphere is $fV$, then the value of $f$ is ______ (rounded off to two decimal places).
+- Between the two there is no charge. The solution of Laplace's equation that depends only on $r$
+= \phi(r)=a+\frac br
+- Boundary values
+= a+\frac bR=V,\qquad a+\frac b{2R}=2V\ \Rightarrow\ b=-2VR,\ a=3V
+- At $r=\frac32R$
+= \phi=3V-\frac43V=\frac53V=1.67V
+!! 3-4/3 ~ 1.6667

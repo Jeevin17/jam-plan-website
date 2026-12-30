@@ -1,0 +1,833 @@
+# 2010.1 1.11 C
+A matrix is given by $M=\frac1{\sqrt2}\begin{pmatrix}i&1\\1&i\end{pmatrix}$. The eigenvalues of $M$ are
+A) real and positive
+B) purely imaginary with modulus 1
+C) complex with modulus 1
+D) real and negative
+- Without the factor in front
+= (i-\mu)^2-1=0\ \Rightarrow\ \mu=i\pm1
+- With the factor
+= \lambda=\frac{\pm1+i}{\sqrt2},\qquad|\lambda|=\frac{\sqrt{1+1}}{\sqrt2}=1
+- Both have a real and an imaginary part: complex with modulus 1.
+# 2010.2 7.2 B
+The value of $\theta$ at which the first-order peak in X-ray ($\lambda=1.53$ Å) diffraction corresponding to (111) plane of a simple cubic structure with the lattice constant, $a=2.65$ Å, is approximately
+A) 15°
+B) 30°
+C) 45°
+D) 60°
+- Distance of the planes
+= d=\frac a{\sqrt3}=\frac{2.65}{1.732}=1.53\ \text Å
+- Bragg
+= \sin\theta=\frac\lambda{2d}=\frac12\ \Rightarrow\ \theta=30°
+!! asin(1.53*sqrt(3)/(2*2.65))*180/pi ~ 30
+# 2010.3 4.13 A
+The magnetic field associated with the electric field vector $\vec E=E_0\sin(kz-\omega t)\hat j$ is given by
+A) $\vec B=-\frac{E_0}c\sin(kz-\omega t)\hat i$
+B) $\vec B=\frac{E_0}c\sin(kz-\omega t)\hat i$
+C) $\vec B=\frac{E_0}c\sin(kz-\omega t)\hat j$
+D) $\vec B=\frac{E_0}c\sin(kz-\omega t)\hat k$
+- The wave runs along $+z$
+= \vec B=\frac1c\,\hat k\times\vec E,\qquad\hat k\times\hat j=-\hat i
+- So
+= \vec B=-\frac{E_0}c\sin(kz-\omega t)\,\hat i
+# 2010.4 7.13 D
+Consider the truth table (see the figure). The logic expression for $F$ is
+A) $AB+BC+CA$
+B) $\bar AB+A\bar C+\bar BC$
+C) $\bar C\bar A\bar B+A\bar B$
+D) $\bar C(A+\bar B)+A\bar B$
+- $F=1$ in the rows 000, 100, 101 and 110.
+- Test (D). For $C=0$ it is $A+\bar B$: 1 for 000, 100, 110 and 0 for 010. Right.
+- For $C=1$ only $A\bar B$ is left: 1 for 101. Right.
+- (C) gives 0 for 110, (A) gives 0 for 000 and (B) gives 1 for 010.
+# 2010.6 1.6 B
+The equation of a surface of revolution is $z=\pm\sqrt{\frac32x^2+\frac32y^2}$. The unit normal to the surface at the point $A\left(\sqrt{\frac23},0,1\right)$ is
+A) $\sqrt{\frac35}\hat i+\frac2{\sqrt{10}}\hat k$
+B) $\sqrt{\frac35}\hat i-\frac2{\sqrt{10}}\hat k$
+C) $\sqrt{\frac35}\hat i+\frac2{\sqrt5}\hat k$
+D) $\sqrt{\frac3{10}}\hat i+\frac2{\sqrt{10}}\hat j$
+- Write the surface as $\phi=\frac32x^2+\frac32y^2-z^2=0$. The gradient is the normal
+= \nabla\phi=(3x,3y,-2z)=\left(\sqrt6,0,-2\right)
+- Its length is $\sqrt{6+4}=\sqrt{10}$
+= \hat n=\sqrt{\tfrac6{10}}\,\hat i-\tfrac2{\sqrt{10}}\,\hat k=\sqrt{\tfrac35}\,\hat i-\tfrac2{\sqrt{10}}\,\hat k
+# 2010.7 5.1 A 459b2318
+A gas of molecules each having mass $m$ is in thermal equilibrium at a temperature $T$. Let $v_x,v_y,v_z$ be the Cartesian components of velocity, $\vec v$, of a molecule. The mean value of $(v_x-\alpha v_y+\beta v_z)^2$ is
+A) $(1+\alpha^2+\beta^2)\frac{k_BT}m$
+B) $(1-\alpha^2+\beta^2)\frac{k_BT}m$
+C) $(\beta^2-\alpha^2)\frac{k_BT}m$
+D) $(\alpha^2+\beta^2)\frac{k_BT}m$
+# 2010.8 2.2 C
+A circular platform is rotating with a uniform angular speed $\omega$ counterclockwise about an axis passing through its centre and perpendicular to its plane as shown in the figure. A person of mass $m$ walks radially inward with a uniform speed $v$ on the platform. The magnitude and the direction of the Coriolis force (with respect to the direction along which the person walks) is
+A) $2m\omega v$ towards his left
+B) $2m\omega v$ towards his front
+C) $2m\omega v$ towards his right
+D) $2m\omega v$ towards his back
+- With $\vec\omega=\omega\hat z$ and $\vec v=-v\hat r$
+= \vec F=-2m\,\vec\omega\times\vec v=2m\omega v\,(\hat z\times\hat r)=2m\omega v\,\hat\phi
+- The person looks towards the centre. The direction $\hat\phi$ (counterclockwise) is then on the right hand side.
+- Remember: on a counterclockwise platform everything drifts to the right, as on the northern half of the Earth.
+# 2010.9 3.17 D 3fff950f
+A quarter-wave plate is placed in between a polarizer and a photo-detector. When the optic axis of the quarter-wave plate is kept initially parallel to the pass axis of the polarizer and perpendicular to the direction of light propagation, the intensity of light passing through the quarter-wave plate is measured to be $I_0$ (see the figure). If the quarter wave plate is now rotated by 45° about an axis parallel to the light propagation, what would be the intensity of the emergent light measured by the photo-detector?
+A) $\frac{I_0}{\sqrt2}$
+B) $\frac{I_0}2$
+C) $\frac{I_0}{2\sqrt2}$
+D) $I_0$
+# 2010.10 2.8 C 282901d1
+A particle of mass $m$, moving with a velocity $\vec v=v_0(\hat i+\hat j)$, collides elastically with another particle of mass $2m$ which is at rest initially. Here, $v_0$ is a constant. Which of the following statements is correct?
+A) The direction along which the centre of mass moves before collision is $-\left(\frac{\hat i+\hat j}{\sqrt2}\right)$
+B) The speed of the particle of mass $m$ before collision in the center of mass frame is $\sqrt2v_0$
+C) After collision the speed of the particle with mass $2m$ in the centre of mass frame is $\frac{\sqrt2}3v_0$
+D) The speed of the particle of mass $2m$ before collision in the center of mass frame is $\sqrt2v_0$
+- Velocity of the centre of mass
+= \vec V=\frac{m\vec v}{3m}=\frac{v_0}3(\hat i+\hat j),\qquad V=\frac{\sqrt2}3v_0
+- It moves along $+(\hat i+\hat j)$: (A) is false.
+- In its frame before the hit
+= u_m=\sqrt2v_0-\tfrac{\sqrt2}3v_0=\tfrac{2\sqrt2}3v_0,\qquad u_{2m}=\tfrac{\sqrt2}3v_0
+- So (B) and (D) are false. An elastic hit does not change the speeds in this frame, only the directions: (C).
+# 2010.11 2.12 B
+A trapped air bubble of volume $V_0$ is released from a depth $h$ measured from the water surface in a large water tank. The volume of the bubble grows to $2V_0$ as it reaches just below the surface. The temperature of the water and the pressure above the surface of water ($10^5$ N/m²) remain constant throughout the process. If the density of water is 1000 kg/m³ and the acceleration due to gravity is 10 m/s², then the depth $h$ is
+A) 1 m
+B) 10 m
+C) 50 m
+D) 100 m
+- Constant temperature: $PV$ stays the same
+= (P_0+\rho gh)V_0=P_0\cdot2V_0
+- So
+= h=\frac{P_0}{\rho g}=\frac{10^5}{10^4}=10\ \text m
+# 2010.12 6.12 B 69ec3322
+A particle of mass $m$ is confined in a two-dimensional infinite square well potential of side $a$. The eigen-energy of the particle in a given state is $E=\frac{25\pi^2\hbar^2}{ma^2}$. The state is
+A) 4-fold degenerate
+B) 3-fold degenerate
+C) 2-fold degenerate
+D) Non-degenerate
+# 2010.13 3.7 D
+For a wave in a medium the angular frequency $\omega$ and the wave vector $\vec k$ are related by, $\omega^2=(\omega_0^2+c^2k^2)$, where $\omega_0$ and $c$ are constants. The product of group and phase velocities, i.e. $v_gv_p$ is
+A) $0.25c^2$
+B) $0.4c^2$
+C) $0.5c^2$
+D) $c^2$
+- Differentiate
+= 2\omega\,d\omega=2c^2k\,dk\ \Rightarrow\ \frac\omega k\cdot\frac{d\omega}{dk}=c^2
+- The left side is just $v_pv_g$.
+# 2010.14 6.15 C
+Three identical non-interacting particles, each of spin ½ and mass $m$, are moving in a one-dimensional infinite potential well given by $V(x)=0$ for $0<x<a$ and $\infty$ for $x\le0$ and $x\ge a$.
+The energy of the lowest energy state of the system is
+A) $\frac{\pi^2\hbar^2}{ma^2}$
+B) $\frac{2\pi^2\hbar^2}{ma^2}$
+C) $\frac{3\pi^2\hbar^2}{ma^2}$
+D) $\frac{5\pi^2\hbar^2}{2ma^2}$
+- Spin ½ means Pauli: two particles with $n=1$, the third with $n=2$
+= E=(1+1+4)\,\frac{\pi^2\hbar^2}{2ma^2}=\frac{3\pi^2\hbar^2}{ma^2}
+# 2010.15 4.5 D
+Assume that $z=0$ plane is the interface between two linear and homogeneous dielectrics (see the figure). The relative permittivities are $\varepsilon_r=5$ for $z>0$ and $\varepsilon_r=4$ for $z<0$. The electric field in the region $z>0$ is $\vec E_1=(3\hat i-5\hat j+4\hat k)$ kV/m. If there are no free charges on the interface, the electric field in the region $z<0$ is given by
+A) $\vec E_2=\left(\frac34\hat i-\frac54\hat j+\hat k\right)$ kV/m
+B) $\vec E_2=(3\hat i-5\hat j+\hat k)$ kV/m
+C) $\vec E_2=(3\hat i-5\hat j-5\hat k)$ kV/m
+D) $\vec E_2=(3\hat i-5\hat j+5\hat k)$ kV/m
+- The part along the surface stays: $3\hat i-5\hat j$.
+- Without free charge $D_z$ stays
+= 5\times4=4\times E_{2z}\ \Rightarrow\ E_{2z}=5
+# 2011.1 1.8 B
+The line integral $\int_A^B\vec F\cdot d\vec l$, where $\vec F=\frac x{\sqrt{x^2+y^2}}\hat x+\frac y{\sqrt{x^2+y^2}}\hat y$, along the semi-circular path as shown in the figure is
+A) $-2$
+B) 0
+C) 2
+D) 4
+- The field is a gradient
+= \vec F=\hat r=\nabla r
+- So only the ends count
+= \int_A^B\nabla r\cdot d\vec l=r_B-r_A=1-1=0
+- Or: $\hat r$ is at right angles to a circle everywhere.
+# 2011.2 3.1 B
+Six simple harmonic oscillations each of same frequency and equal amplitude are superposed. The phase difference between any two consecutive oscillations i.e., $\phi_n-\phi_{n-1}=\Delta\phi$ is constant, where $\phi_n$ is the phase of the $n$th oscillation. If the resultant amplitude of the superposition is zero, what is the phase difference $\Delta\phi$?
+A) $\frac\pi6$
+B) $\frac\pi3$
+C) $\frac\pi2$
+D) $2\pi$
+- Resultant of $N$ equal oscillations
+= A=a\left|\frac{\sin(N\Delta\phi/2)}{\sin(\Delta\phi/2)}\right|
+- Zero for $N=6$
+= 3\Delta\phi=\pi\ \Rightarrow\ \Delta\phi=\frac\pi3
+- In a picture: six arrows form a closed hexagon.
+# 2011.3 3.0 B 4e531199
+A particle of mass $m$ is moving in a potential $V(x)=\frac12m\omega_0^2x^2+\frac a{2mx^2}$, where $\omega_0$ and $a$ are positive constants. The angular frequency of small oscillations for the simple harmonic motion of the particle about a stable minimum of the potential $V(x)$ is
+A) $\sqrt2\omega_0$
+B) $2\omega_0$
+C) $4\omega_0$
+D) $4\sqrt2\omega_0$
+# 2011.4 3.17 B 6eed139e
+Intensity of three different light beams after passing through an analyzer is found to vary as shown in the graphs (see the figure). Identify the option giving the correct states of polarization of the incident beams from the graphs.
+A) Graph 1: Linear Polarization, Graph 2: Circular Polarization, Graph 3: Elliptic Polarization
+B) Graph 1: Circular Polarization, Graph 2: Linear Polarization, Graph 3: Elliptic Polarization
+C) Graph 1: Unpolarized, Graph 2: Circular Polarization, Graph 3: Linear Polarization
+D) Graph 1: Unpolarized, Graph 2: Elliptic Polarization, Graph 3: Circular Polarization
+# 2011.5 7.14 D
+Which of the following circuits <b>does not</b> satisfy the Boolean expression $A\bar B+\bar AB=F$?
+graphs
+- Wanted is the XOR gate: 1 if exactly one input is 1.
+- (A) is the expression itself. (B)
+= (A+B)\,\overline{AB}=(A+B)(\bar A+\bar B)=A\bar B+\bar AB
+- (C) is $(A+B)(\bar A+\bar B)$: the same again.
+- (D)
+= AB+\bar A\bar B
+- That is 1 for equal inputs, the opposite (XNOR). So (D).
+# 2011.6 6.6 C
+Light described by the equation $E=(90\text{ V/m})[\sin(6.28\times10^{15}\text{ s}^{-1})t+\sin(12.56\times10^{15}\text{ s}^{-1})t]$ is incident on a metal surface. The work function of the metal is 2.0 eV. Maximum kinetic energy of the photoelectrons will be
+A) 2.14 eV
+B) 4.28 eV
+C) 6.28 eV
+D) 12.56 eV
+- The light contains two frequencies. The larger one gives the fastest electrons
+= \nu=\frac{12.56\times10^{15}}{2\pi}=2\times10^{15}\ \text{Hz}
+- With $h=4.14\times10^{-15}$ eV s
+= K=h\nu-\phi=8.28-2.0=6.28\ \text{eV}
+!! 4.14*12.56/(2*pi)-2 ~ 6.276
+# 2011.7 5.1 D
+A gas of molecular mass $m$ is at temperature $T$. If the gas obeys Maxwell-Boltzmann velocity distribution, the average speed of molecules is given by
+A) $\sqrt{\frac{k_BT}m}$
+B) $\sqrt{\frac{2k_BT}m}$
+C) $\sqrt{\frac{2k_BT}{\pi m}}$
+D) $\sqrt{\frac{8k_BT}{\pi m}}$
+- Mean of the speed distribution
+= \bar v=4\pi\left(\frac m{2\pi k_BT}\right)^{3/2}\int_0^\infty v^3e^{-mv^2/2k_BT}dv
+- With $\int_0^\infty x^3e^{-\alpha x^2}dx=\frac1{2\alpha^2}$ and $\alpha=\frac m{2k_BT}$
+= \bar v=\sqrt{\frac{8k_BT}{\pi m}}
+- (B) is the most probable speed.
+# 2011.8 5.7 C c0cd5aeb
+Consider free expansion of one mole of an ideal gas in an adiabatic container from volume $V_1$ to $V_2$. The entropy change of the gas, calculated by considering a reversible process between the original state $(V_1,T)$ to the final state $(V_2,T)$ where $T$ is the temperature of the system, is denoted by $\Delta S_1$. The corresponding change in the entropy of the surrounding is $\Delta S_2$. Which of the following combinations is correct?
+A) $\Delta S_1=R\ln(V_1/V_2),\ \Delta S_2=-R\ln(V_1/V_2)$
+B) $\Delta S_1=-R\ln(V_1/V_2),\ \Delta S_2=R\ln(V_1/V_2)$
+C) $\Delta S_1=R\ln(V_2/V_1),\ \Delta S_2=0$
+D) $\Delta S_1=-R\ln(V_2/V_1),\ \Delta S_2=0$
+# 2011.9 4.1 C
+Equipotential surfaces corresponding to a particular charge distribution are given by $4x^2+(y-2)^2+z^2=V_i$, where the values of $V_i$ are constants. The electric field $\vec E$ at the origin is
+A) $\vec E=0$
+B) $\vec E=2\hat x$
+C) $\vec E=4\hat y$
+D) $\vec E=-4\hat y$
+- The potential is $V=4x^2+(y-2)^2+z^2$
+= \vec E=-\nabla V=-\left(8x,\ 2(y-2),\ 2z\right)
+- At the origin
+= \vec E=(0,4,0)=4\hat y
+# 2011.10 6.11 A
+The wave function of a quantum mechanical particle is given by $\psi(x)=\frac35\varphi_1(x)+\frac45\varphi_2(x)$, where $\varphi_1(x)$ and $\varphi_2(x)$ are eigenfunctions with corresponding energy eigenvalues $-1$ eV and $-2$ eV, respectively. The energy of the particle in the state $\psi$ is
+A) $-\frac{41}{25}$ eV
+B) $-\frac{11}5$ eV
+C) $-\frac{36}{25}$ eV
+D) $-\frac75$ eV
+- The probabilities are the squares
+= \langle E\rangle=\tfrac9{25}(-1)+\tfrac{16}{25}(-2)=-\tfrac{41}{25}\ \text{eV}
+# 2011.11 2.7 B 7a68c32c
+A rain drop falling vertically under gravity gathers moisture from the atmosphere at a rate given by $\frac{dm}{dt}=kt^2$, where $m$ is the instantaneous mass, $t$ is time and $k$ is a constant. The equation of motion of the rain drop is $m\frac{dv}{dt}+v\frac{dm}{dt}=mg$.
+If the drop starts falling at $t=0$, with zero initial velocity and initial mass $m_0$ (given: $m_0=2$ gm, $k=12$ gm/s³ and $g=1000$ cm/s²), the velocity ($v$) of the drop after one second is
+A) 250 cm/s
+B) 500 cm/s
+C) 750 cm/s
+D) 1000 cm/s
+# 2011.12 1.11 C
+Given two ($n\times n$) matrices $\hat P$ and $\hat Q$ such that $\hat P$ is Hermitian and $\hat Q$ is skew (anti)-Hermitian. Which one of the following combinations of $\hat P$ and $\hat Q$ is necessarily a Hermitian matrix?
+A) $\hat P\hat Q$
+B) $i\hat P\hat Q$
+C) $\hat P+i\hat Q$
+D) $\hat P+\hat Q$
+- Given
+= \hat P^\dagger=\hat P,\qquad\hat Q^\dagger=-\hat Q
+- An $i$ in front turns skew into Hermitian
+= (i\hat Q)^\dagger=-i\,\hat Q^\dagger=i\hat Q
+- The sum of two Hermitian matrices is Hermitian: (C).
+- (B) $(i\hat P\hat Q)^\dagger=i\hat Q\hat P$ is only the same if $\hat P$ and $\hat Q$ commute.
+# 2011.13 7.2 B
+An X-ray diffraction (XRD) experiment is carried out on a crystalline solid having <i>FCC</i> structure at room temperature. The solid undergoes a phase transformation on cooling to −20 °C and shows orthorhombic structure with small decrease in its unit cell lengths as compared to the <i>FCC</i> unit cell lengths. As a result, the (311) line of the XRD pattern corresponding to the <i>FCC</i> system
+A) will split into a doublet.
+B) will split into a triplet.
+C) will remain unchanged.
+D) will split into two separate doublets.
+- In a cubic crystal (311), (131) and (113) have the same plane distance, so they give one common line.
+- Orthorhombic: three different edges
+= \frac1{d^2}=\frac{h^2}{a^2}+\frac{k^2}{b^2}+\frac{l^2}{c^2}
+- Now it matters which edge belongs to the 3: three different distances, three lines.
+# 2011.14 4.0 B
+A closed Gaussian surface consisting of a hemisphere and a circular disc of radius $R$, is placed in a uniform electric field, $\vec E$, as shown in the figure. The circular disc makes an angle $\theta=30°$ with the vertical. The flux of the electric field vector coming out of the curved surface of the hemisphere is
+A) $\frac12\pi R^2E$
+B) $\frac{\sqrt3}2\pi R^2E$
+C) $\pi R^2E$
+D) $2\pi R^2E$
+- No charge inside: what goes in through the disc comes out through the hemisphere.
+- The disc is tilted by 30° against the vertical, so its normal is tilted by 30° against $\vec E$
+= \Phi=E\,\pi R^2\cos30°=\tfrac{\sqrt3}2\pi R^2E
+# 2011.15 7.3 D
+In an experiment, the resistance of a rectangular slab of a semiconductor is measured as a function of temperature. The semiconductor shows a resistance of 300 Ω at 200 K and 2 Ω at 250 K. Its energy band gap is
+[Given: ln(15) = 2.708, ln(10) = 2.303, $k_B=8.617\times10^{-5}$ eV/K]
+A) 0.138 eV
+B) 0.431 eV
+C) 0.690 eV
+D) 0.862 eV
+- The number of carriers goes with $e^{-E_g/2k_BT}$, so
+= R\propto e^{E_g/2k_BT}\ \Rightarrow\ \ln\frac{R_1}{R_2}=\frac{E_g}{2k_B}\left(\frac1{T_1}-\frac1{T_2}\right)
+- $\ln150=2.708+2.303=5.011$ and $\frac1{200}-\frac1{250}=10^{-3}$
+= E_g=2\times8.617\times10^{-5}\times5.011\times10^3=0.86\ \text{eV}
+!! 2*.08617*5.011 ~ .8636
+# 2012.1 1.1 B
+Given a function $f(x,t)$ of both position $x$ and time $t$, the value of $\frac{\partial\dot f}{\partial\dot x}$ (where $\dot f=\frac{df(x,t)}{dt},\ \dot x=\frac{dx}{dt}$) is
+A) $\frac{\partial^2f}{\partial x^2}$
+B) $\frac{\partial f}{\partial x}$
+C) $\frac{\dot f}{\dot x}$
+D) $\frac{df}{dx}$
+- Total time derivative
+= \dot f=\frac{\partial f}{\partial x}\dot x+\frac{\partial f}{\partial t}
+- $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial t}$ do not contain $\dot x$
+= \frac{\partial\dot f}{\partial\dot x}=\frac{\partial f}{\partial x}
+# 2012.2 1.6 B
+If $\vec F$ is a constant vector and $\vec r$ is the position vector then $\vec\nabla(\vec F\cdot\vec r)$ would be
+A) $(\vec\nabla\cdot\vec r)\vec F$
+B) $\vec F$
+C) $(\vec\nabla\cdot\vec F)\vec r$
+D) $|\vec r|\vec F$
+- Write it out
+= \vec F\cdot\vec r=F_xx+F_yy+F_zz
+- The derivatives are $F_x,F_y,F_z$
+= \nabla(\vec F\cdot\vec r)=\vec F
+# 2012.3 2.8 D 5e800e1b
+Three masses $m$, $2m$ and $3m$ are moving in $x$-$y$ plane with speeds $3u$, $2u$ and $u$, respectively, as shown in the figure. The three masses collide at the same time at $P$ and stick together. The velocity of the resulting mass would be
+A) $\frac u{12}(\hat x+\sqrt3\hat y)$
+B) $\frac u{12}(\hat x-\sqrt3\hat y)$
+C) $\frac u{12}(-\hat x+\sqrt3\hat y)$
+D) $\frac u{12}(-\hat x-\sqrt3\hat y)$
+# 2012.4 2.11 C
+The figure shows a thin square sheet of metal of uniform density along with possible choices for a set of principal axes (indicated by dashed lines) of the moment of inertia, lying in the plane of the sheet. The correct choice(s) for the principal axes would be (see the figure)
+A) p, q, and r
+B) p and r
+C) p and q
+D) p only
+- Principal axes are axes for which the mixed term vanishes
+= I_{xy}=-\int xy\,dm=0
+- p and q are lines of symmetry of the square: each piece at $(x,y)$ has a partner at $(-x,y)$. So $I_{xy}=0$ for both.
+- r: with the corner as origin all pieces have $x>0$ and $y>0$
+= I_{xy}=-\tfrac14Ma^2\neq0
+- So only p and q.
+# 2012.5 3.2 A 76352b07
+A lightly damped harmonic oscillator loses energy at the rate of 1% per minute. The decrease in amplitude of the oscillator per minute will be closest to
+A) 0.5%
+B) 1%
+C) 1.5%
+D) 2%
+# 2012.6 4.12 A
+A parallel plate air-gap capacitor is made up of two plates of area 10 cm² each kept at a distance of 0.88 mm. A sine wave of amplitude 10 V and frequency 50 Hz is applied across the capacitor as shown in the figure. The amplitude of the displacement current density (in mA/m²) between the plates will be closest to
+A) 0.03
+B) 0.30
+C) 3.00
+D) 30.00
+- Displacement current density
+= J_d=\varepsilon_0\frac{\partial E}{\partial t}\ \Rightarrow\ J_0=\frac{\varepsilon_0\,\omega V_0}d
+- Numbers
+= J_0=\frac{8.85\times10^{-12}\times314\times10}{0.88\times10^{-3}}=3.2\times10^{-5}\ \text{A/m}^2=0.03\ \text{mA/m}^2
+!! 8.85e-12*100*pi*10/.88e-3*1000 ~ .0316
+# 2012.7 5.1 C
+A tiny dust particle of mass $1.4\times10^{-11}$ kg is floating in air at 300 K. Ignoring gravity, its rms speed (in µm/s) due to random collisions with air molecules will be closest to
+A) 0.3
+B) 3
+C) 30
+D) 300
+- The dust takes part in the heat motion like a very heavy molecule
+= v_{rms}=\sqrt{\frac{3k_BT}m}=\sqrt{\frac{3\times1.38\times10^{-23}\times300}{1.4\times10^{-11}}}
+- The result is $3.0\times10^{-5}$ m/s = 30 µm/s.
+!! sqrt(3*1.38e-23*300/1.4e-11)*1e6 ~ 29.8
+# 2012.9 6.2 A
+Light takes 4 hours to cover the distance from Sun to Neptune. If you travel in a spaceship at a speed $0.99c$ (where $c$ is the speed of light in vacuum), the time (in minutes) required to cover the same distance measured with a clock on the spaceship will be approximately
+A) 34
+B) 56
+C) 85
+D) 144
+- Time in the frame of the Sun
+= t=\frac{240}{0.99}=242\ \text{min}
+- The clock in the ship runs slower
+= \tau=t\sqrt{1-0.99^2}=242\times0.141=34\ \text{min}
+!! 240/.99*sqrt(1-.99**2) ~ 34.2
+# 2012.10 6.17 D 5ed3dd58
+${}^{60}_{27}$Co is a radioactive nucleus of half-life $2\ln2\times10^8$ s. The activity of 10 g of ${}^{60}_{27}$Co in disintegrations per second is
+A) $\frac15\times10^{10}$
+B) $5\times10^{10}$
+C) $\frac15\times10^{14}$
+D) $5\times10^{14}$
+# 2012.11 7.2 B
+An X-ray beam of wavelength 1.54 Å is diffracted from the (110) planes of a solid with a cubic lattice of lattice constant 3.08 Å. The first-order Bragg diffraction occurs at
+A) $\sin^{-1}\left(\frac14\right)$
+B) $\sin^{-1}\left(\frac1{2\sqrt2}\right)$
+C) $\sin^{-1}\left(\frac12\right)$
+D) $\sin^{-1}\left(\frac1{\sqrt2}\right)$
+- Distance of the planes
+= d=\frac a{\sqrt{1+1+0}}=\frac{3.08}{\sqrt2}
+- Bragg
+= \sin\theta=\frac\lambda{2d}=\frac{1.54\sqrt2}{2\times3.08}=\frac{\sqrt2}4=\frac1{2\sqrt2}
+# 2012.12 7.13 D
+The Boolean expression $P+\bar PQ$, where $P$ and $Q$ are the inputs to a circuit, represents the following logic gate
+A) AND
+B) NAND
+C) NOT
+D) OR
+- Distributive law
+= P+\bar PQ=(P+\bar P)(P+Q)=P+Q
+- That is OR.
+# 2012.13 3.17 C
+Four light waves have these components of the electric field:<br><b>P.</b> $E_x=\frac{E_0}{\sqrt2}\cos(\omega t+kz),\ E_y=E_0\sin(\omega t+kz)$<br><b>Q.</b> $E_x=E_0\sin(\omega t+kz),\ E_y=E_0\cos(\omega t+kz)$<br><b>R.</b> $E_x=E_1\sin(\omega t+kz),\ E_y=E_2\sin(\omega t+kz)$<br><b>S.</b> $E_x=E_0\sin(\omega t+kz),\ E_y=E_0\sin\left(\omega t+kz+\frac\pi4\right)$
+Types of polarization: <b>1.</b> Linearly polarized, <b>2.</b> Circularly polarized, <b>3.</b> Unpolarized, <b>4.</b> Elliptically polarized. The correct set of matches is
+A) P → 4; Q → 2; R → 4; S → 1
+B) P → 1; Q → 3; R → 1; S → 4
+C) P → 4; Q → 2; R → 1; S → 4
+D) P → 3; Q → 1; R → 3; S → 2
+- P: phase difference 90°, different amplitudes: ellipse (4).
+- Q: phase difference 90°, equal amplitudes: circle (2).
+- R: no phase difference
+= \frac{E_y}{E_x}=\frac{E_2}{E_1}=\text{const.}
+- A straight line (1).
+- S: equal amplitudes but only 45°: ellipse (4).
+# 2012.14 5.10 C 7bebf012
+For a liquid to vapour phase transition at $T_{tr}$, which of the following plots between specific Gibbs free energy $g$ and temperature $T$ is correct?
+graphs
+# 2012.15 4.0 A 5daab253
+A segment of a circular wire of radius $R$, extending from $\theta=0$ to $\pi/2$, carries a constant linear charge density $\lambda$. The electric field at origin O is (see the figure)
+A) $\frac\lambda{4\pi\varepsilon_0R}(-\hat x-\hat y)$
+B) $\frac\lambda{4\pi\varepsilon_0R}\left(-\frac1{\sqrt2}\hat x-\frac1{\sqrt2}\hat y\right)$
+C) $\frac\lambda{4\pi\varepsilon_0R}\left(-\frac12\hat x-\frac12\hat y\right)$
+D) 0
+# 2013.1 1.11 B f95ad795
+The inverse of the matrix $M=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$ is (where $I$ is the identity matrix)
+A) $M-I$
+B) $M^2-I$
+C) $I-M^2$
+D) $I-M$
+# 2013.2 1.12 C
+The value of $\sqrt i+\sqrt{-i}$, where $i=\sqrt{-1}$, is
+A) 0
+B) $\frac1{\sqrt2}$
+C) $\sqrt2$
+D) $-\sqrt2$
+- Principal roots
+= \sqrt i=e^{i\pi/4},\qquad\sqrt{-i}=e^{-i\pi/4}
+- Sum
+= 2\cos\frac\pi4=\sqrt2
+# 2013.3 2.3 D
+A particle is released at $x=1$ in a force field $\vec F(x)=\left(\frac2{x^2}-\frac{x^2}2\right)\hat e_x,\ x\ge0$. Which one of the following statements is FALSE?
+A) $\vec F(x)$ is conservative
+B) The angular momentum of the particle about the origin is constant
+C) The particle moves towards $x=\sqrt2$
+D) The particle moves towards the origin
+- At the start
+= F(1)=2-\tfrac12=+1.5>0
+- So it moves away from the origin: (D) is false.
+- $F=0$ at $x^4=4$, that is $x=\sqrt2$: it moves towards this point, (C) is true.
+- A force that depends only on $x$ and points along $x$ is conservative, and it points along the line through the origin, so it has no torque.
+# 2013.4 3.4 A
+A traveling pulse is given by $f(x,t)=A\exp\left(\frac{2abxt-a^2x^2-b^2t^2}{c^2}\right)$, where $A,a,b$, and $c$ are positive constants of appropriate dimensions. The speed of the pulse is
+A) $\frac ba$
+B) $\frac{2b}a$
+C) $\frac{cb}a$
+D) $\frac b{2a}$
+- The exponent is a square
+= 2abxt-a^2x^2-b^2t^2=-(ax-bt)^2
+- The top of the pulse sits at $ax=bt$
+= v=\frac xt=\frac ba
+# 2013.5 4.8 B
+If the dimensions of mass, length, time and charge are $M$, $L$, $T$ and $C$ respectively, the dimensions of the magnetic induction field $\vec B$ is
+A) $ML^2T^{-1}C^{-1}$
+B) $MT^{-1}C^{-1}$
+C) $L^2T^{-1}C$
+D) $L^{-1}T^{-1}C$
+- From $F=qvB$
+= [B]=\frac{MLT^{-2}}{C\cdot LT^{-1}}=MT^{-1}C^{-1}
+# 2013.6 6.5 D
+A blackbody at temperature $T$ emits radiation at a peak wavelength $\lambda$. If the temperature of the blackbody becomes $4T$, the new peak wavelength is
+A) $\frac1{256}\lambda$
+B) $\frac1{64}\lambda$
+C) $\frac1{16}\lambda$
+D) $\frac14\lambda$
+- Wien
+= \lambda_{max}T=\text{const.}\ \Rightarrow\ \lambda'=\frac\lambda4
+# 2013.7 5.12 A
+Let $N_{MB}$, $N_{BE}$, $N_{FD}$ denote the number of ways in which two particles can be distributed in two energy states according to Maxwell-Boltzmann, Bose-Einstein and Fermi-Dirac statistics respectively. Then $N_{MB}:N_{BE}:N_{FD}$ is
+A) 4:3:1
+B) 4:2:3
+C) 4:3:3
+D) 4:3:2
+- Maxwell–Boltzmann: each of the two particles has 2 choices, $2^2=4$.
+- Bose–Einstein: only the numbers count, (2,0), (1,1), (0,2): 3.
+- Fermi–Dirac: at most one in each state: 1.
+# 2013.8 6.6 D
+Electric field component of an electromagnetic radiation varies with time as $E=a(\cos\omega_0t+\sin\omega t\cos\omega_0t)$, where $a$ is a constant and the values of $\omega$ and $\omega_0$ are $1\times10^{15}$ s⁻¹ and $5\times10^{15}$ s⁻¹, respectively. This radiation falls on a metal of work function 2 eV. The maximum kinetic energy (in eV) of photoelectrons is
+A) 0.64
+B) 1.30
+C) 1.70
+D) 1.95
+- Split the product
+= \sin\omega t\cos\omega_0t=\tfrac12\left[\sin(\omega_0+\omega)t-\sin(\omega_0-\omega)t\right]
+- The highest frequency is $\omega_0+\omega=6\times10^{15}$ s⁻¹
+= K=\hbar(\omega_0+\omega)-\phi=3.95-2=1.95\ \text{eV}
+!! 6.582e-16*6e15-2 ~ 1.949
+# 2013.9 7.0 A f764b395
+The fraction of volume unoccupied in the unit cell of the body centered cubic lattice is
+A) $\frac{8-\sqrt3\pi}8$
+B) $\frac{\sqrt3\pi}8$
+C) $\frac{6-\sqrt2\pi}6$
+D) $\frac\pi{3\sqrt2}$
+# 2013.10 7.11 C
+For an ideal op-amp circuit (see the figure), the dc gain and the cut off frequency, respectively are
+A) 1 and 1 kHz
+B) 1 and 100 Hz
+C) 11 and 1 kHz
+D) 11 and 100 Hz
+- For direct current the capacitor carries no current. Non-inverting amplifier
+= A=1+\frac{10}1=11
+- The input part is an RC low-pass
+= f_c=\frac1{2\pi RC}=\frac1{2\pi\times10^3\times\frac{10^{-6}}{2\pi}}=10^3\ \text{Hz}
+# 2013.13 2.12 4.0:3.9:4.1
+Two tubes A and B are connected through another tube C. A mercury manometer is connected between B and C (see the figure). The diameters of B and C are 0.04 m and 0.01 m, respectively. An incompressible fluid of density $1.0\times10^3$ kg m⁻³ enters A, and leaves B with a constant speed 0.2 m s⁻¹. If the density of mercury is $13.6\times10^3$ kg m⁻³, the height $h$ of the mercury column in the manometer is ______ cm.
+(Take acceleration due to gravity $g=10$ m s⁻²)
+- The area of C is 16 times smaller, so
+= v_C=16\times0.2=3.2\ \text{m/s}
+- Bernoulli
+= P_B-P_C=\tfrac12\rho(v_C^2-v_B^2)=500\times(10.24-0.04)=5100\ \text{Pa}
+- In the manometer the fluid stands above the mercury on the other side
+= h=\frac{5100}{(13600-1000)\times10}=0.040\ \text m=4.0\ \text{cm}
+!! 5100/126000*100 ~ 4.048
+# 2013.16 4.8 81.0:80.5:81.5
+A charged particle of mass $m$, charge $q$ and constant velocity $\vec v$ enters a uniform magnetic field $\vec B=B_0\hat e_x$ ($B_0>0$), at an angle $\theta$ to the direction of magnetic field. Find the angle $\theta$, if in one revolution of the helical motion, the particle advances along the direction of the magnetic field a distance equal to the radius of the helical path. (Answer in degrees)
+- Radius and pitch
+= r=\frac{mv\sin\theta}{qB_0},\qquad p=v\cos\theta\cdot\frac{2\pi m}{qB_0}
+- Set them equal
+= \tan\theta=2\pi\ \Rightarrow\ \theta=81.0°
+!! atan(2*pi)*180/pi ~ 80.96
+# 2013.17 5.5 360:359:362
+Two thermally isolated identical systems have heat capacities which vary as $C_V=\beta T^3$ (where $\beta>0$). Initially one system is at 300 K and the other at 400 K. The systems are then brought into thermal contact and the combined system is allowed to reach thermal equilibrium. The final temperature of the combined system is ______ K.
+- The energy of one system
+= U=\int C_VdT=\tfrac14\beta T^4
+- Energy is conserved
+= 2T_f^4=300^4+400^4\ \Rightarrow\ T_f=\left(\frac{0.81+2.56}2\right)^{1/4}\times100\sqrt{10}=360\ \text K
+!! ((300**4+400**4)/2)**.25 ~ 360.3
+# 2013.18 6.7 2.4:2.3:2.5
+A beam of X-rays of wavelength 0.2 nm is incident on a free electron and gets scattered in a direction with respect to the direction of the incident radiation resulting in maximum wavelength shift. The percentage energy loss of the incident radiation is ______.
+- The largest shift comes from scattering straight back
+= \Delta\lambda=\frac{2h}{m_ec}=2\times2.43\ \text{pm}=4.86\ \text{pm}
+- Energy goes with $\frac1\lambda$
+= \frac{\Delta E}E=\frac{\Delta\lambda}{\lambda+\Delta\lambda}=\frac{4.86}{204.86}=2.4\ \%
+!! 486/204.86 ~ 2.372
+# 2013.20 7.6 9:9:9
+A variable power supply (5 V – 20 V) is connected to a Zener diode specified by a breakdown voltage of 10 V (see the figure). The ratio of the maximum power to the minimum power dissipated across the load resistor is ______.
+- While the Zener does not conduct, the load gets
+= V_L=V\,\frac{1000}{1500}=\tfrac23V
+- At 5 V that is 3.33 V. At 20 V it would be 13.3 V, but the Zener holds it at 10 V.
+- Power goes with the square
+= \frac{P_{max}}{P_{min}}=\left(\frac{10}{10/3}\right)^2=9
+# 2014.1 1.5 A
+For vectors $\vec a=\hat j+\hat k$, $\vec b=2\hat i+3\hat j-5\hat k$ and $\vec c=\hat j-\hat k$, the vector product $\vec a\times(\vec b\times\vec c)$ is
+A) in the same direction as $\vec c$
+B) in the direction opposite to $\vec c$
+C) in the same direction as $\vec b$
+D) in the direction opposite to $\vec b$
+- Rule for the double product
+= \vec a\times(\vec b\times\vec c)=\vec b(\vec a\cdot\vec c)-\vec c(\vec a\cdot\vec b)
+- $\vec a\cdot\vec c=1-1=0$ and $\vec a\cdot\vec b=3-5=-2$
+= =+2\vec c
+# 2014.2 6.8 D
+A particle of mass $m$ carrying charge $q$ is moving in a circle in a magnetic field $B$. According to Bohr's model, the energy of the particle in the $n$th level is
+A) $\frac1{n^2}\left(\frac{hqB}{\pi m}\right)$
+B) $n\left(\frac{hqB}{\pi m}\right)$
+C) $n\left(\frac{hqB}{2\pi m}\right)$
+D) $n\left(\frac{hqB}{4\pi m}\right)$
+- Force and Bohr's rule
+= qvB=\frac{mv^2}r\Rightarrow mv=qBr,\qquad mvr=\frac{nh}{2\pi}
+- Together
+= qBr^2=\frac{nh}{2\pi}
+- Energy
+= E=\frac{(mv)^2}{2m}=\frac{q^2B^2r^2}{2m}=n\,\frac{hqB}{4\pi m}
+# 2014.3 4.8 C
+A conducting slab of copper PQRS is kept on the $xy$ plane in a uniform magnetic field along $x$-axis as indicated in the figure. A steady current $I$ flows through the cross section of the slab along the $y$-axis. The direction of the electric field inside the slab, arising due to the applied magnetic field is along the
+A) negative Y direction
+B) positive Y direction
+C) negative Z direction
+D) positive Z direction
+- The magnetic force pushes the moving electrons. For any sign of the charge it points along
+= \vec I\times\vec B\ \parallel\ \hat y\times\hat x=-\hat z
+- Copper conducts with electrons, so negative charge collects at the bottom. The top stays positive.
+- The field points from plus to minus: along $-z$.
+# 2014.4 3.10 D
+A collimated beam of light of diameter 1 mm is propagating along the $x$-axis. The beam is to be expanded to a collimated beam of diameter 10 mm using a combination of two convex lenses. A lens of focal length of 50 mm and another lens with focal length $F$ are to be kept at a distance $d$ between them. The values of $F$ and $d$ respectively, are
+A) 450 mm and 10 mm
+B) 400 mm and 500 mm
+C) 550 mm and 600 mm
+D) 500 mm and 550 mm
+- The light meets in the common focus of both lenses. Two similar triangles
+= \frac F{50}=\frac{10}1\ \Rightarrow\ F=500\ \text{mm}
+- Distance
+= d=50+500=550\ \text{mm}
+# 2014.5 7.12 A
+Octal equivalent of decimal number $478_{10}$ is
+A) $736_8$
+B) $673_8$
+C) $637_8$
+D) $367_8$
+- Divide by 8 again and again: $478=59\cdot8+6$, $59=7\cdot8+3$, $7=0\cdot8+7$.
+- Read the rests from the last to the first
+= 736_8=7\cdot64+3\cdot8+6=478
+# 2014.6 2.9 B
+A spherical ball of ice has radius $R_0$ and is rotating with an angular speed $\omega$ about an axis passing through its centre. At time $t=0$, it starts acquiring mass because the moisture (at rest) around it starts to freeze on it uniformly. As a result its radius increases as $R(t)=R_0+\alpha t$, where $\alpha$ is a constant. The curve which best describes its angular speed with time is
+graphs
+- No torque: $I\omega$ stays constant. For a ball
+= I=\tfrac25MR^2\propto R^5
+- So
+= \omega=\omega_0\left(\frac{R_0}{R_0+\alpha t}\right)^5
+- It falls quickly at first and then flattens out towards zero: (B).
+# 2014.7 5.2 D a106a500
+In 1-dimension, an ensemble of $N$ classical particles has energy of the form $E=\frac{P_x^2}{2m}+\frac12kx^2$. The average internal energy of the system at temperature $T$ is
+A) $\frac32Nk_BT$
+B) $\frac12Nk_BT$
+C) $3Nk_BT$
+D) $Nk_BT$
+# 2014.8 6.6 A
+In a photoelectric effect experiment, ultraviolet light of wavelength 320 nm falls on the photocathode with work function of 2.1 eV. The stopping potential should be close to
+A) 1.8 V
+B) 1.6 V
+C) 2.2 V
+D) 2.4 V
+- Photon energy
+= h\nu=\frac{1240}{320}=3.88\ \text{eV}
+- Stopping potential
+= V_s=3.88-2.1=1.8\ \text V
+!! 1240/320-2.1 ~ 1.775
+# 2014.9 7.11 B
+In an ideal operational amplifier depicted in the circuit (see the figure), the potential at node A is
+A) 1 V
+B) 0 V
+C) 5 V
+D) 25 V
+- The + input is earthed. The feedback makes both inputs equal
+= V_A=V_+=0
+- A is a virtual earth.
+# 2014.10 7.7 A
+To operate a npn transistor in active region, its emitter-base and collector-base junction respectively, should be
+A) forward biased and reversed biased
+B) forward biased and forward biased
+C) reversed biased and forward biased
+D) reversed biased and reversed biased
+- The emitter must send electrons into the base: forward bias.
+- The collector must pull them out of the base: reverse bias.
+- Both forward = saturation, both reverse = cut-off.
+# 2014.11 1.12 A
+The value of $\sum_{n=0}^\infty r^n\sin(n\theta)$ for $r=0.5$ and $\theta=\frac\pi3$ is
+A) $\frac1{\sqrt3}$
+B) $\sqrt{\frac23}$
+C) $\sqrt{\frac32}$
+D) $\sqrt3$
+- Imaginary part of a geometric series
+= \sum(re^{i\theta})^n=\frac1{1-re^{i\theta}}\ \Rightarrow\ S=\frac{r\sin\theta}{1-2r\cos\theta+r^2}
+- Numbers
+= S=\frac{\frac12\cdot\frac{\sqrt3}2}{1-\frac12+\frac14}=\frac{\sqrt3/4}{3/4}=\frac1{\sqrt3}
+# 2014.12 4.5 A
+In a parallel plate capacitor the distance between the plates is 10 cm. Two dielectric slabs of thickness 5 cm each and dielectric constants $K_1=2$ and $K_2=4$ respectively, are inserted between the plates. A potential of 100 V is applied across the capacitor as shown in the figure. The value of the net bound surface charge density at the interface of the two dielectrics is
+A) $-\frac{2000}3\varepsilon_0$
+B) $-\frac{1000}3\varepsilon_0$
+C) $-250\varepsilon_0$
+D) $\frac{2000}3\varepsilon_0$
+- $D$ is the same in both slabs
+= 2E_1=4E_2,\qquad0.05(E_1+E_2)=100
+- So
+= E_1=\tfrac{4000}3\ \text{V/m},\qquad E_2=\tfrac{2000}3\ \text{V/m}
+- There is no free charge at the interface, so the jump of $E$ gives the bound charge. The field points from the lower plate (plus) upwards, first through $K_1$, then through $K_2$
+= \sigma_b=\varepsilon_0(E_2-E_1)=-\tfrac{2000}3\varepsilon_0
+- With the battery the other way round the sign would be plus. The official answer is (A).
+# 2014.13 3.11 D 5d4f47ac
+The electric fields of two light sources with nearby frequencies $\omega_1$ and $\omega_2$, and wave vectors $k_1$ and $k_2$, are expressed as $\vec E_1=E_{10}\hat ie^{-i(k_1z-\omega_1t)}$ and $\vec E_2=E_{20}\hat ie^{-i(k_2z-\omega_2t)}$, respectively. The interference pattern on the screen is photographed at $t=t_0$; denote $(k_1-k_2)z-(\omega_1-\omega_2)t_0$ by $\theta$. For this pattern
+A) a bright fringe will be obtained for $\cos\theta=-1$
+B) a bright fringe intensity is given by $(E_{10})^2+(E_{20})^2$
+C) a dark fringe will be obtained for $\cos\theta=1$
+D) a dark fringe intensity is given by $(E_{10}-E_{20})^2$
+# 2014.14 5.7 D 0e99c88f
+A solid metallic cube of heat capacity $S$ is at temperature 300 K. It is brought in contact with a reservoir at 600 K. If the heat transfer takes place only between the reservoir and the cube, the entropy change of the universe after reaching the thermal equilibrium is
+A) $0.69S$
+B) $0.54S$
+C) $0.27S$
+D) $0.19S$
+# 2014.15 1.8 B
+If the surface integral of the field $\vec A(x,y,z)=2\alpha x\hat i+\beta y\hat j-3\gamma z\hat k$ over the closed surface of an arbitrary unit sphere is to be zero, then the relationship between $\alpha,\beta$ and $\gamma$ is
+A) $\alpha+\beta/6-\gamma=0$
+B) $\alpha/3+\beta/6-\gamma/2=0$
+C) $\alpha/2+\beta-\gamma/3=0$
+D) $2/\alpha+1/\beta-3/\gamma=0$
+- Gauss
+= \oint\vec A\cdot d\vec S=\int\nabla\cdot\vec A\,dV=(2\alpha+\beta-3\gamma)\,V
+- Zero means $2\alpha+\beta-3\gamma=0$. Divided by 6
+= \frac\alpha3+\frac\beta6-\frac\gamma2=0
+# 2014.16 2.9 C
+The moment of inertia of a disc about one of its diameters is $I_M$. The mass per unit area of the disc is proportional to the distance from its centre. If the radius of the disc is $R$ and its mass is $M$, the value of $I_M$ is
+A) $\frac12MR^2$
+B) $\frac25MR^2$
+C) $\frac3{10}MR^2$
+D) $\frac35MR^2$
+- With $\sigma=kr$
+= M=\int_0^Rkr\,2\pi r\,dr=\tfrac23\pi kR^3,\qquad I_z=\int_0^Rkr\,r^2\,2\pi r\,dr=\tfrac25\pi kR^5
+- So $I_z=\frac35MR^2$. Perpendicular axes
+= I_M=\tfrac12I_z=\tfrac3{10}MR^2
+# 2014.17 4.8 C
+A rigid uniform horizontal wire PQ of mass $M$, pivoted at P, carries a constant current $I$. It rotates with a constant angular speed in a uniform vertical magnetic field $B$ (see the figure). If the current were switched off, the angular acceleration of the wire, in terms of $B$, $M$ and $I$ would be
+A) 0
+B) $\frac{2BI}{3M}$
+C) $\frac{3BI}{2M}$
+D) $\frac{BI}M$
+- Torque of the magnetic force on a wire of length $L$
+= \tau=\int_0^LBI\,x\,dx=\tfrac12BIL^2
+- The speed is constant, so friction has the same torque in the other direction. Without current only friction is left
+= \alpha=\frac\tau{\frac13ML^2}=\frac{3BI}{2M}
+# 2014.18 2.2 B
+Two points $N$ and $S$ are located in the northern and southern hemisphere, respectively, on the same longitude. Projectiles $P$ and $Q$ are fired from $N$ and $S$, respectively, towards each other. Which of the following options is correct for the projectiles as they approach the equator?
+A) Both $P$ and $Q$ will move towards the east
+B) Both $P$ and $Q$ will move towards the west
+C) $P$ will move towards the east and $Q$ towards the west
+D) $P$ will move towards the west and $Q$ towards the east
+- In the north the Coriolis force pushes to the right. P flies south, so its right is the west.
+- In the south it pushes to the left. Q flies north, so its left is the west too.
+- Another way to see it: the ground at the equator runs east faster than at N and S. Both projectiles stay behind.
+# 2014.19 2.8 B 4210e29e
+Two particles $A$ and $B$ of mass $m$ and one particle $C$ of mass $M$ are kept on the $x$ axis in the order $ABC$. Particle $A$ is given a velocity $v\hat i$. Consequently there are two collisions, both of which are completely inelastic. If the net energy loss because of these collisions is $\frac78$ of the initial energy, the value of $M$ is (ignore frictional losses)
+A) $8m$
+B) $6m$
+C) $4m$
+D) $2m$
+# 2014.20 1.8 C
+The line integral $\oint\vec A\cdot d\vec l$ of a vector field $\vec A(x,y)=\frac1{r^2}(-y\hat i+x\hat j)$, where $r^2=x^2+y^2$, is taken around a square (see the figure) of side unit length and centered at $(x_0,y_0)$ with $|x_0|>\frac12$ and $|y_0|>\frac12$. If the value of the integral is $L$, then
+A) $L$ depends on $(x_0,y_0)$
+B) $L$ is independent of $(x_0,y_0)$ and its value is $-1$
+C) $L$ is independent of $(x_0,y_0)$ and its value is 0
+D) $L$ is independent of $(x_0,y_0)$ and its value is 2
+- In polar form the field is $\frac{\hat\phi}r=\nabla\phi$. Its curl is 0 everywhere except at the origin.
+- The square does not contain the origin, because its centre is more than half a side away
+= L=\int\nabla\times\vec A\cdot d\vec S=0
+# 2014.21 7.0 C
+Diamond lattice can be considered as a combination of two fcc lattices displaced along the body diagonal by one quarter of its length. There are eight atoms per unit cell. The packing fraction of the diamond structure is
+A) 0.48
+B) 0.74
+C) 0.34
+D) 0.68
+- Nearest neighbours are a quarter of the body diagonal apart
+= 2r=\frac{\sqrt3}4a\ \Rightarrow\ r=\frac{\sqrt3}8a
+- Eight atoms
+= \frac{8\cdot\frac43\pi r^3}{a^3}=\frac{\sqrt3\pi}{16}=0.34
+!! sqrt(3)*pi/16 ~ .3401
+# 2014.23 2.12 D
+What is the maximum height above the dashed line attained by the water stream coming out at B from a thin tube of the water tank assembly shown in the figure? Assume $h=10$ m, $L=2$ m, and $\theta=30°$.
+A) 10 m
+B) 2 m
+C) 1.2 m
+D) 3.2 m
+- The opening B lies $L\sin30°=1$ m above the line, so 9 m below the water level
+= v^2=2g(h-L\sin\theta)=2g\cdot9
+- The upward part $v\sin30°$ lifts the water by
+= \frac{v^2\sin^230°}{2g}=\frac94=2.25\ \text m
+- Total: $1+2.25=3.25$ m. The nearest option is 3.2 m.
+# 2014.24 4.10 A
+A steady current in a straight conducting wire produces a surface charge on it. Let $E_{out}$ and $E_{in}$ be the magnitudes of the electric fields just outside and just inside the wire, respectively. Which of the following statements is true for these fields?
+A) $E_{out}$ is always greater than $E_{in}$
+B) $E_{out}$ is always smaller than $E_{in}$
+C) $E_{out}$ could be greater or smaller than $E_{in}$
+D) $E_{out}$ is equal to $E_{in}$
+- Inside there is only the field along the wire that drives the current.
+- The part along the surface is the same on both sides. Outside there is also a part at right angles, $\frac\sigma{\varepsilon_0}$
+= E_{out}=\sqrt{E_{in}^2+\left(\frac\sigma{\varepsilon_0}\right)^2}>E_{in}
+# 2014.25 4.6 B
+A small charged spherical shell of radius 0.01 m is at a potential of 30 V. The electrostatic energy of the shell is
+A) $10^{-10}$ J
+B) $5\times10^{-10}$ J
+C) $5\times10^{-9}$ J
+D) $10^{-9}$ J
+- Capacitance of a sphere $C=4\pi\varepsilon_0R$
+= U=\tfrac12CV^2=\tfrac12\cdot\frac{0.01}{9\times10^9}\cdot900=5\times10^{-10}\ \text J
+# 2014.26 2.5 D
+At an instant shown, three point masses $m$, $2m$ and $3m$ rest on a horizontal surface, and are at the vertices of an equilateral triangle of unit side length. Assuming that $G$ is the gravitational constant, the magnitude and direction of the torque on the mass $3m$, about the point O, at that instant is (see the figure)
+A) Zero
+B) $\frac32G\sqrt3m^2$, going into the paper
+C) $3G\sqrt3m^2$, coming out of the paper
+D) $\frac34G\sqrt3m^2$, going into the paper
+- Forces on $3m$: $3Gm^2$ towards $m$ (lower left) and $6Gm^2$ towards $2m$ (lower right). Only the sideways parts have a torque about O
+= F_x=(6-3)Gm^2\cos60°=\tfrac32Gm^2\ \text{to the right}
+- The arm is the height of the triangle, $\frac{\sqrt3}2$
+= \tau=\frac{\sqrt3}2\cdot\frac32Gm^2=\frac34\sqrt3\,Gm^2
+- A push to the right at the top turns clockwise: into the paper.
+# 2014.27 7.5 D
+A sine wave of 5 V amplitude is applied at the input of the circuit shown in the figure. Which of the following waveforms represents the output most closely?
+graphs
+- The diode points from the output to +3 V. It conducts as soon as the output wants to go above 3 V, and holds it there.
+- Below 3 V it blocks. No current flows through the resistor, so the output follows the input down to −5 V.
+- Flat tops at 3 V, full valleys at −5 V: (D).
+# 2014.28 7.14 A
+1011 binary input have been applied at $X_3X_2X_1X_0$ input in the shown logic circuit made of XOR gates (see the figure). The binary output $Y_3Y_2Y_1Y_0$ of the circuit will be
+A) 1101
+B) 1010
+C) 1111
+D) 0101
+- Each gate compares the output above it with the next input. $Y_3=X_3=1$
+= Y_2=Y_3\oplus X_2=1\oplus0=1
+- Next
+= Y_1=Y_2\oplus X_1=1\oplus1=0,\qquad Y_0=Y_1\oplus X_0=0\oplus1=1
+- Output 1101.
+# 2014.29 4.7 B
+A ring of radius $R$ carries a linear charge density $\lambda$. It is rotating with angular speed $\omega$. The magnetic field at its center is
+A) $\frac{3\mu_0\lambda\omega}2$
+B) $\frac{\mu_0\lambda\omega}2$
+C) $\frac{\mu_0\lambda\omega}\pi$
+D) $\mu_0\lambda\omega$
+- The moving charge is a current
+= I=\lambda v=\lambda\omega R
+- Field in the centre of a ring
+= B=\frac{\mu_0I}{2R}=\frac{\mu_0\lambda\omega}2
+# 2014.30 3.9 C
+A stationary source (see the figure) emits sound waves of frequency $f$ towards a wall. If an observer moving with speed $u$ in a direction perpendicular to the wall, measures a frequency $f'=\frac98f$ at the instant shown, then $u$ is related to the speed of sound $V_s$ as
+A) $V_s$
+B) $V_s/2$
+C) $V_s/4$
+D) $V_s/8$
+- The reflected sound makes 30° with the wall, so 60° with the velocity of the observer. Only the part along the ray counts
+= f'=f\left(1+\frac{u\cos60°}{V_s}\right)=\tfrac98f
+- So
+= \frac u{2V_s}=\frac18\ \Rightarrow\ u=\frac{V_s}4
+# 2014.31 5.9 C 27231352
+A real gas has specific volume $v$ at temperature $T$. Its coefficient of volume expansion and isothermal compressibility are $\alpha$ and $k_T$, respectively. Its molar specific heat at constant pressure $C_p$ and molar specific heat at constant volume $C_v$ are related as
+A) $C_p=C_v+R$
+B) $C_p=C_v+\frac{Tv\alpha}{k_T}$
+C) $C_p=C_v+\frac{Tv\alpha^2}{k_T}$
+D) $C_p=C_v$
+# 2014.32 6.1 C
+Two frames, O and O′, are in relative motion as shown in the figure. O′ is moving with speed $c/2$, where $c$ is the speed of light. In frame O, two separate events occur at $(x_1,t_1)$ and $(x_2,t_2)$. In frame O′, these events occur simultaneously. The value of $(x_2-x_1)/(t_2-t_1)$ is
+A) $c/4$
+B) $c/2$
+C) $2c$
+D) $c$
+- Lorentz for the time
+= \Delta t'=\gamma\left(\Delta t-\frac{v\,\Delta x}{c^2}\right)=0
+- So
+= \frac{\Delta x}{\Delta t}=\frac{c^2}v=2c
+# 2014.33 3.15 C 87ad4b24
+White light is incident on a grating $G_1$ with groove density 600 lines/mm and width 50 mm. A small portion of the diffracted light is incident on another grating $G_2$ with groove density 1800 lines/mm and width 15 mm. The resolving power of the combined system is
+A) $3\times10^3$
+B) $57\times10^3$
+C) $81\times10^7$
+D) $108\times10^5$
+# 2014.34 6.12 B
+Four particles of mass $m$ each are inside a two dimensional square box of side $L$. If each state obtained from the solution of the Schrodinger equation is occupied by only one particle, the minimum energy of the system in units of $\frac{h^2}{mL^2}$ is
+A) 2
+B) $\frac52$
+C) $\frac{11}2$
+D) $\frac{25}4$
+- Levels
+= E=\frac{h^2}{8mL^2}(n_x^2+n_y^2)
+- The four lowest states: (1,1), (1,2), (2,1), (2,2) with the sums 2, 5, 5, 8
+= E=\frac{2+5+5+8}8=\frac{20}8=\frac52
+# 2014.35 5.10 B
+At atmospheric pressure ($=10^5$ Pa), aluminium melts at 550 K. As it melts, its density decreases from $3\times10^3$ kg/m³ to $2.9\times10^3$ kg/m³. Latent heat of fusion of aluminium is $24\times10^3$ J/kg. The melting point of aluminium at a pressure of $10^7$ Pa is closest to
+A) 551.3 K
+B) 552.6 K
+C) 558.7 K
+D) 547.4 K
+- Change of the volume of 1 kg
+= \Delta v=\frac1{2900}-\frac1{3000}=1.15\times10^{-5}\ \text m^3
+- Clausius–Clapeyron
+= \Delta T=\frac{T\,\Delta v}L\,\Delta P=\frac{550\times1.15\times10^{-5}\times9.9\times10^6}{24\times10^3}=2.6\ \text K
+- New melting point 552.6 K.
+!! 550*(1/2900-1/3000)*9.9e6/24e3 ~ 2.608

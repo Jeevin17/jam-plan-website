@@ -372,11 +372,6 @@ say An exponential in front can be pulled out if you replace $D$ by $D+k$. The p
 - Repeating it for every power of $D$
 = F(D)(e^{kx}V)=e^{kx}F(D+k)V\ \Rightarrow\ \frac1{F(D)}e^{kx}V=e^{kx}\frac1{F(D+k)}V
 - Polynomial forcing: expand $\frac1{F(D)}$ in rising powers of $D$ and stop when the derivatives vanish.
-## Euler–Cauchy equation [9]
-say Each derivative is accompanied by the same power of $x$. Then powers $x^m$ do the job that exponentials do elsewhere. In fact $x=e^t$ turns it into the case with constant coefficients.
-- In $x^2y''+axy'+by=0$ each derivative is paid back by a power of $x$, so try $y=x^m$
-= m(m-1)+am+b=0
-- Equal roots: $y=x^m(C_1+C_2\ln x)$. Complex $\alpha\pm i\beta$: $x^\alpha[C_1\cos(\beta\ln x)+C_2\sin(\beta\ln x)]$. With $x=e^t$ it is a constant-coefficient equation in $t$, which explains the logarithms.
 ex Complete problem with resonance
 Solve $y''-3y'+2y=e^x$.
 - Roots of $m^2-3m+2=0$ are 1 and 2
@@ -601,6 +596,34 @@ say The mean was calculated from the same readings, so it lies a little too clos
 = \sum(x_i-\mu)^2=\sum(x_i-\bar x)^2+N(\bar x-\mu)^2
 - On average the left side is $N\sigma^2$ and the last term is $N\cdot\frac{\sigma^2}N=\sigma^2$, so $\sum(x_i-\bar x)^2$ averages to $(N-1)\sigma^2$
 = s=\sqrt{\frac1{N-1}\sum(x_i-\bar x)^2}
+# Significant digits and rounding
+Every digit you write is a promise. $9.80$ m/s² says "known to about a hundredth", $9.8$ only "to about a tenth". Significant digits are the digits you can really stand for.
+* Digits from 1 to 9 always count, and so do zeros <b>between</b> them: $1007$ has 4.
+* Zeros in <b>front</b> never count, they only place the point: $0.00250$ has 3.
+* Zeros at the <b>end</b> count if there is a decimal point: $2.500$ has 4. In $2500$ it is not clear; write $2.50\times10^3$ for 3.
+* Exact numbers (the 2 in $2\pi r$, ten counted swings) have as many digits as you like.
+## Rounding [10]
+say Look only at the part you drop. Less than half a step: leave the last digit. More than half: raise it by one. Exactly half: take the even neighbour, so that you do not always go up. You are never wrong by more than half a step.
+- The rounded number and the next possible ones lie one step $10^k$ apart. The true value is nearer to the chosen one than to both neighbours
+= |x-x_{rounded}|\le\tfrac12\times10^k
+- Examples with 3 digits: $2.344\to2.34$, $2.346\to2.35$. Exactly half: $2.345\to2.34$ and $2.355\to2.36$, both to the even digit.
+- Round only <b>once</b>, at the end. $2.3451$ to 3 digits is $2.35$; going over $2.345$ first would give $2.34$.
+## Digits in a calculation
+say A chain is as strong as its weakest link. In a sum the absolute errors matter, so the decimal places decide. In a product the relative errors matter, so the number of significant digits decides.
+- Sum: the coarsest last place wins, here the tenths of $12.1$
+= 12.1+0.034+1.27=13.404\to13.4
+- Product: the fewest significant digits win, here two
+= 4.57\times2.1=9.597\to9.6
+- State the error with one or two digits, and end the result at the same place
+= g=(9.81\pm0.03)\ \text{m/s}^2,\quad\text{not}\ 9.8137\pm0.03
+!! 12.1+0.034+1.27 ~ 13.404
+!! 4.57*2.1 ~ 9.597
+# Types of errors
+tab Three types of error
+| type ;; where it comes from ;; what helps
+| Random ;; many small, unknown influences; scatters to both sides ;; repeat and take the mean: the error falls as $1/\sqrt N$
+| Systematic ;; zero error, wrong calibration, a neglected effect; always the same way ;; calibrate, correct, change the method; repeating does not help
+| Gross (mistake) ;; misreading, wrong unit, wrong key ;; check, and leave the reading out with a reason
 # How errors travel through a formula
 ## General rule [5]
 say Each error passes on with the slope of the function: where the function is steep, a small error does much harm. Independent errors are equally often up and down, so they add like the sides of a right-angled triangle.

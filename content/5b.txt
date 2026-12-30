@@ -5,7 +5,7 @@ A ship could sail for ever by cooling the ocean, and energy would be conserved. 
 * <b>Clausius:</b> heat never flows by itself from cold to hot.
 Both say the same: break one and you can build a machine that breaks the other. An engine must therefore always throw away heat to something colder.
 fig carnot | The Carnot cycle in the $pV$ and in the $TS$ plane. Both areas are the work.
-## Efficiency and work of a cycle [0,5]
+## Efficiency and work of a cycle [0,3]
 say An engine takes heat, turns part of it into work and must throw away the rest. The area of the loop is the work. Clockwise means engine, the other way means refrigerator.
 - In a full cycle $\Delta U=0$, so the work is the difference of the heats
 = W=Q_1-Q_2\ \Rightarrow\ \eta=\frac W{Q_1}=1-\frac{Q_2}{Q_1}
@@ -30,29 +30,14 @@ say A refrigerator pumps heat uphill, and this costs work. The coefficient can w
 - A heat pump is judged by the heat delivered to the warm side
 = COP_{HP}=\frac{Q_1}W=\frac{T_1}{T_1-T_2}=1+COP_R
 - The $T$ form holds for the ideal machine. Both numbers can be much larger than 1.
-# Real engines
-## Otto cycle (petrol) [3]
-say In a petrol engine only the compression ratio counts. More would be better, but then the mixture ignites too early. It always stays below Carnot's value for the same extreme temperatures.
-- Two adiabats and two constant-volume steps. Heat enters $2\to3$, leaves $4\to1$
-= Q_1=C_V(T_3-T_2),\qquad Q_2=C_V(T_4-T_1)
-- Adiabats with $r=\frac{V_1}{V_2}$: $T_2=T_1r^{\gamma-1}$, $T_3=T_4r^{\gamma-1}$. Subtract: $T_3-T_2=(T_4-T_1)r^{\gamma-1}$
-= \eta=1-\frac1{r^{\gamma-1}}
-- Only the compression ratio counts.
-## Diesel cycle [4]
-say Here the fuel burns while the piston already moves. For the same compression that is a little worse than Otto, but one may compress far more. So the real diesel wins.
-- Heat enters at constant <b>pressure</b> while the volume grows by $\rho=\frac{V_3}{V_2}$
-= Q_1=C_p(T_3-T_2),\qquad Q_2=C_V(T_4-T_1)
-- Temperatures: $T_2=T_1r^{\gamma-1}$, $T_3=\rho T_2$, and by the last adiabat $T_4=T_1\rho^\gamma$
-= \eta=1-\frac{T_4-T_1}{\gamma(T_3-T_2)}=1-\frac1{r^{\gamma-1}}\frac{\rho^\gamma-1}{\gamma(\rho-1)}
-- For equal $r$ less than Otto, but diesel engines can use larger $r$.
 # Engines and finite bodies
-## Largest work from two equal bodies [6]
+## Largest work from two equal bodies [4]
 say The engine runs until both bodies are equally warm. For the most work the total entropy must not grow, so the final temperature is the <b>geometric</b> mean. Direct contact would give the arithmetic mean and no work.
 - Bodies with heat capacity $C$ at $T_1$ and $T_2$, no reservoirs. Most work if the engine is reversible: total entropy unchanged
 = C\ln\frac{T_f}{T_1}+C\ln\frac{T_f}{T_2}=0\ \Rightarrow\ T_f=\sqrt{T_1T_2}
 - Work = energy lost by the bodies
 = W=C(T_1+T_2-2T_f)=C\left(\sqrt{T_1}-\sqrt{T_2}\right)^2
-## Engines in series [7]
+## Engines in series [5]
 say What the first throws away, the second uses. For equal work take the arithmetic mean of the temperatures, for equal efficiency the geometric one. Read which one is asked.
 - First between $T_1$ and $T$, second between $T$ and $T_2$, using the waste heat of the first. Equal efficiency
 = 1-\frac T{T_1}=1-\frac{T_2}T\ \Rightarrow\ T=\sqrt{T_1T_2}

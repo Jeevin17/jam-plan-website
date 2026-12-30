@@ -1,0 +1,458 @@
+# 1 1.12 D 727d322e
+The function $f(x)=\frac{8x}{x^2+9}$ is continuous everywhere except at
+A) $x=0$
+B) $x=\pm9$
+C) $x=\pm9i$
+D) $x=\pm3i$
+# 2 2.4 D d476e82e
+A classical particle has total energy $E$. The plot of potential energy ($U$) as a function of distance ($r$) from the centre of force located at $r=0$ is shown in the figure. Which of the regions are forbidden for the particle?
+A) I and II
+B) II and IV
+C) I and IV
+D) I and III
+# 3 6.16 A
+In the thermal neutron induced fission of ²³⁵U, the distribution of relative number of the observed fission fragments (Yield) versus mass number ($A$) is given by
+graphs
+- A uranium nucleus almost never splits into two equal parts. One fragment is light, about 95, the other heavy, about 140
+= 95+140\approx235
+- Each fission makes one of each kind, so the two peaks are equally high, with a deep valley near $A=118$.
+- That is figure (A). In (B) and (C) the peaks are not equal, in (D) equal parts would be the most frequent.
+# 4 7.1 B 94474859
+Which one of the following crystallographic planes represent (101) Miller indices of a cubic unit cell?
+graphs
+- The indices are the inverse intercepts
+= h=1:\ x=a,\qquad k=0:\ \text{parallel to }y,\qquad l=1:\ z=a
+- So the plane cuts the $x$-axis and the $z$-axis at $a$ and runs parallel to $y$. That is figure (B).
+# 5 5.12 C 120fa4ef
+The Fermi-Dirac distribution function [$n(\varepsilon)$] is
+($k_B$ is the Boltzmann constant, $T$ is the temperature and $\varepsilon_F$ is the Fermi energy)
+A) $n(\varepsilon)=\frac1{e^{\frac{\varepsilon-\varepsilon_F}{k_BT}}-1}$
+B) $n(\varepsilon)=\frac1{e^{\frac{\varepsilon_F-\varepsilon}{k_BT}}-1}$
+C) $n(\varepsilon)=\frac1{e^{\frac{\varepsilon-\varepsilon_F}{k_BT}}+1}$
+D) $n(\varepsilon)=\frac1{e^{\frac{\varepsilon_F-\varepsilon}{k_BT}}+1}$
+# 6 1.6 A
+If $\phi(x,y,z)$ is a scalar function which satisfies the Laplace equation, then the gradient of $\phi$ is
+A) Solenoidal and irrotational
+B) Solenoidal but not irrotational
+C) Irrotational but not solenoidal
+D) Neither solenoidal nor irrotational
+- Divergence of the gradient
+= \nabla\cdot(\nabla\phi)=\nabla^2\phi=0
+- So it is solenoidal. The curl of any gradient is zero
+= \nabla\times(\nabla\phi)=0
+- So it is irrotational too.
+# 7 5.6 C
+In a heat engine based on the Carnot cycle, heat is added to the working substance at constant
+A) Entropy
+B) Pressure
+C) Temperature
+D) Volume
+- The Carnot cycle has two isothermal and two adiabatic parts. Along the adiabatic ones no heat flows.
+- The heat comes in along the isothermal expansion, while the substance touches the hot bath at $T_H$
+= Q_H=T_H\,\Delta S
+# 8 5.9 C
+Isothermal compressibility is given by
+A) $\frac1V\left(\frac{\partial V}{\partial P}\right)_T$
+B) $\frac1P\left(\frac{\partial P}{\partial V}\right)_T$
+C) $-\frac1V\left(\frac{\partial V}{\partial P}\right)_T$
+D) $-\frac1P\left(\frac{\partial P}{\partial V}\right)_T$
+- It says by which share the volume shrinks per unit of pressure, at fixed temperature
+= \kappa_T=-\frac1V\left(\frac{\partial V}{\partial P}\right)_T
+- The minus sign makes it positive, since $V$ gets smaller when $P$ grows.
+# 9 7.8 B
+For using a transistor as an amplifier, choose the correct option regarding the resistances of base-emitter ($R_{BE}$) and base-collector ($R_{BC}$) junctions
+A) Both $R_{BE}$ and $R_{BC}$ are very low
+B) Very low $R_{BE}$ and very high $R_{BC}$
+C) Very high $R_{BE}$ and very low $R_{BC}$
+D) Both $R_{BE}$ and $R_{BC}$ are very high
+- An amplifier works in the active region.
+- Base–emitter is forward biased: low resistance.
+- Base–collector is reverse biased: very high resistance.
+- Almost the same current goes from the low to the high resistance ("transfer resistor"). That gives the voltage gain.
+# 10 1.5 D
+A unit vector perpendicular to the plane containing $\vec A=\hat i+\hat j-2\hat k$ and $\vec B=2\hat i-\hat j+\hat k$ is
+A) $\frac1{\sqrt{26}}(-\hat i+3\hat j-4\hat k)$
+B) $\frac1{\sqrt{19}}(-\hat i+3\hat j-3\hat k)$
+C) $\frac1{\sqrt{35}}(-\hat i+5\hat j-3\hat k)$
+D) $\frac1{\sqrt{35}}(-\hat i-5\hat j-3\hat k)$
+- The cross product is normal to both
+= \vec A\times\vec B=\begin{vmatrix}\hat i&\hat j&\hat k\\1&1&-2\\2&-1&1\end{vmatrix}=-\hat i-5\hat j-3\hat k
+- Length
+= \sqrt{1+25+9}=\sqrt{35}
+# 11 3.10 C 643bce52
+A thin lens of refractive index 3/2 is kept inside a liquid of refractive index 4/3. If the focal length of the lens in air is 10 cm, then its focal length inside the liquid is
+A) 10 cm
+B) 30 cm
+C) 40 cm
+D) 50 cm
+# 12 1.11 A eed8c89c
+The eigenvalues of $\begin{pmatrix}3&i&0\\-i&3&0\\0&0&6\end{pmatrix}$ are
+A) 2, 4 and 6
+B) $2i,4i$ and 6
+C) $2i$, 4 and 8
+D) 0, 4 and 8
+# 13 6.12 A
+For a quantum particle confined inside a cubic box of side $L$, the ground state energy is given by $E_0$. The energy of the first excited state is
+A) $2E_0$
+B) $\sqrt2E_0$
+C) $3E_0$
+D) $6E_0$
+- Levels
+= E\propto n_x^2+n_y^2+n_z^2
+- Ground state (1,1,1): 3. First excited state (1,1,2): $1+1+4=6$
+= \frac{E_1}{E_0}=\frac63=2
+# 14 4.0 C
+A small spherical ball having charge $q$ and mass $m$, is tied to a thin massless non-conducting string of length $l$. The other end of the string is fixed to an infinitely extended thin non-conducting sheet with uniform surface charge density $\sigma$. Under equilibrium, the string makes an angle 45° with the sheet as shown in the figure. Then $\sigma$ is given by
+($g$ is the acceleration due to gravity and $\varepsilon_0$ is the permittivity of free space)
+A) $\frac{mg\varepsilon_0}q$
+B) $\sqrt2\frac{mg\varepsilon_0}q$
+C) $2\frac{mg\varepsilon_0}q$
+D) $\frac{mg\varepsilon_0}{q\sqrt2}$
+- Field of one thin charged sheet
+= E=\frac\sigma{2\varepsilon_0}
+- The string must balance the weight (down) and the electric force (sideways). At 45° both are equal
+= \tan45°=\frac{qE}{mg}=1\ \Rightarrow\ \frac{q\sigma}{2\varepsilon_0}=mg
+- So
+= \sigma=\frac{2mg\varepsilon_0}q
+# 15 4.14 C
+Consider the normal incidence of a plane electromagnetic wave with electric field given by $\vec E=E_0\exp[i(k_1z-\omega t)]\,\hat x$ over an interface at $z=0$ separating two media [wave velocities $v_1$ and $v_2$ ($v_2>v_1$) and wave vectors $k_1$ and $k_2$, respectively] as shown in figure. The magnetic field vector of the reflected wave is
+($\omega$ is the angular frequency)
+A) $\frac{E_0}{v_1}\exp[i(k_1z-\omega t)]\,\hat y$
+B) $\frac{E_0}{v_1}\exp[i(-k_1z-\omega t)]\,\hat y$
+C) $\frac{-E_0}{v_1}\exp[i(-k_1z-\omega t)]\,\hat y$
+D) $\frac{-E_0}{v_1}\exp[i(k_1z-\omega t)]\,\hat y$
+- The reflected wave runs along $-z$. Its phase is
+= -k_1z-\omega t
+- Because $v_2>v_1$ the electric field is reflected without a change of sign, along $+\hat x$
+= E_R=\frac{v_2-v_1}{v_2+v_1}E_0>0
+- Magnetic field of a wave along $-\hat z$
+= \vec B_R=\frac1{v_1}(-\hat z)\times\vec E_R=-\frac{E_R}{v_1}\hat y
+- Minus sign and phase $-k_1z-\omega t$: (C). (The paper writes $E_0$ for the reflected amplitude too.)
+# 16 7.14 B
+The output of following logic circuit can be simplified to
+A) X + YZ
+B) Y + XZ
+C) XYZ
+D) X + Y + Z
+- Read off the gates: the top AND gives $XY$. The OR gives $Y+Z$, which goes to two ANDs, once with $X$ and once with $Y$
+= F=XY+X(Y+Z)+Y(Y+Z)
+- Multiply out
+= F=XY+XZ+Y+YZ
+- $Y$ swallows every term that contains $Y$
+= F=Y+XZ
+# 17 6.5 C
+A red star having radius $r_R$ at a temperature $T_R$ and a white star having radius $r_W$ at a temperature $T_W$, radiate the same total power. If these stars radiate as perfect black bodies, then
+A) $r_R>r_W$ and $T_R>T_W$
+B) $r_R<r_W$ and $T_R>T_W$
+C) $r_R>r_W$ and $T_R<T_W$
+D) $r_R<r_W$ and $T_R<T_W$
+- Wien: red light has the longer wavelength, so the red star is cooler
+= \lambda T=b\ \Rightarrow\ T_R<T_W
+- Same power
+= r_R^2T_R^4=r_W^2T_W^4
+- The cooler star must be larger: $r_R>r_W$.
+# 18 2.9 B 1d3da7ad
+The mass per unit length of a rod (length 2 m) varies as $\rho=3x$ kg/m. The moment of inertia (in kg m²) of the rod about a perpendicular-axis passing through the tip of the rod (at $x=0$) is
+A) 10
+B) 12
+C) 14
+D) 16
+# 19 7.5 A de577781
+For a forward biased p-n junction diode, which one of the following energy-band diagrams is correct?
+($\varepsilon_F$ is the Fermi energy)
+graphs
+- Forward bias: the n side is at the negative pole. The energy of its electrons goes up by $eV$
+= \varepsilon_{F(n)}-\varepsilon_{F(p)}=eV>0
+- So the Fermi level is higher on the n side, near the conduction band there, and near the valence band on the p side. The step of the bands gets smaller.
+- Figure (A) shows this. (B) is the diode without bias, (C) is reverse bias.
+# 20 6.4 B
+The amount of work done to increase the speed of an electron from $c/3$ to $2c/3$ is
+($c=3\times10^8$ m/s and rest mass of electron is 0.511 MeV)
+A) 56.50 keV
+B) 143.58 keV
+C) 168.20 keV
+D) 511.00 keV
+- The two factors
+= \gamma_1=\frac1{\sqrt{1-\frac19}}=1.0607,\qquad\gamma_2=\frac1{\sqrt{1-\frac49}}=1.3416
+- Work = change of energy
+= W=(\gamma_2-\gamma_1)mc^2=0.2810\times511=143.6\ \text{keV}
+!! (1/sqrt(5/9)-1/sqrt(8/9))*511 ~ 143.58
+# 21 7.0 A 443a36f3
+The location of Cs⁺ and Cl⁻ ions inside the unit cell of CsCl crystal is shown in the figure. The Bravais lattice of CsCl is
+A) simple cubic
+B) body centered orthorhombic
+C) face centered cubic
+D) base centered orthorhombic
+# 22 6.7 C da02039a
+A γ-ray photon emitted from a ¹³⁷Cs source collides with an electron at rest. If the Compton shift of the photon is $3.25\times10^{-13}$ m, then the scattering angle is closest to
+(Planck's constant $h=6.626\times10^{-34}$ J s, electron mass $m_e=9.109\times10^{-31}$ kg and velocity of light in free space $c=3\times10^8$ m/s)
+A) 45°
+B) 60°
+C) 30°
+D) 90°
+- Compton
+= \Delta\lambda=\frac h{m_ec}(1-\cos\theta),\qquad\frac h{m_ec}=2.425\times10^{-12}\ \text m
+- Solve
+= 1-\cos\theta=\frac{3.25\times10^{-13}}{2.425\times10^{-12}}=0.134\ \Rightarrow\ \cos\theta=0.866
+- $\theta=30°$.
+!! acos(1-3.25e-13/(6.626e-34/(9.109e-31*3e8)))*180/pi ~ 30
+# 23 5.5 D b47dd66d
+During free expansion of an ideal gas under adiabatic condition, the internal energy of the gas
+A) Decreases
+B) Initially decreases and then increases
+C) Increases
+D) Remains constant
+# 24 5.10 B
+In the given phase diagram for a pure substance, regions I, II, III, IV, respectively represent
+A) Vapor, Gas, Solid, Liquid
+B) Gas, Vapor, Liquid, Solid
+C) Gas, Liquid, Vapor, Solid
+D) Vapor, Gas, Liquid, Solid
+- IV lies at low temperature and high pressure: solid.
+- III lies between the melting line and the boiling line: liquid.
+- II is below the boiling line but colder than the critical temperature. Pressure alone can make it liquid: vapour.
+- I is hotter than the critical temperature. No pressure makes it liquid: gas.
+# 25 4.13 B faedf0a2
+Light of wavelength $\lambda$ (in free space) propagates through a dispersive medium with refractive index $n(\lambda)=1.5+0.6\lambda$. The group velocity of a wave travelling inside this medium in units of $10^8$ m/s is
+A) 1.5
+B) 2.0
+C) 3.0
+D) 4.0
+# 26 3.13 D 5d5ac42f
+The maximum number of intensity minima that can be observed in the Fraunhofer diffraction pattern of a single slit (width 10 µm) illuminated by a laser beam (wavelength 0.630 µm) will be
+A) 4
+B) 7
+C) 12
+D) 15
+# 27 4.10 A
+During the charging of a capacitor $C$ in a series RC circuit, the typical variations in the magnitude of the charge $q(t)$ deposited on one of the capacitor plates, and the current $i(t)$ in the circuit, respectively are best represented by (see the figure)
+A) Fig. I and Fig. II
+B) Fig. I and Fig. IV
+C) Fig. III and Fig. II
+D) Fig. III and Fig. IV
+- Charge: starts at zero and levels off at $CV$
+= q=CV\left(1-e^{-t/RC}\right)
+- That is Fig. I. Current: largest at the start, then dies out
+= i=\frac{dq}{dt}=\frac VRe^{-t/RC}
+- That is Fig. II.
+# 28 4.7 D e76f659b
+Which one of the following is an impossible magnetic field $\vec B$?
+A) $\vec B=3x^2z^2\hat x-2xz^3\hat z$
+B) $\vec B=-2xy\,\hat x+yz^2\hat y+\left(2yz-\frac{z^3}3\right)\hat z$
+C) $\vec B=(xz+4y)\hat x-yx^3\hat y+\left(x^3z-\frac{z^2}2\right)\hat z$
+D) $\vec B=-6xz\,\hat x+3yz^2\hat y$
+# 29 2.1 C
+If the motion of a particle is described by $x=5\cos(8\pi t)$, $y=5\sin(8\pi t)$ and $z=5t$, then the trajectory of the particle is
+A) Circular
+B) Elliptical
+C) Helical
+D) Spiral
+- In the $xy$ plane it is a circle
+= x^2+y^2=25
+- At the same time it climbs evenly with $z=5t$. A circle with even climbing is a helix (a screw line). In a spiral the radius would change.
+# 30 2.3 D
+A ball of mass $m$ is falling freely under gravity through a viscous medium in which the drag force is proportional to the instantaneous velocity $v$ of the ball. Neglecting the buoyancy force of the medium, which one of the following figures best describes the variation of $v$ as a function of time $t$?
+graphs
+- Equation of motion
+= m\dot v=mg-bv
+- Solution from rest
+= v=\frac{mg}b\left(1-e^{-bt/m}\right)
+- Steepest at the start (slope $g$), then flatter and flatter towards the final speed: figure (D). In (A) the slope stays constant first, in (C) it starts flat.
+# 31 6.16 AB 868ebbae
+The relation between the nuclear radius ($R$) and the mass number ($A$), given by $R=1.2A^{1/3}$ fm, implies that
+A) The central density of nuclei is independent of $A$
+B) The volume energy per nucleon is a constant
+C) The attractive part of the nuclear force has a long range
+D) The nuclear force is charge dependent
+# 32 2.2 C
+Consider an object moving with a velocity $\vec v$ in a frame which rotates with a constant angular velocity $\vec\omega$. The Coriolis force experienced by the object is
+A) along $\vec v$
+B) along $\vec\omega$
+C) perpendicular to both $\vec v$ and $\vec\omega$
+D) always directed towards the axis of rotation
+- Coriolis force
+= \vec F=-2m\,\vec\omega\times\vec v
+- A cross product is at right angles to both of its vectors: (C).
+- (D) is wrong too: its direction turns with $\vec v$.
+# 33 1.6 ABC
+The gradient of a scalar field $S(x,y,z)$ has the following characteristic(s).
+A) Line integral of a gradient is path-independent
+B) Closed line integral of a gradient is zero
+C) Gradient of $S$ is a measure of the maximum rate of change in the field $S$
+D) Gradient of $S$ is a scalar quantity
+- Line integral of a gradient
+= \int_a^b\nabla S\cdot d\vec l=S(b)-S(a)
+- Only the ends count: (A) is true. On a closed path both ends are equal: (B) is true.
+- Along a direction $\hat n$ the change is $\hat n\cdot\nabla S$. It is largest along $\nabla S$ and there equal to $|\nabla S|$: (C) is true.
+- The gradient is a vector: (D) is false.
+# 34 5.9 AC 99811a05
+A thermodynamic system is described by the $P,V,T$ coordinates. Choose the valid expression(s) for the system.
+A) $\left(\frac{\partial P}{\partial V}\right)_T\left(\frac{\partial V}{\partial T}\right)_P=-\left(\frac{\partial P}{\partial T}\right)_V$
+B) $\left(\frac{\partial P}{\partial V}\right)_T\left(\frac{\partial V}{\partial T}\right)_P=\left(\frac{\partial P}{\partial T}\right)_V$
+C) $\left(\frac{\partial V}{\partial T}\right)_P\left(\frac{\partial T}{\partial P}\right)_V=-\left(\frac{\partial V}{\partial P}\right)_T$
+D) $\left(\frac{\partial V}{\partial T}\right)_P\left(\frac{\partial T}{\partial P}\right)_V=\left(\frac{\partial V}{\partial P}\right)_T$
+# 35 6.0 C
+Which of the following statement(s) is/are true?
+A) Newton's laws of motion and Maxwell's equations are both invariant under Lorentz transformations.
+B) Newton's laws of motion and Maxwell's equations are both invariant under Galilean transformations.
+C) Newton's laws of motion are invariant under Galilean transformations and Maxwell's equations are invariant under Lorentz transformations.
+D) Newton's laws of motion are invariant under Lorentz transformations and Maxwell's equations are invariant under Galilean transformations.
+- Galilei: $\vec r'=\vec r-\vec vt$, $t'=t$. The acceleration does not change, so Newton's laws keep their form.
+- Maxwell's equations contain one fixed speed $c$. Under Galilei the speed of light would change. They keep their form only under Lorentz transformations. So (C).
+# 36 3.2 BCD
+For an underdamped harmonic oscillator with velocity $v(t)$,
+A) Rate of energy dissipation varies linearly with $v(t)$
+B) Rate of energy dissipation varies as square of $v(t)$
+C) The reduction in the oscillator frequency, compared to the undamped case, is independent of $v(t)$
+D) For weak damping, the amplitude decays exponentially to zero
+- The damping force $-bv$ takes the power
+= P=-bv\cdot v=-bv^2
+- So (B) is true and (A) is false.
+- Frequency
+= \omega'=\sqrt{\omega_0^2-\frac{b^2}{4m^2}}
+- There is no $v$ in it: (C) is true.
+- Amplitude $\propto e^{-bt/2m}$: (D) is true.
+# 37 4.2 ABCD
+Out of the following statements, choose the correct option(s) about a perfect conductor.
+A) The conductor has an equipotential surface
+B) Net charge, if any, resides only on the surface of conductor
+C) Electric field cannot exist inside the conductor
+D) Just outside the conductor, the electric field is always perpendicular to its surface
+- Free charges move until no force is left inside
+= \vec E_{in}=0
+- That is (C). No field inside means no potential difference: (A).
+- Gauss with $\vec E=0$ inside gives $\rho=0$, so the charge sits on the surface: (B).
+- A field along the surface would still move charges. So only the normal part is left: (D).
+- All four are true.
+# 38 7.2 A 553a500a
+In the X-ray diffraction pattern recorded for a simple cubic solid (lattice parameter $a=1$ Å) using X rays of wavelength 1 Å, the first order diffraction peak(s) would appear for the
+A) (100) planes
+B) (112) planes
+C) (210) planes
+D) (220) planes
+# 39 2.4 C a7ede5d0
+Consider a classical particle subjected to an attractive inverse-square force field. The total energy of the particle is $E$ and the eccentricity is $\varepsilon$. The particle will follow a parabolic orbit if
+A) $E>0$ and $\varepsilon=1$
+B) $E<0$ and $\varepsilon<1$
+C) $E=0$ and $\varepsilon=1$
+D) $E<0$ and $\varepsilon=1$
+# 40 6.17 D
+An atomic nucleus X with half-life $T_X$ decays to a nucleus Y, which has half-life $T_Y$. The condition(s) for secular equilibrium is(are)
+A) $T_X\simeq T_Y$
+B) $T_X<T_Y$
+C) $T_X\ll T_Y$
+D) $T_X\gg T_Y$
+- Secular equilibrium: the daughter decays as fast as it is made, and the number of parents practically does not change
+= \lambda_XN_X=\lambda_YN_Y
+- That needs a parent that lives very much longer than the daughter
+= T_X\gg T_Y
+# 41 6.17 6.00 99f31970
+In a typical human body, the amount of radioactive ⁴⁰K is $3.24\times10^{-5}$ percent of its mass. The activity due to ⁴⁰K in a human body of mass 70 kg is ______ kBq.
+(Round off to 2 decimal places)
+(Half-life of ⁴⁰K = $3.942\times10^{16}$ s, Avogadro's number $N_A=6.022\times10^{23}$ mol⁻¹)
+# 42 7.0 0.43 781856c4
+Sodium (Na) exhibits body-centered-cubic (BCC) crystal structure with atomic radius 0.186 nm. The lattice parameter of Na unit cell is ______ nm.
+(Round off to 2 decimal places)
+- In BCC the atoms touch along the space diagonal
+= \sqrt3\,a=4r
+- So
+= a=\frac{4\times0.186}{\sqrt3}=0.43\ \text{nm}
+!! 4*.186/sqrt(3) ~ .4295
+# 43 3.14 54.69 cfe71cc5
+Light of wavelength 680 nm is incident normally on a diffraction grating having 4000 lines/cm. The diffraction angle (in degrees) corresponding to the third-order maximum is ______.
+(Round off to 2 decimal places)
+# 44 5.3 4
+Two gases having molecular diameters $D_1$ and $D_2$, and mean free paths $\lambda_1$ and $\lambda_2$, respectively, are trapped separately in identical containers. If $D_2=2D_1$, then $\lambda_1/\lambda_2=$ ______.
+(Assume there is no change in other thermodynamic parameters)
+- Mean free path
+= \lambda=\frac1{\sqrt2\,\pi D^2n}\propto\frac1{D^2}
+- So
+= \frac{\lambda_1}{\lambda_2}=\left(\frac{D_2}{D_1}\right)^2=4
+# 45 3.10 4 7bc584f4
+An object of 2 cm height is placed at a distance of 30 cm in front of a concave mirror with radius of curvature 40 cm. The height of the image is ______ cm.
+# 46 1.7 1.17
+The flux of the function $\vec F=(y^2)\hat x+(3xy-z^2)\hat y+(4yz)\hat z$ passing through the surface ABCD along $\hat n$ is ______.
+(Round off to 2 decimal places)
+- ABCD is the face $y=1$ of the unit cube, with $\hat n=\hat y$. Only $F_y$ counts
+= F_y=3x-z^2
+- Integrate over the face
+= \Phi=\int_0^1\!\!\int_0^1(3x-z^2)\,dx\,dz=\frac32-\frac13=1.17
+!! 1.5-1/3 ~ 1.1667
+# 47 4.6 3.125 aa065a61
+The electrostatic energy (in units of $\frac1{4\pi\varepsilon_0}$ J) of a uniformly charged spherical shell of total charge 5 C and radius 4 m is ______.
+(Round off to 3 decimal places)
+# 48 4.5 2
+An infinitely long very thin straight wire carries uniform line charge density $8\pi\times10^{-2}$ C/m. The magnitude of electric displacement vector at a point located 20 mm away from the axis of the wire is ______ C/m².
+- Gauss for $\vec D$ on a cylinder of radius $r$
+= D\cdot2\pi rl=\lambda l\ \Rightarrow\ D=\frac\lambda{2\pi r}
+- Numbers
+= D=\frac{8\pi\times10^{-2}}{2\pi\times0.02}=2\ \text{C/m}^2
+# 49 3.11 0.64 3726a35e
+The 7<sup>th</sup> bright fringe in the Young's double slit experiment using a light of wavelength 550 nm shifts to the central maxima after covering the two slits with two sheets of different refractive indices $n_1$ and $n_2$ but having same thickness 6 µm. The value of $|n_1-n_2|$ is ______.
+(Round off to 2 decimal places)
+# 50 7.11 11.03 4ab3e6ba
+For the input voltage $V_i=(200\text{ mV})\sin(400t)$, the amplitude of the output voltage ($V_0$) of the given OPAMP circuit is ______ V.
+(Round off to 2 decimal places)
+# 51 7.7 444.9 7bc6791a
+The value of emitter current in the given circuit is ______ µA.
+(Round off to 1 decimal place)
+# 52 1.12 111.1
+The value of $\left|\int_0^{3+i}(\bar z)^2dz\right|^2$, along the line $3y=x$, where $z=x+iy$ is ______.
+(Round off to 1 decimal place)
+- Walk along the line with $t$ from 0 to 1
+= z=(3+i)t,\qquad\bar z=(3-i)t,\qquad dz=(3+i)\,dt
+- Integral
+= (3-i)^2(3+i)\int_0^1t^2dt=\tfrac13(3-i)^2(3+i)
+- Square of the length, with $|3\pm i|^2=10$
+= \left|\dots\right|^2=\frac{10^3}9=111.1
+# 53 6.9 29
+If the wavelength of K<sub>α2</sub> X-ray line of an element is 1.544 Å, then the atomic number ($Z$) of the element is ______.
+(Rydberg constant $R=1.097\times10^7$ m⁻¹ and velocity of light $c=3\times10^8$ m/s)
+- Moseley for K<sub>α</sub>
+= \frac1\lambda=\tfrac34R(Z-1)^2
+- Solve
+= (Z-1)^2=\frac4{3\times1.097\times10^7\times1.544\times10^{-10}}=787\ \Rightarrow\ Z-1=28.1
+- $Z=29$, copper.
+!! sqrt(4/(3*1.097e7*1.544e-10)) ~ 28.06
+# 54 6.10 0.32
+A proton is confined within a nucleus of size $10^{-13}$ cm. The uncertainty in its velocity is ______ $\times10^8$ m/s.
+(Round off to 2 decimal places)
+(Planck's constant $h=6.626\times10^{-34}$ J s and proton mass $m_p=1.672\times10^{-27}$ kg)
+- Uncertainty relation with $\Delta x=10^{-15}$ m
+= \Delta v\ge\frac\hbar{2m\Delta x}
+- Numbers
+= \Delta v=\frac{1.055\times10^{-34}}{2\times1.672\times10^{-27}\times10^{-15}}=3.2\times10^7\ \text{m/s}=0.32\times10^8\ \text{m/s}
+- Some books use $\Delta x\Delta p\approx\hbar$ or $\approx h$. That is why the official key accepts every value from 0.30 to 3.97.
+!! 6.626e-34/(4*pi*1.672e-42) ~ 3.15e7
+# 55 6.12 0.5 5c15acc0
+Given the wave function of a particle $\psi(x)=\sqrt{\frac2L}\sin\left(\frac\pi Lx\right)$ for $0<x<L$ and 0 elsewhere, the probability of finding the particle between $x=0$ and $x=L/2$ is ______.
+(Round off to 1 decimal place)
+- $|\psi|^2$ is symmetric about the middle $x=\frac L2$. Each half has the same share of the total 1
+= P=\int_0^{L/2}\frac2L\sin^2\frac{\pi x}Ldx=0.5
+# 56 7.6 1 7c3601fe
+The Zener current $I_Z$ for the given circuit is ______ mA.
+# 57 2.9 25.96
+If the diameter of the Earth is increased by 4% without changing the mass, then the length of the day is ______ hours.
+(Take the length of the day before the increment as 24 hours. Assume the Earth to be a sphere with uniform density.)
+(Round off to 2 decimal places)
+- No outer torque: $I\omega$ stays the same, and $I=\frac25MR^2$
+= \frac{T'}T=\frac{I'}I=\left(\frac{R'}R\right)^2=1.04^2
+- So
+= T'=24\times1.0816=25.96\ \text h
+!! 24*1.04**2 ~ 25.958
+# 58 5.5 0.15
+A di-atomic gas undergoes adiabatic expansion against the piston of a cylinder. As a result, the temperature of the gas drops from 1150 K to 400 K. The number of moles of the gas required to obtain 2300 J of work from the expansion is ______.
+(The gas constant $R=8.314$ J mol⁻¹ K⁻¹.)
+(Round off to 2 decimal places)
+- No heat flows, so the work comes from the internal energy, with $C_V=\frac52R$
+= W=n\,\tfrac52R\,(T_1-T_2)
+- Solve
+= n=\frac{2300}{2.5\times8.314\times750}=0.15
+!! 2300/(2.5*8.314*750) ~ .1475
+# 59 7.12 6.625 fa1c434c
+The decimal equivalent of the binary number 110.101 is ______.
+# 60 4.12 2
+A surface current $\vec K=100\,\hat x$ A/m flows on the surface $z=0$, which separates two media with magnetic permeabilities $\mu_1$ and $\mu_2$ as shown in the figure. If the magnetic field in the region 1 is $\vec B_1=4\hat x-6\hat y+2\hat z$ mT, then the magnitude of the normal component of $\vec B_2$ will be ______ mT.
+- $\nabla\cdot\vec B=0$ holds everywhere. So the normal part of $\vec B$ goes through every surface unchanged
+= B_{2z}=B_{1z}=2\ \text{mT}
+- Current and permeabilities only change the parts along the surface.

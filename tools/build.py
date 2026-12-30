@@ -18,6 +18,8 @@ Source format, one line = one item:
   !! expr ~ value        numeric check done by the build, not shown
 """
 import json, re, sys, math, hashlib, subprocess, pathlib
+import sys; sys.dont_write_bytecode = True
+import papers
 R = pathlib.Path(__file__).resolve().parent.parent
 base = json.loads((R/'tools/base-lessons.json').read_text())
 args = [a for a in sys.argv[1:] if a[0] != '-']; partial = '--partial' in sys.argv
@@ -25,8 +27,15 @@ errs = []; checks = 0; figs = set(re.findall(r"^fig\('([^']+)'", (R/'js/figures.
 ENV = {k: getattr(math, k) for k in dir(math) if k[0] != '_'}
 ENV.update(h=6.626e-34, hbar=1.0546e-34, c=2.998e8, q=1.602e-19, me=9.109e-31, mp=1.6726e-27, kB=1.381e-23, NA=6.022e23, Rg=8.314, eps0=8.854e-12, mu0=4e-7*math.pi, sb=5.67e-8, G=6.674e-11, a0=5.292e-11)
 
-def parse(path):
+def check(x, at):
     global checks
+    a, b = x.rsplit('~', 1)
+    try:
+        a, b = eval(a, dict(ENV)), eval(b, dict(ENV)); checks += 1
+        if abs(a-b) > 0.012*max(abs(a), abs(b), 1e-300): errs.append(f'{at} check failed: {a} vs {b}')
+    except Exception as e: errs.append(f'{at} {e}')
+
+def parse(path):
     out = {}; tid = None; L = None; cur = None; mode = None
     for n, raw in enumerate(path.read_text().split('\n'), 1):
         s = raw.strip(); at = f'{path.name}:{n}'
@@ -36,11 +45,7 @@ def parse(path):
         if s.count('$') % 2: errs.append(f'{at} odd number of $')
         if s.startswith('@@ '): tid = s[3:].strip(); L = out[tid] = []; mode = None; continue
         if s.startswith('!!'):
-            a, b = s[2:].rsplit('~', 1)
-            try:
-                a, b = eval(a, dict(ENV)), eval(b, dict(ENV)); checks += 1
-                if abs(a-b) > 0.012*max(abs(a), abs(b), 1e-300): errs.append(f'{at} check failed: {a} vs {b}')
-            except Exception as e: errs.append(f'{at} {e}')
+            check(s[2:], at)
             continue
         if s.startswith('## '):
             m = re.match(r'## (.*?)(?:\s*\[([\d,\s]+)\])?$', s); cur = {'t': 'derive', 'x': m[1], 's': []}
@@ -76,8 +81,12 @@ def parse(path):
     return out
 
 index = json.loads((R/'data/index.json').read_text()); strings = []; tot = proved = 0; size = {}
+data = [json.loads((R/f'data/{i}.json').read_text()) for i in range(1, len(index)+1)]
+mocks = papers.merge(data, index, check, errs)
+(R/'data/index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))
+(R/'data/papers.js').write_text('JAM.papers(' + json.dumps(mocks, separators=(',', ':')) + ');\n')
 for ui, u in enumerate(index, 1):
-    f = R/f'data/{ui}.json'; d = json.loads(f.read_text()); src = {}
+    f = R/f'data/{ui}.json'; d = data[ui-1]; src = {}
     for p in sorted((R/'content').glob(f'{ui}*.txt')): src.update(parse(p))
     known = {t['id'] for t in d['topics']}
     errs += [f'unknown topic {x}' for x in src if x not in known]
@@ -108,6 +117,12 @@ for ui, u in enumerate(index, 1):
             parts = re.split(r'(\$[^$]*\$)', x)
             strings.extend([w, 0, y[1:-1]] for y in parts[1::2])
             if re.search(r'\\[a-zA-Z]', ''.join(parts[::2])): errs.append(f'{w}: LaTeX outside $: {x[:70]}')
+    for t in d['topics']:
+        for q in t['questions']:
+            w = f"{t['id']}/{q['id']} ({q['src']})"; [walk(x, w) for x in q['q']+q['o']]
+            for a, b in q['s']:
+                walk(a, w)
+                if b: strings.append([w, 1, b])
     for t in d['topics']: walk(t['lesson'], t['id']); [strings.append([t['id'], 1, b]) for a, b in t['formulas']]
     txt = json.dumps(d, ensure_ascii=False, separators=(',', ':')); f.write_text(txt)
     (R/f'data/{ui}.js').write_text(f'JAM.unit({ui-1},{txt});\n')
@@ -115,9 +130,12 @@ for ui, u in enumerate(index, 1):
 js = "const k=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{let n=0;for(const [w,d,x] of JSON.parse(s)){try{k.renderToString(x,{displayMode:!!d,throwOnError:true,strict:'ignore'})}catch(e){if(n++<25)console.log(w+': '+e.message.slice(0,150))}}})"
 r = subprocess.run(['node', '-e', js, str(R/'vendor/katex/katex.min.js')], input=json.dumps(strings), capture_output=True, text=True)
 errs += r.stdout.splitlines() + ([r.stderr[:300]] if r.returncode else [])
-files = ['./'] + sorted(str(p.relative_to(R)) for d in ('css', 'data', 'icons', 'js', 'vendor') for p in (R/d).rglob('*') if p.is_file() and p.suffix not in ('.txt', '.json') and p.name != 'LICENSE') + ['manifest.webmanifest']
+files = ['./'] + sorted(str(p.relative_to(R)) for d in ('css', 'data', 'icons', 'img', 'js', 'vendor') for p in (R/d).rglob('*') if p.is_file() and p.suffix not in ('.txt', '.json') and p.name != 'LICENSE' and 'source-serif' not in p.name) + ['manifest.webmanifest']
+# the version stands behind every script and style in index.html, so that no browser keeps an old one
+page = re.sub(r'\?v=[0-9a-f]+', '', (R/'index.html').read_text()); (R/'index.html').write_text(page)
 hh = hashlib.sha256(b''.join((R/(x if x != './' else 'index.html')).read_bytes() for x in files)).hexdigest()[:10]
+(R/'index.html').write_text(re.sub(r'((?:src|href)="(?:js|css|vendor)/[^"?]+\.(?:js|css))"', rf'\1?v={hh}"', page))
 sw = (R/'sw.js').read_text(); sw = re.sub(r"V = P \+ '[^']*', FILES = \[.*?\];", lambda m: f"V = P + '{hh}', FILES = {json.dumps(files)};", sw, count=1, flags=re.S); (R/'sw.js').write_text(sw)
-print(f'lessons {len(size)}/107  formulas proved {proved}/{tot}  numeric checks {checks}  maths strings {len(strings)}  mean lesson {sum(size.values())//max(1,len(size))} chars')
+print(f'lessons {len(size)}/107  formulas proved {proved}/{tot}  numeric checks {checks}  maths strings {len(strings)}  questions {sum(len(t['questions']) for d in data for t in d['topics'])}  papers {len(mocks)}')
 if size: print('shortest:', sorted((v, k) for k, v in size.items())[:4])
 if errs: print(f'{len(errs)} PROBLEMS'); print('\n'.join(errs[:40])); sys.exit(1)

@@ -1,0 +1,456 @@
+# 1 1.12 B
+The equation $z^2+\bar z^2=4$ in the complex plane (where $\bar z$ is the complex conjugate of $z$) represents
+A) Ellipse
+B) Hyperbola
+C) Circle of radius 2
+D) Circle of radius 4
+- Put $z=x+iy$
+= z^2+\bar z^2=2\,\text{Re}(z^2)=2(x^2-y^2)
+- So the equation is
+= x^2-y^2=2
+- The minus sign between the squares makes it a hyperbola.
+# 2 6.1 A
+A rocket ($S'$) moves at a speed $\frac c2$ m/s along the positive $x$-axis, where $c$ is the speed of light. When it crosses the origin, the clocks attached to the rocket and the one with a stationary observer ($S$) located at $x=0$ are both set to zero. If $S$ observes an event at $(x,t)$, the same event occurs in the $S'$ frame at
+A) $x'=\frac2{\sqrt3}\left(x-\frac{ct}2\right)$ and $t'=\frac2{\sqrt3}\left(t-\frac x{2c}\right)$
+B) $x'=\frac2{\sqrt3}\left(x+\frac{ct}2\right)$ and $t'=\frac2{\sqrt3}\left(t-\frac x{2c}\right)$
+C) $x'=\frac2{\sqrt3}\left(x-\frac{ct}2\right)$ and $t'=\frac2{\sqrt3}\left(t+\frac x{2c}\right)$
+D) $x'=\frac2{\sqrt3}\left(x+\frac{ct}2\right)$ and $t'=\frac2{\sqrt3}\left(t+\frac x{2c}\right)$
+- Lorentz transformation for $S'$ moving along $+x$
+= x'=\gamma(x-vt),\qquad t'=\gamma\left(t-\frac{vx}{c^2}\right)
+- With $v=\frac c2$
+= \gamma=\frac1{\sqrt{1-\frac14}}=\frac2{\sqrt3},\qquad\frac v{c^2}=\frac1{2c}
+- Both signs are minus: (A).
+# 3 5.11 C edd28f54
+Consider a classical ideal gas of $N$ molecules in equilibrium at temperature $T$. Each molecule has two energy levels, $-\epsilon$ and $\epsilon$. The mean energy of the gas is
+A) 0
+B) $N\epsilon\tanh\left(\frac\epsilon{k_BT}\right)$
+C) $-N\epsilon\tanh\left(\frac\epsilon{k_BT}\right)$
+D) $\frac\epsilon2$
+- One molecule, with $\beta=1/k_BT$
+= z=e^{\beta\epsilon}+e^{-\beta\epsilon}
+- Its mean energy
+= \langle\varepsilon\rangle=\frac{-\epsilon e^{\beta\epsilon}+\epsilon e^{-\beta\epsilon}}z=-\epsilon\tanh\beta\epsilon
+- All $N$: $U=-N\epsilon\tanh\frac\epsilon{k_BT}$. Check: at $T\to0$ all sit in the lower level, $U=-N\epsilon$.
+# 4 5.9 A 4e20a9e1
+At a temperature $T$, let $\beta$ and $\kappa$ denote the volume expansivity and isothermal compressibility of a gas, respectively. Then $\frac\beta\kappa$ is equal to
+A) $\left(\frac{\partial P}{\partial T}\right)_V$
+B) $\left(\frac{\partial P}{\partial V}\right)_T$
+C) $\left(\frac{\partial T}{\partial P}\right)_V$
+D) $\left(\frac{\partial T}{\partial V}\right)_P$
+# 5 7.12 B a1fb8997
+The resultant of the binary subtraction 1110101 − 0011110 is
+A) 1001111
+B) 1010111
+C) 1010011
+D) 1010001
+# 6 6.12 C
+Consider a particle trapped in a three-dimensional potential well such that $U(x,y,z)=0$ for $0\le x\le a$, $0\le y\le a$, $0\le z\le a$ and $U(x,y,z)=\infty$ everywhere else. The degeneracy of the 5<sup>th</sup> excited state is
+A) 1
+B) 3
+C) 6
+D) 9
+- Levels go with $n_x^2+n_y^2+n_z^2$. List them in order
+= 3\,(111),\quad6\,(112),\quad9\,(122),\quad11\,(113),\quad12\,(222),\quad14\,(123)
+- The ground state is the first, so the 5th excited state is the sixth: $(1,2,3)$.
+- Three different numbers can be ordered in
+= 3!=6\ \text{ways}
+# 7 2.4 B d3e34ed6
+A particle of mass $m$ and angular momentum $L$ moves in space where its potential energy is $U(r)=kr^2\ (k>0)$ and $r$ is the radial coordinate.
+If the particle moves in a circular orbit, then the radius of the orbit is
+A) $\left(\frac{L^2}{mk}\right)^{\frac14}$
+B) $\left(\frac{L^2}{2mk}\right)^{\frac14}$
+C) $\left(\frac{2L^2}{mk}\right)^{\frac14}$
+D) $\left(\frac{4L^2}{mk}\right)^{\frac14}$
+# 8 2.3 B 2c3f818f
+Consider a two-dimensional force field $\vec F(x,y)=(5x^2+ay^2+bxy)\,\hat x+(4x^2+4xy+y^2)\,\hat y$.
+If the force field is conservative, then the values of $a$ and $b$ are
+A) $a=2$ and $b=4$
+B) $a=2$ and $b=8$
+C) $a=4$ and $b=2$
+D) $a=8$ and $b=2$
+# 9 4.1 D
+Consider an electrostatic field $\vec E$ in a region of space. Identify the <b>INCORRECT</b> statement.
+A) The work done in moving a charge in a closed path inside the region is zero
+B) The curl of $\vec E$ is zero
+C) The field can be expressed as the gradient of a scalar potential
+D) The potential difference between any two points in the region is always zero
+- An electrostatic field has a potential. These three statements say the same thing
+= \oint\vec E\cdot d\vec l=0\ \Leftrightarrow\ \nabla\times\vec E=0\ \Leftrightarrow\ \vec E=-\nabla V
+- So (A), (B) and (C) are correct.
+- The potential difference is
+= V_B-V_A=-\int_A^B\vec E\cdot d\vec l
+- That is not zero as soon as there is a field along the way. (D) is the incorrect one.
+# 10 3.13 C 1c981498
+Which one of the following figures correctly depicts the intensity distribution for Fraunhofer diffraction due to a single slit? Here, $x$ denotes the distance from the centre of the central fringe and $I$ denotes the intensity.
+graphs
+# 11 1.3 C bf8fbef4
+The function $f(x)=e^{\sin x}$ is expanded as a Taylor series in $x$, around $x=0$, in the form $f(x)=\sum_{n=0}^\infty a_nx^n$. The value of $a_0+a_1+a_2$ is
+A) 0
+B) $\frac32$
+C) $\frac52$
+D) 5
+# 12 1.8 B 0b24f744
+Consider a unit circle $C$ in the $xy$ plane, centered at the origin. The value of the integral $\oint[(\sin x-y)dx-(\sin y-x)dy]$ over the circle $C$, traversed anticlockwise, is
+A) 0
+B) $2\pi$
+C) $3\pi$
+D) $4\pi$
+# 13 4.10 C ebe71847
+The current through a series $RL$ circuit, subjected to a constant emf $\mathcal E$, obeys $L\frac{di}{dt}+iR=\mathcal E$. Let $L=1$ mH, $R=1$ kΩ and $\mathcal E=1$ V. The initial condition is $i(0)=0$. At $t=1$ µs, the current in mA is
+A) $1-2e^{-2}$
+B) $1-2e^{-1}$
+C) $1-e^{-1}$
+D) $2-2e^{-1}$
+# 14 5.8 B 87d46d1b
+An ideal gas in equilibrium at temperature $T$ expands isothermally to twice its initial volume. If $\Delta S,\Delta U$ and $\Delta F$ denote the changes in its entropy, internal energy and Helmholtz free energy respectively, then
+A) $\Delta S<0,\ \Delta U>0,\ \Delta F<0$
+B) $\Delta S>0,\ \Delta U=0,\ \Delta F<0$
+C) $\Delta S<0,\ \Delta U=0,\ \Delta F>0$
+D) $\Delta S>0,\ \Delta U>0,\ \Delta F=0$
+# 15 5.3 D 53576450
+In a dilute gas, the number of molecules with free path length $\ge x$ is given by $N(x)=N_0e^{-x/\lambda}$, where $N_0$ is the total number of molecules and $\lambda$ is the mean free path. The fraction of molecules with free path lengths between $\lambda$ and $2\lambda$ is
+A) $\frac1e$
+B) $\frac e{e-1}$
+C) $\frac{e^2}{e-1}$
+D) $\frac{e-1}{e^2}$
+# 16 6.12 C
+Consider a quantum particle trapped in a one-dimensional potential well in the region $[-L/2<x<L/2]$, with infinitely high barriers at $x=-L/2$ and $x=L/2$. The stationary wave function for the ground state is $\psi(x)=\sqrt{\frac2L}\cos\left(\frac{\pi x}L\right)$. The uncertainties in momentum and position satisfy
+A) $\Delta p=\frac{\pi\hbar}L$ and $\Delta x=0$
+B) $\Delta p=\frac{2\pi\hbar}L$ and $0<\Delta x<\frac L{2\sqrt3}$
+C) $\Delta p=\frac{\pi\hbar}L$ and $\Delta x>\frac L{2\sqrt3}$
+D) $\Delta p=0$ and $\Delta x=\frac L2$
+- Momentum: $\langle p\rangle=0$, and the energy gives $\langle p^2\rangle$
+= \Delta p=\sqrt{2mE_1}=\frac{\pi\hbar}L
+- Position: $\langle x\rangle=0$ and
+= \langle x^2\rangle=\frac{L^2}{12}-\frac{L^2}{2\pi^2}\ \Rightarrow\ \Delta x=0.18L
+- Compare with
+= \frac L{2\sqrt3}=0.29L
+- So the truth is $\Delta p=\frac{\pi\hbar}L$ and $0<\Delta x<\frac L{2\sqrt3}$. No option says this: (C) has the right $\Delta p$ but the wrong sign for $\Delta x$. That is why everybody got the marks for this question.
+!! sqrt(1/12-1/(2*pi**2)) ~ .1808
+# 17 2.1 B 91ec031f
+Consider a particle of mass $m$ moving in a plane with a constant radial speed $\dot r$ and a constant angular speed $\dot\theta$. The acceleration of the particle in $(r,\theta)$ coordinates is
+A) $2r\dot\theta^2\hat r-\dot r\dot\theta\,\hat\theta$
+B) $-r\dot\theta^2\hat r+2\dot r\dot\theta\,\hat\theta$
+C) $\ddot r\,\hat r+r\ddot\theta\,\hat\theta$
+D) $\ddot r\theta\,\hat r+r\ddot\theta\,\hat\theta$
+# 18 2.5 A f11938d2
+A planet of mass $m$ moves in an elliptical orbit. Its maximum and minimum distances from the Sun are $R$ and $r$, respectively. Let $G$ denote the universal gravitational constant, and $M$ the mass of the Sun. Assuming $M\gg m$, the angular momentum of the planet with respect to the center of the Sun is
+A) $m\sqrt{\frac{2GMRr}{(R+r)}}$
+B) $m\sqrt{\frac{GMRr}{2(R+r)}}$
+C) $m\sqrt{\frac{GMRr}{(R+r)}}$
+D) $2m\sqrt{\frac{2GMRr}{(R+r)}}$
+# 19 4.7 D
+Consider a conical region of height $h$ and base radius $R$ with its vertex at the origin. Let the outward normal to its base be along the positive $z$-axis, as shown in the figure. A uniform magnetic field, $\vec B=B_0\hat z$ exists everywhere. Then the magnetic flux through the base ($\Phi_b$) and that through the curved surface of the cone ($\Phi_c$) are
+A) $\Phi_b=B_0\pi R^2$ ; $\Phi_c=0$
+B) $\Phi_b=-\frac12B_0\pi R^2$ ; $\Phi_c=\frac12B_0\pi R^2$
+C) $\Phi_b=0$ ; $\Phi_c=-B_0\pi R^2$
+D) $\Phi_b=B_0\pi R^2$ ; $\Phi_c=-B_0\pi R^2$
+- Base: the field is along its outward normal
+= \Phi_b=B_0\pi R^2
+- No magnetic charges exist, so the flux through the closed cone is zero
+= \Phi_b+\Phi_c=0\ \Rightarrow\ \Phi_c=-B_0\pi R^2
+# 20 4.7 A
+Consider a thin annular sheet, lying on the $xy$-plane, with $R_1$ and $R_2$ as its inner and outer radii, respectively. If the sheet carries a uniform surface-charge density $\sigma$ and spins about the origin $O$ with a constant angular velocity $\vec\omega=\omega_0\hat z$ then, the total current flow on the sheet is
+A) $\frac{2\pi\sigma\omega_0(R_2^3-R_1^3)}3$
+B) $\sigma\omega_0(R_2^3-R_1^3)$
+C) $\frac{\pi\sigma\omega_0(R_2^3-R_1^3)}3$
+D) $\frac{2\pi\sigma\omega_0(R_2-R_1)^3}3$
+- Surface current density at the distance $r$
+= K=\sigma v=\sigma\omega_0r
+- Total current through a radial line from $R_1$ to $R_2$
+= I=\int_{R_1}^{R_2}\sigma\omega_0r\,dr=\tfrac12\sigma\omega_0(R_2^2-R_1^2)
+- All options have the third power of a length, which does not even have the unit of a current. (A) is what one gets from $\int K\,dA$, which is not a current. That is why everybody got the marks for this question.
+# 21 6.17 A
+A radioactive nucleus has a decay constant $\lambda$ and its radioactive daughter nucleus has a decay constant $10\lambda$. At time $t=0$, $N_0$ is the number of parent nuclei and there are no daughter nuclei present. $N_1(t)$ and $N_2(t)$ are the number of parent and daughter nuclei present at time $t$, respectively.
+The ratio $N_2(t)/N_1(t)$ is
+A) $\frac19\left[1-e^{-9\lambda t}\right]$
+B) $\frac1{10}\left[1-e^{-10\lambda t}\right]$
+C) $\left[1-e^{-10\lambda t}\right]$
+D) $\left[1-e^{-9\lambda t}\right]$
+- Parent and daughter
+= N_1=N_0e^{-\lambda t},\qquad\dot N_2=\lambda N_1-10\lambda N_2
+- Multiply by $e^{10\lambda t}$ and integrate
+= N_2e^{10\lambda t}=\lambda N_0\int_0^te^{9\lambda t'}dt'=\frac{N_0}9\left(e^{9\lambda t}-1\right)
+- Divide
+= \frac{N_2}{N_1}=\tfrac19\left(1-e^{-9\lambda t}\right)
+# 22 4.8 A
+A uniform magnetic field $\vec B=B_0\hat z$, where $B_0>0$ exists as shown in the figure. A charged particle of mass $m$ and charge $q$ ($q>0$) is released at the origin, in the $yz$-plane, with a velocity $\vec v$ directed at an angle $\theta=45°$ with respect to the positive $z$-axis. Ignoring gravity, which one of the following is <b>TRUE</b>?
+A) The initial acceleration $\vec a=\frac{qvB_0}{\sqrt2\,m}\hat x$
+B) The initial acceleration $\vec a=\frac{qvB_0}{\sqrt2\,m}\hat y$
+C) The particle moves in a circular path
+D) The particle continues in a straight line with constant speed
+- Velocity
+= \vec v=\frac v{\sqrt2}(\hat y+\hat z)
+- Force, with $\hat y\times\hat z=\hat x$ and $\hat z\times\hat z=0$
+= \vec F=q\vec v\times\vec B=\frac{qvB_0}{\sqrt2}\hat x\ \Rightarrow\ \vec a=\frac{qvB_0}{\sqrt2\,m}\hat x
+- The part along $\vec B$ stays, so the path is a helix, not a circle.
+# 23 7.4 C bdfd24c3
+For an ideal intrinsic semiconductor, the Fermi energy at 0 K
+A) lies at the top of the valence band
+B) lies at the bottom of the conduction band
+C) lies at the center of the bandgap
+D) lies midway between center of the bandgap and bottom of the conduction band
+# 24 4.9 A 7572608b
+A circular loop of wire with radius $R$ is centered at the origin of the $xy$-plane. The magnetic field at a point within the loop is, $\vec B(\rho,\phi,z,t)=k\rho^3t^3\hat z$, where $k$ is a positive constant of appropriate dimensions. Neglecting the effects of any current induced in the loop, the magnitude of the induced emf in the loop at time $t$ is
+A) $\frac{6\pi kt^2R^5}5$
+B) $\frac{5\pi kt^2R^5}6$
+C) $\frac{3\pi kt^2R^5}2$
+D) $\frac{\pi kt^2R^5}2$
+# 25 7.6 D 8a42df8c
+For the given circuit, $R=125$ Ω, $R_L=470$ Ω, $V_Z=9$ V, and $I_Z^{max}=65$ mA. The minimum and maximum values of the input voltage ($V_i^{min}$ and $V_i^{max}$) for which the Zener diode will be in the 'ON' state are
+A) $V_i^{min}=9.0$ V and $V_i^{max}=11.4$ V
+B) $V_i^{min}=9.0$ V and $V_i^{max}=19.5$ V
+C) $V_i^{min}=11.4$ V and $V_i^{max}=15.5$ V
+D) $V_i^{min}=11.4$ V and $V_i^{max}=19.5$ V
+# 26 2.9 C 2a201a95
+A square laminar sheet with side $a$ and mass $M$, has mass per unit area given by $\sigma(x)=\sigma_0\left[1-\frac xa\right]$, (see figure). Moment of inertia of the sheet about $y$-axis is
+A) $\frac{Ma^2}2$
+B) $\frac{Ma^2}4$
+C) $\frac{Ma^2}6$
+D) $\frac{Ma^2}{12}$
+# 27 3.1 D 5d154f09
+A particle is subjected to two simple harmonic motions along the $x$ and $y$ axes, described by $x(t)=a\sin(2\omega t+\pi)$ and $y(t)=2a\sin(\omega t)$. The resultant motion is given by
+A) $\frac{x^2}{a^2}+\frac{y^2}{4a^2}=1$
+B) $x^2+y^2=1$
+C) $y^2=x^2\left(1-\frac{x^2}{4a^2}\right)$
+D) $x^2=y^2\left(1-\frac{y^2}{4a^2}\right)$
+# 28 5.8 D 52a6fceb
+For a certain thermodynamic system, the internal energy $U=PV$ and $P$ is proportional to $T^2$. The entropy of the system is proportional to
+A) $UV$
+B) $\sqrt{\frac UV}$
+C) $\sqrt{\frac VU}$
+D) $\sqrt{UV}$
+# 29 3.7 B
+The dispersion relation for certain type of waves is given by $\omega=\sqrt{k^2+a^2}$, where $k$ is the wave vector and $a$ is a constant. Which one of the following sketches represents $v_g$, the group velocity?
+graphs
+- Group velocity
+= v_g=\frac{d\omega}{dk}=\frac k{\sqrt{k^2+a^2}}=\frac{k/a}{\sqrt{1+(k/a)^2}}
+- Small $k/a$: a straight rise from zero. Large $k/a$: it levels off at 1
+= v_g\to\frac ka\quad\text{and}\quad v_g\to1
+- That is figure (B).
+# 30 7.12 D 4be45976
+Consider a binary number with $m$ digits, where $m$ is an even number. This binary number has alternating 1's and 0's, with digit 1 in the highest place value. The decimal equivalent of this binary number is
+A) $2^m-1$
+B) $\frac{(2^m-1)}3$
+C) $\frac{(2^{m+1}-1)}3$
+D) $\frac23(2^m-1)$
+# 31 1.11 ABC
+Consider the $2\times2$ matrix $M=\begin{pmatrix}0&a\\a&b\end{pmatrix}$, where $a,b>0$. Then,
+A) $M$ is a real symmetric matrix
+B) One of the eigenvalues of $M$ is greater than $b$
+C) One of the eigenvalues of $M$ is negative
+D) Product of eigenvalues of $M$ is $b$
+- $M_{12}=M_{21}=a$ and all entries are real: (A) is true.
+- Trace and determinant
+= \lambda_1+\lambda_2=b,\qquad\lambda_1\lambda_2=-a^2
+- The product is negative, so one eigenvalue is negative: (C) is true and (D) is false.
+- The other one must then be larger than the sum $b$: (B) is true.
+# 32 6.7 BD
+In the Compton scattering of electrons, by photons incident with wavelength $\lambda$,
+A) $\frac{\Delta\lambda}\lambda$ is independent of $\lambda$
+B) $\frac{\Delta\lambda}\lambda$ increases with decreasing $\lambda$
+C) there is no change in photon's wavelength for all angles of deflection of the photon
+D) $\frac{\Delta\lambda}\lambda$ increases with increasing angle of deflection of the photon
+- Compton shift
+= \Delta\lambda=\frac h{mc}(1-\cos\theta)
+- It does not contain $\lambda$. So
+= \frac{\Delta\lambda}\lambda\propto\frac1\lambda
+- It grows for shorter waves: (B) is true, (A) is false.
+- $1-\cos\theta$ grows from 0° to 180°: (D) is true, (C) is false.
+# 33 5.10 AD
+The figure shows a section of the phase boundary separating the vapour (1) and liquid (2) states of water in the $P$-$T$ plane. Here, $C$ is the critical point. $\mu_1,v_1$ and $s_1$ are the chemical potential, specific volume and specific entropy of the vapour phase respectively, while $\mu_2,v_2$ and $s_2$ respectively denote the same for the liquid phase. Then
+A) $\mu_1=\mu_2$ along AB
+B) $v_1=v_2$ along AB
+C) $s_1=s_2$ along AB
+D) $v_1=v_2$ at the point C
+- On the boundary both phases are in equilibrium
+= \mu_1=\mu_2
+- Boiling is a first order transition. Volume and entropy jump
+= s_1-s_2=\frac LT>0,\qquad v_1>v_2
+- At the critical point the two phases become the same, so there $v_1=v_2$.
+# 34 3.0 AD
+A particle is executing simple harmonic motion with time period $T$. Let $x$, $v$ and $a$ denote the displacement, velocity and acceleration of the particle, respectively, at time $t$. Then,
+A) $\frac{aT}x$ does not change with time
+B) $(aT+2\pi v)$ does not change with time
+C) $x$ and $v$ are related by an equation of a straight line
+D) $v$ and $a$ are related by an equation of an ellipse
+- In SHM
+= a=-\omega^2x\ \Rightarrow\ \frac{aT}x=-\omega^2T=\text{const}
+- With $x=A\sin\omega t$ and $T=\frac{2\pi}\omega$
+= aT+2\pi v=2\pi A\omega(\cos\omega t-\sin\omega t)
+- That changes with time, so (B) is false.
+- $v$ goes with the cosine, $x$ and $a$ with the sine. Each pair with $v$ gives an ellipse
+= \frac{v^2}{A^2\omega^2}+\frac{a^2}{A^2\omega^4}=1
+- So (D) is true and (C) is false.
+# 35 3.16 AB
+A linearly polarized light beam travels from origin to point A (1,0,0). At the point A, the light is reflected by a mirror towards point B (1,−1,0). A second mirror located at point B then reflects the light towards point C (1,−1,1). Let $\hat n(x,y,z)$ represent the direction of polarization of light at $(x,y,z)$.
+A) If $\hat n(0,0,0)=\hat y$, then $\hat n(1,-1,1)=\hat x$
+B) If $\hat n(0,0,0)=\hat z$, then $\hat n(1,-1,1)=\hat y$
+C) If $\hat n(0,0,0)=\hat y$, then $\hat n(1,-1,1)=\hat y$
+D) If $\hat n(0,0,0)=\hat z$, then $\hat n(1,-1,1)=\hat x$
+- The light runs along $+x$, then $-y$, then $+z$. The polarisation is always at right angles to the ray, and at a mirror it stays in the plane of incidence or normal to it.
+- Mirror A, plane of incidence $xy$: $\hat z$ is normal to it and stays. $\hat y$ lies in it and must become $\pm\hat x$.
+- Mirror B, plane of incidence $yz$: $\hat x$ is normal to it and stays. $\hat z$ lies in it and must become $\pm\hat y$.
+= \hat y\to\hat x\to\hat x,\qquad\hat z\to\hat z\to\hat y
+- So (A) and (B) are right. (The sign does not matter for a line of vibration.)
+# 36 2.1 AC
+Let $(r,\theta)$ denote the polar coordinates of a particle moving in a plane. If $\hat r$ and $\hat\theta$ represent the corresponding unit vectors, then
+A) $\frac{d\hat r}{d\theta}=\hat\theta$
+B) $\frac{d\hat r}{dr}=-\hat\theta$
+C) $\frac{d\hat\theta}{d\theta}=-\hat r$
+D) $\frac{d\hat\theta}{dr}=\hat r$
+- Write them with fixed axes
+= \hat r=\cos\theta\,\hat x+\sin\theta\,\hat y,\qquad\hat\theta=-\sin\theta\,\hat x+\cos\theta\,\hat y
+- Differentiate by $\theta$
+= \frac{d\hat r}{d\theta}=\hat\theta,\qquad\frac{d\hat\theta}{d\theta}=-\cos\theta\,\hat x-\sin\theta\,\hat y=-\hat r
+- They do not contain $r$, so the derivatives by $r$ are zero. (B) and (D) are false.
+# 37 4.13 BCD 49cdb8e4
+The electric field associated with an electromagnetic radiation is given by $E=a(1+\cos\omega_1t)\cos\omega_2t$. Which of the following frequencies are present in the field?
+A) $\omega_1$
+B) $\omega_1+\omega_2$
+C) $|\omega_1-\omega_2|$
+D) $\omega_2$
+# 38 3.5 BCD
+A string of length $L$ is stretched between two points $x=0$ and $x=L$ and the endpoints are rigidly clamped. Which of the following can represent the displacement of the string from the equilibrium position?
+A) $x\cos\left(\frac{\pi x}L\right)$
+B) $x\sin\left(\frac{\pi x}L\right)$
+C) $x\left(\frac xL-1\right)$
+D) $x\left(\frac xL-1\right)^2$
+- Clamped ends mean
+= y(0)=0,\qquad y(L)=0
+- All four are zero at $x=0$. At $x=L$
+= \text{(A)}\ L\cos\pi=-L,\quad\text{(B)}\ L\sin\pi=0,\quad\text{(C)}\ 0,\quad\text{(D)}\ 0
+- Any shape that is zero at both ends is possible, because it can be built from the sine modes. So (B), (C) and (D).
+# 39 7.13 D be5c40d3
+The Boolean expression $Y=\overline{PQ}R+Q\bar R+\bar PQR+PQR$ simplifies to
+A) $\bar PR+Q$
+B) $PR+\bar Q$
+C) $P+R$
+D) $Q+R$
+# 40 7.4 ABC 9aaadd3f
+For an $n$-type silicon, an extrinsic semiconductor, the natural logarithm of normalized conductivity ($\sigma$) is plotted as a function of inverse temperature. Temperature interval-I corresponds to the intrinsic regime, interval-II corresponds to saturation regime and interval-III corresponds to the freeze-out regime, respectively. Then
+A) the magnitude of the slope of the curve in the temperature interval-I is proportional to the bandgap, $E_g$
+B) the magnitude of the slope of the curve in the temperature interval-III is proportional to the ionization energy of the donor, $E_d$
+C) in the temperature interval-II, the carrier density in the conduction band is equal to the density of donors
+D) in the temperature interval-III, all the donor levels are ionized
+# 41 1.7 8 ba641563
+The integral $\iint(x^2+y^2)\,dx\,dy$ over the area of a disk of radius 2 in the $xy$ plane is ______ $\pi$.
+# 42 7.11 5 6f457c90
+For the given operational amplifier circuit $R_1=120$ Ω, $R_2=1.5$ kΩ and $V_s=0.6$ V, then the output current $I_0$ is ______ mA.
+# 43 5.6 2
+For an ideal gas, AB and CD are two isothermals at temperatures $T_1$ and $T_2$ ($T_1>T_2$), respectively. AD and BC represent two adiabatic paths as shown in figure. Let $V_A,V_B,V_C$ and $V_D$ be the volumes of the gas at A, B, C and D respectively. If $\frac{V_C}{V_B}=2$, then $\frac{V_D}{V_A}=$ ______.
+- On an adiabatic path $TV^{\gamma-1}$ is constant
+= T_1V_B^{\gamma-1}=T_2V_C^{\gamma-1},\qquad T_1V_A^{\gamma-1}=T_2V_D^{\gamma-1}
+- Divide the two
+= \frac{V_D}{V_A}=\frac{V_C}{V_B}=2
+# 44 2.5 0.1 49eca952
+A satellite is revolving around the Earth in a closed orbit. The height of the satellite above Earth's surface at perigee and apogee are 2500 km and 4500 km, respectively. Consider the radius of the Earth to be 6500 km. The eccentricity of the satellite's orbit is ______ (Round off to 1 decimal place).
+# 45 2.6 6
+Three masses $m_1=1$, $m_2=2$ and $m_3=3$ are located on the $x$-axis such that their center of mass is at $x=1$. Another mass $m_4=4$ is placed at $x_0$ and the new center of mass is at $x=3$. The value of $x_0$ is ______.
+- The first three act like one mass 6 at $x=1$
+= \frac{6\times1+4x_0}{10}=3
+- Solve
+= 4x_0=24\ \Rightarrow\ x_0=6
+# 46 3.15 72
+A normal human eye can distinguish two objects separated by 0.35 m when viewed from a distance of 1.0 km. The angular resolution of eye is ______ seconds (Round off to the nearest integer).
+- Angle
+= \theta=\frac{0.35}{1000}=3.5\times10^{-4}\ \text{rad}
+- Into seconds of arc
+= 3.5\times10^{-4}\times\frac{180}\pi\times3600=72''
+!! 3.5e-4*180/pi*3600 ~ 72.2
+# 47 6.2 0.30
+A rod with a proper length of 3 m moves along $x$-axis, making an angle of 30° with respect to the $x$-axis. If its speed is $\frac c2$ m/s, where $c$ is the speed of light, the change in length due to Lorentz contraction is ______ m (Round off to 2 decimal places).
+[Use $c=3\times10^8$ m/s]
+- Split the rod. Only the part along the motion gets shorter
+= L_x=3\cos30°=2.598,\qquad L_y=3\sin30°=1.5
+- Shortened part
+= L_x'=2.598\sqrt{1-\tfrac14}=2.25
+- New length
+= L'=\sqrt{2.25^2+1.5^2}=2.70\ \text m
+- Change: $3-2.70=0.30$ m. (The official key accepts $-0.30$ too.)
+!! 3-sqrt(2.25**2+1.5**2) ~ .296
+# 48 6.8 1.09 d838e7a6
+Consider the Bohr model of hydrogen atom. The speed of an electron in the second orbit ($n=2$) is ______ $\times10^6$ m/s (Round off to 2 decimal places).
+[Use $h=6.63\times10^{-34}$ J s, $e=1.6\times10^{-19}$ C, $\epsilon_0=8.85\times10^{-12}\ \text C^2/(\text{N m}^2)$]
+# 49 1.8 2 6626d0af
+Consider a unit circle $C$ in the $xy$ plane with center at the origin. The line integral of the vector field, $\vec F(x,y,z)=-2y\hat x-3z\hat y+x\hat z$, taken anticlockwise over $C$ is ______ $\pi$.
+# 50 7.5 0.59
+Consider a p-n junction at $T=300$ K. The saturation current density at reverse bias is $-20$ µA/cm². For this device, a current density of magnitude 10 µA/cm² is realized with a forward bias voltage, $V_F$. The same magnitude of current density can also be realized with a reverse bias voltage, $V_R$. The value of $|V_F/V_R|$ is ______ (Round off to 2 decimal places).
+- Diode equation with $J_s=20$ and $V_T=k_BT/e$
+= J=J_s\left(e^{V/V_T}-1\right)
+- Forward, $J=+10$
+= e^{V_F/V_T}=1.5\ \Rightarrow\ V_F=0.405\,V_T
+- Reverse, $J=-10$
+= e^{V_R/V_T}=0.5\ \Rightarrow\ V_R=-0.693\,V_T
+- Ratio
+= \left|\frac{V_F}{V_R}\right|=\frac{0.405}{0.693}=0.585\approx0.59
+!! log(1.5)/log(2) ~ .585
+# 51 1.10 0.043
+Consider the second order ordinary differential equation, $y''+4y'+5y=0$. If $y(0)=0$ and $y'(0)=1$, then the value of $y(\pi/2)$ is ______ (Round off to 3 decimal places).
+- Roots
+= \lambda^2+4\lambda+5=0\ \Rightarrow\ \lambda=-2\pm i
+- $y(0)=0$ leaves the sine, $y'(0)=1$ fixes its size
+= y=e^{-2x}\sin x
+- At $\frac\pi2$
+= y=e^{-\pi}=0.043
+!! exp(-pi) ~ .0432
+# 52 5.0 1.50 41f71200
+A box contains a mixture of two different ideal monoatomic gases, 1 and 2, in equilibrium at temperature $T$. Both gases are present in equal proportions. The atomic mass for gas 1 is $m$, while the same for gas 2 is $2m$. If the rms speed of a gas molecule selected at random is $v_{rms}=x\sqrt{\frac{k_BT}m}$, then $x$ is ______ (Round off to 2 decimal places).
+- Mean square speed of each gas
+= \langle v^2\rangle_1=\frac{3k_BT}m,\qquad\langle v^2\rangle_2=\frac{3k_BT}{2m}
+- A molecule taken at random is of either kind with probability $\frac12$
+= \langle v^2\rangle=\frac12(3+1.5)\frac{k_BT}m=2.25\,\frac{k_BT}m
+- Root
+= x=\sqrt{2.25}=1.50
+- The official key also accepts 1.58. That is the answer if "equal proportions" means equal masses: then there are twice as many light molecules, and $x=\sqrt{2.5}$.
+!! sqrt(2/3*3+1/3*1.5) ~ 1.581
+# 53 5.7 537.6 d51cd161
+A hot body with constant heat capacity 800 J/K at temperature 925 K is dropped gently into a vessel containing 1 kg of water at temperature 300 K and the combined system is allowed to reach equilibrium. The change in the total entropy $\Delta S$ is ______ J/K (Round off to 1 decimal place).
+[Take the specific heat capacity of water to be 4200 J/kg K. Neglect any loss of heat to the vessel and air and change in the volume of water.]
+# 54 6.14 16
+Consider an electron with mass $m$ and energy $E$ moving along the $x$-axis towards a finite step potential of height $U_0$ as shown in the figure. In region <b>1</b> ($x<0$), the momentum of the electron is $p_1=\sqrt{2mE}$. The reflection coefficient at the barrier is given by $R=\left(\frac{p_1-p_2}{p_1+p_2}\right)^2$, where $p_2$ is the momentum in region <b>2</b>. If, in the limit $E\gg U_0$, $R\approx\frac{U_0^2}{nE^2}$, then the integer $n$ is ______.
+- Momentum in region 2, for small $U_0/E$
+= p_2=\sqrt{2m(E-U_0)}\approx p_1\left(1-\frac{U_0}{2E}\right)
+- Difference and sum
+= p_1-p_2\approx p_1\frac{U_0}{2E},\qquad p_1+p_2\approx2p_1
+- So
+= R\approx\left(\frac{U_0}{4E}\right)^2=\frac{U_0^2}{16E^2}\ \Rightarrow\ n=16
+# 55 2.12 2.72
+A current density for a fluid flow is given by, $\vec J(x,y,z,t)=\frac{8e^t}{(1+x^2+y^2+z^2)}\hat x$.
+At time $t=0$, the mass density $\rho(x,y,z,0)=1$.
+Using the equation of continuity, $\rho(1,1,1,1)$ is found to be ______ (Round off to 2 decimal places).
+- Continuity
+= \frac{\partial\rho}{\partial t}=-\nabla\cdot\vec J=\frac{16x\,e^t}{(1+x^2+y^2+z^2)^2}
+- At the point $(1,1,1)$ the factor is $\frac{16}{4^2}=1$
+= \frac{\partial\rho}{\partial t}=e^t
+- Integrate from 0 to 1
+= \rho=1+(e-1)=e=2.72
+!! exp(1) ~ 2.718
+# 56 4.1 1
+The work done in moving a −5 µC charge in an electric field $\vec E=(8r\sin\theta\,\hat r+4r\cos\theta\,\hat\theta)$ V/m, from a point $A(r,\theta)=\left(10,\frac\pi6\right)$ to a point $B(r,\theta)=\left(10,\frac\pi2\right)$, is ______ mJ.
+- Along the arc $r=10$ only $E_\theta$ counts
+= \int_A^B\vec E\cdot d\vec l=\int_{\pi/6}^{\pi/2}4r\cos\theta\;r\,d\theta=400\left(1-\tfrac12\right)=200\ \text V
+- Work that we must do against the field
+= W=-q\int\vec E\cdot d\vec l=5\times10^{-6}\times200=10^{-3}\ \text J=1\ \text{mJ}
+- The work done by the field is $-1$ mJ. The official key accepts both signs.
+# 57 3.8 3
+A pipe of 1 m length is closed at one end. The air column in the pipe resonates at its fundamental frequency of 400 Hz. The number of nodes in the sound wave formed in the pipe is ______.
+[Speed of sound = 320 m/s]
+- Fundamental of a closed pipe
+= f_1=\frac v{4L}=\frac{320}4=80\ \text{Hz}
+- So 400 Hz is not the fundamental frequency at all. It is
+= \frac{400}{80}=5\ \Rightarrow\ \text{fifth harmonic}
+- With $\lambda=0.8$ m the nodes lie 0, 0.4 m and 0.8 m from the closed end: 3 nodes.
+- The text contradicts itself, and so everybody got the marks for this question.
+# 58 3.16 63 f3ee4da7
+The critical angle of a crystal is 30°. Its Brewster angle is ______ degrees (Round off to the nearest integer).
+- Index from the critical angle
+= n=\frac1{\sin30°}=2
+- Light coming from air onto the crystal
+= \tan\theta_B=n=2\ \Rightarrow\ \theta_B=63°
+- Light going from the crystal into air: $\tan\theta_B=\frac12$, so $\theta_B=27°$. The question does not say which, so the official key accepts both.
+!! atan(2)*180/pi ~ 63.4
+# 59 4.11 297.88 59303df6
+In an LCR series circuit, a non-inductive resistor of 150 Ω, a coil of 0.2 H inductance and negligible resistance, and a 30 µF capacitor are connected across an ac power source of 220 V, 50 Hz. The power loss across the resistor is ______ W (Round off to 2 decimal places).
+# 60 4.4 0.1 b7c8cf77
+A charge $q$ is uniformly distributed over the volume of a dielectric sphere of radius $a$. If the dielectric constant $\epsilon_r=2$, then the ratio of the electrostatic energy stored inside the sphere to that stored outside is ______ (Round off to 1 decimal place).

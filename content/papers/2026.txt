@@ -1,0 +1,533 @@
+# 1 3.17 B
+Light of wavelength 632 nm is passing through an optically active medium of thickness 20 cm. The optical rotation exhibited by the medium is 18°.
+Which of the following options correctly states the magnitude of the difference in refractive indices corresponding to the left and the right circularly polarized light?
+A) $1.81\times10^{-5}$
+B) $3.16\times10^{-7}$
+C) $3.62\times10^{-5}$
+D) $6.32\times10^{-7}$
+- Fresnel: left and right circular light travel with different indices. The plane turns by half of their phase difference
+= \theta=\frac{\pi d}\lambda\,|n_L-n_R|
+- In radians
+= \theta=18°=\frac\pi{10}
+- Solve
+= |n_L-n_R|=\frac{\theta\lambda}{\pi d}=\frac{0.1\times632\times10^{-9}}{0.2}=3.16\times10^{-7}
+!! 0.1*632e-9/0.2 ~ 3.16e-7
+# 2 7.3 A 40683c37
+Consider an $n$-type silicon in which the fully ionized dopant concentration is $10^{17}\,\text{cm}^{-3}$. The intrinsic electron density is $1.5\times10^{10}\,\text{cm}^{-3}$. Which of the following options correctly states the equilibrium hole concentration in $\text{cm}^{-3}$?
+A) $2.25\times10^3$
+B) $1.55\times10^3$
+C) $3.01\times10^3$
+D) $4.52\times10^3$
+# 3 3.16 A 79c9e251
+Consider the superposition of two electromagnetic waves with their electric field vectors given by $\vec E_1(z,t)=\hat iA_1\cos(kz-\omega t)$ and $\vec E_2(z,t)=\hat jA_2\sin(kz-\omega t+\phi)$, where $A_1$ and $A_2$ are the amplitudes, $k$ is the wavenumber, $\omega$ is the angular frequency, and $\phi$ is the relative phase. Which of the following options represents a resultant elliptically polarized wave with its semi-major axis either along $\hat i$ or $\hat j$?
+A) $\phi=0$ and $A_1\neq A_2$
+B) $\phi=\frac\pi2$ and $A_1=A_2$
+C) $\phi=\frac\pi2$ and $A_1\neq A_2$
+D) $\phi=0$ and $A_1=A_2$
+# 4 7.13 D 5ce524f8
+Which of the following options represents the simplified form of the Boolean equation $Y=\bar A\bar B\bar C+\bar AB\bar C+A\bar B\bar C+AB\bar C$?
+A) $A\bar B$
+B) $\bar AB\bar C$
+C) $\bar BC$
+D) $\bar C$
+# 5 6.11 C
+A quantum particle is confined in a one-dimensional space of $0\le x\le2$. Consider a normalized wavefunction of the particle as $\psi(x)=\sqrt{p/5}\,[1+\cos(\pi x/2)]\sin(\pi x/2)$.
+Which of the following options gives the correct value of $p$?
+A) 2
+B) 3
+C) 4
+D) 1
+- Set $u=\pi x/2$, so $dx=\frac2\pi du$ and $u$ runs from 0 to $\pi$
+= 1=\frac p5\cdot\frac2\pi\int_0^\pi(1+\cos u)^2\sin^2u\,du
+- Three integrals
+= \int\sin^2u=\frac\pi2,\quad\int2\cos u\sin^2u=0,\quad\int\cos^2u\sin^2u=\frac\pi8
+- Together
+= 1=\frac p5\cdot\frac2\pi\cdot\frac{5\pi}8=\frac p4\ \Rightarrow\ p=4
+# 6 6.13 B
+Consider the normalized superposed state $\psi=c_0\phi_0+c_1\phi_1$, where $\phi_0$ and $\phi_1$ are the ground and first excited states of a simple harmonic oscillator, respectively. $c_0$ and $c_1$ are imaginary superposition coefficients. Which of the following options is correct for the expectation value of $(\langle x\rangle+i\langle p\rangle)$?
+A) Imaginary
+B) Real
+C) Zero
+D) Complex with non-zero real and imaginary parts
+- Write $c_0=ia$ and $c_1=ib$ with real $a,b$. The product that appears is real
+= c_0^*c_1=(-ia)(ib)=ab
+- Position: only the mixed terms are left
+= \langle x\rangle=2ab\int\phi_0\,x\,\phi_1\,dx=2ab\sqrt{\frac\hbar{2m\omega}}\neq0
+- Momentum: $\psi$ is a real function times the constant $i$, and such a state carries no momentum
+= \langle p\rangle=0
+- So the sum is $\langle x\rangle$, a real number.
+# 7 6.13 D
+The potential of a quantum harmonic oscillator is modified from $\frac12kx^2$ to $\frac12kx^2+3ax$, where $k$ and $a$ are constants and $x$ is the position variable. When the values of $a=2$ and $k=1$, which of the following options gives the change in the ground state energy?
+($a$ and $k$ are in appropriate units)
+A) −3
+B) −6
+C) −12
+D) −18
+- Complete the square
+= \tfrac12kx^2+3ax=\tfrac12k\left(x+\frac{3a}k\right)^2-\frac{9a^2}{2k}
+- The shift in $x$ changes nothing in the levels. Every level goes down by the constant
+= \Delta E=-\frac{9a^2}{2k}=-\frac{9\times4}2=-18
+# 8 1.10 A
+Consider the following linear second order differential equation $\frac{d^2y}{dt^2}+\omega^2y=0$, where $\omega$ is a positive constant. The boundary conditions are $\left.\frac{dy}{dt}\right|_{t=0}=1$, and $y(t=0)=\frac12$.
+Which of the following options gives the value of $y\left(t=\frac\pi{2\omega}\right)$?
+A) $\frac1\omega$
+B) $\frac{2\pi}\omega$
+C) 0
+D) 1
+- General solution with the start values
+= y=\tfrac12\cos\omega t+\frac1\omega\sin\omega t
+- At $\omega t=\frac\pi2$ the cosine is 0 and the sine is 1
+= y=\frac1\omega
+# 9 4.1 A
+Consider the electrostatic potential in two dimensions $V(x,y)=x^8y^9$. What is the line integral of the corresponding electric field along the path shown in the figure?
+A) 0
+B) 1
+C) 2
+D) $\frac12$
+- The path is closed: (0,0) → (1,0) → (1,1) → (0,1) → (0,0).
+- For a field that comes from a potential
+= \oint\vec E\cdot d\vec l=-\oint dV=V_{\text{start}}-V_{\text{end}}=0
+- The form of $V$ does not matter.
+# 10 1.11 B 419215fd
+Consider the matrix $A=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$.
+The value of $\det(A^{-1})$ is:
+A) 4
+B) 1
+C) $\frac14$
+D) 0
+- Expand $\det A$ along the first column. Only the 1 in the third row counts, with the sign $+$
+= \det A=1\cdot\begin{vmatrix}1&1\\0&1\end{vmatrix}=1
+- For the inverse
+= \det(A^{-1})=\frac1{\det A}=1
+# 11 7.7 D e65b4d72
+Consider the circuit of the figure, the voltage $V_C$, in Volts, is:
+A) 0
+B) 1.25
+C) 9.8
+D) 10
+# 12 2.4 B
+A particle of mass $m$ moves in a potential given by $V(x,y,z)=-k\frac y{(x^2+y^2+z^2)}$, where $k$ is a constant.
+Which of the following statements is correct?
+A) The force corresponding to the potential is central
+B) Angular momentum of the system is not conserved
+C) Linear momentum along the $y$-direction is conserved
+D) Energy of the system is not conserved
+- In spherical form with $y=r\sin\theta\sin\varphi$ the potential depends on the direction, not only on $r$
+= V=-\frac{k\sin\theta\sin\varphi}r
+- So the force also has parts across $\vec r$. It is not central, and it has a torque
+= \vec\tau=-\vec r\times\nabla V\neq0\ \Rightarrow\ \vec L\text{ changes}
+- $V$ depends on $y$, so $p_y$ changes. $V$ does not depend on time, so the energy is conserved. Only (B) is right.
+# 13 4.8 B
+$(\vec E,\vec B)$ are the electric and magnetic fields in a rest frame. $(\vec E',\vec B')$ represent the corresponding quantities in a reference frame moving with a constant velocity $\vec v_0$. Using the invariance of Lorentz force $\vec F=q\vec E+q\vec v\times\vec B$ under Galilean transformations, identify the correct relation.
+A) $\vec E'=\vec E$ and $\vec B'=\vec B$
+B) $\vec E'=\vec E+\vec v_0\times\vec B$ and $\vec B'=\vec B$
+C) $\vec E'=\vec E$ and $\vec v\times\vec B'=(\vec v+\vec v_0)\times\vec B$
+D) $\vec E'=\vec v_0\times\vec B$ and $\vec v\times\vec B'=\vec E+\vec v\times\vec B$
+- Galilean velocities: $\vec v=\vec v'+\vec v_0$. The force is the same in both frames
+= \vec E'+\vec v'\times\vec B'=\vec E+(\vec v'+\vec v_0)\times\vec B
+- This must hold for every $\vec v'$. Compare the parts without and with $\vec v'$
+= \vec E'=\vec E+\vec v_0\times\vec B,\quad\vec B'=\vec B
+# 14 6.13 D
+Which ONE of the following figures correctly represents the probability density, $P(x)$, of a particle undergoing simple harmonic oscillation as a function of position $x$?
+The dashed line is for the classical case. The solid line is for the quantum case, where the system is in its ground state. The dotted vertical lines on the $x$ axis denote the classical turning points.
+graphs
+- Classical: the particle is slow near the turning points and spends most time there. The curve is lowest in the middle and rises at the turning points
+= P_{cl}(x)=\frac1{\pi\sqrt{A^2-x^2}}
+- Quantum ground state: a bell curve, highest in the middle
+= P_{qm}(x)\propto e^{-m\omega x^2/\hbar}
+- At the turning point $x^2=\hbar/m\omega$, so $P$ is still $1/e=37\,\%$ of the top there, and it goes on beyond the dotted lines.
+- (A) has the classical curve upside down, in (B) the bell is zero well before the turning points, in (C) it stops there. (D) fits.
+# 15 6.1 D
+An observer $\bar O(\bar t,\bar x)$ moves with a constant velocity in the positive $x$-direction relative to an observer $O(t,x)$ at rest. In the frame of reference of $\bar O(\bar t,\bar x)$, a light-ray emitted at a point P at some time reaches the $\bar x$-axis at the point Q. Then, on reflection it arrives at point R, as shown in the first figure.
+Which of the following options represents these events as observed by $O(t,x)$?
+graphs
+- In the diagram of $O$ both axes of $\bar O$ are tilted towards the light line: $\bar t$ to the right, $\bar x$ upwards. (B) and (C) have $\bar x$ on the $x$-axis and are out.
+= \bar t\text{-axis}:\ x=vt,\qquad\bar x\text{-axis}:\ ct=\frac vcx
+- An event keeps its place on the axes of $\bar O$: P and R lie on $\bar t$, Q on $\bar x$. In (A) P lies on the $t$-axis instead.
+- Light runs at 45° in both frames. In (D) PQ and QR are 45° lines, P and R lie on $\bar t$ and Q on $\bar x$.
+# 16 3.10 C e3fb9141
+Consider a multilayered structure composed of thin films of refractive indices $n_0,n_1$, and $n_2$ as shown in the figure. A ray traveling in the first layer hits the interface at an angle of 20° with the horizontal. Which of the following options is correct?
+A) The ray emerges at an angle of 20° with the horizontal in the 4th layer
+B) The ray emerges at an angle of 56° with the horizontal in the 4th layer
+C) The ray would not enter the 3rd layer
+D) The ray emerges at an angle of 44° with the horizontal in the 4th layer
+# 17 7.0 B a4850ee3
+Consider a BCC lattice with one atom per lattice point. The maximum packing fraction is close to:
+A) 53 %
+B) 68 %
+C) 74 %
+D) 81 %
+# 18 7.11 A 2421219f
+The output voltage $V_0$ for the circuit shown in the figure is:
+A) $(V_1-V_2)$
+B) $(V_1-2V_2)$
+C) $(V_2-V_1)$
+D) $2(V_1-V_2)$
+# 19 6.10 B
+A quantum particle of mass $10^{-20}$ kg is confined within a length of 1 nm in one-dimension. The minimum uncertainty in the measurement of velocity of the particle, in units of µm/s, rounded off to the nearest integer is:
+[Assume the minimum uncertainty product $\Delta x\Delta p_x\approx\frac\hbar2$, use Planck's constant $h=6.64\times10^{-34}$ J s]
+A) 2
+B) 5
+C) 10
+D) 1
+- Momentum uncertainty $\Delta p=m\Delta v$
+= \Delta v=\frac\hbar{2m\Delta x}
+- With $\hbar=h/2\pi=1.057\times10^{-34}$ J s
+= \Delta v=\frac{1.057\times10^{-34}}{2\times10^{-20}\times10^{-9}}=5.3\times10^{-6}\ \text{m/s}\approx5\ \mu\text{m/s}
+!! 6.64e-34/(2*pi)/(2e-29) ~ 5.28e-6
+# 20 4.7 B 06d250ac
+A thin ring of mass $m$ and radius $R$ has a total charge $Q$ distributed uniformly. The ring is rotating with a constant angular velocity $\omega$ about an axis passing through its center and perpendicular to its plane. Which of the following options is correct?
+A) The magnetic moment of the ring is $\frac{Q\omega R^2}4$
+B) The ratio of the magnetic moment to angular momentum is $\frac Q{2m}$
+C) The magnetic moment of the ring is $\frac{Q\omega R^2}6$
+D) The ratio of the magnetic moment to angular momentum is $\frac Qm$
+# 21 3.0 D
+A mass attached to the bottom end of a vertical massless spring stretches the spring by $\Delta x$. The system executes oscillation with a time period $T=0.2$ s. The value of $\Delta x$, in cm, rounded off to the nearest integer is:
+[Assume the acceleration due to gravity $g=9.8$ m/s²]
+A) 2
+B) 3
+C) 4
+D) 1
+- At rest the spring carries the weight
+= k\Delta x=mg\ \Rightarrow\ \frac mk=\frac{\Delta x}g
+- Period
+= T=2\pi\sqrt{\frac mk}=2\pi\sqrt{\frac{\Delta x}g}
+- Solve
+= \Delta x=\frac{gT^2}{4\pi^2}=\frac{9.8\times0.04}{39.5}=0.0099\ \text{m}\approx1\ \text{cm}
+!! 9.8*.04/(4*pi**2) ~ 0.00993
+# 22 2.1 C
+A particle is rotating along a circular path with uniform speed $v$, as shown in the figure. While moving from the point $P$ to $Q$ subtending an angle $\theta$, the magnitude of the change in its velocity is:
+A) Zero
+B) $v\cos\theta$
+C) $2v\sin\frac\theta2$
+D) $v\cos\frac\theta2$
+- The velocity turns by the same angle $\theta$ as the radius. Both vectors have the length $v$
+= |\Delta\vec v|^2=v^2+v^2-2v^2\cos\theta=2v^2(1-\cos\theta)
+- Use $1-\cos\theta=2\sin^2\frac\theta2$
+= |\Delta\vec v|=2v\sin\frac\theta2
+# 23 4.11 D 629f4777
+A series LCR circuit contains $L=175$ mH, $C=62.5$ µF, and $R=40$ Ω and is connected to a source of voltage amplitude $E_0=50$ V and angular frequency $\omega=400$ rad/s.
+Which of the following statements is correct?
+A) The magnitude of the maximum voltage across the inductor is less than 50 V
+B) The magnitude of the maximum voltage across the capacitor is more than 60 V
+C) The magnitude of the maximum voltage across the resistor is 50 V
+D) The magnitude of the maximum voltage across the capacitor equals the maximum voltage across the resistor
+# 24 1.4 B
+A piecewise regular function $f(x)$ is shown in the figure. It is expanded in Fourier series given by $f(x)=\frac{a_0}2+\sum_{n=1}^\infty a_n\cos(nx)+\sum_{n=1}^\infty b_n\sin(nx)$, where $a_0,a_n,b_n$'s are the Fourier coefficients.
+Which of the following options is correct?
+A) $a_0=3\pi$
+B) All $a_n$ are zero
+C) All $b_n$ are zero
+D) $a_0=\frac{3\pi}2$
+- The curve is a sawtooth, repeated every $\pi$
+= f(x)=\frac\pi2-x\ \ (0<x<\pi),\quad f(x+\pi)=f(x)
+- Mean value: the areas above and below the axis are equal
+= a_0=0
+- Continue it to the left: for $-\pi<x<0$ it is $f=-\frac\pi2-x$, so
+= f(-x)=-f(x)
+- An odd function has only sines. All $a_n$ are zero.
+# 25 1.3 D
+Using Taylor series, expand $f(x)=x^3-\frac18$ around $x_0=1$ up to second order in $x$. The coefficient of $x$ is:
+A) −2
+B) 3
+C) 2
+D) −3
+- Derivatives at $x_0=1$: $f=\frac78$, $f'=3$, $f''=6$
+= f(x)\approx\tfrac78+3(x-1)+3(x-1)^2
+- Multiply out and collect the terms with $x$
+= 3x-6x=-3x
+- The coefficient is $-3$. The 3 in front of $(x-1)$ is the trap.
+# 26 1.11 B 75670316
+Consider a $2\times2$ matrix $A$. The determinant of $A$ is $-1$ and the trace$(A)=1$. Which of the following options gives the eigenvalues of $A$?
+A) $1,0$
+B) $\frac{1+\sqrt5}2,\ \frac{1-\sqrt5}2$
+C) $\frac{1+\sqrt5}4,\ \frac{1-\sqrt5}4$
+D) $\frac{\sqrt5}2,\ 1-\frac{\sqrt5}2$
+# 27 1.6 A
+Consider the following vector $\vec V=xyz\,\hat k$. Which of the following statements is correct for the resultant vector $\vec\nabla\times\vec\nabla\times\vec V$?
+A) It lies in $xy$-plane
+B) It lies in $yz$-plane
+C) It lies in $xz$-plane
+D) It is along the $x$ direction
+- Use the identity
+= \nabla\times(\nabla\times\vec V)=\nabla(\nabla\cdot\vec V)-\nabla^2\vec V
+- Divergence and Laplacian
+= \nabla\cdot\vec V=\frac{\partial(xyz)}{\partial z}=xy,\quad\nabla^2(xyz)=0
+- Gradient of $xy$
+= \nabla\times(\nabla\times\vec V)=y\,\hat i+x\,\hat j
+- No $z$ part: it lies in the $xy$-plane.
+# 28 3.11 D b641cb7b
+Two coherent plane waves having wavelength $\lambda$ and wavevectors $\vec k_1=\frac{2\pi}\lambda\left(\frac12\hat i-\frac{\sqrt3}2\hat j\right)$ and $\vec k_2=\frac{2\pi}\lambda\left(-\frac12\hat i-\frac{\sqrt3}2\hat j\right)$, are incident on a screen placed on the $xz$-plane. The overlap of the waves on the plane of the screen produces interference fringes.
+The fringe width (center-to-center spacing of bright fringes) will be:
+A) $\frac\lambda2$
+B) $2\lambda$
+C) $\frac{\sqrt3\lambda}2$
+D) $\lambda$
+# 29 5.6 A
+Consider a Carnot cycle as shown in the figure. The ideal gas expanded from volume $V_1$ to $V_2$ along the path AB. During this process, the temperature $T_1$ is constant and the entropy changes from $S_1$ to $S_2$. $T_2$ is the temperature of the cold bath.
+Which of the following statements is correct?
+A) Work done along the path AB is $W_{AB}=-NRT_1\ln\frac{V_2}{V_1}$
+B) Work done along the path BC is $W_{BC}=0$
+C) Work done along the path CD is $W_{CD}=-NRT_1\ln\frac{V_2}{V_1}$
+D) Work done along the path DA is $W_{DA}=0$
+- The question counts work done <i>on</i> the gas as positive
+= W=-\int P\,dV
+- AB is isothermal at $T_1$
+= W_{AB}=-NRT_1\int_{V_1}^{V_2}\frac{dV}V=-NRT_1\ln\frac{V_2}{V_1}
+- BC and DA are adiabatic, not isochoric: the temperature changes, so the work is $NC_V\Delta T\neq0$.
+- CD runs at $T_2$, not $T_1$, and there the gas is compressed: $W_{CD}=+NRT_2\ln\frac{V_2}{V_1}$.
+# 30 2.3 C
+The speed of an object of mass 20 kg increases from 2 m/s to 6 m/s in 10 s. The power required, in Watts, is:
+A) 64
+B) 54
+C) 32
+D) 72
+- Work = change of kinetic energy
+= W=\tfrac12m(v_2^2-v_1^2)=\tfrac12\times20\times(36-4)=320\ \text J
+- Mean power
+= P=\frac{320}{10}=32\ \text W
+# 31 3.5 CD
+The displacement of a vibrating string of finite length stretched along the $x$-axis is given by $y(x,t)=2A\cos(kx)\sin(\omega t)$, where $A$ is the amplitude, $k=2\pi/\lambda$ is the wavenumber and $\omega$ is the angular frequency.
+Which of the following statements is/are correct for the standing wave?
+A) The nodes are at $x=n\frac\lambda2$, where $n$ is an integer
+B) The antinodes are at $x=\left(n+\frac12\right)\frac\lambda2$, where $n$ is an integer
+C) The nodes are at $x=\left(n+\frac12\right)\frac\lambda2$, where $n$ is an integer
+D) The antinodes are at $x=n\frac\lambda2$, where $n$ is an integer
+- Nodes: the factor in $x$ is always zero
+= \cos kx=0\ \Rightarrow\ \frac{2\pi x}\lambda=\left(n+\tfrac12\right)\pi\ \Rightarrow\ x=\left(n+\tfrac12\right)\frac\lambda2
+- Antinodes: the factor is $\pm1$
+= \frac{2\pi x}\lambda=n\pi\ \Rightarrow\ x=n\frac\lambda2
+- Careful: many know the result for $\sin kx$, where the two are swapped.
+# 32 7.6 BC 2b3bc808
+In the circuit shown in the figure, the Zener voltage $V_Z$ is 20 V and the maximum Zener current $I_{ZM}$ is 60 mA.
+For what value(s) of the input voltage $V_i$, the Zener diode is in ON state?
+A) 20 V
+B) 25 V
+C) 35 V
+D) 40 V
+# 33 2.2 AC
+Consider a particle of mass $m$ in a rotating frame. The force acting on the particle is expressed as $\vec F=(F_1+F_2)\hat e_r+(F_3+F_4)\hat e_\theta$, where $\hat e_r$ and $\hat e_\theta$ are the radial and angular unit vectors, respectively, and $F_1=m\ddot r$, $F_2=-mr\dot\theta^2$, $F_3=mr\ddot\theta$, $F_4=2m\dot r\dot\theta$.
+Which of the following statements is/are correct?
+A) $\hat e_r$ and $\hat e_\theta$ are not constant unit vectors
+B) $F_1$ and $F_3$ are fictitious forces
+C) $F_2$ and $F_4$ are fictitious forces
+D) $F_1$ and $F_2$ are zero in uniform circular motion
+- The unit vectors turn with the particle, so (A) is true
+= \dot{\hat e}_r=\dot\theta\,\hat e_\theta,\quad\dot{\hat e}_\theta=-\dot\theta\,\hat e_r
+- $F_2$ is the centrifugal term and $F_4$ the Coriolis term. They come only from the rotation of the unit vectors: (C) is true. $F_1$ and $F_3$ contain the real change of $\dot r$ and $\dot\theta$.
+- Uniform circular motion: $\ddot r=0$, but
+= F_2=-mr\dot\theta^2\neq0
+- So (D) is false.
+# 34 6.1 D
+The events are represented by coordinates $(ct,x,y,z)$ in some frame of reference. Which of the following statements is/are correct?
+[$c$ is the speed of light]
+A) Events (1,0,−10,1) and (−1,1,−9,1) are space-like separated
+B) Events (−1,0,−9,1) and (1,1,−10,1) are space-like separated
+C) Events (−10,0,1,−1) and (−9,1,−1,−1) are light-like separated
+D) Events (9,−1,1,−1) and (−10,1,0,−1) are time-like separated
+- Compare the squares
+= s^2=(c\Delta t)^2-\Delta x^2-\Delta y^2-\Delta z^2
+- (A): $4-1-1=2>0$, time-like. (B): $4-1-1=2>0$, time-like.
+- (C): $1-1-4=-4<0$, space-like.
+- (D)
+= 19^2-2^2-1^2=356>0
+- That is time-like, so only (D) is right.
+# 35 2.3 D
+A ball of mass $m$ climbs the potential $U(x)=-\frac12kx^2$, as shown in the first figure. Assuming that the total energy of the system $E=\frac12mv^2+U(x)$ is conserved, which of the following correctly describe(s) the plot of velocity ($v$) as a function of position ($x$) of the system for $E<0$?
+graphs
+- Energy conservation is a hyperbola in the $x$-$v$ plane
+= \tfrac12mv^2-\tfrac12kx^2=E
+- For $E<0$ the ball does not reach the top: it needs
+= x^2\ge\frac{2|E|}k
+- It comes with $v<0$, stops at $x_0=\sqrt{2|E|/k}$ and rolls back with $v>0$. The curve opens to the side and cuts the $x$-axis at $x_0$.
+- (A), (B) and (C) have a velocity at $x=0$, which needs $E>0$. Only (D) stays on one side.
+# 36 4.10 ACD
+An LC oscillator circuit contains a capacitor of 4.0 µF. The maximum potential difference across the capacitor is 2 V and the maximum current through the inductor is 80 mA.
+Which of the following statements is/are correct?
+A) The value of inductance is 2.5 mH
+B) The frequency of oscillator is 3.2 kHz
+C) The time for the charge in the capacitor to rise from zero to the maximum is nearly 0.157 ms
+D) The maximum potential difference across the inductor is 2.0 V
+- The energy moves completely between $C$ and $L$
+= \tfrac12CV^2=\tfrac12LI^2\ \Rightarrow\ L=\frac{4\times10^{-6}\times4}{(0.08)^2}=2.5\ \text{mH}
+- Frequency
+= \omega=\frac1{\sqrt{LC}}=10^4\ \text{s}^{-1},\quad f=\frac\omega{2\pi}=1.6\ \text{kHz}
+- From zero to the maximum takes a quarter period
+= \frac T4=\frac\pi{2\omega}=0.157\ \text{ms}
+- $L$ and $C$ are the only parts of the loop, so their voltages are always equal: 2 V at most.
+!! 4e-6*4/.08**2 ~ 2.5e-3
+!! pi/2e4 ~ 1.57e-4
+# 37 5.7 A
+Consider an ideal gas of entropy $S$, molar specific heat $C_v$, pressure $P$ and volume $V$.
+Which of the following options is/are true?
+A) Internal energy of the gas depends only on the temperature
+B) $S\propto\ln V$, assuming $C_v$ is constant
+C) $S=0$
+D) Internal energy of the gas depends both on temperature and pressure
+- Ideal gas: no forces between the molecules, so
+= U=nC_vT
+- (A) is true and (D) is false.
+- Entropy
+= S=nC_v\ln T+nR\ln V+S_0
+- It has a temperature part and a constant too. So it is not proportional to $\ln V$, and it is not zero.
+# 38 4.9 C
+Two small circular copper loops $P$ and $Q$ of radii $R_1$ and $R_2$, respectively, are coaxially placed along the $x$-axis as shown in the figure. The loops are at a distance $s$ apart, where $s\gg R_1,R_2$. The loop $Q$ carrying a steady current $I$ is moving away along $x$-axis with a speed $v$.
+Which of the following statements is/are correct?
+A) The magnetic field at the center of $P$ is $\propto\frac1{s^2}$
+B) The magnetic flux through the loop $P$ is $\propto\frac1{s^2}$
+C) The emf induced in the loop $P$ is $\propto\frac1{s^4}$
+D) The emf induced in the loop $P$ is $\propto v^2$
+- Far away the loop $Q$ is a magnetic dipole
+= B=\frac{\mu_0IR_2^2}{2s^3}\propto\frac1{s^3}
+- The flux through $P$ goes the same way
+= \Phi=B\,\pi R_1^2\propto\frac1{s^3}
+- Induced emf with $\dot s=v$
+= |\mathcal E|=\left|\frac{d\Phi}{ds}\right|v\propto\frac v{s^4}
+- So only (C) is right; the emf grows with $v$, not $v^2$.
+# 39 4.2 AC 8f5a99c5
+A charge $Q$ is distributed uniformly on the surface of a sphere of radius $R$. It is placed inside a concentric conducting hollow sphere of radius $2R$. The outer sphere is earthed.
+Which of the following statements is/are correct?
+A) The charge on the inner surface of the outer sphere is $-Q$
+B) The flux through a closed surface through the material of the outer sphere is $\frac Q{\epsilon_0}$
+C) The charge on the outer surface of the outer sphere is zero
+D) The potential at a radial distance $r$ between the two spheres, $R<r<2R$, is $\frac1{4\pi\epsilon_0}\frac Qr$
+# 40 5.10 ACD 9977e276
+Which of the following statements is/are true for a first order phase transition?
+[$C_p$ is the molar heat capacity, $T_c$ is the critical temperature and $S$ is the entropy]
+A) At the transition point $C_p\to\infty$
+B) The derivative of the Gibbs function with respect to pressure changes continuously across the phase transition
+C) The two thermodynamic states between which the transition takes place are distinct
+D) Entropy changes discontinuously with temperature at $T_c$
+# 41 3.15 1.05
+Considering the diameter of the pupil of a human eye to be 2 mm, the angular resolution of the eye at a wavelength of 500 nm, in minute of arc, is ______. (Rounded off to two decimal places)
+- Rayleigh criterion for a round opening
+= \theta=1.22\frac\lambda D=1.22\times\frac{500\times10^{-9}}{2\times10^{-3}}=3.05\times10^{-4}\ \text{rad}
+- Into minutes of arc
+= \theta=3.05\times10^{-4}\times\frac{180}\pi\times60=1.05'
+!! 3.05e-4*180/pi*60 ~ 1.05
+# 42 4.13 274.4
+Consider a 10 mW laser beam focused using a biconvex lens to a circular spot of area $10^{-10}$ m². The magnitude of the electric field in the focal plane of the lens, in kV/m, is ______. (Rounded off to one decimal place)
+[Use permittivity of free space $\epsilon_0=8.854\times10^{-12}\ \text C^2/(\text{N m}^2)$, and speed of light $c=3\times10^8$ m/s]
+- Intensity
+= I=\frac{10^{-2}}{10^{-10}}=10^8\ \text{W/m}^2
+- Amplitude of the field
+= I=\tfrac12\epsilon_0cE_0^2\ \Rightarrow\ E_0=\sqrt{\frac{2I}{\epsilon_0c}}
+- Numbers
+= E_0=\sqrt{\frac{2\times10^8}{2.656\times10^{-3}}}=2.744\times10^5\ \text{V/m}=274.4\ \text{kV/m}
+!! sqrt(2e8/(8.854e-12*3e8)) ~ 2.744e5
+# 43 7.11 164 848f50ae
+An OP-AMP has differential gain of $A_d=4000$, two input voltages $V_{i1}=120$ µV and $V_{i2}=80$ µV, and CMRR = 100. The output voltage, in mV, is ______. (Answer in integer)
+# 44 6.8 6
+A particle of mass $10^{-20}$ kg is moving along a circular orbit of radius 1 nm. The speed of the particle corresponds to the average thermal energy at temperature $10^{-6}$ K. Assuming the Bohr's angular momentum quantization condition, the quantum number of the circular path of the particle is ______. (Answer in integer)
+[Use $h=6.64\times10^{-34}$ J s and $k_B=1.38\times10^{-23}$ J/K]
+- Speed from the mean thermal energy
+= \tfrac12mv^2=\tfrac32k_BT\ \Rightarrow\ v=\sqrt{\frac{3k_BT}m}=6.43\times10^{-5}\ \text{m/s}
+- Bohr's condition
+= mvr=n\hbar\ \Rightarrow\ n=\frac{2\pi mvr}h
+- Numbers
+= n=\frac{6.43\times10^{-34}}{1.057\times10^{-34}}=6.1\approx6
+!! sqrt(3*1.38e-29/1e-20)*1e-29*2*pi/6.64e-34 ~ 6.09
+# 45 5.5 17.6 4e0a4431
+One mole of an ideal gas undergoes a reversible isothermal expansion from $V_i=1.5\times10^{-5}$ m³ to $V_f=1.6\times10^{-5}$ m³ at a temperature 273 K. The amount of heat transfer during the process is $\alpha R$, where $R$ is the gas constant. The value of $\alpha$ is ______. (Rounded off to one decimal place)
+# 46 1.12 -8 73cfd3ed
+The value of $(1-i\sqrt3)^3$ is ______. (Answer in integer)
+- Polar form: length $\sqrt{1+3}=2$, angle $-60°$
+= 1-i\sqrt3=2e^{-i\pi/3}
+- Third power
+= 2^3e^{-i\pi}=-8
+# 47 5.5 711
+Two thermodynamic systems separated by diathermic wall have the equations of state $U_1=\frac32RN_1T_1$ and $U_2=\frac52RN_2T_2$, where $R$ is the gas constant. $N_1,N_2$ and $T_1,T_2$ are the mole numbers and the temperature of the two systems, respectively. The composite system in equilibrium has the total energy $1.5\times10^3$ Joule. If $N_1=3$ and $N_2=2$, then the internal energy $U_1$ of the system one is ______. (Answer in integer)
+- A diathermic wall lets heat through: in equilibrium $T_1=T_2=T$
+= U_1=\tfrac92RT,\quad U_2=5RT
+- Share of system one
+= \frac{U_1}{U_1+U_2}=\frac{4.5}{9.5}=\frac9{19}
+- Energy
+= U_1=\frac9{19}\times1500=710.5\approx711\ \text J
+!! 1500*9/19 ~ 710.5
+# 48 6.6 0.41
+Light of wavelength 500 nm is incident on the surface of Na metal for photoelectric emission. The corresponding threshold wavelength is 600 nm. The maximum kinetic energy of the emitted electron, in eV, is ______. (Rounded off to two decimal places)
+[Use Planck's constant $h=6.625\times10^{-34}$ J s, speed of light $c=3\times10^8$ m/s, charge of electron $e=1.6\times10^{-19}$ C]
+- Einstein's equation with the work function $hc/\lambda_0$
+= K=hc\left(\frac1\lambda-\frac1{\lambda_0}\right)
+- $hc=1242$ eV nm
+= K=1242\left(\frac1{500}-\frac1{600}\right)=2.48-2.07=0.41\ \text{eV}
+!! 6.625e-34*3e8/1.6e-19*(1/500e-9-1/600e-9) ~ .414
+# 49 7.2 5.74 0a38ff50
+The first order Bragg peak for (100) plane of a material with simple cubic structure is measured using an X-ray of wavelength 1 Å. If the lattice constant is 5 Å then the Bragg peak is observed at an angle, in degrees, ______. (Rounded off to two decimal places)
+# 50 5.0 1200 0450a807
+Consider an ensemble of hydrogen gas. The temperature, in K, at which the rms speed of the hydrogen molecule is twice the rms speed of the molecule at 300 K is ______. (Answer in integer)
+# 51 3.0 4
+A particle of mass $m$ undergoes periodic motion in one-dimension with its total energy given as $E=\frac12m\dot x^2+\frac14kx^4$, where $k$ is a positive constant and $\dot x=\frac{dx}{dt}$. Assuming that $E$ is conserved, the time period $T$ has the relation $T\propto E^{-1/n}$. The value of $n$ is ______. (Answer in integer)
+- Period from the energy, with the turning point $a$ given by $E=\frac14ka^4$
+= T=4\int_0^a\frac{dx}{\sqrt{\frac2m\left(E-\frac14kx^4\right)}}
+- Put $x=au$. All that depends on $E$ comes out of the integral
+= T=\frac{4a}{\sqrt{2E/m}}\int_0^1\frac{du}{\sqrt{1-u^4}}\propto\frac a{\sqrt E}
+- With $a\propto E^{1/4}$
+= T\propto E^{1/4-1/2}=E^{-1/4}\ \Rightarrow\ n=4
+# 52 2.5 3.2
+A spacecraft is placed 200 km above Earth in a circular orbit. The minimum change in the speed required to place the spacecraft in a parabolic orbit, in km/s, is ______. (Rounded off to one decimal place)
+[Use $G=6.67\times10^{-11}\ \text{N m}^2/\text{kg}^2$, mass of Earth = $6\times10^{24}$ kg, radius of Earth = 6400 km]
+- Circular speed at $r=6600$ km
+= v_c=\sqrt{\frac{GM}r}=\sqrt{\frac{4.002\times10^{14}}{6.6\times10^6}}=7.79\ \text{km/s}
+- A parabola has $E=0$, which is the escape speed
+= v_p=\sqrt2\,v_c
+- Change
+= \Delta v=(\sqrt2-1)v_c=0.414\times7.79=3.2\ \text{km/s}
+!! (sqrt(2)-1)*sqrt(6.67e-11*6e24/6.6e6) ~ 3225
+# 53 3.12 1.5 ba887b8f
+Consider a light source having a spectral linewidth of $10^{10}$ Hz, used in a Michelson interferometer. The mirrors $M_1$ and $M_2$ are equidistant from the beam-splitter of negligible thickness as shown in the figure. The minimum distance $d_2$ that the mirror $M_1$ is to be moved for the interference pattern to completely disappear, in cm, is ______. (Rounded off to one decimal place)
+[Use speed of light to be $3\times10^8$ m/s]
+# 54 6.2 0.994
+Muons are unstable relativistic particles created at high altitudes above the Earth, having a lifetime of $2.2\times10^{-6}$ s in their rest frame. As measured by an observer on the ground, the minimum velocity the muon requires to travel a distance of 6000 m is $v$. The value of $v/c$ is ______. (Rounded off to three decimal places)
+[Speed of light $c=3\times10^8$ m/s]
+- For the ground observer the muon lives $\gamma\tau$
+= L=v\gamma\tau\ \Rightarrow\ \beta\gamma=\frac L{c\tau}=\frac{6000}{660}=9.09
+- Solve for $\beta$, using $\gamma^2=1+(\beta\gamma)^2$
+= \beta=\frac{9.09}{\sqrt{1+9.09^2}}=0.994
+!! (6000/660)/sqrt(1+(6000/660)**2) ~ .994
+# 55 3.12 0.65 9b2172cd
+On the surface of a thin water film of refractive index 1.33, two light beams of wavelength $\lambda_1=0.64$ µm and $\lambda_2=0.40$ µm are incident at an angle of 30°. The light of wavelength $\lambda_1$ exhibits maximum reflection, but that of wavelength $\lambda_2$ is not reflected at all. The minimum thickness of the water film, in µm, is ______. (Rounded off to two decimal places)
+[Assume refractive index is independent of wavelength]
+# 56 6.12 1.1
+An electron is confined in a one-dimensional box of width $L=10$ Å. The electron in the first excited state de-excites to the ground state. The wavelength of the emitted radiation, in µm, is ______. (Rounded off to one decimal place)
+[Use the mass of the electron $m_e=9.1\times10^{-31}$ kg, Planck's constant $h=6.625\times10^{-34}$ J s, $c=3\times10^8$ m/s]
+- Levels of the box
+= E_n=\frac{n^2h^2}{8mL^2}\ \Rightarrow\ E_2-E_1=\frac{3h^2}{8mL^2}
+- Wavelength
+= \lambda=\frac{hc}{E_2-E_1}=\frac{8mcL^2}{3h}
+- Numbers
+= \lambda=\frac{8\times9.1\times10^{-31}\times3\times10^8\times10^{-18}}{3\times6.625\times10^{-34}}=1.1\times10^{-6}\ \text m
+!! 8*9.1e-31*3e8*1e-18/(3*6.625e-34) ~ 1.1e-6
+# 57 6.10 7
+An electron is accelerated through a potential of 200 V and then it passes through a slit of width 1.0 nm held normal to the path of the electron. Assuming the uncertainty relation $\Delta x\Delta p_x\approx\hbar/2$, maximum scattering angle of the electron after the slit is $\alpha\times10^{-3}$ radian.
+The value of $\alpha$ is ______. (Rounded off to nearest integer)
+Given $\hbar=1.054\times10^{-34}$ J s
+- Momentum after 200 V
+= p=\sqrt{2meV}=7.63\times10^{-24}\ \text{kg m/s}
+- The slit fixes the sideways position to 1 nm
+= \Delta p_x=\frac\hbar{2\Delta x}=\frac{1.054\times10^{-34}}{2\times10^{-9}}=5.27\times10^{-26}\ \text{kg m/s}
+- Angle
+= \theta\approx\frac{\Delta p_x}p=6.9\times10^{-3}\approx7\times10^{-3}
+!! 5.27e-26/sqrt(2*9.1e-31*1.6e-19*200) ~ 6.9e-3
+# 58 4.1 35 4f1aa7e1
+A uniform electric field of 70 V/m makes an angle of 60° with the positive $x$-axis, as shown in the figure. The potential difference between the points $P$ and $Q$ which are 2 m and $\sqrt3$ m away from the origin, in Volts, is ______. (Rounded off to one decimal place)
+# 59 1.13 5
+Consider a simple pendulum of length $l$ and time period $T$. In a laboratory experiment, the time for 100 oscillations is measured to be 80 s using a stop-watch with least count 1 s. The gravitational constant is known with a percentage error of 2.5%.
+The percentage error in the measured length of the pendulum, in %, is ______. (Answer in integer)
+- Length from period and $g$
+= l=\frac{gT^2}{4\pi^2}\ \Rightarrow\ \frac{\Delta l}l=\frac{\Delta g}g+2\frac{\Delta T}T
+- The time error is 1 s in 80 s. It is the same share for one period
+= \frac{\Delta T}T=\frac1{80}=1.25\,\%
+- Largest error
+= 2.5\,\%+2\times1.25\,\%=5\,\%
+# 60 6.13 0.75
+A particle of mass $m$ in a potential $V(x)=\frac12kx^2$ is described by normalized wavefunction $\sum_{n=0}^\infty(\sqrt2)^{-(n+1)}\phi_n(x)$, where $\{\phi_n\}$ are the eigenstates of the particle. The energy corresponding to the wavefunction, in units of $\frac h\pi\sqrt{\frac km}$, is ______. (Rounded off to two decimal places)
+[Given: $\sum_{n=0}^\infty(a)^{-n}=\frac a{a-1}$, $a>1$]
+- Probabilities of the levels
+= P_n=\left|(\sqrt2)^{-(n+1)}\right|^2=2^{-(n+1)}
+- Mean value of $n$. Differentiating the given sum yields $\sum n2^{-n}=2$
+= \langle n\rangle=\tfrac12\sum n2^{-n}=1
+- Mean energy
+= \langle E\rangle=\left(\langle n\rangle+\tfrac12\right)\hbar\omega=\tfrac32\hbar\omega
+- The unit is $\frac h\pi\omega=2\hbar\omega$
+= \frac{1.5}2=0.75

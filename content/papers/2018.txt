@@ -1,0 +1,468 @@
+# 1 1.6 B
+Let $f(x,y)=x^3-2y^3$. The curve along which $\nabla^2f=0$ is
+A) $x=\sqrt2y$
+B) $x=2y$
+C) $x=\sqrt6y$
+D) $x=-y/2$
+- Laplacian
+= \nabla^2f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}=6x-12y
+- Set it to zero
+= 6x=12y\ \Rightarrow\ x=2y
+# 2 1.5 D
+A curve is given by $\vec r(t)=t\hat i+t^2\hat j+t^3\hat k$. The unit vector of the tangent to the curve at $t=1$ is
+A) $\frac{\hat i+\hat j+\hat k}{\sqrt3}$
+B) $\frac{\hat i+\hat j+2\hat k}{\sqrt6}$
+C) $\frac{\hat i+2\hat j+2\hat k}3$
+D) $\frac{\hat i+2\hat j+3\hat k}{\sqrt{14}}$
+- The tangent is the derivative
+= \dot{\vec r}=\hat i+2t\hat j+3t^2\hat k\ \to\ \hat i+2\hat j+3\hat k
+- Divide by its length $\sqrt{1+4+9}=\sqrt{14}$.
+# 3 2.5 C
+There are three planets in circular orbits around a star at distances $a$, $4a$ and $9a$, respectively. At time $t=t_0$, the star and the three planets are in a straight line. The period of revolution of the closest planet is $T$. How long after $t_0$ will they again be in the same straight line?
+A) $8T$
+B) $27T$
+C) $216T$
+D) $512T$
+- Kepler: $T\propto r^{3/2}$
+= T_2=4^{3/2}T=8T,\qquad T_3=9^{3/2}T=27T
+- All three are back in their first places after the smallest common multiple of $T$, $8T$ and $27T$
+= 8\times27\,T=216T
+# 4 4.7 A 16755b1b
+A current $I$ is flowing through the sides of an equilateral triangle of side $a$. The magnitude of the magnetic field at the centroid of the triangle is
+A) $\frac{9\mu_0I}{2\pi a}$
+B) $\frac{\mu_0I}{\pi a}$
+C) $\frac{3\mu_0I}{2\pi a}$
+D) $\frac{3\mu_0I}{\pi a}$
+# 5 3.9 B
+Two vehicles $A$ and $B$ are approaching an observer O at rest with equal speed as shown in the figure. Both vehicles have identical sirens blowing at a frequency $f_s$. The observer hears these sirens at frequency $f_A$ and $f_B$, respectively from the two vehicles. Which one of the following is correct?
+A) $f_A=f_B<f_s$
+B) $f_A=f_B>f_s$
+C) $f_A>f_B>f_s$
+D) $f_A<f_B<f_s$
+- Doppler: only the speed along the line to the observer counts. Both vehicles drive straight towards O with the same speed $u$
+= f=f_s\,\frac v{v-u}
+- So both sound the same, and higher than $f_s$. The angle between the roads does not matter.
+# 6 4.0 B
+Three infinite plane sheets carrying uniform charge densities $-\sigma,2\sigma,3\sigma$ are placed parallel to the $x$-$z$ plane at $y=a,3a,4a$, respectively. The electric field at the point $(0,2a,0)$ is
+A) $\frac{4\sigma}{\varepsilon_0}\hat j$
+B) $-\frac{3\sigma}{\varepsilon_0}\hat j$
+C) $-\frac{2\sigma}{\varepsilon_0}\hat j$
+D) $\frac\sigma{\varepsilon_0}\hat j$
+- One sheet gives $\frac{|\sigma|}{2\varepsilon_0}$, away from positive and towards negative charge.
+- The point $y=2a$ lies above the first sheet and below the other two. The sheet $-\sigma$ pulls down, $2\sigma$ and $3\sigma$ push down
+= E=-\frac{\sigma+2\sigma+3\sigma}{2\varepsilon_0}=-\frac{3\sigma}{\varepsilon_0}
+# 7 5.3 B a9820b9f
+Two boxes $A$ and $B$ contain an equal number of molecules of the same gas. If the volumes are $V_A$ and $V_B$, and $\lambda_A$ and $\lambda_B$ denote respective mean free paths, then
+A) $\lambda_A=\lambda_B$
+B) $\frac{\lambda_A}{V_A}=\frac{\lambda_B}{V_B}$
+C) $\frac{\lambda_A}{V_A^{1/3}}=\frac{\lambda_B}{V_B^{1/3}}$
+D) $\lambda_AV_A=\lambda_BV_B$
+# 8 6.8 D 21878558
+Let $T_g$ and $T_e$ be the kinetic energies of the electron in the ground and the third excited states of a hydrogen atom, respectively. According to the Bohr model, the ratio $T_g/T_e$ is
+A) 3
+B) 4
+C) 9
+D) 16
+# 9 3.17 C 3b53162b
+Which one of the following arrangements of optical components can be used to distinguish between an unpolarised light and a circularly polarised light?
+graphs
+- An analyser alone shows constant brightness for both when you turn it. A λ/2 plate only turns circular light into circular light of the other sense: no help.
+- A λ/4 plate turns circular light into linear light. The analyser then finds a direction with full darkness.
+- Unpolarised light stays unpolarised behind the λ/4 plate, and the brightness stays constant.
+- So λ/4 plate first, then the analyser: figure (C). A polariser in front, as in (D), would make both kinds linear and equal.
+# 10 7.11 A 1621f8d7
+Which one of the following graphs shows the correct variation of $v_o$ with $v_i$? Here, $v_d$ is the voltage drop across the diode and the Op-Amp is assumed to be ideal.
+graphs
+- $v_i>0$: the diode conducts and closes the feedback loop. The op-amp keeps both inputs equal
+= v_-=v_o=v_i
+- The diode sits inside the loop. The op-amp output rises to $v_i+v_d$, so $v_d$ does not show in $v_o$.
+- $v_i<0$: the diode blocks, no current flows through $R_L$
+= v_o=0
+- A bend exactly at zero, then slope 1: figure (A).
+# 11 5.6 B 537893be
+Which one of the figures correctly represents the T-S diagram of a Carnot engine?
+graphs
+- Two isothermal parts are level lines ($T$ constant). Two reversible adiabatic parts are upright lines ($S$ constant). So a rectangle: (A) or (B).
+- An engine takes in heat at the high temperature, so $S$ grows along the top
+= Q_H=T_H\Delta S>0
+- The top line runs to the right: clockwise, figure (B). (A) is a refrigerator.
+# 12 3.17 B 015ac31b
+The plane of polarisation of a plane polarized light rotates by 60° after passing through a wave plate. The pass-axis of the wave plate is at an angle $\alpha$ with respect to the plane of polarisation of the incident light. The wave plate and $\alpha$ are
+A) $\lambda/4$, 60°
+B) $\lambda/2$, 30°
+C) $\lambda/2$, 120°
+D) $\lambda/4$, 30°
+# 13 4.9 C
+A rectangular loop of dimensions $l$ and $w$ moves with a constant speed of $v$ through a region containing a uniform magnetic field $B$ directed into the paper and extending a distance of $4w$. Which of the following figures correctly represents the variation of emf ($\varepsilon$) with the position ($x$) of the front end of the loop?
+graphs
+- Flux, counted positive into the paper: it grows while the loop enters, stays constant inside and falls while it leaves
+= \Phi=Blx\ (0<x<w),\qquad Blw\ (w<x<4w)
+- Induced emf
+= \varepsilon=-\frac{d\Phi}{dt}=-Blv\ \text{(entering)},\qquad0,\qquad+Blv\ \text{(leaving)}
+- The side that cuts the field lines is $l$, so the height is $Blv$, not $Bwv$. First negative, then positive: figure (C).
+# 14 5.5 C
+The equation of state for one mole of a non-ideal gas is given by $PV=A\left(1+\frac BV\right)$, where the coefficients $A$ and $B$ are temperature dependent. If the volume changes from $V_1$ to $V_2$ in an isothermal process, the work done by the gas is
+A) $AB\left(\frac1{V_1}-\frac1{V_2}\right)$
+B) $AB\ln\left(\frac{V_2}{V_1}\right)$
+C) $A\ln\left(\frac{V_2}{V_1}\right)+AB\left(\frac1{V_1}-\frac1{V_2}\right)$
+D) $A\ln\left(\frac{V_2-V_1}{V_1}\right)+B$
+- At constant temperature $A$ and $B$ are constants
+= P=\frac AV+\frac{AB}{V^2}
+- Work
+= W=\int_{V_1}^{V_2}P\,dV=A\ln\frac{V_2}{V_1}+AB\left(\frac1{V_1}-\frac1{V_2}\right)
+# 15 5.2 C 478058be
+An ideal gas consists of three dimensional polyatomic molecules. The temperature is such that only one vibrational mode is excited. If $R$ denotes the gas constant, then the specific heat at constant volume of one mole of the gas at this temperature is
+A) $3R$
+B) $\frac72R$
+C) $4R$
+D) $\frac92R$
+# 16 4.12 B
+A long solenoid is carrying a time dependent current such that the magnetic field inside has the form $\vec B(t)=B_0t^2\hat k$, where $\hat k$ is along the axis of the solenoid. The displacement current at the point P on a circle of radius $r$ in a plane perpendicular to the axis
+A) is inversely proportional to $r$ and radially outward.
+B) is inversely proportional to $r$ and tangential.
+C) increases linearly with time and is tangential.
+D) is inversely proportional to $r^2$ and tangential.
+- Faraday on the circle outside the solenoid (radius $R$)
+= E\cdot2\pi r=-\frac d{dt}(\pi R^2B_0t^2)\ \Rightarrow\ E=-\frac{B_0R^2t}r
+- The field runs round the axis: tangential.
+- Displacement current density
+= J_d=\varepsilon_0\frac{\partial E}{\partial t}=-\frac{\varepsilon_0B_0R^2}r
+- It goes with $\frac1r$, is tangential, and does not depend on time.
+# 17 5.8 C f36350a7
+Consider an ensemble of thermodynamic systems, each of which is characterized by the same number of particles, pressure and temperature. The thermodynamic function describing the ensemble is
+A) Enthalpy
+B) Helmholtz free energy
+C) Gibbs free energy
+D) Entropy
+# 18 4.0 A
+Given a spherically symmetric charge density $\rho(r)=kr^2$ for $r<R$ and 0 for $r>R$ ($k$ being a constant), the electric field for $r<R$ is (take the total charge as $Q$)
+A) $\frac{Qr^3}{4\pi\varepsilon_0R^5}\hat r$
+B) $\frac{3Qr^2}{4\pi\varepsilon_0R^4}\hat r$
+C) $\frac{5Qr^3}{8\pi\varepsilon_0R^5}\hat r$
+D) $\frac Q{4\pi\varepsilon_0r^2}\hat r$
+- Charge inside the radius $r$
+= q(r)=\int_0^rkr'^2\,4\pi r'^2dr'=\tfrac45\pi kr^5
+- The total charge is the same with $R$, so
+= q(r)=Q\frac{r^5}{R^5}
+- Gauss
+= E=\frac{q(r)}{4\pi\varepsilon_0r^2}=\frac{Qr^3}{4\pi\varepsilon_0R^5}
+# 19 4.13 D
+An infinitely long solenoid, with its axis along $\hat k$, carries a current $I$. In addition there is a uniform line charge density $\lambda$ along the axis. If $\vec S$ is the energy flux, in cylindrical coordinates $(\hat\rho,\hat\phi,\hat k)$, then
+A) $\vec S$ is along $\hat\rho$
+B) $\vec S$ is along $\hat k$
+C) $\vec S$ has non zero components along $\hat\rho$ and $\hat k$
+D) $\vec S$ is along $\hat\rho\times\hat k$
+- The line charge gives a radial electric field, the solenoid a magnetic field along its axis
+= \vec E=\frac\lambda{2\pi\varepsilon_0\rho}\hat\rho,\qquad\vec B=\mu_0nI\,\hat k
+- Poynting vector
+= \vec S=\frac1{\mu_0}\vec E\times\vec B\ \parallel\ \hat\rho\times\hat k=-\hat\phi
+- The energy runs round the axis in circles.
+# 20 3.7 C
+Consider two waves $y_1=a\cos(\omega t-kz)$ and $y_2=a\cos[(\omega+\Delta\omega)t-(k+\Delta k)z]$. The group velocity of the superposed wave will be ($\Delta\omega\ll\omega$ and $\Delta k\ll k$)
+A) $\frac{(\omega-\Delta\omega)}{(k-\Delta k)}$
+B) $\frac{(2\omega+\Delta\omega)}{(2k+\Delta k)}$
+C) $\frac{\Delta\omega}{\Delta k}$
+D) $\frac{(\omega+\Delta\omega)}{(k+\Delta k)}$
+- Add the two waves
+= y=2a\cos\left(\frac{\Delta\omega\,t-\Delta k\,z}2\right)\cos\left(\left(\omega+\tfrac{\Delta\omega}2\right)t-\left(k+\tfrac{\Delta k}2\right)z\right)
+- The first factor is the slow envelope. It moves with
+= v_g=\frac{\Delta\omega}{\Delta k}
+- (B) is the speed of the fast part, the phase velocity.
+# 21 3.10 C 0a6bfb5b
+Consider a convex lens of focal length $f$. A point object moves towards the lens along its axis between $2f$ and $f$. If the speed of the object is $V_O$, then its image would move with speed $V_I$. Which of the following is correct?
+A) $V_I=V_O$; the image moves away from the lens.
+B) $V_I=-V_O$; the image moves towards the lens.
+C) $V_I>V_O$; the image moves away from the lens.
+D) $V_I<V_O$; the image moves away from the lens.
+# 22 2.11 B
+A disc of radius $R_1$ having uniform surface density has a concentric hole of radius $R_2<R_1$. If its mass is $M$, the principal moments of inertia are
+A) $\frac{M(R_1^2-R_2^2)}2,\frac{M(R_1^2-R_2^2)}4,\frac{M(R_1^2-R_2^2)}4$
+B) $\frac{M(R_1^2+R_2^2)}2,\frac{M(R_1^2+R_2^2)}4,\frac{M(R_1^2+R_2^2)}4$
+C) $\frac{M(R_1^2+R_2^2)}2,\frac{M(R_1^2+R_2^2)}4,\frac{M(R_1^2+R_2^2)}8$
+D) $\frac{M(R_1^2-R_2^2)}2,\frac{M(R_1^2-R_2^2)}4,\frac{M(R_1^2-R_2^2)}8$
+- About the axis through the middle
+= I_z=\int_{R_2}^{R_1}r^2\sigma2\pi r\,dr=\frac{\pi\sigma}2(R_1^4-R_2^4)
+- With $M=\pi\sigma(R_1^2-R_2^2)$
+= I_z=\tfrac12M(R_1^2+R_2^2)
+- Perpendicular axis theorem and symmetry
+= I_x=I_y=\tfrac12I_z=\tfrac14M(R_1^2+R_2^2)
+# 23 1.4 A
+The function $f(x)=x$ for $-\pi<x<0$ and $f(x)=-x$ for $0<x<\pi$ is expanded as a Fourier series of the form $a_0+\sum_{n=1}^\infty a_n\cos(nx)+\sum_{n=1}^\infty b_n\sin(nx)$. Which of the following is true?
+A) $a_0\neq0,b_n=0$
+B) $a_0\neq0,b_n\neq0$
+C) $a_0=0,b_n=0$
+D) $a_0=0,b_n\neq0$
+- Both parts together are
+= f(x)=-|x|
+- This is even, so there are no sines: $b_n=0$.
+- Mean value
+= a_0=\frac1\pi\int_0^\pi(-x)\,dx=-\frac\pi2\neq0
+# 24 1.9 B
+Which one of the following curves correctly represents (schematically) the solution for the equation $\frac{df}{dx}+2f=3;\ f(0)=0$?
+graphs
+- Solution
+= f(x)=\tfrac32\left(1-e^{-2x}\right)
+- It ends at $\frac32$: (B) or (D).
+- Slope at the start
+= f'(0)=3
+- It is steepest at once and then gets flatter. (D) starts flat, so (B) is right.
+# 25 6.16 C 25303c39
+The mean momentum $\bar p$ of a nucleon in a nucleus of mass number $A$ and atomic number $Z$ depends on $A,Z$ as
+A) $\bar p\propto A^{\frac13}$
+B) $\bar p\propto Z^{\frac13}$
+C) $\bar p\propto A^{-\frac13}$
+D) $\bar p\propto(AZ)^{-\frac23}$
+# 26 7.13 C 19d04c45
+The Boolean expression $(\overline{AB})(\bar A+B)(A+\bar B)$ can be simplified to
+A) $A+B$
+B) $\bar AB$
+C) $\overline{A+B}$
+D) $AB$
+# 27 1.1 A 184fdb5e
+Consider the transformation to a new set of coordinates $(\xi,\eta)$ from rectangular Cartesian coordinates $(x,y)$, where $\xi=2x+3y$ and $\eta=3x-2y$. In the $(\xi,\eta)$ coordinate system, the area element $dx\,dy$ is
+A) $\frac1{13}d\xi d\eta$
+B) $\frac2{13}d\xi d\eta$
+C) $5\,d\xi d\eta$
+D) $\frac35d\xi d\eta$
+- Jacobian of the new coordinates
+= \frac{\partial(\xi,\eta)}{\partial(x,y)}=\begin{vmatrix}2&3\\3&-2\end{vmatrix}=-4-9=-13
+- An area is positive, so take the size
+= dx\,dy=\frac1{13}d\xi\,d\eta
+# 28 6.12 A
+A particle of mass $m$ is in a one dimensional potential $V(x)=0$ for $0<x<L$ and $\infty$ otherwise. At some instant its wave function is given by $\psi(x)=\frac1{\sqrt3}\psi_1(x)+i\sqrt{\frac23}\psi_2(x)$, where $\psi_1(x)$ and $\psi_2(x)$ are the ground and the first excited states, respectively. Identify the correct statement.
+A) $\langle x\rangle=\frac L2;\ \langle E\rangle=\frac{\hbar^2}{2m}\frac{3\pi^2}{L^2}$
+B) $\langle x\rangle=\frac{2L}3;\ \langle E\rangle=\frac{\hbar^2}{2m}\frac{\pi^2}{L^2}$
+C) $\langle x\rangle=\frac L2;\ \langle E\rangle=\frac{\hbar^2}{2m}\frac{8\pi^2}{L^2}$
+D) $\langle x\rangle=\frac{2L}3;\ \langle E\rangle=\frac{\hbar^2}{2m}\frac{4\pi^2}{3L^2}$
+- Energy with $E_n=n^2\frac{\hbar^2\pi^2}{2mL^2}$
+= \langle E\rangle=\left(\tfrac13\cdot1+\tfrac23\cdot4\right)\frac{\hbar^2\pi^2}{2mL^2}=\frac{\hbar^2}{2m}\frac{3\pi^2}{L^2}
+- Position: because of the $i$ the mixed terms cancel
+= |\psi|^2=\tfrac13\psi_1^2+\tfrac23\psi_2^2
+- Both parts are symmetric about the middle, so $\langle x\rangle=\frac L2$.
+# 29 2.7 C 8218126e
+A raindrop falls under gravity and captures water molecules from atmosphere. Its mass changes at the rate $\lambda m(t)$, where $\lambda$ is a positive constant and $m(t)$ is the instantaneous mass. Assume that acceleration due to gravity is constant and water molecules are at rest with respect to earth before capture. Which of the following statements is correct?
+A) The speed of the raindrop increases linearly with time.
+B) The speed of the raindrop increases exponentially with time.
+C) The speed of the raindrop approaches a constant value when $\lambda t\gg1$.
+D) The speed of the raindrop approaches a constant value when $\lambda t\ll1$.
+# 30 2.4 B
+A particle $P$ of mass $m$ is constrained to move on the surface of a cylinder under a force $-k\vec r$ as shown in figure ($k$ is the positive constant). Which of the following statements is correct? (Neglect friction.)
+A) Total energy of the particle is <i>not</i> conserved.
+B) The motion along $z$ direction is simple harmonic.
+C) Angular momentum of the particle about $O$ increases with time.
+D) Linear momentum of the particle is conserved.
+- Split the force into its parts
+= F_z=-kz,\qquad F_\rho=-k\rho,\qquad F_\phi=0
+- The wall pushes only along $\rho$. So along the axis
+= m\ddot z=-kz
+- That is simple harmonic motion: (B).
+- The force has a potential and the wall does no work: energy is conserved. $F_\phi=0$: the angular momentum about the axis stays constant. The momentum changes.
+# 31 1.11 ACD f9bcf587
+Let matrix $M=\begin{pmatrix}4&x\\6&9\end{pmatrix}$. If $\det(M)=0$, then
+A) $M$ is symmetric.
+B) $M$ is invertible.
+C) One eigenvalue is 13.
+D) Its eigenvectors are orthogonal.
+# 32 1.12 ABD
+Let $f(x)=3x^6-2x^2-8$. Which of the following statements is (are) true?
+A) The sum of all its roots is zero.
+B) The product of its roots is $-\frac83$.
+C) The sum of all its roots is $\frac23$.
+D) Complex roots are conjugates of each other.
+- Sum of the roots = minus the coefficient of $x^5$ divided by that of $x^6$
+= \sum x_i=-\frac03=0
+- So (A) is true and (C) is false. Product for an even degree
+= \prod x_i=\frac{-8}3
+- So (B) is true. The coefficients are real, so complex roots come in pairs $z,\bar z$: (D) is true.
+# 33 2.8 AC fc7449e7
+Two projectiles of identical mass are projected from the ground with same initial angle ($\alpha$) with respect to earth surface and same initial velocity ($u$) in the same plane. They collide at the highest point of their trajectories and stick to each other. Which of the following statements is (are) correct?
+(See the figure.)
+A) The momentum of the combined object immediately after the collision is zero.
+B) Kinetic energy is conserved in the collision.
+C) The combined object moves vertically downward.
+D) The combined object moves in a parabolic path.
+# 34 3.11 ABC 232f9992
+Two beams of light in the visible range (400 nm - 700 nm) interfere with each other at a point. The optical path difference between them is 5000 nm. Which of the following wavelengths will interfere constructively at the given point?
+A) 416.67 nm
+B) 555.55 nm
+C) 625 nm
+D) 666.66 nm
+# 35 5.9 ABD 50b5f4d3
+Which of the following relations is (are) true for thermodynamic variables?
+A) $TdS=C_VdT+T\left(\frac{\partial P}{\partial T}\right)_VdV$
+B) $TdS=C_PdT-T\left(\frac{\partial V}{\partial T}\right)_PdP$
+C) $dF=-SdT+PdV$
+D) $dG=-SdT+VdP$
+# 36 3.10 CD 801fa927
+Consider a convex lens of focal length $f$. The lens is cut along a diameter in two parts. The two lens parts and an object are kept as shown in the figure. The images are formed at following distances from the object:
+A) $2f$
+B) $3f$
+C) $4f$
+D) $\infty$
+- Each half has the same focal length $f$ as the whole lens. It only makes a darker image.
+- Upper half at the distance $f$
+= \frac1v=\frac1f-\frac1f=0\ \Rightarrow\ v=\infty
+- Lower half at the distance $2f$
+= \frac1v=\frac1f-\frac1{2f}\ \Rightarrow\ v=2f
+- That is $2f+2f=4f$ from the object. So (C) and (D).
+- If one also counts parallel light from the upper half that passes the lower half, it is focused $f$ behind it, at $3f$. The official key therefore accepts "B, C, D" too.
+# 37 4.12 BC
+Let the electric field in some region $R$ be given by $\vec E=e^{-y^2}\hat i+e^{-x^2}\hat j$. From this we may conclude that
+A) $R$ has a non-uniform charge distribution.
+B) $R$ has no charge distribution.
+C) $R$ has a time dependent magnetic field.
+D) The energy flux in $R$ is zero everywhere.
+- Charge
+= \rho=\varepsilon_0\nabla\cdot\vec E=0
+- The first part has no $x$, the second no $y$. So (B) is true and (A) is false.
+- Curl
+= \nabla\times\vec E=\left(-2xe^{-x^2}+2ye^{-y^2}\right)\hat k\neq0
+- By Faraday $\frac{\partial\vec B}{\partial t}=-\nabla\times\vec E\neq0$: (C) is true.
+- So there is a $\vec B$ and in general $\vec E\times\vec B\neq0$: (D) is false.
+# 38 4.8 BD 789cddce
+In presence of a magnetic field $B\hat j$ and an electric field $(-E)\hat k$, a particle moves undeflected. Which of the following statements is (are) correct?
+A) The particle has positive charge, velocity $=-\frac EB\hat i$
+B) The particle has positive charge, velocity $=\frac EB\hat i$
+C) The particle has negative charge, velocity $=-\frac EB\hat i$
+D) The particle has negative charge, velocity $=\frac EB\hat i$
+# 39 7.5 ACD 8f51c6cb
+In a pn junction, dopant concentration on the $p$-side is higher than that on the $n$-side. Which of the following statements is (are) correct, when the junction is unbiased?
+A) The width of the depletion layer is larger on the $n$-side.
+B) At thermal equilibrium the Fermi energy is higher on the $p$-side.
+C) In the depletion region, number of negative charges per unit area on the $p$-side is equal to number of positive charges per unit area on the $n$-side.
+D) The value of the built-in potential barrier depends on the dopant concentration.
+# 40 7.0 ACD
+Which of the combinations of crystal structure and their coordination number is (are) correct?
+A) body centered cubic – 8
+B) face centered cubic – 6
+C) diamond – 4
+D) hexagonal closed packed – 12
+- BCC: the centre atom touches the 8 corners.
+- FCC: each atom touches 12 others (4 in each of three planes). 6 is the number for simple cubic, so (B) is false.
+- Diamond: 4 neighbours in a tetrahedron. HCP: 6 in the layer, 3 above, 3 below = 12.
+# 41 1.3 -0.33 073bc603
+The coefficient of $x^3$ in the Taylor expansion of $\sin(\sin x)$ around $x=0$ is ______.
+(Specify your answer upto two digits after the decimal point.)
+# 42 3.0 2
+A particle of mass $m$ is moving along the positive $x$ direction under a potential $V(x)=\frac12kx^2+\frac\lambda{2x^2}$ ($k$ and $\lambda$ are positive constants). If the particle is slightly displaced from its equilibrium position, it oscillates with an angular frequency ($\omega$) ______.
+(Specify your answer in units of $\sqrt{\frac km}$ as an integer.)
+- Equilibrium
+= V'=kx-\frac\lambda{x^3}=0\ \Rightarrow\ x_0^4=\frac\lambda k
+- Stiffness there
+= V''=k+\frac{3\lambda}{x_0^4}=k+3k=4k
+- Frequency
+= \omega=\sqrt{\frac{4k}m}=2\sqrt{\frac km}
+# 43 2.5 0.5 1ed18615
+A planet has average density same as that of the earth but it has only 1/8 of the mass of the earth. If the acceleration due to gravity at the surface is $g_p$ and $g_e$ for the planet and earth, respectively, then $\frac{g_p}{g_e}=$ ______.
+(Specify your answer upto one digit after the decimal point.)
+# 44 3.14 3 dcebf1f2
+In a grating with grating constant $d=a+b$, where $a$ is the slit width and $b$ is the separation between the slits, the diffraction pattern has the fourth order missing. The value of $\frac ba$ is ______.
+(Specify your answer as an integer.)
+# 45 4.13 0.58
+Consider an electromagnetic plane wave $\vec E=E_0(\hat i+b\hat j)\cos\left[\frac{2\pi}\lambda\{ct-(x-\sqrt3y)\}\right]$, where $\lambda$ is the wavelength, $c$ is the speed of light and $b$ is a constant. The value of $b$ is ______.
+(Specify your answer upto two digits after the decimal point.)
+- The wave runs along
+= \vec k\ \propto\ \hat i-\sqrt3\,\hat j
+- Light is transverse
+= \vec k\cdot\vec E=0\ \Rightarrow\ 1-\sqrt3\,b=0
+- So
+= b=\frac1{\sqrt3}=0.58
+# 46 5.5 0.16 a95939a6
+Consider a monoatomic ideal gas operating in a closed cycle as shown in the P-V diagram (see the figure). The ratio $\frac{P_1}{P_2}$ is ______.
+(Specify your answer upto two digits after the decimal point.)
+# 47 5.10 130.0 a645888c
+Consider the first order phase transition of the sublimation of zinc. Assume the vapor to be an ideal gas and the molar volume of solid to be negligible. Experimentally, it is found that $\log_{10}(P)=-\frac{C_1}T+C_2$ where $P$ is the vapor pressure in Pascal, $T$ is in K, $C_1=6790$ K and $C_2=9$. The latent heat of sublimation of zinc from the Clausius-Clapeyron equation is ______ kJ/mole. ($R=8.314$ J/mole.K)
+(Specify your answer in kJ/mole upto one digit after the decimal point.)
+- Clausius–Clapeyron with $V=\frac{RT}P$
+= \frac{dP}{dT}=\frac{LP}{RT^2}\ \Rightarrow\ \frac{d\ln P}{dT}=\frac L{RT^2}
+- From the measured law, with $\ln P=2.303\log_{10}P$
+= \frac{d\ln P}{dT}=\frac{2.303\,C_1}{T^2}
+- Compare
+= L=2.303\,RC_1=2.303\times8.314\times6790=130.0\ \text{kJ/mol}
+- (Who forgets the factor 2.303 gets 56. The key accepts that too.)
+!! log(10)*8.314*6790 ~ 129985
+# 48 6.15 18
+A system of 8 non-interacting electrons is confined by a three dimensional potential $V(r)=\frac12m\omega^2r^2$. The ground state energy of the system in units of $\hbar\omega$ is ______.
+(Specify your answer as an integer.)
+- Levels $E_N=\left(N+\frac32\right)\hbar\omega$ with 1, 3, 6, … space states. With spin there are 2, 6, 12, … places.
+- Eight electrons: 2 in $N=0$ and 6 in $N=1$
+= E=2\times1.5+6\times2.5=18
+# 49 7.11 0.10
+For the given circuit, value of the base current ($I_b$) of the npn transistor will be ______ mA. ($\beta$ is the current gain and assume Op-Amp as ideal.)
+(Specify your answer in mA upto two digits after the decimal point.)
+- No current flows into the op-amp, so the + input is at 5 V. The feedback holds the emitter at the same voltage
+= V_E=5\ \text V\ \Rightarrow\ I_E=\frac{5\ \text V}{1\ \text k\Omega}=5\ \text{mA}
+- Base current
+= I_b=\frac{I_E}{\beta+1}=\frac5{51}=0.10\ \text{mA}
+!! 5/51 ~ .098
+# 50 7.2 12.53
+The lattice constant of unit cell of NaCl crystal is 0.563 nm. X-rays of wavelength 0.141 nm are diffracted by this crystal. The angle at which the first order maximum occurs is ______ degrees.
+(Specify your answer in degrees upto two digits after the decimal point.)
+- NaCl has an FCC lattice. The first planes that reflect are (111)
+= d_{111}=\frac{0.563}{\sqrt3}=0.325\ \text{nm}
+- Bragg
+= \sin\theta=\frac\lambda{2d}=\frac{0.141}{0.650}=0.217\ \Rightarrow\ \theta=12.53°
+- The strong (200) maximum lies at 14.5°. The official key accepts everything from 12 to 15.
+!! asin(.141*sqrt(3)/(2*.563))*180/pi ~ 12.53
+# 51 7.7 3.1
+For the following circuit, the collector voltage with respect to ground will be ______ V. (Emitter diode voltage is 0.7 V and $\beta_{DC}$ of the transistor is large.)
+(Specify your answer in volts upto one digit after the decimal point.)
+- Large $\beta$: almost no base current, so the base stays at 0 V and the emitter at $-0.7$ V.
+- Emitter current through 1 kΩ to $-3$ V
+= I_E=\frac{-0.7-(-3)}1=2.3\ \text{mA}\approx I_C
+- Collector
+= V_C=10-2.3\times3=3.1\ \text V
+# 52 2.4 1.75 8aa095d4
+A body of mass 1 kg is moving under a central force in an elliptic orbit with semi major axis 1000 m and semi minor axis 100 m. The orbital angular momentum of the body is 100 kg m² s⁻¹. The time period of motion of the body is ______ hours.
+(Specify your answer in hours upto two digits after the decimal point.)
+# 53 2.5 59.5
+The moon moves around the earth in a circular orbit with a period of 27 days. The radius of the earth ($R$) is $6.4\times10^6$ m and the acceleration due to gravity on the earth surface is 9.8 m s⁻². If $D$ is the distance of the moon from the center of the earth, the value of $D/R$ will be ______.
+(Specify your answer upto one digit after the decimal point.)
+- Kepler with $GM=gR^2$
+= \frac{4\pi^2}{T^2}D^3=gR^2\ \Rightarrow\ \left(\frac DR\right)^3=\frac{gT^2}{4\pi^2R}
+- $T=27\times86400=2.333\times10^6$ s
+= \left(\frac DR\right)^3=\frac{9.8\times5.44\times10^{12}}{39.5\times6.4\times10^6}=2.11\times10^5
+- Third root: 59.5.
+!! (9.8*(27*86400)**2/(4*pi**2*6.4e6))**(1/3) ~ 59.54
+# 54 2.12 10 52f93020
+A syringe is used to exert 1.5 atmospheric pressure to release water horizontally. The speed of water immediately after ejection is ______. (take 1 atmospheric pressure = $10^5$ Pascal, density of water = $10^3$ kg m⁻³)
+(Specify your answer in m s⁻¹ as an integer.)
+# 55 3.13 0.48 2dfe5aeb
+Consider a slit of width 18 µm which is being illuminated simultaneously with light of orange color (wavelength 600 nm) and of blue color (wavelength 450 nm). The diffraction pattern is observed on a screen kept at a distance in front of the slit. The smallest angle at which only the orange color is observed is $\theta_1$, and the smallest angle at which only the blue color is observed is $\theta_2$. The angular difference $\theta_2-\theta_1$ (in degrees) is ______.
+(Specify your answers upto two digits after the decimal point.)
+# 56 2.6 5.28
+A particle of mass $m$ is moving in a circular orbit given by $x=R\cos(\omega t)$; $y=R\sin(\omega t)$, as observed in an inertial frame S₁. Another inertial frame S₂ moves with uniform velocity $\vec v=\omega R\hat i$ with respect to S₁. S₁ and S₂ are related by Galilean transformation, such that the origins coincide at $t=0$. The magnitude of the angular momentum of the particle at $t=\frac{2\pi}\omega$, as observed in S₂ about its origin, is expressed as $(mR^2\omega)x$. Then $x$ is ______.
+(Specify your answer upto two digits after the decimal point.)
+- After one turn the particle is at $(R,0)$ in S₁ with the velocity $(0,\omega R)$. The origin of S₂ has moved by
+= \omega R\cdot\frac{2\pi}\omega=2\pi R
+- In S₂
+= x'=R-2\pi R,\quad y'=0,\qquad v_x'=-\omega R,\quad v_y'=\omega R
+- Angular momentum
+= L=m(x'v_y'-y'v_x')=mR^2\omega(1-2\pi)
+- Its size is $2\pi-1=5.28$.
+!! 2*pi-1 ~ 5.283
+# 57 6.2 0.58 f5f43604
+Rod R₁ has a rest length 1 m and rod R₂ has a rest length of 2 m. R₁ and R₂ are moving with respect to the laboratory frame with velocities $+v\hat i$ and $-v\hat i$, respectively. If R₂ has a length of 1 m in the rest frame of R₁, $\frac vc$ is given by ______.
+(Specify your answer upto two digits after the decimal point.)
+# 58 6.1 -0.44 84b50673
+Two events $E_1$ and $E_2$ take place in an inertial frame $S$ with respective time-space coordinates (in SI units): $E_1(t_1=0,\vec r_1=0)$ and $E_2(t_2=0,x_2=10^8,y_2=0,z_2=0)$. Another inertial frame $S'$ is moving with respect to S with a velocity $\vec v=0.8c\,\hat i$. The time difference $(t_2'-t_1')$ as observed in $S'$ is ______ s. ($c=3\times10^8$ m s⁻¹)
+(Specify your answer in seconds upto two digits after the decimal point.)
+- Lorentz with $\Delta t=0$
+= \Delta t'=-\gamma\frac{v\,\Delta x}{c^2}
+- $\gamma=\frac1{0.6}=\frac53$
+= \Delta t'=-\frac53\times\frac{0.8\times10^8}{3\times10^8}=-0.44\ \text s
+!! -5/3*.8/3 ~ -.4444
+# 59 7.5 67.9
+In the following circuit, the time constant $RC$ is much greater than the period of the input signal. Assume diode as ideal and resistance R to be large. The dc output voltage across resistance $R$ will be ______ V.
+(Specify your answer in volts upto one digit after the decimal point.)
+- Peak of the input
+= V_p=24\sqrt2=33.9\ \text V
+- Negative half: the upright diode conducts and charges the first capacitor to $V_p$.
+- Positive half: the input and this capacitor add up and charge the second capacitor through the other diode
+= V_{out}=2V_p=67.9\ \text V
+- The circuit is a voltage doubler.
+!! 48*sqrt(2) ~ 67.88
+# 60 7.3 5.8 a445e56f
+For a metal, the electron density is $6.4\times10^{28}$ m⁻³. The Fermi energy is ______ eV.
+($h=6.626\times10^{-34}$ J s, $m_e=9.11\times10^{-31}$ kg, 1 eV = $1.6\times10^{-19}$ J)
+(Specify your answer in electron volts (eV) upto one digit after the decimal point.)

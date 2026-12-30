@@ -549,7 +549,7 @@ Can $\vec B=B_0(x\hat i+y\hat j)$ exist? What of $B_0(x\hat i-y\hat j)$?
 @@ electromagnetic-waves-and-poynting-s-theorem
 # Fields that carry themselves
 A changing $\vec E$ makes $\vec B$, a changing $\vec B$ makes $\vec E$. Far from all charges the two can keep each other alive and run through empty space. Maxwell calculated their speed from two numbers measured with coils and capacitors and found the speed of light. So light <b>is</b> an electromagnetic wave.
-fig emwave | $\vec E$ and $\vec B$ in step, at right angles. Turn on damping for a conductor.
+fig emwave | $\vec E$ and $\vec B$ in step, at right angles.
 ## The wave equation [0]
 say Changing $\vec E$ makes $\vec B$, changing $\vec B$ makes $\vec E$: together they run on through empty space. The speed comes from two constants measured with coils and capacitors, and it is that of light.
 - Empty space. Take the curl of Faraday's law
@@ -604,17 +604,6 @@ say The ratio of $E$ and $H$ is fixed, 377 Ω. It works like the resistance of s
 - $H=\frac B{\mu_0}=\frac E{\mu_0c}$
 = Z_0=\frac EH=\mu_0c=\sqrt{\frac{\mu_0}{\varepsilon_0}}\approx377\ \Omega
 !! sqrt(mu0/eps0) ~ 376.7
-# Waves in a conductor
-## Skin depth [9]
-say In a metal the wave drives currents, and these use up its energy. It gets only about a skin depth deep. High frequency means a thin skin: for copper 9 mm at 50 Hz, but 2 µm at 1 GHz.
-- $\vec J=\sigma\vec E$ adds a term
-= \nabla^2\vec E=\mu\sigma\frac{\partial\vec E}{\partial t}+\mu\varepsilon\frac{\partial^2\vec E}{\partial t^2}\ \Rightarrow\ k^2=\mu\varepsilon\omega^2+i\mu\sigma\omega
-- Good conductor, $\sigma\gg\omega\varepsilon$: keep the second term, and $\sqrt i=\frac{1+i}{\sqrt2}$
-= k=(1+i)\sqrt{\frac{\mu\sigma\omega}2}
-- The imaginary part damps the wave as $e^{-z/\delta}$
-= \delta=\sqrt{\frac2{\mu\sigma\omega}}
-- The intensity falls as $e^{-2z/\delta}$, the wavelength inside is $2\pi\delta$, and $\vec B$ lags $\vec E$ by 45°.
-- Poor conductor: $\delta\approx\frac2\sigma\sqrt{\frac\varepsilon\mu}$, independent of the frequency.
 ex Find B
 $\vec E=E_0\hat x\cos(kz+\omega t)$. Magnetic field?
 - Runs to $-z$, so $\hat k=-\hat z$ and $-\hat z\times\hat x=-\hat y$
@@ -627,12 +616,6 @@ Sunlight has 1.36 kW/m². Peak electric field, and force on a 1 m² mirror?
 = F=\frac{2I}c=9\ \mu\text{N}
 !! sqrt(2*mu0*c*1360) ~ 1012
 !! 2*1360/c ~ 9.07e-6
-ex Copper
-$\sigma=6\times10^7$ S/m. Skin depth at 50 Hz and at 1 GHz?
-- Insert
-= \delta=9.2\text{ mm},\qquad\text{and smaller by }\sqrt{2\times10^7}:\ 2\ \mu\text{m}
-!! sqrt(2/(mu0*6e7*100*pi)) ~ 9.19e-3
-!! 9.19e-3/sqrt(2e7) ~ 2.05e-6
 
 @@ reflection-and-transmission-at-normal-incidence
 # Light at a border

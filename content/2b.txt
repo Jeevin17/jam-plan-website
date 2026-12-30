@@ -403,23 +403,13 @@ say Every body has three axes at right angles about which it turns without wobbl
 - $\mathbf I$ is real and symmetric, so there are always three real values and three axes at right angles.
 - Symmetry axes are principal axes. A body fixed on such an axis spins without shaking its bearings.
 - Useful checks: $I_1+I_2+I_3=2\sum mr^2$, and $I_1+I_2\ge I_3$ (equality for flat bodies).
-## Cube: the same about every axis [7]
+## Cube: the same about every axis [6]
 say Inertia does not see the corners of the cube. Three equal values on the diagonal mean that every direction is alike, just as for a ball. So the axis through opposite corners also gives $\frac{Ma^2}6$.
 - By symmetry all products vanish and all moments are equal. About an axis normal to a face the cube is a stack of square plates
 = I=\frac{M(a^2+a^2)}{12}=\frac{Ma^2}6
 - So $\mathbf I=\frac{Ma^2}6\mathbf 1$ and for any unit vector
 = \hat n\cdot\mathbf I\cdot\hat n=\frac{Ma^2}6
 - Also about the space diagonal. For an axis along an edge use parallel axes: $\frac{Ma^2}6+M\frac{a^2}2=\frac23Ma^2$.
-# Free spinning
-## Euler's equations [6]
-say Written in axes fixed to the body, Newton's law for rotation gets extra terms, because these axes turn. They explain why a thrown book turns quietly about its longest and shortest axes and tumbles about the middle one.
-- In axes fixed to the body $\mathbf I$ is constant, but the axes turn. Use the rule for rates in rotating frames
-= \vec\tau=\left(\frac{d\vec L}{dt}\right)_{body}+\vec\omega\times\vec L
-- With $\vec L=(I_1\omega_1,I_2\omega_2,I_3\omega_3)$ the first component is
-= \tau_1=I_1\dot\omega_1+\omega_2I_3\omega_3-\omega_3I_2\omega_2
-- That is
-= I_1\dot\omega_1-(I_2-I_3)\omega_2\omega_3=\tau_1
-- With no torque, rotation about the axes of largest and smallest $I$ is stable, about the middle one unstable: throw a book and see.
 ex Tensor of point masses
 Masses $m$ at $(a,a,0)$ and $(-a,-a,0)$. Find $\mathbf I$ and the principal moments.
 - Sum over both

@@ -83,6 +83,23 @@ say Which terminal is shared by input and output? Common emitter amplifies both 
 - <b>Collector:</b> input the base, output the emitter, which simply follows at a distance of 0.7 V
 = A_i=\frac{I_E}{I_B}=1+\beta,\quad A_v\approx1,\ \text{in phase, high input and low output resistance}
 <<6
+# Characteristics in CB, CE and CC
+A transistor has two sides, so it needs two families of curves. The <b>input</b> curves show the input current against the input voltage: a forward diode. The <b>output</b> curves show the output current against the output voltage, one curve for each input current.
+## Reading the CE curves [10]
+say The CE output curves rise steeply at the start, bend, and then run almost flat. Flat means: the current is set by the base and hardly by the voltage. That is the active region. Slopes and distances of the curves give you the resistances and the gain.
+- Input side: the emitter diode. A small step of $V_{BE}$ changes $I_B$ a lot
+= I_B\approx I_0\,e^{V_{BE}/V_T}\ \Rightarrow\ r_i=\frac{\Delta V_{BE}}{\Delta I_B}\approx\frac{V_T}{I_B}\quad(\text{about }1\text{ k}\Omega)
+- Output side at fixed $I_B$: a higher $V_{CE}$ makes the base a little thinner, so fewer carriers are lost in it and the curve rises slightly (Early effect)
+= r_o=\frac{\Delta V_{CE}}{\Delta I_C}\quad(\text{tens of k}\Omega)
+- Step from one curve to the next at fixed $V_{CE}$
+= \beta_{ac}=\frac{\Delta I_C}{\Delta I_B}
+- Three regions: left of the bend <b>saturation</b> ($V_{CE}<0.2$ V), below the curve $I_B=0$ <b>cut-off</b> (only $I_{CEO}$ flows), between them <b>active</b>.
+!! 0.026/26e-6 ~ 1000
+tab The three sets of curves
+| ;; input curve ;; output curve ;; what you see
+| CB ;; $I_E$ against $V_{EB}$ ;; $I_C$ against $V_{CB}$, for fixed $I_E$ ;; almost perfectly flat, $I_C=\alpha I_E$; current flows even at $V_{CB}=0$
+| CE ;; $I_B$ against $V_{BE}$ ;; $I_C$ against $V_{CE}$, for fixed $I_B$ ;; slightly rising, spaced by $\beta\,\Delta I_B$
+| CC ;; $I_B$ against $V_{CB}$ ;; $I_E$ against $V_{CE}$, for fixed $I_B$ ;; looks like CE, because $I_E\approx I_C$
 # The working point
 fig bjt | Slide the base current and watch the Q-point on the load line.
 ## Load line [6]
@@ -244,13 +261,6 @@ say Each stage takes a little off at the edges. Together they reach −3 dB earl
 = f_L'=\frac{f_L}{\sqrt{2^{1/n}-1}}
 - $n=2$: factor 0.644. More gain, less bandwidth.
 !! sqrt(2**0.5-1) ~ 0.6436
-## Negative feedback [7]
-say Part of the output is taken off the input. Gain is lost, but everything else gets better: wider band, less distortion, no dependence on the transistor. Gain times bandwidth stays the same.
-- A part $\beta$ of the output is subtracted from the input: $v_o=A(v_i-\beta v_o)$
-= A_f=\frac A{1+A\beta}
-- With $A=\frac{A_m}{1+if/f_H}$ the same algebra gives a new corner
-= f_H'=f_H(1+A\beta)\ \Rightarrow\ BW_f=BW(1+A\beta)
-- Gain times bandwidth stays constant. If $A\beta\gg1$ then $A_f\approx\frac1\beta$: independent of the transistor. Changes shrink too: $\frac{dA_f}{A_f}=\frac1{1+A\beta}\frac{dA}A$.
 ex Loaded stage
 $R_{C1}=5$ kΩ, $r_{e1}=25$ Ω, second stage $R_{in2}=1.25$ kΩ with gain −120. Total gain?
 - $5\parallel1.25=1$ kΩ, $A_1=-40$
@@ -261,10 +271,6 @@ Input resistance 1.6 kΩ. Which capacitor gives $f_L=50$ Hz?
 - $C=\frac1{2\pi fR}$
 = C=2.0\ \mu\text{F}
 !! 1/(2*pi*50*1600) ~ 1.99e-6
-ex Feedback
-$A=1000$ with $\pm10\,\%$ spread, $\beta=0.01$. Gain and spread with feedback?
-- $1+A\beta=11$
-= A_f=90.9,\qquad\pm0.9\,\%
 
 @@ oscillators-and-the-barkhausen-condition
 # A wave out of nothing
@@ -362,33 +368,18 @@ say A capacitor collects charge: with it in the feedback, the output is the inte
 - Capacitor at the input: $C\frac{dV_i}{dt}=-\frac{V_o}R$
 = V_o=-RC\frac{dV_i}{dt}
 - Triangle in, square out. Noise is amplified as well.
-## Logarithm [7]
-say The current of a diode grows exponentially with voltage. Put it in the feedback and the amplifier must produce the logarithm. Exchange diode and resistor and you have the exponential. So one can multiply with analogue circuits.
-- Diode in the feedback, $I=I_0e^{V_D/V_T}$ with $V_D=-V_o$ and $I=\frac{V_i}R$
-= V_o=-V_T\ln\frac{V_i}{RI_0}
-- Diode at the input: exponential. Log, add, exponential = a multiplier.
 # Without or with positive feedback
-## Comparator [11]
+## Comparator [8]
 say Without feedback the golden rules do not hold: the tiniest difference drives the output to its limit. So it only answers "greater or smaller". With positive feedback it gets two thresholds and ignores noise.
 - Without feedback the smallest difference drives the output to its limit
 = V_o=\pm V_{sat}
 - + for $V_+>V_-$. With <b>positive</b> feedback $\beta=\frac{R_1}{R_1+R_2}$ the switching level depends on the state: $\pm\beta V_{sat}$ (Schmitt trigger). The golden rule 1 does <b>not</b> hold here.
 # Real op-amps
-## Common-mode rejection [8]
+## Common-mode rejection [7]
 say Good amplifiers amplify only the difference of the inputs, not what both have in common, such as mains hum. CMRR says how well this works. The common part is the <b>mean</b> of the two inputs.
 - A disturbance equal at both inputs should have no effect. In reality, with $V_d=V_+-V_-$, $V_c=\frac{V_++V_-}2$
 = V_o=A_dV_d+A_cV_c,\qquad CMRR=\left|\frac{A_d}{A_c}\right|
 - Often in dB, $20\log_{10}$; 100 dB is usual.
-## Gain and bandwidth [9]
-say More gain means less bandwidth; the product is fixed. With 1 MHz you get a gain of 100 up to 10 kHz.
-- The open-loop gain falls as $\frac1f$ beyond a low corner. Feedback cuts the gain and widens the band by the same factor
-= A\times BW=\text{const}
-- 1 MHz op-amp with gain 100: 10 kHz.
-## Slew rate [10]
-say The output can change only at a limited rate. Large and fast signals become triangles. Unlike bandwidth this depends on the amplitude.
-- The output cannot change faster than $SR$. Steepest slope of $V_p\sin2\pi ft$
-= 2\pi fV_p\le SR\ \Rightarrow\ SR=2\pi f_{max}V_{peak}
-- Beyond that a sine turns into a triangle.
 ex Superposition
 $V_1=1$ V through 10 kΩ to −, $R_f=30$ kΩ, $V_+=2$ V. Output?
 - $-3\cdot1+4\cdot2$
@@ -401,11 +392,6 @@ ex Feedback through a T of resistors
 Inverting circuit, $R_1=1$ MΩ. Feedback: 1 MΩ from − to a node, 1 kΩ from the node to ground, and 1 MΩ from the node to the output. Gain?
 - Current $I=\frac{V_i}{R_1}$ gives the node $-V_i$. Out of the node: $I+\frac{V_i}{1\text{ k}\Omega}$ flows through the last 1 MΩ
 = V_o=-V_i\left(1+1+1000\right)\approx-1000V_i
-ex Highest frequency
-$SR=0.5$ V/μs, output amplitude 10 V. Highest undistorted frequency?
-- Insert
-= f=\frac{0.5\times10^6}{2\pi\cdot10}=8\text{ kHz}
-!! 0.5e6/(20*pi) ~ 7958
 
 @@ number-systems-and-binary-arithmetic
 # Counting with two fingers
@@ -449,12 +435,6 @@ say With $n$ bits there are $2^n$ patterns. If half are used for negative number
 - $n$ bits have $2^n$ patterns
 = \text{unsigned: }0\text{ to }2^n-1,\qquad\text{2's complement: }-2^{n-1}\text{ to }2^{n-1}-1
 - 8 bits: 0…255 or −128…127. The leading bit has the weight $-2^{n-1}$: it shows the sign. Overflow: two numbers of equal sign give a result of the other sign.
-## Gray code [7]
-say In normal counting several digits may change at once, from 0111 to 1000 even all four. If they do not switch at exactly the same time, wrong values appear in between. In Gray code only one digit changes at each step. Each new digit is the XOR of two neighbours.
-- Neighbouring numbers differ in one bit only, so a sensor between two positions errs by at most one step. Keep the leading bit, then XOR neighbours
-= g_i=b_i\oplus b_{i+1}
-- $1011\to1110$. Back: $b_i=g_i\oplus b_{i+1}$, starting from the left.
-warn BCD writes each decimal digit in 4 bits: 35 is 0011 0101 in BCD but 100011 in binary.
 ex Unknown base
 In which base is $41+14=110$ correct?
 - $4b+1+b+4=b^2+b$, so $b^2-4b-5=0$
@@ -514,12 +494,7 @@ say From a truth table you get the formula mechanically. For each row with 1 wri
 - <b>POS:</b> for each row with output 0 write a sum (plain for 0, barred for 1) and multiply
 = \text{POS}=\prod M\ (\text{rows with }0)
 - Take whichever has fewer rows.
-## Karnaugh map [8]
-say The table is laid out so that neighbours differ in just one variable. Two neighbouring ones mean: this variable does not matter. Make the groups as large as possible, 1, 2, 4 or 8, and note that the edges are also neighbours.
-- Arrange the rows so that neighbours differ in one variable (order 00, 01, 11, 10). Two neighbouring ones: $XY+X\bar Y=X$, the variable drops out. So
-= \text{a group of }2^k\text{ cells removes }k\text{ variables}
-- Groups of 1, 2, 4, 8, as large as possible, overlapping allowed, edges are neighbours, all four corners form a group. "Don't care" cells may be used if helpful.
-## How many functions? [9]
+## How many functions? [8]
 say With $n$ inputs there are $2^n$ rows, and each row can be 0 or 1. So for two inputs there are 16 functions. AND, OR, XOR and so on are just the ones that got names.
 - $n$ variables have $2^n$ rows, each with output 0 or 1
 = 2^{2^n}
@@ -534,10 +509,6 @@ Simplify $\overline{\overline{AB}\cdot\overline{CD}}$.
 - Break the outer bar
 = AB+CD
 - So NAND–NAND is the same as AND–OR.
-ex Karnaugh
-$Y=\sum m(0,2,5,7)$ with $A,B,C$ ($A$ the leading bit). Simplest form?
-- 000, 010 share $\bar A\bar C$; 101, 111 share $AC$
-= Y=\bar A\bar C+AC=\overline{A\oplus C}
 
 @@ logic-gates-and-truth-tables
 # Formulas made of transistors

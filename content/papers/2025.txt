@@ -1,0 +1,504 @@
+# 1 1.8 C
+Consider a volume $V$ enclosed by a closed surface $S$ having unit surface normal $\hat n$. For $\vec r=x\hat i+y\hat j+z\hat k$, the value of the surface integral $\frac19\oint\vec r\cdot\hat n\,dS$ is
+A) $V$
+B) $3V$
+C) $\frac V3$
+D) $\frac V9$
+- Gauss's theorem turns the surface integral into a volume integral
+= \oint\vec r\cdot\hat n\,dS=\int\nabla\cdot\vec r\,dV
+- The divergence of $\vec r$ is $1+1+1$
+= \frac19\int3\,dV=\frac{3V}9=\frac V3
+# 2 2.8 A
+Two point-particles having masses $m_1$ and $m_2$ approach each other in perpendicular directions with speeds $v_1$ and $v_2$, respectively, as shown in the figure below. After an elastic collision, they move away from each other in perpendicular directions with speeds $v_1'$ and $v_2'$, respectively.
+The ratio $\frac{v_2'}{v_1'}$ is
+A) $\frac{m_1^2v_1}{m_2^2v_2}$
+B) $\frac{m_1v_1}{m_2v_2}$
+C) $\frac{m_1^2v_2}{m_2^2v_1}$
+D) $\frac{m_1v_2}{m_2v_1}$
+- Before: $m_1$ moves along $x$, $m_2$ along $-y$. After: $m_2$ along $x$, $m_1$ along $-y$. Momentum along $x$
+= m_1v_1=m_2v_2'\ \Rightarrow\ v_2'=\frac{m_1v_1}{m_2}
+- Momentum along $y$
+= m_2v_2=m_1v_1'\ \Rightarrow\ v_1'=\frac{m_2v_2}{m_1}
+- Divide
+= \frac{v_2'}{v_1'}=\frac{m_1^2v_1}{m_2^2v_2}
+# 3 1.6 A
+Which one of the following figures represents the vector field $\vec A=y\hat i$?
+($\hat i$ is the unit vector along the $x$-direction)
+graphs
+- The field has only an $x$ part, equal to $y$. It does not depend on $x$, so left and right of the $y$-axis the arrows are the same.
+= \vec A(x,y)=y\,\hat i
+- Above the $x$-axis ($y>0$) the arrows point to $+x$, below it to $-x$. Their length grows with $|y|$.
+- Only figure (A) shows this. In (C) the directions are the other way round, in (B) and (D) they change with $x$.
+# 4 3.10 A 6623f08a
+Two parallel light rays 1 and 2 are incident from air on a system consisting of media P, Q, and air, as shown in the figure below. The incident angle is 45°. Ray 1 passes through medium P, air and medium Q and ray 2 passes through media P and Q before leaving the system. After passing through the system, the angular deviation (in radians) between the two rays is
+[The dimensions of the media and their refractive indices ($n_a$, $n_P$ and $n_Q$) are shown in the figure]
+A) 0
+B) $\tan^{-1}\sqrt{\frac32}$
+C) $\tan^{-1}\sqrt{\frac23}$
+D) $\tan^{-1}\sqrt{\frac13}$
+# 5 4.0 D 57b896ac
+A charge $q$ is placed at the centre of the base of a square pyramid. The net outward electric flux across each of the slanted faces is
+(Consider permittivity as $\varepsilon_0$)
+A) $\frac q{\varepsilon_0}$
+B) $\frac q{2\varepsilon_0}$
+C) $\frac q{4\varepsilon_0}$
+D) $\frac q{8\varepsilon_0}$
+# 6 4.3 A 25fa9b39
+Consider a parallel plate capacitor (distance between the plates $d$, and permittivity $\varepsilon_0$) as shown in the figure below. The space charge density between the plates varies as $\rho(x)=\rho_0e^{-x}$. Voltage $V=0$ both at $x=0$ and $x=d$.
+The voltage $V(x)$ at point P between the plates is
+[$\rho_0$ is a constant of appropriate dimensions]
+A) $\frac{\rho_0}{\varepsilon_0}\left[e^{-x}+\frac{1-e^{-d}}dx-1\right]$
+B) $\frac{2\rho_0}{\varepsilon_0}\left[e^{-x}+\frac{1-e^{-d}}dx-1\right]$
+C) $\frac{\rho_0}{2\varepsilon_0}\left[e^{-x}+\frac{1-e^{-d}}dx-1\right]$
+D) $\frac{3\rho_0}{\varepsilon_0}\left[e^{-x}+\frac{1-e^{-d}}dx-1\right]$
+- Poisson's equation, integrated twice
+= V''=-\frac{\rho_0}{\varepsilon_0}e^{-x}\ \Rightarrow\ V=-\frac{\rho_0}{\varepsilon_0}e^{-x}+C_1x+C_2
+- $V(0)=0$ and $V(d)=0$
+= C_2=\frac{\rho_0}{\varepsilon_0},\quad C_1=-\frac{\rho_0}{\varepsilon_0}\frac{1-e^{-d}}d
+- Together
+= V=-\frac{\rho_0}{\varepsilon_0}\left[e^{-x}+\frac{1-e^{-d}}dx-1\right]
+- All four options have the same bracket, only the factor differs: it is $\rho_0/\varepsilon_0$, so (A). The minus sign is missing in the printed option; with $\rho_0>0$ the true $V$ is positive between the plates.
+# 7 4.2 A e403f8b5
+Consider a metal sphere enclosed concentrically within a spherical shell. The inner sphere of radius $a$ carries charge $Q$. The outer shell of radius $2a$ also has charge $Q$. The variation of the magnitude $E$ of the electric field as a function of distance $r$ from the center O is shown in the figure by
+graphs
+# 8 6.17 A
+Consider radioactive decays $A\to B$ with half-life $(T_{1/2})_A$ and $B\to C$ with half-life $(T_{1/2})_B$. At any time $t$, the number of nuclides of $B$ is given by $(N_B)_t=\frac{\lambda_A}{\lambda_B-\lambda_A}(N_A)_0\left(e^{-\lambda_At}-e^{-\lambda_Bt}\right)$, where $(N_A)_0$ is the number of nuclides of $A$ at $t=0$. The decay constants of $A$ and $B$ are $\lambda_A$ and $\lambda_B$, respectively.
+If $(T_{1/2})_B<(T_{1/2})_A$, then the ratio $\frac{(N_B)_t}{(N_A)_t}$ at time $t\gg(T_{1/2})_A$ is
+[$(N_A)_t$ is the number of nuclides of $A$ at time $t$]
+A) $\frac{\lambda_A}{\lambda_B-\lambda_A}$
+B) $\frac{\lambda_B}{\lambda_A}$
+C) $\frac{\lambda_A}{\lambda_B}$
+D) $\frac{\lambda_B}{\lambda_B-\lambda_A}$
+- Divide by $(N_A)_t=(N_A)_0e^{-\lambda_At}$
+= \frac{N_B}{N_A}=\frac{\lambda_A}{\lambda_B-\lambda_A}\left(1-e^{-(\lambda_B-\lambda_A)t}\right)
+- $B$ has the shorter half-life, so $\lambda_B>\lambda_A$ and the exponential dies out
+= \frac{N_B}{N_A}\to\frac{\lambda_A}{\lambda_B-\lambda_A}
+- This is transient equilibrium: the ratio stays constant. Only for $\lambda_B\gg\lambda_A$ it becomes $\lambda_A/\lambda_B$.
+# 9 6.10 B edcbf74a
+For a non-relativistic free particle, the ratio of phase velocity to group velocity is
+A) 2
+B) $\frac12$
+C) 1
+D) $\frac14$
+- Energy and momentum of the matter wave
+= \hbar\omega=\frac{\hbar^2k^2}{2m}\ \Rightarrow\ \omega=\frac{\hbar k^2}{2m}
+- Phase and group velocity
+= v_p=\frac\omega k=\frac{\hbar k}{2m},\quad v_g=\frac{d\omega}{dk}=\frac{\hbar k}m
+- Ratio
+= \frac{v_p}{v_g}=\frac12
+# 10 7.11 D d379822c
+If the input voltage waveform $V_{IN}$ is a ramp function (as shown in the $V_{IN}$-$t$ plot below), then the output wave form ($V_{OUT}$) for the given circuit diagram having an ideal operational amplifier (Op-Amp) is
+graphs
+# 11 4.11 C e813285a
+In the circuit given below, the frequency of the input voltage $V_{IN}$ is $\omega=10^4$ rad/s. The output voltage $V_{AB}$ leads $V_{IN}$ by
+(See the figure.)
+A) 0°
+B) 45°
+C) 90°
+D) −90°
+# 12 1.1 D
+Given a function $f(x,y)=\frac xae^y+\frac ybe^x$, where $x=at$ and $y=bt$ ($a$ and $b$ are non-zero constants), the value of $\frac{df}{dt}$ at $t=0$ is
+A) −1
+B) 0
+C) 1
+D) 2
+- Put in $x$ and $y$
+= f(t)=t\,e^{bt}+t\,e^{at}
+- Differentiate
+= \frac{df}{dt}=(1+bt)e^{bt}+(1+at)e^{at}
+- At $t=0$
+= \frac{df}{dt}=1+1=2
+# 13 1.11 B
+If the system of linear equations $x+my+az=0$, $2x+ay+mz=0$, $ax+2y-z=0$ with $m$ and $a$ as non-zero constants, admits a non-trivial solution, then which one of the following conditions is correct?
+A) $m^2-a^2=3$
+B) $m^2-a^2=-3$
+C) $a^2-2m^2=-3$
+D) $m^2-2a^2=3$
+- A homogeneous system has a non-trivial solution only if its determinant is zero
+= \begin{vmatrix}1&m&a\\2&a&m\\a&2&-1\end{vmatrix}=0
+- Expand along the first row
+= (-a-2m)-m(-2-am)+a(4-a^2)=3a+am^2-a^3
+- Divide by $a\neq0$
+= 3+m^2-a^2=0\ \Rightarrow\ m^2-a^2=-3
+# 14 1.12 B
+If $\left(\frac{1-i}{1+i}\right)^{\frac n2}=-1$, where $i=\sqrt{-1}$, one possible value of $n$ is
+A) 2
+B) 4
+C) 6
+D) 8
+- Simplify the fraction
+= \frac{1-i}{1+i}=\frac{(1-i)^2}2=\frac{-2i}2=-i
+- Powers of $-i$: $(-i)^1=-i$, $(-i)^2=-1$, $(-i)^3=i$, $(-i)^4=1$
+= \frac n2=2\ \Rightarrow\ n=4
+# 15 1.1 D
+In Cartesian coordinates, consider the functions $u(x,y)=\frac12(x^2-y^2)$ and $v(x,y)=xy$. If $(r,\theta)$ are the polar coordinates, the Jacobian determinant $\left|\frac{\partial(u,v)}{\partial(r,\theta)}\right|$ is
+A) $r$
+B) $\frac1r$
+C) $r^2$
+D) $r^3$
+- Chain rule for Jacobians
+= \frac{\partial(u,v)}{\partial(r,\theta)}=\frac{\partial(u,v)}{\partial(x,y)}\cdot\frac{\partial(x,y)}{\partial(r,\theta)}
+- First factor
+= \begin{vmatrix}x&-y\\y&x\end{vmatrix}=x^2+y^2=r^2
+- The second factor is $r$, as always for polar coordinates
+= r^2\cdot r=r^3
+# 16 2.5 B
+Three particles of equal mass $M$, interacting via gravity, lie on the vertices of an equilateral triangle of side $d$, as shown in the figure below. The whole system is rotating with an angular velocity $\omega$ about an axis perpendicular to the plane of the system and passing through the center of mass. The value of $\omega$, for which the distance between the masses remains $d$, is
+($G$ is the universal gravitational constant)
+A) $\sqrt{\frac{2GM}{d^3}}$
+B) $\sqrt{\frac{3GM}{d^3}}$
+C) $\sqrt{\frac{GM}{3d^3}}$
+D) $\sqrt{\frac{GM}{d^3}}$
+- Two forces act on each mass, 60° apart. Their sum points to the centre
+= F=2\cdot\frac{GM^2}{d^2}\cos30°=\frac{\sqrt3\,GM^2}{d^2}
+- Distance from the centre
+= R=\frac d{\sqrt3}
+- This force is the centripetal force
+= M\omega^2\frac d{\sqrt3}=\frac{\sqrt3\,GM^2}{d^2}\ \Rightarrow\ \omega=\sqrt{\frac{3GM}{d^3}}
+# 17 2.6 C
+Two masses, $M_1$ and $M_2$, are connected through a massless spring of spring constant $k$, as shown in the figure below. The mass $M_1$ is at rest against a rigid wall. Both $M_1$ and $M_2$ are on a frictionless surface. The mass $M_2$ is pushed towards $M_1$ by a distance $x$ from its equilibrium position and then released. After $M_1$ leaves the wall, the speed of the center of mass of the composite system is
+A) $\sqrt{\frac k{M_2}}\,x$
+B) $\sqrt{\frac k{M_1+M_2}}\,x$
+C) $\frac{\sqrt{kM_2}}{M_1+M_2}\,x$
+D) $\frac{\sqrt{kM_1}}{M_1+M_2}\,x$
+- $M_1$ leaves the wall when the spring reaches its natural length. Until then the wall does no work
+= \tfrac12kx^2=\tfrac12M_2v_2^2\ \Rightarrow\ v_2=x\sqrt{\frac k{M_2}}
+- At this moment $M_1$ is still at rest
+= v_{cm}=\frac{M_2v_2}{M_1+M_2}=\frac{\sqrt{kM_2}}{M_1+M_2}x
+- From then on no outer force acts along the surface, so this speed stays.
+# 18 2.7 A
+One end of a long chain is lifted vertically from flat ground to a height $H$ with constant speed $v$ by a force of magnitude $F$. Assume that the length of the chain is greater than $H$ and that it has a uniform mass per unit length $\rho$. The magnitude of the force $F$ at height $H$ is
+($g$ is the acceleration due to gravity)
+A) $\rho(gH+v^2)$
+B) $\rho(gH+2v^2)$
+C) $\rho(2gH+v^2)$
+D) $\frac\rho2(gH+v^2)$
+- The moving part has the mass $\rho y$ and the momentum
+= p=\rho y\,v
+- The force carries the weight and also sets new links in motion
+= F-\rho yg=\frac{dp}{dt}=\rho v\frac{dy}{dt}=\rho v^2
+- At $y=H$
+= F=\rho(gH+v^2)
+# 19 3.13 A
+For a two-slit Fraunhofer diffraction, each slit is 0.1 mm wide and separation between the two slits is 0.8 mm. The total number of interference minima between the first diffraction minima on both sides of the central maxima is
+A) 16
+B) 18
+C) 8
+D) 9
+- First diffraction minimum
+= a\sin\theta=\lambda
+- Interference order at this place
+= \frac{d\sin\theta}\lambda=\frac da=\frac{0.8}{0.1}=8
+- Interference minima lie at half orders
+= \frac{d\sin\theta}\lambda=\pm\tfrac12,\pm\tfrac32,\dots,\pm\tfrac{15}2
+- 8 on each side: 16 in all.
+# 20 3.1 A 1bddd0b7
+Consider the superposition of two orthogonal simple harmonic motions $y_1=a\cos2\omega t$ and $y_2=b\cos(\omega t+\phi)$. If $\phi=\pi$, the resultant motion will represent
+($a$, $b$ and $\omega$ are constants with appropriate dimensions)
+A) a parabola
+B) a hyperbola
+C) an ellipse
+D) a circle
+# 21 3.16 B 22f085ba
+An unpolarized light ray passing through air (refractive index $n_a=1$) is incident on a glass slab (refractive index $n_g=\sqrt3$) at an angle of 60°, as shown in the figure below. The amplitude of the in-plane ($x$-$y$) electric field component of the incident light is 4 V/m and amplitude of the out of plane ($z$) electric field component is 3 V/m. After passing through the glass slab, the electric field amplitude (in V/m) of the light is
+A) 5
+B) 4
+C) 7
+D) 3
+# 22 4.12 A 8426f110
+Consider a slowly charging parallel plate capacitor (distance between the plates is $d$) having circular plates each with an area $A$, as shown in the figure below. An electric field of magnitude $E=E_0\sin(\omega t)$ exists between the plates while charging. The associated magnitude of the magnetic field $B$ at the periphery (outer edge) of the capacitor is
+(Neglect fringe effects)
+A) $\frac1{2c^2}\sqrt{\frac A\pi}E_0\omega\cos(\omega t)$
+B) $\frac1{2c^2}\sqrt{\frac A\pi}E_0\omega\sin(\omega t)$
+C) $\frac1{c^2}\sqrt{\frac A\pi}E_0\omega\cos(\omega t)$
+D) $\frac1{c^2}\sqrt{\frac A\pi}E_0\omega\sin(\omega t)$
+# 23 4.7 A
+A surface current density $K=ae^{-y}$ exists on a thin strip of width $b$, as shown in the figure below. The associated surface current is
+($a$ is a constant of appropriate dimensions)
+A) $a(1-e^{-b})$
+B) $a(1+e^{-b})$
+C) $a(e^{-b}-1)$
+D) $a(e^b+e^{-b})$
+- $K$ is the current per width, measured across the flow. So integrate over $y$
+= I=\int_0^bK\,dy=a\int_0^be^{-y}dy
+- Result
+= I=a\left[-e^{-y}\right]_0^b=a(1-e^{-b})
+# 24 4.13 A
+For an electromagnetic wave, consider an electric field $\vec E=E_0e^{-i[a(x+y)-\omega t]}\hat k$. The corresponding magnetic field $\vec B$ is
+($E_0,a,\omega$ are constants of appropriate dimensions and $c$ is the speed of light)
+A) $\frac1{c\sqrt2}E_0e^{-i[a(x+y)-\omega t]}(\hat i-\hat j)$
+B) $\frac1{c\sqrt2}E_0e^{-i[a(x+y)-\omega t]}(\hat i+\hat j)$
+C) $\frac1{c\sqrt2}E_0e^{-i[a(x+y)-\omega t]}(-\hat i-\hat j)$
+D) $\frac1{c\sqrt2}E_0e^{-i[a(x+y)-\omega t]}(-\hat i+\hat j)$
+- The phase $a(x+y)-\omega t$ travels along $+x$ and $+y$
+= \hat n=\frac{\hat i+\hat j}{\sqrt2}
+- Magnetic field of a plane wave
+= \vec B=\frac1c\,\hat n\times\vec E
+- Cross products: $\hat i\times\hat k=-\hat j$ and $\hat j\times\hat k=\hat i$
+= \vec B=\frac{E_0}{c\sqrt2}e^{-i[a(x+y)-\omega t]}(\hat i-\hat j)
+# 25 5.9 A 546cb876
+Consider Maxwell's relation $\left(\frac{\partial S}{\partial V}\right)_T=\left(\frac{\partial P}{\partial T}\right)_V$. The equation of state of a thermodynamic system is given as $P=\frac{AT}{V^2}+\frac{BT^3}V$, where $A$ and $B$ are constants of appropriate dimensions. Then $\left(\frac{\partial C_V}{\partial V}\right)_T$ of the system varies with temperature as
+($C_V$ is the heat capacity at constant volume)
+A) $T^2$
+B) $T$
+C) $T^{-1}$
+D) $T^3$
+# 26 6.4 A
+Consider a relativistic particle of rest mass $2m$ moving with a speed $v$ along the $x$ direction. It collides with another relativistic particle of rest mass $m$ moving with the same speed but in the opposite direction. These two particles coalesce to form one particle whose rest mass $M$ is
+($\beta=\frac vc$, where $c$ is the speed of light)
+A) $m\sqrt{\frac{9-\beta^2}{1-\beta^2}}$
+B) $2m\sqrt{\frac{3-\beta^2}{1-\beta^2}}$
+C) $\frac m2\sqrt{\frac{9-\beta^2}{2-\beta^2}}$
+D) $\frac m4\sqrt{\frac{1-\beta^2}{2-\beta^2}}$
+- Total energy and momentum with $\gamma=1/\sqrt{1-\beta^2}$
+= E=3\gamma mc^2,\quad p=2\gamma mv-\gamma mv=\gamma mv
+- Rest mass of the product
+= M^2c^4=E^2-p^2c^2=\gamma^2m^2c^4(9-\beta^2)
+- Take the root
+= M=m\sqrt{\frac{9-\beta^2}{1-\beta^2}}
+- Check: for $\beta\to0$ this is $3m$ ✓
+# 27 6.11 A
+A particle of mass $m$ is subjected to a potential $V(x)$. If its wavefunction is given by $\psi(x,t)=\alpha x^2e^{-\beta x}e^{i\gamma t/\hbar}$ for $x>0$ and $\psi(x,t)=0$ for $x\le0$, then $V(x)$ is
+($\alpha,\beta$ and $\gamma$ are constants of appropriate dimensions)
+A) $-\gamma+\frac{\hbar^2}{2m}\left(\frac2{x^2}-\frac{4\beta}x+\beta^2\right)$
+B) $-\gamma+\frac{\hbar^2}{2m}\left(\frac2{x^2}+\frac{4\beta}x+\beta^2\right)$
+C) $-\gamma+\frac{\hbar^2}{2m}\left(\frac2{x^2}-\frac{4\beta}x-\beta^2\right)$
+D) $-\gamma+\frac{\hbar^2}{2m}\left(-\frac2{x^2}-\frac{4\beta}x+\beta^2\right)$
+- Solve the Schrödinger equation for $V$
+= V=\frac{i\hbar\,\partial_t\psi}\psi+\frac{\hbar^2}{2m}\frac{\psi''}\psi
+- Time part
+= i\hbar\cdot\frac{i\gamma}\hbar=-\gamma
+- Space part, with $f=x^2e^{-\beta x}$
+= f''=(2-4\beta x+\beta^2x^2)e^{-\beta x}\ \Rightarrow\ \frac{f''}f=\frac2{x^2}-\frac{4\beta}x+\beta^2
+- Together
+= V=-\gamma+\frac{\hbar^2}{2m}\left(\frac2{x^2}-\frac{4\beta}x+\beta^2\right)
+# 28 6.0 A
+Two non-relativistic particles with masses $m_1$ and $m_2$ move with momenta $\vec p_1$ and $\vec p_2$, respectively, in an inertial frame $S$. In another inertial frame $S'$, moving with a constant speed with respect to $S$, the same particles are observed to have momenta $\vec p_1'$ and $\vec p_2'$, respectively.
+Galilean invariance implies that
+A) $m_2\vec p_1'-m_1\vec p_2'=m_2\vec p_1-m_1\vec p_2$
+B) $m_2\vec p_1'+m_1\vec p_2'=m_2\vec p_1+m_1\vec p_2$
+C) $m_1\vec p_1'-m_2\vec p_2'=m_1\vec p_1-m_2\vec p_2$
+D) $m_1\vec p_1'+m_2\vec p_2'=m_1\vec p_1+m_2\vec p_2$
+- Galilean transformation with the frame velocity $\vec u$
+= \vec p_1'=\vec p_1-m_1\vec u,\quad\vec p_2'=\vec p_2-m_2\vec u
+- $\vec u$ cancels only in this combination
+= m_2\vec p_1'-m_1\vec p_2'=m_2\vec p_1-m_1\vec p_2-(m_1m_2-m_1m_2)\vec u
+- It is $m_1m_2$ times the relative velocity, which is the same in every frame.
+# 29 6.16 B
+The binding energy $B(A,Z)$ of an atomic nucleus of mass number $A$, atomic number $Z$, and number of neutrons $N=A-Z$, can be expressed as $B(A,Z)=a_1A-a_2A^{\frac23}-a_3\frac{Z^2}{A^{\frac13}}-a_4\frac{(A-2Z)^2}A$, where $a_1,a_2,a_3$, and $a_4$ are constants of appropriate dimensions. Let $B(A,Z')$ be the binding energy of a mirror nucleus (which has the same $A$, but the number of protons and neutrons are interchanged). Then, at constant $A$, $[B(A,Z)-B(A,Z')]$ is
+A) proportional to $Z^2$
+B) proportional to $(Z^2-N^2)$
+C) proportional to $N^2$
+D) constant
+- Mirror nucleus: $Z'=N$. The first two terms depend only on $A$ and cancel.
+- The last term is the same too
+= A-2Z=N-Z,\quad A-2Z'=Z-N\ \Rightarrow\ \text{equal squares}
+- Only the Coulomb term is left
+= B(A,Z)-B(A,Z')=-\frac{a_3}{A^{1/3}}(Z^2-N^2)
+# 30 4.7 D 9b0a358a
+A magnetic field is given by $\vec B=\nabla\times\vec A$ where $\vec A$ is the magnetic vector potential. If $\vec A=(ax^2+by^2)\hat i$, the corresponding current density $\vec J$ is
+($a$ and $b$ are non-zero constants)
+A) $-\frac1{\mu_0}(2a+2b)\hat i$
+B) $\frac1{\mu_0}(2a+2b)\hat i$
+C) $-\frac1{\mu_0}(2a)\hat i$
+D) $-\frac1{\mu_0}(2b)\hat i$
+# 31 7.14 D f472e895
+In the logic circuit shown below, for which of the following combination(s) of inputs P and Q, the output Y will be 0?
+A) P = 0, Q = 0
+B) P = 0, Q = 1
+C) P = 1, Q = 0
+D) P = 1, Q = 1
+# 32 2.5 ABC
+Two particles of masses $m_1$ and $m_2$, interacting via gravity, rotate in circular orbits about their common center of mass with the same angular velocity $\omega$. For masses $m_1$ and $m_2$, respectively, $r_1$ and $r_2$ are the constant distances from the center of mass, $L_1$ and $L_2$ are the magnitudes of the angular momenta about the center of mass, and $K_1$ and $K_2$ are the kinetic energies.
+Which of the following is(are) correct?
+($G$ is the universal gravitational constant)
+A) $\frac{L_1}{L_2}=\frac{m_2}{m_1}$
+B) $\frac{K_1}{K_2}=\frac{m_2}{m_1}$
+C) $\omega=\sqrt{\frac{G(m_1+m_2)}{(r_1+r_2)^3}}$
+D) $m_2r_1=m_1r_2$
+- Centre of mass: (D) is wrong, because
+= m_1r_1=m_2r_2\ \Rightarrow\ \frac{r_1}{r_2}=\frac{m_2}{m_1}
+- Angular momentum $L=mr^2\omega$
+= \frac{L_1}{L_2}=\frac{m_1r_1\cdot r_1}{m_2r_2\cdot r_2}=\frac{r_1}{r_2}=\frac{m_2}{m_1}
+- $K=\frac12mr^2\omega^2=\frac12L\omega$ has the same ratio.
+- Gravity as centripetal force, $r_1=\frac{m_2}{m_1+m_2}(r_1+r_2)$
+= \frac{Gm_1m_2}{(r_1+r_2)^2}=m_1\omega^2r_1\ \Rightarrow\ \omega^2=\frac{G(m_1+m_2)}{(r_1+r_2)^3}
+# 33 7.1 AB 0b11daf3
+Which of these cubic lattice plane pairs is(are) perpendicular to each other?
+A) (100), (010)
+B) (220), (001)
+C) (110), (010)
+D) (112), (220)
+# 34 3.10 AC f4cea8f0
+For a thin convex lens of focal length $f$, the image of an object at O is formed at I, as shown in the figure below. The distances of object and image from the two focal points ($F_O$ and $F_I$) are $x_O$ and $x_I$, respectively. Which of the following graphs correctly represent(s) the variation of the quantities shown in the figure?
+graphs
+# 35 3.4 ACD
+Identify which of the following wave functions describe(s) travelling wave(s).
+($A_0,B_0,a$, and $b$ are positive constants of appropriate dimensions)
+A) $\psi(x,t)=A_0(x+t)^2$
+B) $\psi(x,t)=A_0\sin(ax^2+bt^2)$
+C) $\psi(x,t)=\frac{A_0}{B_0(x-t)^2+1}$
+D) $\psi(x,t)=A_0e^{(ax+bt)^2}$
+- A travelling wave keeps its shape and moves. So $x$ and $t$ may only appear in one linear combination
+= \psi=f(ax\pm bt),\quad v=\frac ba
+- (A) is $f(x+t)$, (C) is $f(x-t)$, (D) is $f(ax+bt)$: all three fit.
+- In (B) $ax^2+bt^2$ cannot be written as a function of $ax\pm bt$, so the shape changes.
+- (A) and (D) grow without limit. The question asks only for the travelling form.
+# 36 4.1 B
+A spherical ball having a uniformly distributed charge $Q$ and radius $R$ pulsates with frequency $\omega$ such that the radius changes by ±10%, as shown in the figure below. Which of the following is(are) correct?
+A) The net outward electric flux across a spherical surface of radius $r>1.5R$ pulsates with a frequency $\omega$
+B) The net outward electric flux across a spherical surface of radius $r=2R$ is $\frac Q{\varepsilon_0}$
+C) The potential fluctuates with frequency $\omega$ at $r=2R$
+D) The electric field inside the sphere at $r=0.5R$ will not be time dependent
+- Outside the ball only the enclosed charge counts, and it stays $Q$
+= \Phi=\oint\vec E\cdot d\vec S=\frac Q{\varepsilon_0}
+- So (B) is true and (A) is false. The potential outside is that of a point charge, constant in time: (C) is false.
+= V(2R)=\frac Q{4\pi\varepsilon_0\cdot2R}
+- Inside, the field depends on the changing radius $R(t)$, so (D) is false
+= E(r)=\frac{Qr}{4\pi\varepsilon_0R(t)^3}
+# 37 4.5 ABC ac5eb71d
+Which of the following relations is(are) valid for linear dielectrics?
+[$\vec E$ = Electric field, $\vec P$ = Polarization, $\vec D$ = Electric displacement, $\varepsilon_0$ = Permittivity of free space, $\varepsilon$ = Dielectric permittivity, $\chi_e$ = Electric susceptibility, $\rho_f$ = Free charge density, $\rho_b$ = Bound charge density]
+A) $\vec P=\varepsilon_0\chi_e\vec E$
+B) $\varepsilon=\varepsilon_0(1+\chi_e)$
+C) $\vec D=\varepsilon_0\vec E+\vec P$
+D) $\nabla\cdot\vec D=\rho_f+\rho_b$
+# 38 5.5 AD fb567e5b
+Three gaseous systems, $G_1,G_2$, and $G_3$ with pressure and volume $(P_1,V_1)$, $(P_2,V_2)$, and $(P_3,V_3)$, respectively, are such that
+(I) when $G_1$ and $G_2$ are in thermal equilibrium, $P_1V_1-P_2V_2+\alpha P_2=0$ is satisfied, and
+(II) when $G_1$ and $G_3$ are in thermal equilibrium, $P_3V_3-P_1V_1+\frac{\beta P_1V_1}{V_3}=0$ is satisfied.
+The relation(s) valid at thermal equilibrium is(are)
+($\alpha$ and $\beta$ are constants of appropriate dimensions)
+A) $P_3V_3-(P_2V_2-\alpha P_2)\left(1-\frac\beta{V_3}\right)=0$
+B) $P_3V_3+(P_2V_2+\alpha P_2)\left(1+\frac\beta{V_3}\right)=0$
+C) $P_1V_1=P_2V_2=P_3V_3$
+D) $P_3V_3+P_1V_1\left(\frac\beta{V_3}-1\right)=0$
+# 39 5.5 B
+An ideal mono-atomic gas is expanded adiabatically from A to B. It is then compressed in an isobaric process from B to C. Finally, the pressure is increased in an isochoric process from C to A. The cyclic process is shown in the figure below. For this system, which of the following is(are) correct?
+A) Work done along the path AB is $(P_1V_1-P_2V_2)$
+B) Total work done during the entire process is $\frac32(P_1V_1-P_2V_2)+P_2(V_1-V_2)$
+C) Total heat absorbed during the entire process is $\frac32(P_1-P_2)V_1$
+D) Total change in internal energy during the entire process is $\frac52P_2(V_2-V_1)$
+- Adiabatic work with $\gamma=\frac53$: (A) lacks the factor $\frac32$
+= W_{AB}=\frac{P_1V_1-P_2V_2}{\gamma-1}=\tfrac32(P_1V_1-P_2V_2)
+- Isobaric and isochoric part
+= W_{BC}=P_2(V_1-V_2),\quad W_{CA}=0
+- The sum is (B).
+- Over a full cycle $\Delta U=0$, so (D) is false.
+- $\frac32(P_1-P_2)V_1$ is only the heat that goes in on the way C → A. On B → C heat leaves the gas. The total over the whole process is the sum of both, which equals the work in (B), so the key does not accept (C).
+# 40 7.2 B 57645b9c
+For a body centered cubic (bcc) system, the x-ray diffraction peaks are observed for the following $h^2+k^2+l^2$ value(s)
+[$h,k$, and $l$ are Miller indices]
+A) 3
+B) 4
+C) 5
+D) 7
+- The atom in the centre of the cell cancels a reflection unless
+= h+k+l=\text{even}
+- $h^2+k^2+l^2$ is even exactly when $h+k+l$ is even. So the allowed values are 2, 4, 6, 8, …
+- 4 is the (200) peak. 3 and 5 are odd, and 7 cannot be written as a sum of three squares at all.
+# 41 2.9 2
+Two solid cylinders of the same density are found to have the same moment of inertia about their respective principal axes. The length of the second cylinder is 16 times that of the first cylinder. If the radius of the first cylinder is 4 cm, the radius of the second cylinder is ______ cm. (in integer)
+- Moment of inertia about the long axis
+= I=\tfrac12MR^2=\tfrac12(\rho\pi R^2L)R^2\propto LR^4
+- Set them equal
+= L_1R_1^4=16L_1R_2^4\ \Rightarrow\ R_2=\frac{R_1}2=2\ \text{cm}
+# 42 3.10 80 34f483d2
+The shortest distance between an object and its real image formed by a thin convex lens of focal length 20 cm is ______ cm. (in integer)
+# 43 4.12 12.85 bfaad2aa
+Consider two media 1 and 2 having permittivities $\varepsilon_0$ and $\varepsilon_1(=2\varepsilon_0)$, respectively. The interface between the two media aligns with the $x$-$y$ plane. An electric field $\vec E_1=4\hat i-5\hat j-\hat k$ exists in medium 1. The magnitude of the displacement vector $\vec D_2$ in medium 2 is ______ $\varepsilon_0$. (up to two decimal places)
+# 44 5.1 2 1d96a747
+G1 and G2 are two ideal gases at temperatures $T_1$ and $T_2$, respectively. The molecular weight of the constituents of G1 is half that of G2. If the average speeds of the molecules of both gases are equal, then assuming Maxwell-Boltzmann distributions for the molecular speeds, the ratio $\frac{T_2}{T_1}$ is ______. (in integer)
+# 45 7.5 1.00 2d57191c
+An ideal p-n junction diode (ideality factor $\eta=1$) is operating in forward bias at room temperature (thermal energy = 26 meV). If the diode current is 26 mA for an applied bias of 1.0 V, the dynamic resistance ($r_{ac}$) is ______ Ω. (up to two decimal places)
+# 46 5.11 596.17
+In a two-level atomic system, the excited state is 0.2 eV above the ground state. Considering the Maxwell-Boltzmann distribution, the temperature at which 2% of the atoms will be in the excited state is ______ K. (up to two decimal places)
+(Boltzmann constant $k_B=8.62\times10^{-5}$ eV/K)
+- 2 % above, 98 % in the ground state
+= \frac{N_1}{N_0}=\frac{0.02}{0.98}=\frac1{49}=e^{-\Delta E/k_BT}
+- Solve for $T$
+= T=\frac{\Delta E}{k_B\ln49}=\frac{0.2}{8.62\times10^{-5}\times3.892}
+- Result
+= T=596\ \text{K}
+!! 0.2/(8.62e-5*log(49)) ~ 596.17
+# 47 6.14 1.63
+Neutrons of energy 8 MeV are incident on a potential step of height 48 MeV. As they penetrate the classically forbidden region, the distance at which the probability density of finding neutrons decreases by a factor of 100 is ______ fm. (up to two decimal places)
+(Take $\hbar c=200$ MeV fm, and the rest mass energy of neutron = 1 GeV.)
+- In the step the wave function falls as $e^{-\kappa x}$
+= \kappa=\frac{\sqrt{2mc^2(V_0-E)}}{\hbar c}=\frac{\sqrt{2\times1000\times40}}{200}=1.414\ \text{fm}^{-1}
+- The probability density falls twice as fast
+= e^{-2\kappa x}=\frac1{100}\ \Rightarrow\ x=\frac{\ln100}{2\kappa}
+- Numbers
+= x=\frac{4.605}{2.828}=1.63\ \text{fm}
+!! log(100)/(2*sqrt(80000)/200) ~ 1.63
+# 48 6.5 24
+At a particular temperature $T$, Planck's energy density of black body radiation in terms of frequency is $\rho_T(\nu)=8\times10^{-18}\,\frac{\text{J/m}^3}{\text{Hz}}$ at $\nu=3\times10^{14}$ Hz. Then Planck's energy density $\rho_T(\lambda)$ at the corresponding wavelength ($\lambda$) has the value ______ $\times10^2\,\frac{\text{J/m}^3}{\text m}$. (in integer)
+[Speed of light $c=3\times10^8$ m/s]
+- The same slice of energy, once per frequency and once per wavelength
+= \rho(\lambda)|d\lambda|=\rho(\nu)|d\nu|,\quad\nu=\frac c\lambda\ \Rightarrow\ \left|\frac{d\nu}{d\lambda}\right|=\frac c{\lambda^2}
+- Wavelength
+= \lambda=\frac{3\times10^8}{3\times10^{14}}=10^{-6}\ \text m
+- Result
+= \rho(\lambda)=8\times10^{-18}\times\frac{3\times10^8}{10^{-12}}=2400=24\times10^2
+!! 8e-18*3e8/1e-12 ~ 2400
+# 49 7.1 0.82 af8d9bff
+The ratio of the density of atoms between the (111) and (110) planes in a simple cubic (sc) lattice is ______. (up to two decimal places)
+# 50 7.0 0.91 7b288cf5
+The packing fraction for a two-dimensional hexagonal lattice having sides $2r$ with atoms of radii $r$ placed at each vertex and at the center is ______. (up to two decimal places)
+# 51 7.7 20
+A NPN bipolar junction transistor (BJT) is connected in common emitter (CE) configuration as shown in the circuit diagram below. The amplifier is operating in the saturation regime. The collector-emitter saturation voltage ($V_{CE}^{sat}$) is 0.2 V. The current gain $\beta=100$. The maximum value of base resistance $R_{BB}$ is ______ kΩ. (in integer)
+(See the figure.)
+- Collector current in saturation
+= I_C=\frac{5-0.2}{3\ \text{k}\Omega}=1.6\ \text{mA}
+- Smallest base current that still holds saturation
+= I_B=\frac{I_C}\beta=16\ \mu\text A
+- Base loop with 1 V and $V_{BE}=0.68$ V
+= R_{BB}=\frac{1-0.68}{16\ \mu\text A}=20\ \text{k}\Omega
+!! (1-.68)/(4.8/3000/100) ~ 20000
+# 52 7.6 1.80 f7ec2a02
+For a Zener diode as shown in the circuit diagram below, the Zener voltage $V_Z$ is 3.7 V. For a load resistance ($R_L$) of 1 kΩ, a current $I_1$ flows through the load. If $R_L$ is decreased to 500 Ω, the current changes to $I_2$. The ratio $\frac{I_2}{I_1}$ is ______. (up to two decimal places)
+# 53 5.7 1.03 492bbfa6
+One kg of water at 27 °C is brought in contact with a heat reservoir kept at 37 °C. Upon reaching thermal equilibrium, this mass of water is brought in contact with another heat reservoir kept at 47 °C. The final temperature of water is 47 °C. The change in entropy of the whole system in this entire process is ______ cal/K. (up to two decimal places)
+[Take specific heat at constant pressure of water as 1 cal/(g K)]
+- Water from 300 K to 320 K
+= \Delta S_w=mc\ln\frac{320}{300}=1000\times0.06454=64.54\ \text{cal/K}
+- Each reservoir gives $1000\times10=10^4$ cal at its own temperature
+= \Delta S_R=-\frac{10^4}{310}-\frac{10^4}{320}=-32.26-31.25=-63.51\ \text{cal/K}
+- Whole system
+= \Delta S=64.54-63.51=1.03\ \text{cal/K}
+!! 1000*(log(320/300)-10/310-10/320) ~ 1.03
+# 54 1.8 1
+Consider a vector $\vec F=\frac1\pi[-\sin y\,\hat i+x(1-\cos y)\hat j]$. The value of the integral $\oint\vec F\cdot d\vec r$ over a circle $x^2+y^2=1$ evaluated in the anti-clockwise direction is ______. (in integer)
+- Green's theorem
+= \oint\vec F\cdot d\vec r=\iint\left(\frac{\partial F_y}{\partial x}-\frac{\partial F_x}{\partial y}\right)dx\,dy
+- The cosines cancel
+= \frac1\pi\left[(1-\cos y)+\cos y\right]=\frac1\pi
+- Times the area of the unit circle
+= \frac1\pi\cdot\pi=1
+# 55 2.1 1
+A particle is moving with a constant angular velocity 2 rad/s in an orbit on a plane. The radial distance of the particle from the origin at time $t$ is given by $r=r_0e^{2\beta t}$ where $r_0$ and $\beta$ are positive constants. The radial component of the acceleration vanishes for $\beta=$ ______ rad/s. (in integer)
+- Radial acceleration in polar coordinates
+= a_r=\ddot r-r\dot\theta^2
+- $\ddot r=4\beta^2r$ and $\dot\theta=2$
+= a_r=(4\beta^2-4)\,r=0\ \Rightarrow\ \beta=1\ \text{rad/s}
+# 56 2.5 3
+A planet rotates in an elliptical orbit with a star situated at one of the foci. The distance from the center of the ellipse to any foci is half of the semi-major axis. The ratio of the speed of the planet when it is nearest (perihelion) to the star to that at the farthest (aphelion) is ______. (in integer)
+- Eccentricity
+= e=\frac{c}{a}=\frac12
+- At both points the velocity is normal to the radius, so $L=mvr$ gives
+= \frac{v_p}{v_a}=\frac{r_a}{r_p}=\frac{a(1+e)}{a(1-e)}=\frac{1.5}{0.5}=3
+# 57 3.16 3.61
+A light beam given by $\vec E(z,t)=E_{01}\sin(kz-\omega t)\hat i+E_{02}\sin\left(kz-\omega t+\frac\pi6\right)\hat j$ passes through an ideal linear polarizer whose transmission axis is tilted by 60° from $x$-axis (in $x$-$y$ plane). If $E_{01}=4$ V/m and $E_{02}=2$ V/m, the electric field amplitude of the emerging light beam from the polarizer is ______ V/m. (up to two decimal places)
+- The polariser lets through the parts along its axis
+= E=E_{01}\cos60°\sin\varphi+E_{02}\sin60°\sin\left(\varphi+\tfrac\pi6\right)
+- Two parts, 2 and $\sqrt3$, with the phase difference 30°
+= E_0^2=2^2+(\sqrt3)^2+2\cdot2\cdot\sqrt3\cos30°=4+3+6=13
+- Amplitude
+= E_0=\sqrt{13}=3.61\ \text{V/m}
+# 58 3.12 24 1c737101
+A wedge-shaped thin film is formed using soap-water solution. The refractive index of the film is 1.25. At near normal incidence, when the film is illuminated by a monochromatic light of wavelength 600 nm, 10 interference fringes per cm are observed. The wedge angle (in radians) is ______ $\times10^{-5}$. (in integer)
+# 59 7.1 2.4 9c16e545
+In an orthorhombic crystal, the lattice constants are 3.0 Å, 3.2 Å, and 4.0 Å. The distance $d_{101}$ between the successive (101) planes is ______ Å. (up to one decimal place)
+# 60 5.3 0.76 1ae99aba
+Consider a chamber at room temperature (27 °C) filled with a gas having a molecular diameter of 0.35 nm. The pressure (in Pascal) to which the chamber needs to be evacuated so that the molecules have a mean free path of 1 km is ______ $\times10^{-5}$ Pa. (up to two decimal places)
+(Boltzmann constant $k_B=1.38\times10^{-23}$ J/K)

@@ -155,21 +155,6 @@ say SC shows all, BCC only even sums, FCC only all odd or all even, diamond even
 = 3,8,11,16,\dots
 tip First two lines: ratio of $\sin^2\theta$ is $\frac12$ for SC and BCC, $\frac34$ for FCC, $\frac38$ for diamond. SC and BCC differ at the seventh line (8 against 14).
 NaCl: $4(f_{Na}\pm f_{Cl})$, strong for all even, weak for all odd. In KCl both ions have 18 electrons, the odd lines vanish and it looks simple cubic.
-# The reciprocal lattice
-## Definition and use [8]
-say A second lattice in the space of wave vectors, each point stands for a set of planes. Diffraction occurs when the change of $\vec k$ is one of these points. It is Bragg's law in another language.
-- Define for each direction a vector at right angles to the other two
-= \vec a^*=2\pi\frac{\vec b\times\vec c}{\vec a\cdot(\vec b\times\vec c)},\ \dots\ \Rightarrow\ \vec a\cdot\vec a^*=2\pi,\ \vec b\cdot\vec a^*=0
-- $\vec G=h\vec a^*+k\vec b^*+l\vec c^*$ stands at right angles to $(hkl)$, since $\vec G\cdot\left(\frac{\vec a}h-\frac{\vec b}k\right)=0$. Spacing: $d=\frac{\vec a}h\cdot\frac{\vec G}{|\vec G|}$
-= d=\frac{2\pi}{|\vec G|}
-- Waves from all lattice points agree if $(\vec k'-\vec k)\cdot\vec R=2\pi\cdot$ whole number for each $\vec R$, that is
-= \vec k'-\vec k=\vec G
-- With $|\vec k|=|\vec k'|=\frac{2\pi}\lambda$: $2k\sin\theta=\frac{2\pi}d$, Bragg again. Volume of its cell: $\frac{(2\pi)^3}V$.
-## Pairs [9]
-say What is wide in real space is narrow in the reciprocal one. BCC and FCC exchange their roles. The reciprocal of the reciprocal lattice is the original.
-- Work out the three vectors for FCC, $\vec a=\frac a2(0,1,1)$ and so on: the result $\vec a^*=\frac{2\pi}a(-1,1,1)$ is a BCC lattice
-= \text{SC}\leftrightarrow\text{SC},\qquad\text{BCC}\leftrightarrow\text{FCC}
-- The Wigner–Seitz cell of the reciprocal lattice is the first Brillouin zone; in one dimension from $-\frac\pi a$ to $\frac\pi a$.
 ex Identify
 Peaks at $2\theta=38.2°,44.4°,64.6°,77.6°$ with $\lambda=1.54$ Å. Lattice and $a$?
 - $\sin^2\theta=0.107,0.143,0.286,0.393$: ratio $3:4:8:11$, FCC

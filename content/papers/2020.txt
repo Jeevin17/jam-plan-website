@@ -1,0 +1,438 @@
+# 1 1.0 B
+Which one of the following functions has a discontinuity in the second derivative at $x=0$, where $x$ is a real variable?
+A) $f(x)=|x|^3$
+B) $f(x)=x|x|$
+C) $f(x)=\cos(|x|)$
+D) $f(x)=|x|^2$
+- $\cos|x|=\cos x$ and $|x|^2=x^2$. Both are smooth everywhere.
+- $|x|^3$ is $\pm x^3$
+= f''=6|x|
+- That is continuous (zero at $x=0$).
+- $x|x|$ is $\pm x^2$
+= f''=+2\ (x>0),\qquad f''=-2\ (x<0)
+- It jumps at zero: (B).
+# 2 3.12 C 4263ca98
+A collimated beam of laser light of wavelength 514 nm is normally incident on a smooth glass slab placed in air. Given the refractive indices of glass and air are 1.47 and 1.0, respectively, the percentage of light intensity reflected back is
+A) 0
+B) 4.0
+C) 3.6
+D) 4.2
+# 3 4.1 B
+Two stationary point particles with equal and opposite charges are at some fixed distance from each other. The points having zero electric potential lie on:
+A) A sphere
+B) A plane
+C) A cylinder
+D) Two parallel planes
+- Potential of $+q$ and $-q$
+= V=\frac q{4\pi\epsilon_0}\left(\frac1{r_1}-\frac1{r_2}\right)=0\ \Rightarrow\ r_1=r_2
+- All points with the same distance to two fixed points form the plane that cuts the joining line in the middle at right angles.
+# 4 5.10 D cc62d6c6
+For a system undergoing a first order phase transition at a temperature $T_c$, which one of the following graphs best describes the variation of entropy ($S$) as a function of temperature ($T$)?
+graphs
+- At a first order transition heat goes in at constant temperature. So the entropy jumps
+= \Delta S=\frac L{T_c}
+- Below and above $T_c$ it rises smoothly. Figure (D) shows a step up at $T_c$.
+# 5 6.6 B
+In a photoelectric effect experiment, a monochromatic light source emitting photons with energy greater than the work function of the metal under test is used. If the power of the light source is doubled, which one of the following statements is correct?
+A) The number of emitted photoelectrons remains the same.
+B) The stopping potential remains the same.
+C) The number of emitted photoelectrons decreases.
+D) The stopping potential doubles.
+- More power at the same colour means more photons, not stronger ones. So more electrons come out, twice as many.
+- The energy of each electron is
+= eV_0=h\nu-\phi
+- It has no power in it. The stopping potential stays the same.
+# 6 7.1 A 9516cf0c
+The figure shows a cubic unit cell with lattice constant $a$. The shaded crystallographic plane intersects the $x$-axis at $0.5a$. The Miller indices of the shaded plane are
+A) $(210)$
+B) $(\bar210)$
+C) $(110)$
+D) $(102)$
+# 7 2.4 A af593402
+For a particle moving in a central potential, which one of the following statements is correct?
+A) The motion is restricted to a plane due to the conservation of angular momentum.
+B) The motion is restricted to a plane due to the conservation of energy only.
+C) The motion is restricted to a plane due to the conservation of linear momentum.
+D) The motion is not restricted to a plane.
+# 8 6.14 C
+Consider the motion of a quantum particle of mass $m$ and energy $E$ under the influence of a step potential of height $V_0$. If $R$ denotes the reflection coefficient, which one of the following statements is true?
+A) If $E=\frac43V_0$, $R=1$
+B) If $E=\frac43V_0$, $R=0$
+C) If $E=\frac12V_0$, $R=1$
+D) If $E=\frac12V_0$, $R=0.5$
+- For $E>V_0$ a part is reflected, but not all and not nothing
+= R=\left(\frac{k_1-k_2}{k_1+k_2}\right)^2
+- With $E=\frac43V_0$ one gets $k_1=2k_2$, so $R=\frac19$. (A) and (B) are false.
+- For $E<V_0$ the wave only decays behind the step. No current flows on, so everything comes back
+= R=1
+# 9 7.13 B 6540020e
+The Boolean function $\overline{PQ}(\bar P+Q)(Q+\bar Q)$ is equivalent to:
+A) $P$
+B) $\bar P$
+C) $\bar PQ$
+D) $P\bar Q$
+# 10 4.6 C ee390364
+Three point charges each carrying a charge $q$ are placed on the vertices of an equilateral triangle of side $L$. The electrostatic potential energy of the configuration is:
+A) $\frac1{4\pi\epsilon_0}\frac{q^2}L$
+B) $\frac2{4\pi\epsilon_0}\frac{q^2}L$
+C) $\frac3{4\pi\epsilon_0}\frac{q^2}L$
+D) $\frac1{\pi\epsilon_0}\frac{q^2}L$
+# 11 1.12 A 166fb200
+Which one of the following statements is correct?
+Given, $\binom nm=\frac{n!}{m!(n-m)!}$ is the binomial coefficient.
+A) $\cos n\theta=\cos^n\theta-\binom n2\cos^{n-2}\theta\sin^2\theta+\binom n4\cos^{n-4}\theta\sin^4\theta-\cdots$
+B) $\sin n\theta=\binom n1\cos^{n-1}\theta\sin\theta+\binom n3\cos^{n-3}\theta\sin^3\theta+\cdots$
+C) $\cos n\theta=\cos^n\theta+\binom n2\cos^{n-2}\theta\sin^2\theta+\binom n4\cos^{n-4}\theta\sin^4\theta+\cdots$
+D) $\sin n\theta=\cos^n\theta-\binom n2\cos^{n-2}\theta\sin^2\theta+\binom n4\cos^{n-4}\theta\sin^4\theta-\cdots$
+# 12 1.8 A a209fb00
+The volume integral $\int_Ve^{-\left(\frac rR\right)^2}\vec\nabla\cdot\left(\frac{\hat r}{r^2}\right)d^3r$, where $V$ is the volume of a sphere of radius $R$ centered at the origin, is equal to
+A) $4\pi$
+B) 0
+C) $\frac43\pi R^3$
+D) 1
+# 13 1.0 D 05867fec
+$\lim\limits_{x\to0^+}x^x$ is equal to
+A) 0
+B) $\infty$
+C) $e$
+D) 1
+# 14 2.9 C
+A wheel is rotating at a frequency $f_0$ Hz about a fixed vertical axis. The wheel stops in $t_0$ seconds, with constant angular deceleration. The number of turns covered by the wheel before it comes to rest is given by:
+A) $f_0t_0$
+B) $2f_0t_0$
+C) $f_0t_0/2$
+D) $f_0t_0/\sqrt2$
+- The frequency falls evenly from $f_0$ to 0. The mean value is
+= \bar f=\frac{f_0}2
+- Turns = mean frequency times time
+= N=\frac{f_0t_0}2
+# 15 2.8 B aa69650b
+Two objects of masses $m$ and $2m$ are moving at speeds of $v$ and $v/2$, respectively. After undergoing a completely inelastic collision, they move together with a speed of $v/3$. The angle between the initial velocity vectors of the two objects is
+A) 60°
+B) 120°
+C) 45°
+D) 90°
+# 16 2.5 C daf4d744
+Two planets P₁ and P₂ having masses $M_1$ and $M_2$ revolve around the Sun in elliptical orbits, with time periods $T_1$ and $T_2$, respectively. The minimum and maximum distances of planet P₁ from the Sun are $R$ and $3R$, respectively, whereas for planet P₂ these are $2R$ and $4R$, respectively, where $R$ is a constant. Assuming $M_1$ and $M_2$ are much smaller than the mass of the Sun, the magnitude of $\frac{T_2}{T_1}$ is
+A) $\frac23\sqrt{\frac{2M_1}{3M_2}}$
+B) $\frac32\sqrt{\frac{3M_2}{2M_1}}$
+C) $\frac32\sqrt{\frac32}$
+D) $\frac23\sqrt{\frac23}$
+# 17 3.11 D 3b280282
+The intensity of the primary maximum in a two-slit interference pattern is given by $I_2$ and the intensity of the primary maximum in a three-slit interference pattern is given by $I_3$. Assuming the far-field approximation, same slit parameters and intensity of the incident light in both the cases, $I_2$ and $I_3$ are related as
+A) $I_2=\frac32I_3$
+B) $I_2=\frac94I_3$
+C) $I_2=\frac23I_3$
+D) $I_2=\frac49I_3$
+# 18 3.10 D 84e1293b
+A short rod of length $L$ and negligible diameter lies along the optical axis of a concave mirror at a distance of 3 m. The focal length of the mirror is 1 m and $L\ll1$ m. If $L'$ is the length of image of the object in the mirror, then
+A) $\frac{L'}L=4$
+B) $\frac{L'}L=2$
+C) $\frac{L'}L=\frac1{16}$
+D) $\frac{L'}L=\frac14$
+- Mirror equation
+= \frac1v+\frac1u=\frac1f\ \Rightarrow\ v=\frac{3\times1}{3-1}=1.5\ \text m
+- The rod lies along the axis. Differentiate the mirror equation
+= \frac{dv}{v^2}=-\frac{du}{u^2}\ \Rightarrow\ \left|\frac{dv}{du}\right|=\left(\frac vu\right)^2
+- So
+= \frac{L'}L=\left(\frac{1.5}3\right)^2=\frac14
+# 19 3.16 D
+A beam of unpolarized light of intensity $I_0$ falls on a system of four identical linear polarizers placed in a line as shown in the figure. The transmission axes of any two successive polarizers make an angle of 30° with each other. If the transmitted light has intensity $I$, the ratio $\frac I{I_0}$ is
+A) $\frac{81}{256}$
+B) $\frac9{16}$
+C) $\frac{27}{64}$
+D) $\frac{27}{128}$
+- The first polariser lets half of the unpolarised light through
+= I_1=\frac{I_0}2
+- Each of the other three obeys Malus
+= \cos^230°=\frac34
+- Together
+= \frac I{I_0}=\frac12\left(\frac34\right)^3=\frac{27}{128}
+# 20 4.8 B
+Consider an annular region in free space containing a uniform magnetic field in the $z$-direction, schematically represented by the shaded region in the figure. A particle having charge $Q$ and mass $M$ starts off from point $P(a,0,0)$ in the $+x$-direction with constant speed $v$. If the radii of inner and outer circles are $a$ and $b$, respectively, the minimum magnetic field required so that the particle returns to the inner circle is
+A) $\frac{Mv}Q\left(\frac{b^2-a^2}b\right)^{-1}$
+B) $\frac{Mv}Q\left(\frac{b^2-a^2}{2b}\right)^{-1}$
+C) $\frac{Mv}Q\left(\frac{b^2-a^2}{3b}\right)^{-1}$
+D) $\frac{Mv}Q\left(\frac{b^2-a^2}{4b}\right)^{-1}$
+- In the field the particle runs on a circle of radius $\rho=\frac{Mv}{QB}$. At $P$ it moves radially, so the centre of its circle lies at right angles, at the distance $\rho$ from $P$.
+- Distance of this centre from $O$
+= d=\sqrt{a^2+\rho^2}
+- The weakest field is the one where the path just touches the outer circle
+= \sqrt{a^2+\rho^2}+\rho=b\ \Rightarrow\ a^2+\rho^2=(b-\rho)^2
+- Solve
+= \rho=\frac{b^2-a^2}{2b}\ \Rightarrow\ B=\frac{Mv}Q\left(\frac{b^2-a^2}{2b}\right)^{-1}
+# 21 4.9 D d1a53414
+A thin conducting square loop of side $L$ is placed in the first quadrant of the $xy$-plane with one of the vertices at the origin. If a changing magnetic field $\vec B(t)=\beta_0(5zyt\,\hat x+zxt\,\hat y+3y^2t\,\hat z)$ is applied, where $\beta_0$ is a constant, then the magnitude of the induced electromotive force in the loop is
+A) $4\beta_0L^4$
+B) $3\beta_0L^4$
+C) $2\beta_0L^4$
+D) $\beta_0L^4$
+# 22 5.12 C 77cce6ee
+In which one of the following limits the Fermi-Dirac distribution $n_F(\varepsilon,T)=\left(e^{\frac{\varepsilon-\mu}{k_BT}}+1\right)^{-1}$ and Bose-Einstein distribution $n_B(\varepsilon,T)=\left(e^{\frac{\varepsilon-\mu}{k_BT}}-1\right)^{-1}$ reduce to Maxwell-Boltzmann distribution?
+(Here $\varepsilon$ is the energy of the state, $\mu$ is the chemical potential, $k_B$ is the Boltzmann constant and $T$ is the temperature).
+A) $\mu=0$
+B) $(\varepsilon-\mu)\ll k_BT$
+C) $(\varepsilon-\mu)\gg k_BT$
+D) $\mu\gg k_BT$
+# 23 5.11 B de0dde7c
+Consider $N$ classical particles at temperature $T$, each of which can have two possible energies 0 and $\varepsilon$. The number of particles in the lower energy level ($N_0$) and higher energy level ($N_\varepsilon$) levels are related by
+($k_B$ is the Boltzmann constant)
+A) $\frac{N_0}{N_\varepsilon}=e^{\frac{-\varepsilon}{k_BT}}$
+B) $\frac{N_0}{N_\varepsilon}=e^{\frac\varepsilon{k_BT}}$
+C) $\frac{N_0}{N_\varepsilon}=1+e^{\frac\varepsilon{k_BT}}$
+D) $\frac{N_0}{N_\varepsilon}=1-e^{\frac{-\varepsilon}{k_BT}}$
+- Boltzmann: the number in a level goes with $e^{-E/k_BT}$
+= N_0\propto1,\qquad N_\varepsilon\propto e^{-\varepsilon/k_BT}
+- Ratio
+= \frac{N_0}{N_\varepsilon}=e^{\varepsilon/k_BT}
+- It is larger than 1: more particles sit in the lower level, as it must be.
+# 24 5.0 C b2d315b4
+The root mean square (rms) speeds of Hydrogen atoms at 500 K, $V_H$, and Helium atoms at 2000 K, $V_{He}$, are related as
+A) $V_H>V_{He}$
+B) $V_H<V_{He}$
+C) $V_H=V_{He}$
+D) $V_H\gg V_{He}$
+# 25 6.13 B d5d267d0
+The normalized ground-state wave function of a one-dimensional quantum harmonic oscillator with force constant $K$ and mass $m$ is $\psi_0(x)=\left(\frac\alpha\pi\right)^{1/4}e^{-\alpha x^2/2}$, where $\alpha=m\omega_0/\hbar$ and $\omega_0^2=K/m$. Which one of the following is the probability of finding the particle outside the classically allowed region?
+(The classically allowed region is where the total energy is greater than the potential energy)
+A) $\frac2{\sqrt\pi}\int_1^\infty y^2e^{-y^2}dy$
+B) $\frac2{\sqrt\pi}\int_1^\infty e^{-y^2}dy$
+C) 0.5
+D) 0
+# 26 6.11 D
+A linear operator $\hat O$ acts on two orthonormal states of a system $\psi_1$ and $\psi_2$ as per following: $\hat O\psi_1=\psi_2$, $\hat O\psi_2=\frac1{\sqrt2}(\psi_1+\psi_2)$. The system is in a superposed state defined by $\psi=\frac1{\sqrt2}\psi_1+\frac i{\sqrt2}\psi_2$. The expectation value of $\hat O$ in the state $\psi$ is
+A) $\frac1{2\sqrt2}\left(1+i(\sqrt2+1)\right)$
+B) $\frac1{2\sqrt2}\left(1-i(\sqrt2+1)\right)$
+C) $\frac1{2\sqrt2}\left(1+i(\sqrt2-1)\right)$
+D) $\frac1{2\sqrt2}\left(1-i(\sqrt2-1)\right)$
+- Let the operator act on $\psi$
+= \hat O\psi=\frac1{\sqrt2}\psi_2+\frac i2(\psi_1+\psi_2)
+- Multiply with $\psi^*$, whose coefficients are $\frac1{\sqrt2}$ and $-\frac i{\sqrt2}$
+= \langle\hat O\rangle=\frac1{\sqrt2}\cdot\frac i2-\frac i{\sqrt2}\left(\frac1{\sqrt2}+\frac i2\right)
+- Multiply out
+= \langle\hat O\rangle=\frac i{2\sqrt2}-\frac i2+\frac1{2\sqrt2}=\frac1{2\sqrt2}\left(1-i(\sqrt2-1)\right)
+# 27 6.15 D
+Consider a one-dimensional infinite potential well of width $a$. This system contains five non-interacting electrons, each of mass $m$, at temperature $T=0$ K. The energy of the highest occupied state is
+A) $\frac{25\pi^2\hbar^2}{2ma^2}$
+B) $\frac{10\pi^2\hbar^2}{2ma^2}$
+C) $\frac{5\pi^2\hbar^2}{2ma^2}$
+D) $\frac{9\pi^2\hbar^2}{2ma^2}$
+- Pauli: two electrons per level, spin up and spin down.
+- Five electrons fill $n=1$ (2), $n=2$ (2) and $n=3$ (1). The highest is $n=3$
+= E_3=\frac{3^2\pi^2\hbar^2}{2ma^2}=\frac{9\pi^2\hbar^2}{2ma^2}
+# 28 7.0 B
+Consider the crystal structure shown in the figure, where black and grey spheres represent atoms of two different elements and $a$ denotes the lattice constant. The Bravais lattice for this structure is
+A) Simple cubic
+B) Face-centered cubic
+C) Body-centered cubic
+D) Triclinic
+- This is the rock salt (NaCl) structure: black and grey take turns along every edge.
+- For the Bravais lattice look at one kind of atom only. The black ones sit at the eight corners and in the middle of the six faces.
+= 8\times\tfrac18+6\times\tfrac12=4\ \text{per cell}
+- That is FCC, with a basis of one black and one grey atom.
+# 29 7.7 B 76d5b3c4
+For an unbiased Silicon n-p-n transistor in thermal equilibrium, which one of the following electronic energy band diagrams is correct? ($E_c$ = conduction band minimum, $E_v$ = valence band maximum, $E_F$ = Fermi level).
+graphs
+- No bias and thermal equilibrium: there is one flat Fermi level through the whole transistor. (D) has a stepped one and is out.
+- n-type (emitter, collector): $E_F$ close to $E_c$. p-type (base): $E_F$ close to $E_v$.
+- So in the middle the bands must be higher. That is figure (B). (A) and (C) have them lower or the gap changing.
+# 30 7.11 D 2bd0fe2c
+In the circuit shown in the figure, both OPAMPs are ideal. The output for the circuit $V_{\text{out}}$ is
+A) $20V_1+10V_2$
+B) $-20V_1+10V_2$
+C) $10V_1-20V_2$
+D) $20V_1-10V_2$
+# 31 1.11 AB
+If $P$ and $Q$ are Hermitian matrices, which of the following is/are true?
+(A matrix $P$ is Hermitian if $P=P^\dagger$, where the elements $P^\dagger_{ij}=P^*_{ji}$)
+A) $PQ+QP$ is always Hermitian
+B) $i(PQ-QP)$ is always Hermitian
+C) $PQ$ is always Hermitian
+D) $PQ-QP$ is always Hermitian
+- The dagger swaps the order
+= (PQ)^\dagger=Q^\dagger P^\dagger=QP
+- So
+= (PQ+QP)^\dagger=QP+PQ\ \checkmark,\qquad(PQ-QP)^\dagger=-(PQ-QP)
+- The commutator is anti-Hermitian. With the factor $i$, which turns into $-i$, it becomes Hermitian: (B) is true and (D) is false.
+- $PQ$ is Hermitian only if $PQ=QP$: (C) is not always true.
+# 32 1.8 ABD
+Consider a vector function $\vec u(\vec r)$ and two scalar functions $\psi(\vec r)$ and $\phi(\vec r)$. The unit vector $\hat n$ is normal to the elementary surface $dS$, $dV$ is an infinitesimal volume, $\vec{dl}$ is an infinitesimal line element, and $\partial/\partial n$ denotes the partial derivative along $\hat n$. Which of the following identities is/are correct?
+A) $\int_V\vec\nabla\cdot\vec u\,dV=\oint_S\vec u\cdot\hat n\,dS$, where surface $S$ bounds the volume $V$.
+B) $\int_V[\psi\nabla^2\phi-\phi\nabla^2\psi]\,dV=\oint_S\left[\psi\frac{\partial\phi}{\partial n}-\phi\frac{\partial\psi}{\partial n}\right]dS$, where surface $S$ bounds the volume $V$.
+C) $\int_V[\psi\nabla^2\phi-\phi\nabla^2\psi]\,dV=\oint_S\left[\psi\frac{\partial\phi}{\partial n}+\phi\frac{\partial\psi}{\partial n}\right]dS$, where surface $S$ bounds the volume $V$.
+D) $\oint_C\vec u\cdot\vec{dl}=\iint_S(\vec\nabla\times\vec u)\cdot\hat n\,dS$, where $C$ is the boundary of surface $S$.
+- (A) is Gauss' theorem, (D) is Stokes' theorem. Both are correct.
+- For (B) use Gauss with $\vec u=\psi\nabla\phi-\phi\nabla\psi$
+= \nabla\cdot\vec u=\psi\nabla^2\phi-\phi\nabla^2\psi
+- The mixed terms $\nabla\psi\cdot\nabla\phi$ cancel. On the surface
+= \vec u\cdot\hat n=\psi\frac{\partial\phi}{\partial n}-\phi\frac{\partial\psi}{\partial n}
+- This is Green's second identity with a minus sign: (B) is right and (C) is wrong.
+# 33 3.0 AD
+A thin rod of uniform density and length $2\sqrt3$ m is undergoing small oscillations about a pivot point. The time period of oscillation ($T_m$) is minimum when the distance of the pivot point from the center-of-mass of the rod is $x_m$. Which of the following is/are correct?
+(Assume acceleration due to gravity $g=10$ m/s²)
+A) $x_m=1$ m
+B) $x_m=\frac{\sqrt3}2$ m
+C) $T_m=\frac{2\pi}{\sqrt3}$ s
+D) $T_m=\frac{2\pi}{\sqrt5}$ s
+- Physical pendulum with the pivot at the distance $x$ from the centre
+= T=2\pi\sqrt{\frac{k^2+x^2}{gx}},\qquad k^2=\frac{L^2}{12}=1\ \text m^2
+- Smallest value of $\frac{k^2}x+x$
+= -\frac{k^2}{x^2}+1=0\ \Rightarrow\ x_m=k=1\ \text m
+- Period
+= T_m=2\pi\sqrt{\frac2{10}}=\frac{2\pi}{\sqrt5}\ \text s
+# 34 3.1 AB 9f93e8d5
+Three sinusoidal waves of the same frequency travel with the same speed along the positive $x$-direction. The amplitudes of the waves are $a,a/2$, and $a/3$, and the phase constants of the waves are $\pi/2,\pi$, and $3\pi/2$, respectively. If $A_m$ and $\varphi_m$ are the amplitude and phase constant of the wave resulting from the superposition of the three waves, which of the following is/are correct?
+A) $A_m=\frac56a$
+B) $\varphi_m=\frac\pi2+\tan^{-1}\left(\frac34\right)$
+C) $A_m=\frac76a$
+D) $\varphi_m=\tan^{-1}\left(\frac23\right)$
+# 35 3.0 AC 18b5d874
+An object executes simple harmonic motion along the $x$-direction with angular frequency $\omega$ and amplitude $a$. The speed of the object is 4 cm/s and 2 cm/s, when it is at distances 2 cm and 6 cm, respectively from the equilibrium position. Which of the following is/are correct?
+A) $\omega=\sqrt{\frac38}$ rad/s
+B) $\omega=\sqrt{\frac56}$ rad/s
+C) $a=\sqrt{\frac{140}3}$ cm
+D) $a=\sqrt{\frac{175}6}$ cm
+# 36 4.12 BD
+For electric and magnetic fields, $\vec E$ and $\vec B$, due to a charge density $\rho(\vec r,t)$ and a current density $\vec J(\vec r,t)$, which of the following relations is/are always correct?
+A) $\vec\nabla\times\vec E=0$
+B) $\vec\nabla\cdot\vec B=0$
+C) $\vec\nabla\cdot\vec J-\frac{\partial\rho}{\partial t}=0$
+D) $\vec F=q(\vec E+\vec v\times\vec B)$, where $\vec F$ is the force on a particle with charge $q$ moving with velocity $\vec v$
+- (A) holds only for fields that do not change. In general
+= \nabla\times\vec E=-\frac{\partial\vec B}{\partial t}
+- (B) is always true: there are no magnetic charges.
+- (C) has the wrong sign. Charge conservation says
+= \nabla\cdot\vec J+\frac{\partial\rho}{\partial t}=0
+- (D) is the Lorentz force and always true.
+# 37 4.5 C 1342dd51
+A spherical dielectric shell with inner radius $a$ and outer radius $b$, has polarization $\vec P=\frac k{r^2}\hat r$, where $k$ is a constant and $\hat r$ is the unit vector along the radial direction. Which of the following statements is/are correct?
+A) The surface density of bound charges on the inner and outer surfaces are $-k$ and $+k$, respectively. The volume density of bound charges inside the dielectric is zero.
+B) The surface density of bound charges is zero on both the inner and outer surfaces. The volume density of bound charges inside the dielectric is $+k$.
+C) The surface density of bound charges on the inner and outer surfaces are $\frac{-k}{a^2}$ and $\frac k{b^2}$, respectively. The volume density of bound charges inside the dielectric is zero.
+D) The surface density of bound charges is zero on both the inner and outer surfaces. The volume density of bound charges inside the dielectric is $\frac{3k}{4\pi(b^3-a^3)}$.
+# 38 5.2 AC
+One mole of an ideal gas having specific heat ratio ($\gamma$) of 1.6 is mixed with one mole of another ideal gas having specific heat ratio of 1.4. If $C_V$ and $C_P$ are the molar specific heat capacities of the gas mixture at constant volume and pressure, respectively, which of the following is/are correct?
+($R$ denotes the universal gas constant).
+A) $C_V=2.08R$
+B) $C_P=2.9R$
+C) $C_P=1.48C_V$
+D) $C_P=1.52C_V$
+- Each gas has $C_V=\frac R{\gamma-1}$
+= C_{V1}=\frac R{0.6}=1.67R,\qquad C_{V2}=\frac R{0.4}=2.5R
+- One mole each, so take the mean
+= C_V=2.08R,\qquad C_P=C_V+R=3.08R
+- Ratio
+= \frac{C_P}{C_V}=1.48
+- Careful: the mean of the two $\gamma$ would be 1.5, which is wrong.
+!! (1/.6+1/.4)/2 ~ 2.083
+!! 3.08333/2.08333 ~ 1.48
+# 39 6.4 AB
+Two relativistic particles with opposite velocities collide head-on and come to rest by sticking with each other. Which of the following quantities is/are conserved in the collision?
+A) Total momentum
+B) Total energy
+C) Total kinetic energy
+D) Total rest mass
+- Without outer forces total momentum and total energy are always conserved.
+- The kinetic energy disappears: at the end everything is at rest.
+- It turns into rest mass
+= Mc^2=\gamma_1m_1c^2+\gamma_2m_2c^2>(m_1+m_2)c^2
+- So the rest mass grows and is not conserved.
+# 40 7.14 D 335ed017
+Figure shows a circuit diagram comprising Boolean logic gates and the corresponding timing diagrams show the digital signals at various points in the circuit. Which of the following is/are true?
+A) Points 3 and 7 are shorted.
+B) The NOT gate on the right is faulty.
+C) The AND gate is faulty and acts like a NOR gate.
+D) The AND gate is faulty and acts like an OR gate.
+# 41 1.8 12
+The line integral of the vector function $u(x,y)=2y\,\hat i+x\,\hat j$ along the straight line from (0, 0) to (2, 4) is ______.
+- On the line $y=2x$ and $dy=2\,dx$
+= \int(2y\,dx+x\,dy)=\int_0^2(4x+2x)\,dx
+- Integrate
+= 3x^2\Big|_0^2=12
+# 42 3.10 1.5 e21c987d
+Consider a thin bi-convex lens of relative refractive index $n=1.5$. The radius of curvature of one surface of the lens is twice that of the other. The magnitude of larger radius of curvature in units of the focal length of the lens is ______ (Round off to 1 decimal place).
+# 43 2.12 25.2 1f243cdf
+Water flows in a horizontal pipe in a streamlined manner at an absolute pressure of $4\times10^5$ Pa and speed of 6 m/s. If it exits the pipe at a pressure of $10^5$ Pa, the speed of water at the exit point is ______ m/s (Round off to 1 decimal place).
+(The density of water is 1000 kg/m³)
+# 44 3.17 33.33
+Consider a retarder with refractive indices $n_e=1.551$ and $n_o=1.542$ along the extraordinary and ordinary axes, respectively. The thickness of this retarder for which a left circularly polarized light of wavelength 600 nm will be converted into a right circularly polarized light is ______ µm. (Round off to 2 decimal places)
+- Left and right circular light differ by a phase of $\pi$ between the two components. That needs a half-wave plate
+= (n_e-n_o)d=\frac\lambda2
+- Solve
+= d=\frac{0.600}{2\times0.009}=33.33\ \mu\text m
+!! .6/.018 ~ 33.33
+# 45 4.4 15
+Using a battery, a 10 pF capacitor is charged to 50 V and then the battery is removed. After that, a second uncharged capacitor is connected to the first capacitor in parallel. If the final voltage across the second capacitor is 20 V, its capacitance is ______ pF.
+- The charge stays the same
+= Q=10\times50=500\ \text{pC}
+- It is now on both capacitors at 20 V
+= (10+C)\times20=500\ \Rightarrow\ C=15\ \text{pF}
+# 46 6.5 4
+Consider two spherical perfect blackbodies with radii $R_1$ and $R_2$ at temperatures $T_1=1000$ K and $T_2=2000$ K, respectively. They both emit radiation of power 1 kW. The ratio of their radii, $R_1/R_2$ is given by ______.
+- Stefan–Boltzmann
+= P=4\pi R^2\sigma T^4
+- Same power
+= R_1^2T_1^4=R_2^2T_2^4\ \Rightarrow\ \frac{R_1}{R_2}=\left(\frac{T_2}{T_1}\right)^2=4
+# 47 6.7 0.548
+In a Compton scattering experiment, the wavelength of incident X-rays is 0.500 Å. If the Compton wavelength $\lambda_C$ is 0.024 Å, the value of the longest wavelength possible for the scattered X-ray is ______ Å. (Specify up to 3 decimal places)
+- Compton
+= \lambda'=\lambda+\lambda_C(1-\cos\theta)
+- The largest shift is at $\theta=180°$, straight back
+= \lambda'=0.500+2\times0.024=0.548\ \text Å
+# 48 7.2 0.56 94cb668f
+A solid with FCC crystal structure is probed using X-rays of wavelength 0.2 nm. For the crystallographic plane given by (2, 0, 0), a first order diffraction peak is observed for a Bragg angle of 21°. The unit cell size is ______ nm. (Round off to 2 decimal places)
+# 49 7.5 97 f746ef2c
+The figure shows a circuit containing two diodes $D_1$ and $D_2$ with threshold voltages $V_{TH}$ of 0.7 V and 0.3 V, respectively. Considering the simplified diode model, which assumes diode I-V characteristic as shown in the plot on the right, the current through the resistor $R$ is ______ µA.
+# 50 5.5 6 9636f8b3
+An ideal gas undergoes an isothermal expansion along a path AB, adiabatic expansion along BC, isobaric compression along CD, isothermal compression along DE, and adiabatic compression along EA, as shown in the figure. The work done by the gas along the process BC is 10 J. The change in the internal energy along process EA is 16 J. The absolute value of the change in the internal energy along the process CD is ______ J.
+# 51 1.10 0.61
+If a function $y(x)$ is described by the initial-value problem, $\frac{d^2y}{dx^2}+5\frac{dy}{dx}+6y=0$, with initial conditions $y(0)=2$, and $\left(\frac{dy}{dx}\right)_{x=0}=0$, then the value of $y$ at $x=1$ is ______. (Round off to 2 decimal places)
+- Roots of $\lambda^2+5\lambda+6=0$: $-2$ and $-3$
+= y=Ae^{-2x}+Be^{-3x}
+- Start values
+= A+B=2,\quad-2A-3B=0\ \Rightarrow\ A=6,\ B=-4
+- At $x=1$
+= y=6e^{-2}-4e^{-3}=0.812-0.199=0.61
+!! 6*exp(-2)-4*exp(-3) ~ .6129
+# 52 2.3 1.13 77af2c5a
+A vehicle of mass 600 kg with an engine operating at constant power $P$ accelerates from rest on a straight horizontal road. The vehicle covers a distance of 600 m in 1 minute. Neglecting all losses, the magnitude of $P$ is ______ kW. (Round off to 2 decimal places)
+- All power goes into kinetic energy
+= Pt=\tfrac12mv^2\ \Rightarrow\ v=\sqrt{\frac{2P}m}\,t^{1/2}
+- Distance
+= x=\tfrac23\sqrt{\frac{2P}m}\,t^{3/2}
+- Solve for the power
+= P=\frac{9mx^2}{8t^3}=\frac{9\times600\times600^2}{8\times60^3}=1125\ \text W\approx1.13\ \text{kW}
+!! 9*600*600**2/(8*60**3) ~ 1125
+# 53 2.6 2
+The angular momentum of a particle relative to origin varies with time ($t$) as $\vec L=(4\hat x+\alpha t^2\hat y)$ kg m²/s, where $\alpha=1$ kg m²/s³. The angle between $\vec L$ and the torque acting on the particle becomes 45° after a time of ______ s.
+- Torque
+= \vec\tau=\frac{d\vec L}{dt}=2\alpha t\,\hat y
+- The torque points along $y$. $\vec L$ makes 45° with the $y$-axis when both parts are equal
+= \alpha t^2=4\ \Rightarrow\ t=2\ \text s
+# 54 3.5 2
+Two transverse waves $y_1=5\cos(kx-\omega t)$ cm, and $y_2=5\cos(kx+\omega t)$ cm, travel on a string along $x$-axis. If the speed of a point at $x=0$ is zero at $t=0$ s, 0.25 s and 0.5 s, then the minimum frequency of the waves is ______ Hz.
+- Sum of the waves: a standing wave
+= y=10\cos kx\cos\omega t
+- Speed at $x=0$
+= \dot y=-10\omega\sin\omega t
+- It is zero every half period. The longest possible half period is 0.25 s
+= T=0.5\ \text s\ \Rightarrow\ f=2\ \text{Hz}
+# 55 4.11 159.15 9668ef0d
+For the ac circuit shown in the figure, $R=100$ kΩ and $C=10$ pF, the phase difference between $V_{in}$ and $V_{out}$ is 90° at the input signal frequency of ______ kHz. (Round off to 2 decimal places)
+# 56 4.12 2.87
+The magnetic fields in tesla in the two regions separated by the $z=0$ plane are given by $\vec B_1=3\hat x+5\hat z$ and $\vec B_2=\hat x+3\hat y+5\hat z$. The magnitude of the surface current density at the interface between the two regions is $\alpha\times10^6$ A/m. Given the permeability of the free space $\mu_0=4\pi\times10^{-7}$ N/A², the value of $\alpha$ is ______. (Round off to 2 decimal places)
+- The part of $\vec B$ along the surface jumps by $\mu_0K$
+= \mu_0K=|\Delta\vec B_\parallel|
+- Difference
+= \Delta\vec B=2\hat x-3\hat y\ \Rightarrow\ |\Delta\vec B|=\sqrt{13}=3.606\ \text T
+- Current density
+= K=\frac{3.606}{4\pi\times10^{-7}}=2.87\times10^6\ \text{A/m}
+!! sqrt(13)/(4*pi*1e-7) ~ 2.869e6
+# 57 5.7 0.19 0c54a28a
+A body at a temperature $T$ is brought into contact with a reservoir at temperature $2T$. Thermal equilibrium is established at constant pressure. The heat capacity of the body at constant pressure is $C_p$. The total change in entropy of the body and the reservoir in units of $C_p$ is ______. (Round off to 2 decimal places)
+# 58 5.6 5.89 85490ddc
+One mole of an ideal monatomic gas at pressure $P$, volume $V$ and temperature $T$ is expanded isothermally to volume $4V$. Thereafter, the gas is heated isochorically (at constant volume) till its pressure becomes $P$. If $R$ is the universal gas constant, the total heat transfer in the process, in units of $RT$ is ______. (Round off to 2 decimal places)
+# 59 7.7 865 e714f1d9
+In the transistor circuit given in the figure, the emitter-base junction has a voltage drop of 0.7 V. A collector-emitter voltage of 14 V reverse biases the collector. Assuming the collector current to be the same as the emitter current, the value of $R_B$ is ______ kΩ.
+# 60 6.17 3.57 64726396
+The radioactive nuclei ⁴⁰K decay to ⁴⁰Ar with a half-life of $1.25\times10^9$ years. The ⁴⁰K/⁴⁰Ar isotopic ratio for a particular rock is found to be 50. The age of the rock is $m\times10^7$ years. The value of $m$ is ______. (Round off to 2 decimal place)
