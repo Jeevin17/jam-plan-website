@@ -21,7 +21,7 @@ window.PlanCustom = (() => {
     mocks: -1, per: -1, /* mocks on one mock day */ wu: 2, /* weak units to repair after a mock */ focus: [], /* an hour for one unit: [{u: unit, k: day}] */
     early: 0, mday: 0, monly: false,
     tasks: [],        /* own tasks: [{t: name, min, days: [weekdays]}] */
-    saved: []         /* own plans: [{n: name, v: {choices}}] */
+    saved: []         /* own plans: [{n: name, v: {choices}}]. Each has its own tick 'my:plan:name', so plans saved on two devices are all kept */
   };
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = [1, 2, 3, 4, 5, 6, 0];
   const flat = (work, end) => MON.reduce((r, d) => { r[d] = d === 0 || d === 6 ? end : work; return r; }, []);
@@ -37,14 +37,23 @@ window.PlanCustom = (() => {
 
   function store(a) {
     const own = k => { const t = a.ticks['my:' + k]; return t && t[0] !== null && t[0] !== undefined ? t[0] : undefined; };
-    const read = () => { const c = {}; for (const k in OLD) c[k] = a.set[k] === undefined || a.set[k] === null || a.set[k] === '' ? OLD[k] : a.set[k]; for (const k in NEW) { const v = own(k); c[k] = v === undefined ? NEW[k] : v; } return c; };
+    /* 'my:saved' is the list of older versions. Its plans move to their own ticks, before a sync can replace the list */
+    const PL = 'my:plan:', plans = () => {
+      const m = new Map(), put = (n, v, t) => { if (!m.has(n) || t > m.get(n).t) m.set(n, {v, t}); }, old = a.ticks['my:saved'];
+      if (old && Array.isArray(old[0])) old[0].forEach(s => put(s.n, s.v, old[1]));
+      for (const [k, x] of Object.entries(a.ticks)) if (k.startsWith(PL)) put(k.slice(PL.length), x[0], x[1]);
+      return [...m].filter(([, x]) => x.v).sort((x, y) => x[1].t - y[1].t || (x[0] < y[0] ? -1 : 1)).map(([n, x]) => ({n, v: x.v}));
+    };
+    const keep = (n, v) => { a.ticks[PL + n] = [v, Date.now()]; a.tick('my:', true); }; /* v = null deletes the plan */
+    { const old = a.ticks['my:saved']; if (old && Array.isArray(old[0])) for (const s of old[0]) if (!a.ticks[PL + s.n]) a.ticks[PL + s.n] = [s.v, old[1]]; }
+    const read = () => { const c = {}; for (const k in OLD) c[k] = a.set[k] === undefined || a.set[k] === null || a.set[k] === '' ? OLD[k] : a.set[k]; for (const k in NEW) { const v = own(k); c[k] = v === undefined ? NEW[k] : v; } c.saved = plans(); return c; };
     /* null takes a choice back */
     const write = o => { let s = 0; for (const [k, v] of Object.entries(o)) if (k in OLD) { a.set[k] = v === null ? OLD[k] ?? '' : v; s = 1; } else a.ticks['my:' + k] = [v, Date.now()]; if (s) a.saveSet(); a.tick('my:', true); };
     const mine = () => LOOK.some(k => own(k) !== undefined);
     const week = c => c.week || DAYS.map((_, i) => i === +c.free ? 0 : +c.hpd), starts = c => c.starts || DAYS.map(() => +c.h0);
     /* the plan in one sentence */
     const words = R => { const c = read(), w = week(c), h = w.reduce((x, y) => x + +y, 0), n = Object.values(c.lvl).filter(v => v === 3).length, one = Object.keys(c.skip).length, t = u => a.IX[u].title; return `${R.start && R.start > a.today() ? `Starts on ${new Date(R.start + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long'})}. ` : ''}${h} hours a week${c.grow ? `, growing by ${c.grow.by === .5 ? '30 minutes' : '1 hour'} a day each week` : ''}. ${n < a.IX.length ? `${c.two ? 'Two units side by side, starting' : 'One unit after the other, starting'} with ${t(R.order[0])}.` : ''}${c.qs === 'py' ? ' Only past exam questions.' : ''}${n ? ` ${n} unit${n > 1 ? 's' : ''} left out.` : ''}${one ? ` ${one} single lesson${one > 1 ? 's' : ''} left out.` : ''}`; };
-    return {read, write, mine, week, starts, words, raw: k => k in OLD ? a.set[k] ?? null : own(k) ?? null};
+    return {read, write, keep, mine, week, starts, words, raw: k => k in OLD ? a.set[k] ?? null : own(k) ?? null};
   }
 
   function page(a, own, P, at) {
@@ -194,9 +203,9 @@ window.PlanCustom = (() => {
       $('#o1').onchange = e => { $('#o2').min = e.target.value; if ($('#o2').value < e.target.value) $('#o2').value = e.target.value; };
       $('#offf').onsubmit = e => { e.preventDefault(); const f = $('#o1').value, t = $('#o2').value || f; put({off: [...c.off.filter(r => r[1] >= a.today() && !(r[0] === f && r[1] === t)), [f, t < f ? f : t, +$('#o3').value]].sort((x, y) => x[0] < y[0] ? -1 : 1)}); e.target.reset(); drawOff(); $('#o1').focus(); };
       $('#taskf').onsubmit = e => { e.preventDefault(); const days = $$('[name="td"]:checked').map(i => +i.value), t = $('#t1').value.trim(); $('#terr').textContent = !t ? 'Give the task a name.' : days.length ? '' : 'Choose at least one day.'; if (!days.length || !t) return; put({tasks: [...c.tasks, {t, min: clamp(+$('#t2').value, 5, 300), days}]}); e.target.reset(); drawTasks(); $('#t1').focus(); };
-      $('#savef').onsubmit = e => { e.preventDefault(); const n = $('#n1').value.trim(); if (!n) return; put({saved: [...c.saved.filter(s => s.n !== n), {n, v: clone(Object.fromEntries(PART.map(k => [k, own.raw(k)])))}]}); const y = scrollY; undo = null; draw(); scrollTo(0, y); $('#mymsg').textContent = `“${n}” is saved.`; };
+      $('#savef').onsubmit = e => { e.preventDefault(); const n = $('#n1').value.trim(); if (!n) return; own.keep(n, clone(Object.fromEntries(PART.map(k => [k, own.raw(k)])))); c = own.read(); const y = scrollY; undo = null; draw(); scrollTo(0, y); $('#mymsg').textContent = `“${n}” is saved.`; };
       $$('[data-use]').forEach(b => b.onclick = () => { const s = c.saved[b.dataset.use]; const v = clone(s.v); if (v.grow) v.grow.from = a.today(); fill({...v, hday: null}, `“${s.n}” is in use.`); $('#s1').scrollIntoView({block: 'center'}); });
-      $$('[data-del]').forEach(b => b.onclick = () => { put({saved: c.saved.filter((_, i) => i !== +b.dataset.del)}); const y = scrollY; draw(); scrollTo(0, y); });
+      $$('[data-del]').forEach(b => b.onclick = () => { own.keep(c.saved[b.dataset.del].n, null); c = own.read(); const y = scrollY; draw(); scrollTo(0, y); });
       $('#fresh').onclick = () => { fill(Object.fromEntries(['start', ...PART].map(k => [k, null])), 'This is the standard plan again.'); $('#s1').scrollIntoView({block: 'center'}); };
     }
     draw();
